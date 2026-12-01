@@ -90,7 +90,7 @@
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.06;
+  renderer.toneMappingExposure = 0.94;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false; // Smart On-Demand Shadow Updating (Zero quality loss, 2.5x smoother orbit!)
@@ -162,9 +162,10 @@
     buildings: true,
     trees: true,
     satFloor: true,
-    grid: true,
+    grid: false,
     labels: true,
   };
+  groups.grid.visible = false;
 
   // ==================== 3. BUTTER-SMOOTH INERTIAL CAMERA RIG ====================
   const camState = {
@@ -526,14 +527,26 @@
   function registerNightMaterial(mat, isLandmark) {
     if (!mat || nightGlowMats.has(mat)) return;
     const nm = (mat.name || '').toUpperCase();
-    if (nm.includes('TERRAIN') || nm.includes('WATER') || nm.includes('RIVER')) return;
+    if (nm.includes('TERRAIN') || nm.includes('WATER') || nm.includes('RIVER') || nm.includes('TREE') || nm.includes('GRASS')) return;
     if (mat.emissive) {
       if (!mat.userData) mat.userData = {};
-      const baseE = (mat.emissive.r + mat.emissive.g + mat.emissive.b) > 0.02
-        ? mat.emissive.clone()
-        : new THREE.Color(isLandmark ? 0xffd180 : (nm.includes('TOWER') || nm.includes('GLASS') ? 0x93c5fd : 0xfbbf24));
+      const hasIntrinsicEmi = (mat.emissive.r + mat.emissive.g + mat.emissive.b) > 0.04;
+      const isLitFeature = Boolean(mat.emissiveMap) ||
+        nm.includes('GLASS') || nm.includes('CURTAIN') || nm.includes('WINDOW') ||
+        nm.includes('LED') || nm.includes('LIGHT') || nm.includes('NEON') ||
+        nm.includes('SPIRE') || nm.includes('CROWN') || nm.includes('FACADE');
+      const baseE = mat.emissiveMap
+        ? new THREE.Color(0xffe6b8)
+        : (hasIntrinsicEmi ? mat.emissive.clone() : new THREE.Color(isLitFeature ? 0xffd58a : 0x3b485e));
       mat.userData.nightColor = baseE;
-      mat.userData.nightMax = isLandmark ? 0.55 : (nm.includes('ROAD') || nm.includes('METRO') ? 0.22 : 0.28);
+      if (isLandmark) {
+        if (mat.emissiveMap) mat.userData.nightMax = 1.15;
+        else if (isLitFeature) mat.userData.nightMax = 0.42;
+        else if (hasIntrinsicEmi) mat.userData.nightMax = 0.35;
+        else mat.userData.nightMax = 0.03; // Matte concrete/plaster stays naturally shaded at night
+      } else {
+        mat.userData.nightMax = (nm.includes('ROAD') || nm.includes('METRO')) ? 0.18 : 0.24;
+      }
       nightGlowMats.add(mat);
       applyMaterialNightGlow(mat);
     }
@@ -547,13 +560,15 @@
 
   function updateAllNightGlow() {
     nightGlowMats.forEach(applyMaterialNightGlow);
+    if (pbrStudio) pbrStudio.updateNightFactor(currentNightFactor);
   }
 
-  // Dynamic Radius Streaming + VRAM Governor (Keeps nearby ~16-30 tiles in GPU VRAM, disposes distant tiles smoothly)
+  // Dynamic Radius Streaming + VRAM Governor (Tiles + 123 Hero Landmarks)
   const MAX_CONCURRENT_TILE_LOADS = 3;
+  const MAX_CONCURRENT_LM_LOADS = 4;
   const tileQueue = [];
   const queuedIds = new Set();
-  const loadedTiles = new Map(); // tile_id -> { tile, meshes, treeGroup, treeCount, lastUsedAt, disposed }
+  const loadedTiles = new Map(); // tile_id -> { tile, meshes, treeGroup, treeCount, treeData, lastUsedAt, disposed }
   let activeLoads = 0;
   const satTilesLoaded = new Set();
   let worldData = null;
@@ -562,6 +577,18 @@
 
   const gltfLoader = new THREE.GLTFLoader();
   const texLoader = new THREE.TextureLoader();
+  const pbrStudio = window.HcmcPbrStudio ? window.HcmcPbrStudio.create(renderer, scene, gltfLoader) : null;
+
+  // When Saigon Tropical 3D Tree Prototypes finish downloading, immediately upgrade any already-loaded tile trees!
+  if (pbrStudio && pbrStudio.treePrototypes) {
+    pbrStudio.treePrototypes.onReadyCallbacks.push(() => {
+      loadedTiles.forEach(entry => {
+        if (!entry.disposed && entry.treeData && entry.treeFallback) {
+          rebuildTileTreesFromData(entry);
+        }
+      });
+    });
+  }
 
   function getStreamBudget() {
     const mobile = deviceProfile.isMobile;
@@ -571,6 +598,7 @@
       streamRadiusM: (mobile ? 5600 : 7800) + zoomExpand * 0.5,
       unloadRadiusM: (mobile ? 7800 : 10800) + zoomExpand * 0.8,
       satRadiusM: (mobile ? 8500 : 12200) + zoomExpand,
+      lmRadiusM: (mobile ? 8800 : 13500) + zoomExpand,
     };
   }
 
@@ -630,7 +658,7 @@
       if (mesh.geometry) mesh.geometry.dispose();
       const mats = Array.isArray(mesh.material) ? mesh.material : (mesh.material ? [mesh.material] : []);
       mats.forEach(m => {
-        if (!m) return;
+        if (!m || (m.userData && m.userData.isStudioShared)) return;
         ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap'].forEach(k => {
           if (m[k] && typeof m[k].dispose === 'function') m[k].dispose();
         });
@@ -712,7 +740,6 @@
     }
 
     const desired = candidates.slice(0, budget.maxActiveTiles);
-    // If loadedTiles still exceeds budget, evict the farthest loaded tiles first
     if (loadedTiles.size + desired.filter(c => !loadedTiles.has(c.t.tile_id)).length > budget.maxActiveTiles) {
       const loadedRanked = Array.from(loadedTiles.values())
         .map(e => ({ tid: e.tile.tile_id, d: Math.hypot(e.tile.center_x - tx, e.tile.center_z - tz) }))
@@ -729,6 +756,7 @@
 
     desired.forEach(({ t }) => enqueueTileLoad(t));
     pumpTileQueue();
+    queueNearbyLandmarks(budget.lmRadiusM);
     updateMinimapHighlight();
   }
 
@@ -744,6 +772,80 @@
       loadSingleTileAsync(nextTile);
     }
     updateStreamBanner();
+  }
+
+  function rebuildTileTreesFromData(liveEntry) {
+    if (!liveEntry || liveEntry.disposed || !liveEntry.treeData) return;
+    if (liveEntry.treeGroup) {
+      if (liveEntry.treeGroup.parent) liveEntry.treeGroup.parent.remove(liveEntry.treeGroup);
+      liveEntry.treeGroup.traverse(obj => { if (obj.isInstancedMesh) obj.dispose(); });
+      totalTreesCount = Math.max(0, totalTreesCount - (liveEntry.treeCount || 0));
+    }
+
+    const { bySpecies, count } = liveEntry.treeData;
+    const useProto = Boolean(pbrStudio && pbrStudio.treePrototypes && pbrStudio.treePrototypes.ready);
+    const dummy = new THREE.Object3D();
+    const tileTreeGroup = new THREE.Group();
+
+    if (useProto) {
+      const proto = pbrStudio.treePrototypes;
+      const distTile = Math.hypot(liveEntry.tile.center_x - camState.goalTarget.x, liveEntry.tile.center_z - camState.goalTarget.z);
+      const useLod1 = deviceProfile.isMobile || distTile > 2600;
+      const geoSet = useLod1 && proto.geometriesLOD1 ? proto.geometriesLOD1 : proto.geometriesLOD0;
+      liveEntry.treeLod = useLod1 ? 1 : 0;
+      bySpecies.forEach((arr, sp) => {
+        if (!arr.length) return;
+        const inst = new THREE.InstancedMesh(geoSet[sp], proto.material, arr.length);
+        inst.castShadow = false;
+        inst.receiveShadow = true;
+        inst.frustumCulled = false;
+        const bias = proto.speciesScaleBias[sp] || 0.7;
+        for (let idx = 0; idx < arr.length; idx++) {
+          const t = arr[idx];
+          dummy.position.set(t.x, t.y - 0.15, t.z);
+          dummy.rotation.set(0, t.rotY, 0);
+          dummy.scale.setScalar(t.scale * bias);
+          dummy.updateMatrix();
+          inst.setMatrixAt(idx, dummy.matrix);
+        }
+        inst.instanceMatrix.needsUpdate = true;
+        tileTreeGroup.add(inst);
+      });
+      liveEntry.treeFallback = false;
+    } else {
+      const trunkInst = new THREE.InstancedMesh(treeTrunkGeo, sharedTrunkMat, count);
+      trunkInst.castShadow = false;
+      trunkInst.receiveShadow = false;
+      trunkInst.frustumCulled = false;
+      let tIdx = 0;
+      bySpecies.forEach((arr, sp) => {
+        if (!arr.length) return;
+        const inst = new THREE.InstancedMesh(treeCanopyGeo, sharedCanopyMats[sp], arr.length);
+        inst.castShadow = false;
+        inst.receiveShadow = false;
+        inst.frustumCulled = false;
+        for (let idx = 0; idx < arr.length; idx++) {
+          const t = arr[idx];
+          dummy.position.set(t.x, t.y, t.z);
+          dummy.rotation.set(0, t.rotY, 0);
+          dummy.scale.setScalar(t.scale);
+          dummy.updateMatrix();
+          inst.setMatrixAt(idx, dummy.matrix);
+          trunkInst.setMatrixAt(tIdx++, dummy.matrix);
+        }
+        inst.instanceMatrix.needsUpdate = true;
+        tileTreeGroup.add(inst);
+      });
+      trunkInst.instanceMatrix.needsUpdate = true;
+      tileTreeGroup.add(trunkInst);
+      liveEntry.treeFallback = true;
+    }
+
+    groups.trees.add(tileTreeGroup);
+    liveEntry.treeGroup = tileTreeGroup;
+    liveEntry.treeCount = count;
+    totalTreesCount += count;
+    document.getElementById('stat-trees').textContent = totalTreesCount.toLocaleString('vi-VN');
   }
 
   function loadScatterBin(tile) {
@@ -763,7 +865,7 @@
           const y = dv.getFloat32(off + 4, true);
           const z = dv.getFloat32(off + 8, true);
           const rotY = dv.getFloat32(off + 12, true);
-          const scale = Math.max(0.3, Math.min(2.5, dv.getFloat32(off + 16, true)));
+          const scale = Math.max(0.35, Math.min(2.2, dv.getFloat32(off + 16, true)));
           const sp = dv.getUint32(off + 20, true) % 4;
           bySpecies[sp].push({ x, y, z, rotY, scale });
         }
@@ -771,44 +873,26 @@
         requestAnimationFrame(() => {
           const liveEntry = loadedTiles.get(tile.tile_id);
           if (!liveEntry || liveEntry.disposed) return;
-
-          const dummy = new THREE.Object3D();
-          const tileTreeGroup = new THREE.Group();
-          const trunkInst = new THREE.InstancedMesh(treeTrunkGeo, sharedTrunkMat, count);
-          trunkInst.castShadow = false;
-          trunkInst.receiveShadow = false;
-          trunkInst.frustumCulled = false;
-          let tIdx = 0;
-
-          bySpecies.forEach((arr, sp) => {
-            if (!arr.length) return;
-            const inst = new THREE.InstancedMesh(treeCanopyGeo, sharedCanopyMats[sp], arr.length);
-            inst.castShadow = false;
-            inst.receiveShadow = false;
-            inst.frustumCulled = false;
-            for (let idx = 0; idx < arr.length; idx++) {
-              const t = arr[idx];
-              dummy.position.set(t.x, t.y, t.z);
-              dummy.rotation.set(0, t.rotY, 0);
-              dummy.scale.setScalar(t.scale);
-              dummy.updateMatrix();
-              inst.setMatrixAt(idx, dummy.matrix);
-              trunkInst.setMatrixAt(tIdx++, dummy.matrix);
-            }
-            inst.instanceMatrix.needsUpdate = true;
-            tileTreeGroup.add(inst);
-          });
-
-          trunkInst.instanceMatrix.needsUpdate = true;
-          tileTreeGroup.add(trunkInst);
-          groups.trees.add(tileTreeGroup);
-          liveEntry.treeGroup = tileTreeGroup;
-          liveEntry.treeCount = count;
-          totalTreesCount += count;
-          document.getElementById('stat-trees').textContent = totalTreesCount.toLocaleString('vi-VN');
+          liveEntry.treeData = { bySpecies, count };
+          rebuildTileTreesFromData(liveEntry);
         });
       })
       .catch(() => {});
+  }
+
+  function getCutoutsForTile(tile) {
+    if (!worldData || !worldData.landmarks || !tile || !tile.bounds) return [];
+    const b = tile.bounds;
+    const out = [];
+    for (let i = 0; i < worldData.landmarks.length; i++) {
+      const lm = worldData.landmarks[i];
+      const r = lm.cutout_radius_m || 0;
+      if (r <= 0) continue;
+      if (lm.x >= b.x_min - r && lm.x <= b.x_max + r && lm.z >= b.z_min - r && lm.z <= b.z_max + r) {
+        out.push({ x: lm.x, z: lm.z, r2: r * r });
+      }
+    }
+    return out;
   }
 
   function loadSingleTileAsync(tile) {
@@ -823,7 +907,6 @@
           const budget = getStreamBudget();
           const d = Math.hypot(tile.center_x - camState.goalTarget.x, tile.center_z - camState.goalTarget.z);
           if (d > budget.unloadRadiusM + 1000) {
-            // Camera teleported away mid-download; dispose immediately without polluting VRAM
             gltf.scene.traverse(obj => {
               if (obj.isMesh) {
                 if (obj.geometry) obj.geometry.dispose();
@@ -841,27 +924,12 @@
           }
 
           removeSatPlaneForTile(tile.tile_id);
-          const toMove = [];
+          const nearbyCutouts = getCutoutsForTile(tile);
+          const rawMeshes = [];
           gltf.scene.traverse(obj => {
             if (obj.isMesh) {
               const layer = classifyMeshLayer(obj.name || (obj.parent && obj.parent.name) || '');
-              obj.castShadow = (layer === 'buildings');
-              obj.receiveShadow = true;
-
-              if (obj.material) {
-                const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-                mats.forEach(m => {
-                  if (m.map) m.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-                  if (m.name && m.name.toUpperCase().includes('WATER')) {
-                    m.roughness = 0.14;
-                    m.metalness = 0.36;
-                  }
-                  if (layer === 'buildings' || layer === 'roads') {
-                    registerNightMaterial(m, false);
-                  }
-                });
-              }
-              toMove.push({ mesh: obj, layer });
+              rawMeshes.push({ mesh: obj, layer });
             }
           });
 
@@ -870,13 +938,45 @@
             meshes: [],
             treeGroup: null,
             treeCount: 0,
+            treeData: null,
+            treeFallback: false,
             lastUsedAt: performance.now(),
             disposed: false,
           };
-          toMove.forEach(({ mesh, layer }) => {
-            mesh.updateWorldMatrix(true, false);
-            groups[layer].add(mesh);
-            entry.meshes.push(mesh);
+
+          rawMeshes.forEach(({ mesh, layer }) => {
+            if (pbrStudio && layer === 'buildings') {
+              const upgraded = pbrStudio.upgradeBuildingMesh(mesh, nearbyCutouts);
+              upgraded.forEach(um => {
+                groups.buildings.add(um);
+                entry.meshes.push(um);
+              });
+            } else if (pbrStudio && layer === 'water') {
+              mesh.updateWorldMatrix(true, false);
+              pbrStudio.upgradeWaterMesh(mesh);
+              groups.water.add(mesh);
+              entry.meshes.push(mesh);
+            } else if (pbrStudio && layer === 'roads') {
+              mesh.updateWorldMatrix(true, false);
+              pbrStudio.upgradeRoadMesh(mesh);
+              groups.roads.add(mesh);
+              entry.meshes.push(mesh);
+            } else {
+              mesh.castShadow = false;
+              mesh.receiveShadow = true;
+              if (mesh.material) {
+                const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+                mats.forEach(m => {
+                  if (m.map) m.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+                  m.roughness = 0.94;
+                  m.metalness = 0.0;
+                  m.envMapIntensity = 0.42;
+                });
+              }
+              mesh.updateWorldMatrix(true, false);
+              groups[layer].add(mesh);
+              entry.meshes.push(mesh);
+            }
           });
           loadedTiles.set(tile.tile_id, entry);
 
@@ -896,7 +996,7 @@
     );
   }
 
-  // Fallback anchors covering Ring 1 extras + all 8 Ring 2 landmarks
+  // Fallback anchors covering Ring 1 extras + Ring 2 landmarks
   const EXTRA_LANDMARK_ANCHORS = {
     saigon_centre_takashimaya: { id: 'saigon_centre_takashimaya', name: 'Saigon Centre (Takashimaya)', tile_id: 'T_E00_S00', x: 186.9, z: 756.3, ground_y: 6.94, plinth_offset: -0.5, height_m: 193.0 },
     times_square_nguyen_hue: { id: 'times_square_nguyen_hue', name: 'Times Square Nguyễn Huệ', tile_id: 'T_E00_S00', x: 545.0, z: 595.0, ground_y: 4.5, plinth_offset: -0.5, height_m: 165.0 },
@@ -915,45 +1015,89 @@
     catlai_port_south: { id: 'catlai_port_south', name: 'Cảng Quốc tế Tân Cảng Cát Lái & Khu Nam', tile_id: 'T_E05_S01', x: 10021.6, z: 2354.5, ground_y: 1.4, plinth_offset: -0.2, height_m: 113.2 },
   };
 
+  // Distance-Priority Landmark Streamer (supports 123+ Hero Landmarks smoothly on Mobile & PC!)
   const loadedLandmarks = new Set();
-  function loadLandmarksAssets(data) {
-    if (!data.landmarks_assets || !data.landmarks_assets.length) return;
-    const byId = new Map((data.landmarks || []).map(l => [l.id, l]));
+  const queuedLandmarks = new Set();
+  const landmarkQueue = [];
+  let activeLmLoads = 0;
+
+  function queueNearbyLandmarks(radiusM) {
+    if (!worldData || !worldData.landmarks_assets || !worldData.landmarks_assets.length) return;
+    const byId = new Map((worldData.landmarks || []).map(l => [l.id, l]));
     Object.values(EXTRA_LANDMARK_ANCHORS).forEach(ex => {
       if (!byId.has(ex.id)) byId.set(ex.id, ex);
     });
+    const tx = camState.goalTarget.x;
+    const tz = camState.goalTarget.z;
 
-    data.landmarks_assets.forEach((item, idx) => {
-      if (loadedLandmarks.has(item.name)) return;
+    worldData.landmarks_assets.forEach(item => {
+      if (loadedLandmarks.has(item.name) || queuedLandmarks.has(item.name)) return;
       const id = item.name.replace(/\.glb$/i, '');
       const anchor = byId.get(id);
       if (!anchor) return;
-      loadedLandmarks.add(item.name);
+      const d = Math.hypot(anchor.x - tx, anchor.z - tz);
+      const isSkylineIcon = (anchor.height_m || 0) >= 140;
+      if (d <= radiusM || (isSkylineIcon && d <= radiusM * 1.85)) {
+        queuedLandmarks.add(item.name);
+        landmarkQueue.push({ item, anchor });
+      }
+    });
+    pumpLandmarkQueue();
+  }
 
-      setTimeout(() => {
-        gltfLoader.load(
-          item.url,
-          gltf => {
+  function pumpLandmarkQueue() {
+    while (activeLmLoads < MAX_CONCURRENT_LM_LOADS && landmarkQueue.length > 0) {
+      const tx = camState.goalTarget.x;
+      const tz = camState.goalTarget.z;
+      landmarkQueue.sort((a, b) => {
+        const da = Math.hypot(a.anchor.x - tx, a.anchor.z - tz) - (a.anchor.height_m >= 160 ? 2500 : 0);
+        const db = Math.hypot(b.anchor.x - tx, b.anchor.z - tz) - (b.anchor.height_m >= 160 ? 2500 : 0);
+        return da - db;
+      });
+      const next = landmarkQueue.shift();
+      activeLmLoads++;
+      gltfLoader.load(
+        next.item.url,
+        gltf => {
+          requestAnimationFrame(() => {
+            activeLmLoads--;
+            queuedLandmarks.delete(next.item.name);
+            loadedLandmarks.add(next.item.name);
+
+            const anchor = next.anchor;
             const gy = typeof anchor.ground_y === 'number' ? anchor.ground_y : 4.2;
             const po = typeof anchor.plinth_offset === 'number' ? anchor.plinth_offset : 0;
             gltf.scene.position.set(anchor.x, gy + po, anchor.z);
-            gltf.scene.traverse(obj => {
-              if (obj.isMesh) {
-                obj.castShadow = true;
-                obj.receiveShadow = true;
-                const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-                mats.forEach(m => registerNightMaterial(m, true));
-              }
-            });
+            if (pbrStudio) {
+              pbrStudio.enhanceLandmarkScene(gltf.scene, registerNightMaterial);
+            } else {
+              gltf.scene.traverse(obj => {
+                if (obj.isMesh) {
+                  obj.castShadow = true;
+                  obj.receiveShadow = true;
+                  const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                  mats.forEach(m => registerNightMaterial(m, true));
+                }
+              });
+            }
             groups.buildings.add(gltf.scene);
             markShadowDirty();
             updateStatsUI();
-          },
-          undefined,
-          () => { loadedLandmarks.delete(item.name); }
-        );
-      }, idx * 105); // Gentle stagger keeps frame times smooth across 31 landmarks
-    });
+            pumpLandmarkQueue();
+          });
+        },
+        undefined,
+        () => {
+          activeLmLoads--;
+          queuedLandmarks.delete(next.item.name);
+          pumpLandmarkQueue();
+        }
+      );
+    }
+  }
+
+  function loadLandmarksAssets(data) {
+    queueNearbyLandmarks(getStreamBudget().lmRadiusM);
   }
 
   function buildRing1GridAndSat(data) {
@@ -981,19 +1125,46 @@
   // ==================== 6. ZERO-GC GPU-COMPOSITED LABELS ====================
   const projVec = new THREE.Vector3();
 
+  const HERO_LABEL_PRIORITY = new Set([
+    'landmark_81', 'bitexco_financial_tower', 'cau_ba_son', 'saigon_marina_ifc',
+    'nha_tho_duc_ba', 'cho_ben_thanh', 'dinh_doc_lap', 'ubnd_tphcm',
+    'nha_hat_thanh_pho', 'buu_dien_trung_tam', 'vietcombank_tower',
+    'saigon_centre_takashimaya', 'ben_nha_rong', 'cau_thu_thiem',
+    'tan_son_nhat_airport', 'grand_marina_saigon', 'the_metropole_thu_thiem',
+    'sunwah_pearl', 'diamond_plaza', 'vinhomes_golden_river'
+  ]);
+
+  function formatShortLandmarkLabel(rawName) {
+    let s = String(rawName || '').replace(/^LM\s+/i, '').trim();
+    s = s.split(/\s*[—–(]/)[0].trim();
+    if (s.length > 26) s = s.slice(0, 25).trim() + '…';
+    return s || rawName;
+  }
+
   function buildLabels(landmarks) {
     labelsOverlay.innerHTML = '';
-    const sorted = [...landmarks].sort((a, b) => (b.height_m || 20) - (a.height_m || 20));
+    const sorted = [...landmarks].sort((a, b) => {
+      const pa = HERO_LABEL_PRIORITY.has(a.id) ? 1000 : 0;
+      const pb = HERO_LABEL_PRIORITY.has(b.id) ? 1000 : 0;
+      return (pb + (b.height_m || 20)) - (pa + (a.height_m || 20));
+    });
     labelItems = sorted.map(lm => {
       const el = document.createElement('div');
       el.className = 'landmark-tag';
-      el.textContent = lm.name;
+      el.textContent = formatShortLandmarkLabel(lm.name);
+      el.title = lm.name;
       el.addEventListener('click', e => {
         e.stopPropagation();
         flyTo(lm.x, lm.z, Math.max(420, (lm.height_m || 40) * 4.5), (lm.height_m || 20) * 0.35 + (lm.ground_y || 4));
       });
       labelsOverlay.appendChild(el);
-      return { lm, el, pos: new THREE.Vector3(lm.x, (lm.ground_y || 4) + (lm.height_m || 25) + 18, lm.z), visible: false };
+      return {
+        lm,
+        el,
+        isHero: HERO_LABEL_PRIORITY.has(lm.id),
+        pos: new THREE.Vector3(lm.x, (lm.ground_y || 4) + (lm.height_m || 25) + 18, lm.z),
+        visible: false,
+      };
     });
   }
 
@@ -1006,18 +1177,26 @@
     const w = window.innerWidth;
     const h = window.innerHeight;
     const placedBoxes = [];
-    const maxDist = deviceProfile.isMobile ? 9500 : 14500;
+    const maxDist = deviceProfile.isMobile ? 6500 : 9500;
+    const maxVisible = deviceProfile.isMobile ? 6 : 11;
+    const panelOpen = controlPanel && !controlPanel.classList.contains('collapsed') && !deviceProfile.isMobile;
+    const rightLimit = panelOpen ? (w - 360) : (w - 36);
 
     for (let i = 0; i < labelItems.length; i++) {
       const item = labelItems[i];
+      if (placedBoxes.length >= maxVisible) {
+        if (item.visible) { item.el.style.opacity = '0'; item.el.style.pointerEvents = 'none'; item.visible = false; }
+        continue;
+      }
+
       const distCam = camera.position.distanceTo(item.pos);
-      if (distCam > maxDist && (item.lm.height_m || 30) < 110) {
+      if (distCam > (item.isHero ? maxDist * 1.45 : maxDist * 0.65)) {
         if (item.visible) { item.el.style.opacity = '0'; item.el.style.pointerEvents = 'none'; item.visible = false; }
         continue;
       }
 
       projVec.copy(item.pos).project(camera);
-      if (projVec.z > 1 || projVec.x < -1.05 || projVec.x > 1.05 || projVec.y < -1.05 || projVec.y > 1.05) {
+      if (projVec.z > 1 || projVec.x < -0.96 || projVec.x > 0.96 || projVec.y < -0.92 || projVec.y > 0.92) {
         if (item.visible) { item.el.style.opacity = '0'; item.el.style.pointerEvents = 'none'; item.visible = false; }
         continue;
       }
@@ -1025,9 +1204,15 @@
       const sx = (projVec.x * 0.5 + 0.5) * w;
       const sy = (-projVec.y * 0.5 + 0.5) * h;
 
+      // Avoid top studio bar, right panel, and bottom-left minimap card
+      if (sy < 98 || sy > h - 54 || sx < 44 || sx > rightLimit || (!deviceProfile.isMobile && sx < 295 && sy > h - 300)) {
+        if (item.visible) { item.el.style.opacity = '0'; item.el.style.pointerEvents = 'none'; item.visible = false; }
+        continue;
+      }
+
       let overlaps = false;
       for (let j = 0; j < placedBoxes.length; j++) {
-        if (Math.abs(sx - placedBoxes[j].x) < 92 && Math.abs(sy - placedBoxes[j].y) < 24) {
+        if (Math.abs(sx - placedBoxes[j].x) < 175 && Math.abs(sy - placedBoxes[j].y) < 34) {
           overlaps = true;
           break;
         }
@@ -1215,22 +1400,25 @@
     const sunAzim = Math.cos(sunAngle);
     const dayFactor = Math.max(0, Math.min(1, sunElev * 1.4 + 0.15));
 
-    const nightColor = new THREE.Color(0x07101f);
-    const dawnColor = new THREE.Color(0xe2956b);
-    const dayColor = new THREE.Color(0x8ecae6);
+    const nightColor = new THREE.Color(0x091326);
+    const dawnColor = new THREE.Color(0xe6a173);
+    const dayColor = new THREE.Color(0x9ed3ec);
     const sky = nightColor.clone().lerp(sunElev < 0.35 && sunElev > -0.15 ? dawnColor : dayColor, dayFactor);
 
     scene.background.copy(sky);
     scene.fog.color.copy(sky);
-    sunLight.intensity = 0.22 + dayFactor * 1.78;
-    hemiLight.intensity = 0.34 + dayFactor * 0.56;
-    sunLight.color.setHSL(0.08 + dayFactor * 0.04, 0.7 - dayFactor * 0.55, 0.65 + dayFactor * 0.3);
+    sunLight.intensity = 0.25 + dayFactor * 1.85;
+    hemiLight.intensity = 0.32 + dayFactor * 0.52;
+    sunLight.color.setHSL(0.08 + dayFactor * 0.04, 0.65 - dayFactor * 0.50, 0.68 + dayFactor * 0.28);
 
     sunDirOffset.set(
       sunAzim * 2100,
       Math.max(420, Math.abs(sunElev) * 2400 + 380),
       1050
     );
+    if (pbrStudio) {
+      pbrStudio.updateEnvironment(minutes, dayFactor, sunElev, sunAzim, currentNightFactor);
+    }
     updateSmartSunShadow(true);
   }
 
@@ -1430,10 +1618,12 @@
   let frames = 0;
   let lastFpsAt = performance.now();
   let lastTime = performance.now();
+  let qaPaused = false;
   const coordsEl = document.getElementById('cursor-coords');
 
   function animate(now) {
     requestAnimationFrame(animate);
+    if (qaPaused) return;
     const dt = Math.min(0.08, (now - lastTime) / 1000);
     lastTime = now;
 
@@ -1490,6 +1680,7 @@
     }
 
     applyCameraTransform();
+    if (pbrStudio) pbrStudio.tick(dt, camera.position);
     renderer.render(scene, camera);
     updateLabelsProjection();
 
@@ -1505,6 +1696,51 @@
       lastFpsAt = now;
     }
   }
+
+  window.__hcmcViewer = {
+    setPaused(v) { qaPaused = Boolean(v); },
+    renderNow() {
+      applyCameraTransform();
+      if (pbrStudio) pbrStudio.tick(0.016, camera.position);
+      renderer.render(scene, camera);
+      updateLabelsProjection();
+    },
+    captureCanvas() {
+      this.renderNow();
+      return renderer.domElement.toDataURL('image/png');
+    },
+    setView(x, z, dist, yaw, pitch, minutes, nightPct) {
+      cancelFlyAnim();
+      camState.target.set(x, 18, z);
+      camState.goalTarget.set(x, 18, z);
+      camState.dist = camState.goalDist = dist;
+      camState.yaw = camState.goalYaw = yaw;
+      camState.pitch = camState.goalPitch = pitch;
+      if (typeof nightPct === 'number') {
+        currentNightFactor = nightPct / 100;
+        nightSlider.value = nightPct;
+        updateAllNightGlow();
+      }
+      if (typeof minutes === 'number') {
+        timeSlider.value = minutes;
+        applyTimeOfDay(minutes);
+      }
+      applyCameraTransform();
+      updateDynamicStreaming();
+      markShadowDirty();
+    },
+    getStats() {
+      return {
+        tilesLoaded: loadedTiles.size,
+        landmarksLoaded: loadedLandmarks.size,
+        treesLoaded: totalTreesCount,
+        realTreesReady: Boolean(pbrStudio && pbrStudio.treePrototypes && pbrStudio.treePrototypes.ready),
+        hasEnvMap: Boolean(scene.environment),
+        drawCalls: renderer.info.render.calls,
+        triangles: renderer.info.render.triangles,
+      };
+    },
+  };
 
   applyTimeOfDay(1000);
   syncWorldIndex(true);
