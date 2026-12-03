@@ -1,0 +1,267 @@
+{
+  "schema_version": "4.0.0-lod3-pbr",
+  "project_name": "HCMC_3D_DIGITAL_TWIN",
+  "created_at_utc": "2026-12-01T09:10:00+00:00",
+  "purpose": "Hợp đồng Kỹ thuật Nâng cấp Chi tiết 1:1 (LOD3 PBR) cho 12 Công trình Biểu tượng Trọng điểm và 16 Tiểu ô Trung tâm Quận 1 (500x500m Micro-Blocks), được khóa cứng bởi Cổng QA integrate_and_audit.py v4.0.",
+  "coordinate_system": {
+    "projected_crs": "EPSG:32648 (WGS 84 / UTM zone 48N)",
+    "origin_utm_m": { "easting": 685767.1778, "northing": 1192147.2523 },
+    "axes": { "+X": "East (m)", "+Y": "Elevation_MSL (m)", "+Z": "South (m)" },
+    "hero_pivot_rule": "Tâm hình chiếu mặt bằng tại (0, 0, 0), đáy móng cắm âm min_y ∈ [-1.5, 0.0]m, tuyệt đối không bake tọa độ World XZ vào đỉnh GLB."
+  },
+  "lod3_hero_qa_gate": {
+    "lane": "HERO_LOD3_PBR",
+    "min_triangles": 20000,
+    "max_triangles": 150000,
+    "max_size_mb": 15.0,
+    "max_draw_calls": 24,
+    "min_uv_primitives_pct": 80.0,
+    "mandatory_pbr_maps": {
+      "min_embedded_images": 2,
+      "min_base_color_maps": 1,
+      "min_normal_maps": 1,
+      "recommended_resolution_px": "1024x1024 đến 2048x2048 (JPEG Q90 cho Albedo/Emissive, PNG cho Normal/ORM)",
+      "metallic_roughness_required": true,
+      "night_emissive_map_required_for_skyscrapers": true
+    },
+    "reject_rules": [
+      "Từ chối ngay mọi Hero Landmark < 20,000 triangles (khối hộp LOD1/LOD2 cũ).",
+      "Từ chối mọi GLB không có TEXCOORD_0 (>= 80% primitives) hoặc thiếu Albedo + Normal Map.",
+      "Từ chối mọi GLB có NaN/Inf, pháp tuyến lỗi hoặc đặt lệch Local Origin > 250m."
+    ]
+  },
+  "priority_hero_landmarks_12": [
+    {
+      "task_id": "HERO_LOD3_01_BITEXCO",
+      "id": "bitexco_financial_tower",
+      "name": "Bitexco Financial Tower (Tháp Hoa Sen 68 tầng)",
+      "glb_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers/bitexco_financial_tower.glb",
+      "manifest_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers/bitexco_financial_tower_manifest.json",
+      "world_anchor_xz": [588.0, 898.0],
+      "ground_y_m": 7.79,
+      "height_m": 262.5,
+      "current_lod1_tris": 6760,
+      "target_lod3_tris": [38000, 85000],
+      "mandatory_architectural_details": [
+        "Thân elip vuốt thon 68 tầng theo hình búp sen với vát chéo đỉnh tầng 58-68 và hệ khung nhôm kính nghiêng (6,000 ô kính tam giác/hình thang).",
+        "Sân đậu trực thăng vươn ngang tầng 52 (+191m) dài 40m nhô ra 22m kèm 2 dầm thép giàn không gian nghiêng chịu lực, lan can bảo vệ và dấu H sơn vàng.",
+        "Khối đế trung tâm thương mại Icon68 cao 6 tầng uốn lượn, sảnh kính chính đường Hải Triều – Hồ Tùng Mậu, cửa xoay và đèn LED viền sân đỗ trực thăng ban đêm."
+      ]
+    },
+    {
+      "task_id": "HERO_LOD3_02_LANDMARK81",
+      "id": "landmark_81",
+      "name": "Vincom Landmark 81 (81 tầng — 461.2m)",
+      "glb_rel": "02_ASSETS_3D/landmarks/vinhomes_binhthanh/landmark_81.glb",
+      "manifest_rel": "02_ASSETS_3D/landmarks/vinhomes_binhthanh/landmark_81_manifest.json",
+      "world_anchor_xz": [2492.0, -1682.0],
+      "ground_y_m": 3.38,
+      "height_m": 461.2,
+      "current_lod1_tris": 4740,
+      "target_lod3_tris": [45000, 95000],
+      "mandatory_architectural_details": [
+        "Đúng 25 khối ống vuông (5×5 bundled tubes) bó tre cao giật cấp chính xác theo chiều cao thực tế từ tầng 7 đến tầng 81 + tháp ăng-ten kim loại vút lên 461.2m.",
+        "Sân vườn trên mái (sky terraces) ở từng bậc giật cấp của 25 ống tre kèm lan can kính và cây xanh điểm xuyết.",
+        "Hệ lam đứng nhôm sáng + kính Low-E phản xạ cao, vương miện LED ban đêm đổi sắc (emissive map) và khối đế Vincom Center 6 tầng bo cong."
+      ]
+    },
+    {
+      "task_id": "HERO_LOD3_03_DUCBACATHE",
+      "id": "nha_tho_duc_ba",
+      "name": "Nhà thờ Chính tòa Đức Bà Sài Gòn (1880)",
+      "glb_rel": "02_ASSETS_3D/landmarks/heritage_q1/nha_tho_duc_ba.glb",
+      "manifest_rel": "02_ASSETS_3D/landmarks/heritage_q1/nha_tho_duc_ba_manifest.json",
+      "world_anchor_xz": [88.0, -2.0],
+      "ground_y_m": 12.0,
+      "height_m": 57.6,
+      "current_lod1_tris": 4838,
+      "target_lod3_tris": [45000, 95000],
+      "mandatory_architectural_details": [
+        "Hai tháp chuông Neo-Romanesque đối xứng cao 57.6m với chóp nhọn sắt đen + thánh giá, cửa chớp vòm tròn 3 tầng và đồng hồ Thụy Sĩ ở mặt tiền trung tâm.",
+        "Vật liệu gạch trần đỏ Marseille (PBR 2048px Albedo + Normal Map mạch vữa + Roughness rêu phong nhiệt đới) và đá xanh Biên Hòa ốp chân tường.",
+        "Cửa sổ hoa hồng (rose window), 3 cổng vòm cuốn sâu có gờ chỉ, hệ trụ chống tường (buttresses), mái ngói vảy cá đỏ và vườn hoa tượng Đức Mẹ phía trước."
+      ]
+    },
+    {
+      "task_id": "HERO_LOD3_04_BENTHANH",
+      "id": "cho_ben_thanh",
+      "name": "Chợ Bến Thành (1914)",
+      "glb_rel": "02_ASSETS_3D/landmarks/heritage_q1/cho_ben_thanh.glb",
+      "manifest_rel": "02_ASSETS_3D/landmarks/heritage_q1/cho_ben_thanh_manifest.json",
+      "world_anchor_xz": [-105.0, 812.0],
+      "ground_y_m": 6.23,
+      "height_m": 28.5,
+      "current_lod1_tris": 3488,
+      "target_lod3_tris": [30000, 65000],
+      "mandatory_architectural_details": [
+        "Tháp đồng hồ cửa Nam 3 tầng vòm cuốn + chữ 'CHỢ BẾN THÀNH' nổi, phù điêu gốm Biên Hòa trên cả 4 cửa Đông–Tây–Nam–Bắc.",
+        "Hệ mái tôn sóng lớn giật cấp thông gió tự nhiên kiểu Đông Dương + mái hiên che hành lang chu vi và hệ cột vòm chạy dọc 4 mặt tiền.",
+        "Texture PBR tường vôi vàng kem nhạt có vệt mưa nhiệt đới, mái ngói/tôn đỏ nâu và bảng hiệu ki-ốt viền ngoài."
+      ]
+    },
+    {
+      "task_id": "HERO_LOD3_05_DINHDOCLAP",
+      "id": "dinh_doc_lap",
+      "name": "Dinh Độc Lập (Hội trường Thống Nhất — KTS Ngô Viết Thụ)",
+      "glb_rel": "02_ASSETS_3D/landmarks/heritage_q1/dinh_doc_lap.glb",
+      "manifest_rel": "02_ASSETS_3D/landmarks/heritage_q1/dinh_doc_lap_manifest.json",
+      "world_anchor_xz": [-428.0, 232.0],
+      "ground_y_m": 12.0,
+      "height_m": 26.0,
+      "current_lod1_tris": 8030,
+      "target_lod3_tris": [35000, 75000],
+      "mandatory_architectural_details": [
+        "Hệ rèm đá hoa trúc cách điệu (brise-soleil hình đốt tre màu trắng ngà) bao phủ toàn bộ mặt đứng tầng 2–3 tạo bóng đổ kiến trúc đặc trưng.",
+        "Khối nhà hình chữ Cát (吉), sảnh đón ô tô vươn dài, ban công chữ Khẩu, cột cờ chính giữa, phòng Tứ Phương Vô Sự trên mái và bãi đậu trực thăng trên sân thượng.",
+        "Hồ bán nguyệt nước trong phía trước sảnh + hàng bậc thang đá mài và bệ cỏ dốc."
+      ]
+    },
+    {
+      "task_id": "HERO_LOD3_06_UBND",
+      "id": "ubnd_tphcm",
+      "name": "Trụ sở HĐND & UBND TP.HCM (Hôtel de Ville 1909)",
+      "glb_rel": "02_ASSETS_3D/landmarks/heritage_q1/ubnd_tphcm.glb",
+      "manifest_rel": "02_ASSETS_3D/landmarks/heritage_q1/ubnd_tphcm_manifest.json",
+      "world_anchor_xz": [215.0, 355.0],
+      "ground_y_m": 8.78,
+      "height_m": 32.0,
+      "current_lod1_tris": 3134,
+      "target_lod3_tris": [40000, 85000],
+      "mandatory_architectural_details": [
+        "Tháp chuông trung tâm mái Mansard lợp đá phiến + đỉnh nhọn đồng hồ tròn, hai khối cánh đối xứng 2 tầng với hàng cột Corinthian đôi.",
+        "Ban công con tiện đá trắng, cửa vòm sắt uốn, phù điêu trán tường (pediment) phong cách Phục Hưng Pháp và hệ đèn chiếu sáng mặt tiền vàng ấm ban đêm."
+      ]
+    },
+    {
+      "task_id": "HERO_LOD3_07_NHAHATTP",
+      "id": "nha_hat_thanh_pho",
+      "name": "Nhà hát Thành phố Hồ Chí Minh (Saigon Opera House 1900)",
+      "glb_rel": "02_ASSETS_3D/landmarks/heritage_q1/nha_hat_thanh_pho.glb",
+      "manifest_rel": "02_ASSETS_3D/landmarks/heritage_q1/nha_hat_thanh_pho_manifest.json",
+      "world_anchor_xz": [455.0, 348.0],
+      "ground_y_m": 8.39,
+      "height_m": 28.0,
+      "current_lod1_tris": 2914,
+      "target_lod3_tris": [38000, 80000],
+      "mandatory_architectural_details": [
+        "Cổng vòm trung tâm theo mẫu Petit Palais Paris với hai tượng nữ thần nâng mái (caryatids), trán tường điêu khắc, mái vòm uốn lượn và bậc tam cấp đá granite.",
+        "Hệ cửa vòm hai bên hành lang, đèn chùm hắt sáng sảnh và vật liệu đá vôi sáng + mái đồng/phiến xám đậm."
+      ]
+    },
+    {
+      "task_id": "HERO_LOD3_08_BUUDIENTT",
+      "id": "buu_dien_trung_tam",
+      "name": "Bưu điện Trung tâm TP.HCM (1891)",
+      "glb_rel": "02_ASSETS_3D/landmarks/heritage_q1/buu_dien_trung_tam.glb",
+      "manifest_rel": "02_ASSETS_3D/landmarks/heritage_q1/buu_dien_trung_tam_manifest.json",
+      "world_anchor_xz": [182.0, -28.0],
+      "ground_y_m": 11.9,
+      "height_m": 21.0,
+      "current_lod1_tris": 3472,
+      "target_lod3_tris": [32000, 70000],
+      "mandatory_architectural_details": [
+        "Mặt đứng vàng kem đối xứng, mái vòm thép uốn cong sảnh chính kiểu Eiffel, đồng hồ lớn ở cổng vòm trung tâm với phù điêu và bảng tên các nhà phát minh.",
+        "Hàng cửa chớp gỗ xanh lá đậm (louvred shutters) đều tăm tắp kèm mái che sắt rèn nghệ thuật và vòm kính."
+      ]
+    },
+    {
+      "task_id": "HERO_LOD3_09_VIETCOMBANK",
+      "id": "vietcombank_tower",
+      "name": "Vietcombank Tower (Công trường Mê Linh — 35 tầng)",
+      "glb_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers/vietcombank_tower.glb",
+      "manifest_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers/vietcombank_tower_manifest.json",
+      "world_anchor_xz": [738.0, 488.0],
+      "ground_y_m": 4.62,
+      "height_m": 206.0,
+      "current_lod1_tris": 1068,
+      "target_lod3_tris": [28000, 60000],
+      "mandatory_architectural_details": [
+        "Thân tháp hình khối hộp vát góc bo cong thanh lịch, đỉnh tháp giật cấp tạo hình vương miện và chóp tháp đèn xanh lục Vietcombank.",
+        "Hệ lam dọc + kính phản quang xanh ngọc đậm với thanh mullion nổi 3D và khối đế sảnh đá granite cao 5 tầng."
+      ]
+    },
+    {
+      "task_id": "HERO_LOD3_10_MARINAIFC",
+      "id": "saigon_marina_ifc",
+      "name": "Saigon Marina IFC (55 tầng — Tôn Đức Thắng / Ba Son)",
+      "glb_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers/saigon_marina_ifc.glb",
+      "manifest_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers/saigon_marina_ifc_manifest.json",
+      "world_anchor_xz": [960.0, -120.0],
+      "ground_y_m": 2.72,
+      "height_m": 240.0,
+      "current_lod1_tris": 1678,
+      "target_lod3_tris": [32000, 68000],
+      "mandatory_architectural_details": [
+        "Khối tháp 55 tầng có các khoảng lùi vườn treo (sky-garden cutouts) dọc thân tháp hướng ra sông Sài Gòn và cầu Ba Son.",
+        "Mặt dựng kính LED media facade toàn thân (emissive map sắc nét), kết nối trực tiếp lối lên ga Metro Ba Son và khối đế thương mại 5 tầng."
+      ]
+    },
+    {
+      "task_id": "HERO_LOD3_11_SAIGONCENTRE",
+      "id": "saigon_centre_takashimaya",
+      "name": "Saigon Centre Tower 1 & 2 (Takashimaya — Lê Lợi)",
+      "glb_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers/saigon_centre_takashimaya.glb",
+      "manifest_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers/saigon_centre_takashimaya_manifest.json",
+      "world_anchor_xz": [186.9, 756.3],
+      "ground_y_m": 6.93,
+      "height_m": 193.0,
+      "current_lod1_tris": 2028,
+      "target_lod3_tris": [30000, 65000],
+      "mandatory_architectural_details": [
+        "Tổ hợp gồm khối đế trung tâm thương mại Takashimaya 7 tầng với mặt dựng kính uốn gợn + vách trang trí lam vàng đồng + tháp 1 (25 tầng) & tháp 2 (42 tầng).",
+        "Sân thượng vườn xanh tầng 6–7, sảnh đón kính mặt tiền đại lộ Lê Lợi – Pasteur – Nam Kỳ Khởi Nghĩa."
+      ]
+    },
+    {
+      "task_id": "HERO_LOD3_12_CAUBASON",
+      "id": "cau_ba_son",
+      "name": "Cầu Ba Son (Thủ Thiêm 2 — Cầu dây văng 113m)",
+      "glb_rel": "02_ASSETS_3D/landmarks/bridges/cau_ba_son.glb",
+      "manifest_rel": "02_ASSETS_3D/landmarks/bridges/cau_ba_son_manifest.json",
+      "world_anchor_xz": [1148.0, 254.0],
+      "ground_y_m": 0.4,
+      "height_m": 113.0,
+      "current_lod1_tris": 7246,
+      "target_lod3_tris": [35000, 75000],
+      "mandatory_architectural_details": [
+        "Trụ tháp chính bất đối xứng cao 113m nghiêng về phía Thủ Thiêm với mặt cắt bê tông trắng uốn cong khí động học.",
+        "Đủ 56 bó dây văng cáp thép đối xứng 2 mặt phẳng căng chuẩn từ đầu tháp xuống dầm hộp bản mặt cầu 6 làn xe, kèm lan can bộ hành, cột đèn cầu và hệ chiếu sáng mỹ thuật ban đêm."
+      ]
+    }
+  ],
+  "lod3_cbd_microblocks_T_E00_S00": {
+    "parent_tile_id": "T_E00_S00",
+    "parent_bounds_m": { "x_min": -1000.0, "x_max": 1000.0, "z_min": -1000.0, "z_max": 1000.0 },
+    "subdivision_grid": "4x4 (16 tiểu ô 500x500m)",
+    "terrain_grid": {
+      "n_side": 33,
+      "step_m": 15.625,
+      "seam_lock_rule": "Mọi đỉnh chẵn (index 0, 2, 4..32) phải trùng khít 0.000m với đỉnh lưới 31.25m của T_E00_S00 và các ô Ring 1 lân cận."
+    },
+    "qa_budget_per_microblock": {
+      "max_size_mb": 18.0,
+      "building_triangles_range": [15000, 180000],
+      "avg_tris_per_building": "350 - 650 tris (có ban công, mái ngói/tôn, cửa sổ lõm, biển hiệu tầng trệt)",
+      "max_draw_calls": 16,
+      "mandatory_pbr_maps": ["baseColorTexture (1024px+)", "normalTexture (1024px+)", "metallicRoughnessTexture", "emissiveTexture (night windows)"]
+    },
+    "blocks": [
+      { "block_id": "M_E00_S00_C0_R0", "district_focus": "Tân Định – Hai Bà Trưng – Võ Thị Sáu", "bounds_m": { "x_min": -1000, "x_max": -500, "z_min": -1000, "z_max": -500 } },
+      { "block_id": "M_E00_S00_C1_R0", "district_focus": "Đa Kao – Điện Biên Phủ – Công viên Lê Văn Tám", "bounds_m": { "x_min": -500, "x_max": 0, "z_min": -1000, "z_max": -500 } },
+      { "block_id": "M_E00_S00_C2_R0", "district_focus": "Nguyễn Thị Minh Khai – Thảo Cầm Viên (Tây)", "bounds_m": { "x_min": 0, "x_max": 500, "z_min": -1000, "z_max": -500 } },
+      { "block_id": "M_E00_S00_C3_R0", "district_focus": "Thảo Cầm Viên – Bảo tàng Lịch sử – Thị Nghè", "bounds_m": { "x_min": 500, "x_max": 1000, "z_min": -1000, "z_max": -500 } },
+      { "block_id": "M_E00_S00_C0_R1", "district_focus": "Hồ Con Rùa – Bảo tàng Chứng tích – Võ Văn Tần", "bounds_m": { "x_min": -1000, "x_max": -500, "z_min": -500, "z_max": 0 } },
+      { "block_id": "M_E00_S00_C1_R1", "district_focus": "Biệt thự Pháp cổ Trần Cao Vân – Nam Kỳ Khởi Nghĩa", "bounds_m": { "x_min": -500, "x_max": 0, "z_min": -500, "z_max": 0 } },
+      { "block_id": "M_E00_S00_C2_R1", "district_focus": "Công xã Paris – Nhà thờ Đức Bà – Bưu điện TP – Diamond Plaza", "bounds_m": { "x_min": 0, "x_max": 500, "z_min": -500, "z_max": 0 } },
+      { "block_id": "M_E00_S00_C3_R1", "district_focus": "Ba Son – Saigon Marina IFC – Lê Duẩn – Nguyễn Hữu Cảnh", "bounds_m": { "x_min": 500, "x_max": 1000, "z_min": -500, "z_max": 0 } },
+      { "block_id": "M_E00_S00_C0_R2", "district_focus": "Công viên Tao Đàn – Nguyễn Du – Trương Định", "bounds_m": { "x_min": -1000, "x_max": -500, "z_min": 0, "z_max": 500 } },
+      { "block_id": "M_E00_S00_C1_R2", "district_focus": "Dinh Độc Lập – Công viên 30/4 – Hàn Thuyên", "bounds_m": { "x_min": -500, "x_max": 0, "z_min": 0, "z_max": 500 } },
+      { "block_id": "M_E00_S00_C2_R2", "district_focus": "UBND TP – Nhà hát TP – Đồng Khởi – Vincom Đồng Khởi", "bounds_m": { "x_min": 0, "x_max": 500, "z_min": 0, "z_max": 500 } },
+      { "block_id": "M_E00_S00_C3_R2", "district_focus": "Công trường Mê Linh – Vietcombank – Bến Bạch Đằng – Sông Sài Gòn", "bounds_m": { "x_min": 500, "x_max": 1000, "z_min": 0, "z_max": 500 } },
+      { "block_id": "M_E00_S00_C0_R3", "district_focus": "Công viên 23/9 – Phạm Ngũ Lão – Bùi Viện", "bounds_m": { "x_min": -1000, "x_max": -500, "z_min": 500, "z_max": 1000 } },
+      { "block_id": "M_E00_S00_C1_R3", "district_focus": "Chợ Bến Thành – Ga Metro Bến Thành – Lê Lợi", "bounds_m": { "x_min": -500, "x_max": 0, "z_min": 500, "z_max": 1000 } },
+      { "block_id": "M_E00_S00_C2_R3", "district_focus": "Phố đi bộ Nguyễn Huệ – Saigon Centre / Takashimaya – Times Square", "bounds_m": { "x_min": 0, "x_max": 500, "z_min": 500, "z_max": 1000 } },
+      { "block_id": "M_E00_S00_C3_R3", "district_focus": "Bitexco Financial Tower – Hàm Nghi – Tôn Đức Thắng – Kênh Bến Nghé", "bounds_m": { "x_min": 500, "x_max": 1000, "z_min": 500, "z_max": 1000 } }
+    ]
+  }
+}

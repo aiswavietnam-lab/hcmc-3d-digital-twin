@@ -1,20 +1,21 @@
 /* ============================================================================
- * pbr_studio_engine.js — HCMC 3D Digital Twin Photorealistic PBR Studio v4.0
+ * pbr_studio_engine.js — HCMC 3D Digital Twin Photorealistic PBR Studio v5.0
  *  - Dynamic Sky Dome + PMREMGenerator IBL Reflections (synced with Saigon Sun)
  *  - World-Space Metric Architectural Wall/Roof Re-UV & 1024x1024 PBR Facades
- *  - Automatic Hero Landmark Footprint Cutout (Zero LOD1 Box Z-Fighting)
- *  - Animated Saigon River Normal-Map Water & Tropical 3D Tree Prototypes
+ *  - Normalized UINT8/UINT16/FLOAT32 COLOR_0 Support (Fixes 98-tile White/Neon Bug)
+ *  - Automatic Hero Landmark Cutout & LOD3 Microblock Subregion Suppression
+ *  - Anti-Z-Fighting Saigon River Water & Asphalt Road Materials + Native LOD3 PBR
  * ============================================================================ */
 (function () {
   'use strict';
 
   const ARCH_METRICS = {
-    tube_house:     { key: 'facade_tube_house',     w: 16.0, h: 13.6, metal: 0.08, rough: 0.92, env: 0.75, roofTint: 0xc97b5d, emiMax: 0.95 },
-    shophouse:      { key: 'facade_shophouse',      w: 20.0, h: 16.5, metal: 0.14, rough: 0.88, env: 0.90, roofTint: 0xb8765c, emiMax: 1.05 },
-    villa_colonial: { key: 'facade_villa_colonial', w: 18.0, h: 12.0, metal: 0.06, rough: 0.94, env: 0.70, roofTint: 0xa64b34, emiMax: 0.85 },
-    apartment:      { key: 'facade_apartment',      w: 28.0, h: 27.2, metal: 0.18, rough: 0.85, env: 1.05, roofTint: 0xbec3c9, emiMax: 1.15 },
-    modern_tower:   { key: 'facade_modern_tower',   w: 28.0, h: 32.0, metal: 0.68, rough: 0.55, env: 1.85, roofTint: 0x9aa4b2, emiMax: 1.45 },
-    industrial:     { key: 'facade_industrial',     w: 24.0, h: 12.0, metal: 0.35, rough: 0.82, env: 0.85, roofTint: 0x7b8ea3, emiMax: 0.65 },
+    tube_house:     { key: 'facade_tube_house',     w: 16.0, h: 13.6, metal: 0.08, rough: 0.92, env: 0.72, roofTint: 0xc97b5d, emiMax: 0.95 },
+    shophouse:      { key: 'facade_shophouse',      w: 20.0, h: 16.5, metal: 0.14, rough: 0.88, env: 0.85, roofTint: 0xb8765c, emiMax: 1.05 },
+    villa_colonial: { key: 'facade_villa_colonial', w: 18.0, h: 12.0, metal: 0.06, rough: 0.94, env: 0.68, roofTint: 0xa64b34, emiMax: 0.85 },
+    apartment:      { key: 'facade_apartment',      w: 28.0, h: 27.2, metal: 0.18, rough: 0.85, env: 0.98, roofTint: 0xbec3c9, emiMax: 1.15 },
+    modern_tower:   { key: 'facade_modern_tower',   w: 28.0, h: 32.0, metal: 0.64, rough: 0.52, env: 1.65, roofTint: 0x9aa4b2, emiMax: 1.45 },
+    industrial:     { key: 'facade_industrial',     w: 24.0, h: 12.0, metal: 0.32, rough: 0.82, env: 0.82, roofTint: 0x7b8ea3, emiMax: 0.65 },
   };
 
   function hash2D(x, z) {
@@ -32,6 +33,49 @@
     return 'tube_house';
   }
 
+  function readNormalizedColor(colAttr, idx) {
+    let r = colAttr.getX(idx);
+    let g = colAttr.getY(idx);
+    let b = colAttr.getZ(idx);
+    // Three.js r128 BufferAttribute.getX() returns raw integers for normalized Uint8/Uint16 arrays!
+    if (r > 1.5 || g > 1.5 || b > 1.5) {
+      const denom = (colAttr.array instanceof Uint16Array) ? 65535.0 : 255.0;
+      r /= denom;
+      g /= denom;
+      b /= denom;
+    } else if (colAttr.normalized && (colAttr.array instanceof Uint8Array || colAttr.array instanceof Uint16Array)) {
+      const denom = (colAttr.array instanceof Uint16Array) ? 65535.0 : 255.0;
+      r /= denom;
+      g /= denom;
+      b /= denom;
+    }
+    return [
+      Math.max(0.0, Math.min(1.0, r)),
+      Math.max(0.0, Math.min(1.0, g)),
+      Math.max(0.0, Math.min(1.0, b)),
+    ];
+  }
+
+  function pointInAnyBox(x, z, boxes) {
+    if (!boxes || !boxes.length) return false;
+    for (let i = 0; i < boxes.length; i++) {
+      const b = boxes[i];
+      if (x >= b.x_min && x <= b.x_max && z >= b.z_min && z <= b.z_max) return true;
+    }
+    return false;
+  }
+
+  function pointInAnyCutout(x, z, cutouts) {
+    if (!cutouts || !cutouts.length) return false;
+    for (let k = 0; k < cutouts.length; k++) {
+      const co = cutouts[k];
+      const dx = x - co.x;
+      const dz = z - co.z;
+      if (dx * dx + dz * dz <= co.r2) return true;
+    }
+    return false;
+  }
+
   function createPbrStudio(renderer, scene, gltfLoader) {
     const texLoader = new THREE.TextureLoader();
     const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
@@ -47,7 +91,7 @@
       return tex;
     }
 
-    // 1. Dynamic Procedural Sky Dome + Native PMREM IBL (Canvas2D Equirectangular -> 100% RGBE-safe in Three.js r128!)
+    // 1. Dynamic Procedural Sky Dome + Native PMREM IBL
     const skyCanvas = document.createElement('canvas');
     skyCanvas.width = 256;
     skyCanvas.height = 128;
@@ -147,28 +191,34 @@
       sharedRoofMats[arch] = roofMat;
     });
 
-    // Shared Animated Saigon River PBR Water Material
+    // Shared Animated Saigon River PBR Water Material (with Anti-Z-Fighting polygonOffset)
     const waterNormalTex = loadRepeatTex('./assets/pbr/water_normal.png', false);
     const sharedWaterMat = new THREE.MeshStandardMaterial({
       name: 'STUDIO_SAIGON_RIVER_WATER',
-      color: new THREE.Color(0x134c5e),
+      color: new THREE.Color(0x11495c),
       normalMap: waterNormalTex,
-      normalScale: new THREE.Vector2(0.65, 0.65),
-      roughness: 0.14,
-      metalness: 0.54,
-      envMapIntensity: 1.25,
+      normalScale: new THREE.Vector2(0.72, 0.72),
+      roughness: 0.18,
+      metalness: 0.42,
+      envMapIntensity: 1.12,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
     });
     sharedWaterMat.userData = { isStudioShared: true };
 
-    // Shared Tropical Saigon Asphalt Road Material
+    // Shared Tropical Saigon Asphalt Road Material (Dark Asphalt + Strong Anti-Z-Fighting polygonOffset)
     const sharedRoadMat = new THREE.MeshStandardMaterial({
       name: 'STUDIO_SAIGON_ASPHALT_ROAD',
-      color: new THREE.Color(0x373c44),
-      roughness: 0.80,
-      metalness: 0.08,
-      envMapIntensity: 0.48,
+      color: new THREE.Color(0x282d35),
+      roughness: 0.88,
+      metalness: 0.05,
+      envMapIntensity: 0.36,
       emissive: new THREE.Color(0xffb86c),
       emissiveIntensity: 0.04,
+      polygonOffset: true,
+      polygonOffsetFactor: -3,
+      polygonOffsetUnits: -3,
     });
     sharedRoadMat.userData = { isStudioShared: true, isRoad: true };
 
@@ -179,7 +229,7 @@
       geometriesLOD0: [null, null, null, null],
       geometriesLOD1: [null, null, null, null],
       material: null,
-      speciesScaleBias: [0.46, 0.72, 0.85, 0.92], // Normalize 22m Sao Den / 12m Me Tay / 9.6m Palm / 7.5m Mangrove
+      speciesScaleBias: [0.46, 0.72, 0.85, 0.92],
       onReadyCallbacks: [],
     };
 
@@ -230,8 +280,89 @@
       );
     }
 
-    // 4. Metric World-Space Re-UV + Wall/Roof Split + Landmark Cutout Engine
-    function upgradeBuildingMesh(origMesh, nearbyCutouts) {
+    // 4. Filter Indexed/Non-Indexed Mesh Triangles Outside Boxes / Cutouts (Preserves Native UVs & PBR!)
+    function filterMeshTrianglesInPlace(mesh, excludeBoxes, excludeCutouts) {
+      const geo = mesh.geometry;
+      if (!geo || !geo.attributes || !geo.attributes.position) return true;
+      const hasBoxes = excludeBoxes && excludeBoxes.length > 0;
+      const hasCutouts = excludeCutouts && excludeCutouts.length > 0;
+      if (!hasBoxes && !hasCutouts) return true;
+
+      const posAttr = geo.attributes.position;
+      const idxAttr = geo.index;
+      mesh.updateWorldMatrix(true, false);
+      const mat4 = mesh.matrixWorld;
+      const isIdentity =
+        mat4.elements[0] === 1 && mat4.elements[5] === 1 && mat4.elements[10] === 1 &&
+        mat4.elements[12] === 0 && mat4.elements[13] === 0 && mat4.elements[14] === 0;
+
+      const v0 = new THREE.Vector3(), v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
+      const triCount = idxAttr ? (idxAttr.count / 3) : (posAttr.count / 3);
+
+      if (idxAttr) {
+        const kept = [];
+        let removed = 0;
+        for (let t = 0; t < triCount; t++) {
+          const i0 = idxAttr.getX(t * 3);
+          const i1 = idxAttr.getX(t * 3 + 1);
+          const i2 = idxAttr.getX(t * 3 + 2);
+          v0.fromBufferAttribute(posAttr, i0);
+          v1.fromBufferAttribute(posAttr, i1);
+          v2.fromBufferAttribute(posAttr, i2);
+          if (!isIdentity) {
+            v0.applyMatrix4(mat4);
+            v1.applyMatrix4(mat4);
+            v2.applyMatrix4(mat4);
+          }
+          const cx = (v0.x + v1.x + v2.x) * 0.333333;
+          const cz = (v0.z + v1.z + v2.z) * 0.333333;
+          if ((hasBoxes && pointInAnyBox(cx, cz, excludeBoxes)) || (hasCutouts && pointInAnyCutout(cx, cz, excludeCutouts))) {
+            removed++;
+            continue;
+          }
+          kept.push(i0, i1, i2);
+        }
+        if (removed > 0) {
+          if (kept.length === 0) return false;
+          const arr = posAttr.count > 65535 ? new Uint32Array(kept) : new Uint16Array(kept);
+          geo.setIndex(new THREE.BufferAttribute(arr, 1));
+          geo.computeBoundingSphere();
+        }
+        return true;
+      } else {
+        // Non-indexed fallback: collapse removed triangles to degenerate zero-area
+        let keptAny = false;
+        let changed = false;
+        for (let t = 0; t < triCount; t++) {
+          const i0 = t * 3, i1 = i0 + 1, i2 = i0 + 2;
+          v0.fromBufferAttribute(posAttr, i0);
+          v1.fromBufferAttribute(posAttr, i1);
+          v2.fromBufferAttribute(posAttr, i2);
+          if (!isIdentity) {
+            v0.applyMatrix4(mat4);
+            v1.applyMatrix4(mat4);
+            v2.applyMatrix4(mat4);
+          }
+          const cx = (v0.x + v1.x + v2.x) * 0.333333;
+          const cz = (v0.z + v1.z + v2.z) * 0.333333;
+          if ((hasBoxes && pointInAnyBox(cx, cz, excludeBoxes)) || (hasCutouts && pointInAnyCutout(cx, cz, excludeCutouts))) {
+            posAttr.setXYZ(i1, posAttr.getX(i0), posAttr.getY(i0), posAttr.getZ(i0));
+            posAttr.setXYZ(i2, posAttr.getX(i0), posAttr.getY(i0), posAttr.getZ(i0));
+            changed = true;
+          } else {
+            keptAny = true;
+          }
+        }
+        if (changed) {
+          posAttr.needsUpdate = true;
+          geo.computeBoundingSphere();
+        }
+        return keptAny;
+      }
+    }
+
+    // 5. Metric World-Space Re-UV + Wall/Roof Split + Landmark Cutout + Microblock Subregion Cutout Engine
+    function upgradeBuildingMesh(origMesh, nearbyCutouts, coveredBoxes) {
       const geo = origMesh.geometry;
       if (!geo || !geo.attributes || !geo.attributes.position) return [origMesh];
 
@@ -255,6 +386,7 @@
       const v0 = new THREE.Vector3(), v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
       const e1 = new THREE.Vector3(), e2 = new THREE.Vector3(), fn = new THREE.Vector3();
       const hasCutouts = nearbyCutouts && nearbyCutouts.length > 0;
+      const hasBoxes = coveredBoxes && coveredBoxes.length > 0;
 
       for (let t = 0; t < triCount; t++) {
         const i0 = idxAttr ? idxAttr.getX(t * 3) : t * 3;
@@ -273,20 +405,11 @@
         const cx = (v0.x + v1.x + v2.x) * 0.333333;
         const cz = (v0.z + v1.z + v2.z) * 0.333333;
 
-        // Automatic Hero Landmark Cutout: suppress redundant LOD1 box triangles overlapping a Hero Landmark!
-        if (hasCutouts) {
-          let insideCutout = false;
-          for (let k = 0; k < nearbyCutouts.length; k++) {
-            const co = nearbyCutouts[k];
-            const dx = cx - co.x;
-            const dz = cz - co.z;
-            if (dx * dx + dz * dz <= co.r2) {
-              insideCutout = true;
-              break;
-            }
-          }
-          if (insideCutout) continue;
-        }
+        // Suppress triangles covered by a high-detail LOD3 Microblock (500x500m)
+        if (hasBoxes && pointInAnyBox(cx, cz, coveredBoxes)) continue;
+
+        // Suppress redundant LOD1 box triangles overlapping a Hero Landmark!
+        if (hasCutouts && pointInAnyCutout(cx, cz, nearbyCutouts)) continue;
 
         e1.subVectors(v1, v0);
         e2.subVectors(v2, v0);
@@ -297,25 +420,24 @@
 
         // Coarse spatial hash -> organic Saigon color variety per building block
         const hSeed = hash2D(Math.floor(cx / 14.0), Math.floor(cz / 14.0));
-        let cr = 0.88 + hSeed * 0.16;
-        let cg = 0.88 + ((hSeed * 7.13) % 1) * 0.14;
-        let cb = 0.88 + ((hSeed * 13.37) % 1) * 0.14;
+        let cr = 0.86 + hSeed * 0.14;
+        let cg = 0.86 + ((hSeed * 7.13) % 1) * 0.13;
+        let cb = 0.86 + ((hSeed * 13.37) % 1) * 0.13;
 
-        // Keep mild influence of original vertex color if present (prevents pure neon or overly dark tint)
+        // Properly normalized vertex color tint (prevents UINT8/UINT16 255x HDR blow-out!)
         if (colAttr) {
-          const ocR = 0.68 + 0.32 * colAttr.getX(i0);
-          const ocG = 0.68 + 0.32 * colAttr.getY(i0);
-          const ocB = 0.68 + 0.32 * colAttr.getZ(i0);
-          cr *= ocR; cg *= ocG; cb *= ocB;
+          const nc = readNormalizedColor(colAttr, i0);
+          cr *= (0.72 + 0.28 * nc[0]);
+          cg *= (0.72 + 0.28 * nc[1]);
+          cb *= (0.72 + 0.28 * nc[2]);
         }
 
         const isRoof = Math.abs(fn.y) > 0.65;
         if (isRoof) {
-          // Subtle Saigon roof color diversity (terracotta red, slate blue, concrete light) for residential roofs
           if (arch === 'tube_house' || arch === 'shophouse') {
-            if (hSeed < 0.32) { cr *= 1.05; cg *= 0.72; cb *= 0.62; }      // Ngói / tôn đỏ
+            if (hSeed < 0.32) { cr *= 1.04; cg *= 0.72; cb *= 0.62; }      // Ngói / tôn đỏ
             else if (hSeed < 0.58) { cr *= 0.68; cg *= 0.84; cb *= 1.02; } // Tôn xanh Sài Gòn
-            else { cr *= 0.92; cg *= 0.92; cb *= 0.90; }                   // Sân thượng bê tông
+            else { cr *= 0.90; cg *= 0.90; cb *= 0.88; }                   // Sân thượng bê tông
           }
           rPos.push(v0.x, v0.y, v0.z, v1.x, v1.y, v1.z, v2.x, v2.y, v2.z);
           rNrm.push(fn.x, fn.y, fn.z, fn.x, fn.y, fn.z, fn.x, fn.y, fn.z);
@@ -336,7 +458,6 @@
         }
       }
 
-      // Free original raw geometry & non-shared materials
       geo.dispose();
       if (origMesh.material) {
         const oms = Array.isArray(origMesh.material) ? origMesh.material : [origMesh.material];
@@ -383,8 +504,8 @@
         const pos = geo.attributes.position;
         const uvs = new Float32Array(pos.count * 2);
         for (let i = 0; i < pos.count; i++) {
-          uvs[i * 2]     = pos.getX(i) / 105.0;
-          uvs[i * 2 + 1] = pos.getZ(i) / 105.0;
+          uvs[i * 2]     = pos.getX(i) / 58.0;
+          uvs[i * 2 + 1] = pos.getZ(i) / 58.0;
         }
         geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
       }
@@ -430,22 +551,98 @@
       geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
     }
 
-    // 5. Enhance Hero Landmarks (PMREM glass reflections + crisp curtain-wall detail on untextured towers!)
-    function enhanceLandmarkScene(gltfScene, registerNightFn) {
+    const isMobileHint = (typeof window !== 'undefined') && (Math.min(window.innerWidth, window.innerHeight) < 540 || window.innerWidth < 768);
+
+    function downscaleTextureIfNeeded(tex, maxDim) {
+      if (!tex || !tex.image || tex.userData && tex.userData._downscaledTo && tex.userData._downscaledTo <= maxDim) return;
+      const img = tex.image;
+      const w = img.width || img.naturalWidth || 0;
+      const h = img.height || img.naturalHeight || 0;
+      if (w <= maxDim && h <= maxDim) return;
+      if (w <= 0 || h <= 0) return;
+      try {
+        const scale = maxDim / Math.max(w, h);
+        const nw = Math.max(64, Math.round(w * scale));
+        const nh = Math.max(64, Math.round(h * scale));
+        const c = document.createElement('canvas');
+        c.width = nw;
+        c.height = nh;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, nw, nh);
+        tex.image = c;
+        tex.needsUpdate = true;
+        if (!tex.userData) tex.userData = {};
+        tex.userData._downscaledTo = maxDim;
+      } catch (_) {}
+    }
+
+    function applyMaterialTextureBudget(m, mapMax, auxMax) {
+      if (!m) return;
+      if (m.map) downscaleTextureIfNeeded(m.map, mapMax);
+      if (m.normalMap) downscaleTextureIfNeeded(m.normalMap, auxMax);
+      if (m.roughnessMap) downscaleTextureIfNeeded(m.roughnessMap, auxMax);
+      if (m.metalnessMap) downscaleTextureIfNeeded(m.metalnessMap, auxMax);
+      if (m.emissiveMap) downscaleTextureIfNeeded(m.emissiveMap, auxMax);
+      if (m.aoMap) downscaleTextureIfNeeded(m.aoMap, auxMax);
+    }
+
+    // 6. Enhance Hero Landmarks (Preserves Authored LOD3 PBR Maps + VRAM Budget + Fixes Mega-Cluster Ground Z-Fighting!)
+    function enhanceLandmarkScene(gltfScene, registerNightFn, landmarkId) {
       const towerMatRef = sharedWallMats.modern_tower;
       const aptMatRef = sharedWallMats.apartment;
+      const lmMapCap = isMobileHint ? 512 : 1024;
+      const lmAuxCap = isMobileHint ? 256 : 512;
       gltfScene.traverse(obj => {
         if (!obj.isMesh) return;
-        obj.castShadow = true;
+        const objName = (obj.name || '').toUpperCase();
+
+        // Hide oversized 4.8x3.3km flat green rectangular pad on Tan Son Nhat so real Esri terrain shows cleanly
+        if (objName.includes('AIRFIELD_GRADED_TURF_PAD')) {
+          obj.visible = false;
+          return;
+        }
+
+        const isFlatGroundMesh =
+          objName.includes('RUNWAYS_') ||
+          objName.includes('APRONS_') ||
+          objName.includes('RWY_MARKINGS_') ||
+          objName.includes('GREEN_CAMPUS_BASE') ||
+          objName.includes('GREEN_PAD') ||
+          objName.includes('DEPOT_30_TRACKS') ||
+          objName.includes('XA_LO_HA_NOI');
+
+        obj.castShadow = !isFlatGroundMesh;
         obj.receiveShadow = true;
+
         const mats = Array.isArray(obj.material) ? obj.material : (obj.material ? [obj.material] : []);
         mats.forEach(m => {
           if (!m) return;
           const nm = (m.name || '').toUpperCase();
-          if (nm.includes('GLASS') || nm.includes('CURTAIN') || nm.includes('WINDOW') || nm.includes('FACADE')) {
-            m.roughness = Math.min(m.roughness ?? 0.25, 0.14);
-            m.metalness = Math.max(m.metalness ?? 0.5, 0.72);
-            m.envMapIntensity = 1.75;
+          const hasNativePbr = Boolean(m.map && m.normalMap);
+
+          applyMaterialTextureBudget(m, lmMapCap, lmAuxCap);
+
+          if (isFlatGroundMesh) {
+            m.polygonOffset = true;
+            m.polygonOffsetFactor = objName.includes('RWY_MARKINGS_') ? -4 : -2;
+            m.polygonOffsetUnits = objName.includes('RWY_MARKINGS_') ? -4 : -2;
+          }
+
+          if (hasNativePbr) {
+            // Native LOD3 PBR Hero Landmark: preserve authored PBR roughness/metalness/albedo/normal/emissive maps!
+            if (m.map) m.map.anisotropy = maxAniso;
+            if (m.normalMap) m.normalMap.anisotropy = maxAniso;
+            if (nm.includes('GLASS') || nm.includes('CURTAIN') || nm.includes('GLAZING') || nm.includes('WINDOW')) {
+              m.envMapIntensity = 1.55;
+            } else if (nm.includes('STEEL') || nm.includes('ALU') || nm.includes('BRONZE') || nm.includes('METAL') || nm.includes('SPIRE')) {
+              m.envMapIntensity = 1.35;
+            } else {
+              m.envMapIntensity = 0.72;
+            }
+          } else if (nm.includes('GLASS') || nm.includes('CURTAIN') || nm.includes('WINDOW') || nm.includes('FACADE')) {
+            m.roughness = Math.min(m.roughness ?? 0.25, 0.16);
+            m.metalness = Math.max(m.metalness ?? 0.5, 0.70);
+            m.envMapIntensity = 1.65;
             if (!m.map && !m.normalMap && towerMatRef) {
               ensureBoxUVsOnGeometry(obj.geometry, 26.0, 30.0);
               m.normalMap = towerMatRef.normalMap;
@@ -458,23 +655,26 @@
             }
           } else if (nm.includes('STEEL') || nm.includes('ALU') || nm.includes('MULLION') || nm.includes('SPIRE') || nm.includes('METAL')) {
             m.roughness = Math.min(m.roughness ?? 0.35, 0.28);
-            m.metalness = Math.max(m.metalness ?? 0.7, 0.82);
-            m.envMapIntensity = 1.45;
+            m.metalness = Math.max(m.metalness ?? 0.7, 0.80);
+            m.envMapIntensity = 1.40;
           } else if (nm.includes('WATER') || nm.includes('RIVER') || nm.includes('LAKE') || nm.includes('CANAL')) {
             m.normalMap = waterNormalTex;
             m.normalScale = new THREE.Vector2(0.55, 0.55);
-            m.roughness = 0.14;
-            m.metalness = 0.54;
-            m.envMapIntensity = 1.25;
+            m.roughness = 0.18;
+            m.metalness = 0.42;
+            m.envMapIntensity = 1.15;
+            m.polygonOffset = true;
+            m.polygonOffsetFactor = -1;
+            m.polygonOffsetUnits = -1;
           } else {
             m.roughness = Math.max(m.roughness ?? 0.76, 0.78);
             m.metalness = Math.min(m.metalness ?? 0.12, 0.12);
             m.envMapIntensity = 0.55;
             if (!m.map && !m.normalMap) {
               if (m.color && m.color.r > 0.88 && m.color.g > 0.88 && m.color.b > 0.88) {
-                m.color.multiplyScalar(0.82);
+                m.color.multiplyScalar(0.84);
               }
-              if (aptMatRef && !nm.includes('ROAD') && !nm.includes('GROUND') && !nm.includes('PARK') && !nm.includes('PLAZA') && !nm.includes('ROOF')) {
+              if (aptMatRef && !isFlatGroundMesh && !nm.includes('ROAD') && !nm.includes('GROUND') && !nm.includes('PARK') && !nm.includes('PLAZA') && !nm.includes('ROOF')) {
                 ensureBoxUVsOnGeometry(obj.geometry, 26.0, 26.0);
                 m.normalMap = aptMatRef.normalMap;
                 m.normalScale = new THREE.Vector2(0.45, 0.45);
@@ -487,7 +687,46 @@
       });
     }
 
-    // 6. Time-of-Day Sky, Water, PMREM & Night Emissive Sync
+    // 7. Enhance LOD3 Q1 Microblocks (Native PBR Preserved + VRAM Budget + Landmark Cutout Suppression + Anti-Z-Fight!)
+    function enhanceMicroblockMesh(mesh, layer, nearbyCutouts, registerNightFn) {
+      if (layer === 'buildings' && nearbyCutouts && nearbyCutouts.length > 0) {
+        const kept = filterMeshTrianglesInPlace(mesh, null, nearbyCutouts);
+        if (!kept) return false;
+      }
+      if (layer === 'water') {
+        upgradeWaterMesh(mesh);
+        return true;
+      }
+      mesh.castShadow = layer === 'buildings';
+      mesh.receiveShadow = true;
+      const mats = Array.isArray(mesh.material) ? mesh.material : (mesh.material ? [mesh.material] : []);
+      const mapCap = layer === 'terrain' ? (isMobileHint ? 512 : 1024) : (isMobileHint ? 256 : 512);
+      const auxCap = 256;
+      mats.forEach(m => {
+        if (!m) return;
+        applyMaterialTextureBudget(m, mapCap, auxCap);
+        if (m.map) m.map.anisotropy = maxAniso;
+        if (m.normalMap) m.normalMap.anisotropy = maxAniso;
+        if (layer === 'terrain') {
+          m.roughness = 0.94;
+          m.metalness = 0.0;
+          m.envMapIntensity = 0.42;
+        } else if (layer === 'roads') {
+          m.polygonOffset = true;
+          m.polygonOffsetFactor = -3;
+          m.polygonOffsetUnits = -3;
+          m.roughness = Math.max(m.roughness ?? 0.85, 0.85);
+          m.envMapIntensity = 0.36;
+          if (registerNightFn) registerNightFn(m, false);
+        } else {
+          m.envMapIntensity = 0.85;
+          if (registerNightFn) registerNightFn(m, true);
+        }
+      });
+      return true;
+    }
+
+    // 8. Time-of-Day Sky, Water, PMREM & Night Emissive Sync
     function updateEnvironment(minutes, dayFactor, sunElev, sunAzim, nightFactor) {
       const isGolden = sunElev < 0.38 && sunElev > -0.14;
       const topNight = new THREE.Color(0x071226), topDay = new THREE.Color(0x2874c4), topGolden = new THREE.Color(0x2f5388);
@@ -512,8 +751,8 @@
         Math.max(0.06, dayFactor)
       );
 
-      // Tint Saigon River dynamically with sun phase
-      const waterNight = new THREE.Color(0x071a26), waterDay = new THREE.Color(0x1d687d), waterGolden = new THREE.Color(0x2d5868);
+      // Tint Saigon River dynamically with sun phase (richer deep teal-blue)
+      const waterNight = new THREE.Color(0x061622), waterDay = new THREE.Color(0x135368), waterGolden = new THREE.Color(0x254959);
       sharedWaterMat.color.copy(waterNight).lerp(isGolden ? waterGolden : waterDay, dayFactor);
 
       updateNightFactor(nightFactor);
@@ -533,9 +772,8 @@
 
     function tick(dt, camPos) {
       if (camPos) visibleSkyDome.position.copy(camPos);
-      // Gentle downstream drift along Saigon River
-      waterNormalTex.offset.x = (waterNormalTex.offset.x + dt * 0.018) % 1.0;
-      waterNormalTex.offset.y = (waterNormalTex.offset.y + dt * 0.011) % 1.0;
+      waterNormalTex.offset.x = (waterNormalTex.offset.x + dt * 0.024) % 1.0;
+      waterNormalTex.offset.y = (waterNormalTex.offset.y + dt * 0.015) % 1.0;
     }
 
     return {
@@ -544,10 +782,12 @@
       sharedWaterMat,
       sharedRoadMat,
       treePrototypes,
+      filterMeshTrianglesInPlace,
       upgradeBuildingMesh,
       upgradeWaterMesh,
       upgradeRoadMesh,
       enhanceLandmarkScene,
+      enhanceMicroblockMesh,
       updateEnvironment,
       updateNightFactor,
       tick,

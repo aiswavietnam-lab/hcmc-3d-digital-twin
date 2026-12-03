@@ -637,11 +637,12 @@
         tex.encoding = THREE.sRGBEncoding;
         const plane = new THREE.Mesh(
           new THREE.PlaneGeometry(tsize, tsize),
-          new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.52 })
+          new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.90, depthWrite: false })
         );
         plane.name = 'sat_' + tile.tile_id;
         plane.rotation.x = -Math.PI / 2;
-        plane.position.set(tile.center_x, 0.2, tile.center_z);
+        const satY = typeof tile.median_y === 'number' ? Math.max(0.15, tile.median_y - 0.35) : 0.2;
+        plane.position.set(tile.center_x, satY, tile.center_z);
         groups.satFloor.add(plane);
       },
       undefined,
@@ -756,6 +757,7 @@
 
     desired.forEach(({ t }) => enqueueTileLoad(t));
     pumpTileQueue();
+    queueNearbyMicroblocks(Math.min(5800, budget.streamRadiusM * 0.72));
     queueNearbyLandmarks(budget.lmRadiusM);
     updateMinimapHighlight();
   }
@@ -850,30 +852,47 @@
 
   function loadScatterBin(tile) {
     if (!tile.scatter_url) return;
+    const nearbyCutouts = getCutoutsForTile(tile);
+    const isTsnTile = tile.tile_id === 'T_W02_N02' || tile.tile_id === 'T_W02_N03' || tile.tile_id === 'T_W03_N02' || tile.tile_id === 'T_W01_N02';
     fetch(tile.scatter_url)
       .then(r => (r.ok ? r.arrayBuffer() : null))
       .then(buf => {
         const currentEntry = loadedTiles.get(tile.tile_id);
         if (!currentEntry || currentEntry.disposed || !buf || buf.byteLength < 16) return;
         const dv = new DataView(buf);
-        const count = dv.getUint32(12, true);
-        if (!count || buf.byteLength < 16 + count * 24) return;
+        const rawCount = dv.getUint32(12, true);
+        if (!rawCount || buf.byteLength < 16 + rawCount * 24) return;
         const bySpecies = [[], [], [], []];
-        for (let i = 0; i < count; i++) {
+        let keptCount = 0;
+        for (let i = 0; i < rawCount; i++) {
           const off = 16 + i * 24;
           const x = dv.getFloat32(off, true);
           const y = dv.getFloat32(off + 4, true);
           const z = dv.getFloat32(off + 8, true);
+          // Cull trees inside Tan Son Nhat runway/apron polygon
+          if (isTsnTile && x >= -6030 && x <= -2460 && z >= -5480 && z <= -3540) continue;
+          // Cull trees overlapping Hero Landmark footprints
+          if (nearbyCutouts.length > 0) {
+            let blocked = false;
+            for (let k = 0; k < nearbyCutouts.length; k++) {
+              const co = nearbyCutouts[k];
+              const dx = x - co.x;
+              const dz = z - co.z;
+              if (dx * dx + dz * dz <= co.r2) { blocked = true; break; }
+            }
+            if (blocked) continue;
+          }
           const rotY = dv.getFloat32(off + 12, true);
           const scale = Math.max(0.35, Math.min(2.2, dv.getFloat32(off + 16, true)));
           const sp = dv.getUint32(off + 20, true) % 4;
           bySpecies[sp].push({ x, y, z, rotY, scale });
+          keptCount++;
         }
 
         requestAnimationFrame(() => {
           const liveEntry = loadedTiles.get(tile.tile_id);
           if (!liveEntry || liveEntry.disposed) return;
-          liveEntry.treeData = { bySpecies, count };
+          liveEntry.treeData = { bySpecies, count: keptCount };
           rebuildTileTreesFromData(liveEntry);
         });
       })
@@ -893,6 +912,33 @@
       }
     }
     return out;
+  }
+
+  function getCoveredMicroblockBoxesForTile(tile) {
+    if (!tile || !loadedMicroblocks.size) return [];
+    const boxes = [];
+    loadedMicroblocks.forEach(entry => {
+      if (entry.mb && entry.mb.parent_tile_id === tile.tile_id && entry.mb.bounds) {
+        boxes.push(entry.mb.bounds);
+      }
+    });
+    return boxes;
+  }
+
+  function suppressBoxOnLoadedTile(parentTileId, box) {
+    if (!parentTileId || !box || !pbrStudio || !pbrStudio.filterMeshTrianglesInPlace) return;
+    const entry = loadedTiles.get(parentTileId);
+    if (!entry || entry.disposed) return;
+    const boxes = [box];
+    for (let i = entry.meshes.length - 1; i >= 0; i--) {
+      const mesh = entry.meshes[i];
+      const kept = pbrStudio.filterMeshTrianglesInPlace(mesh, boxes, null);
+      if (!kept) {
+        if (mesh.parent) mesh.parent.remove(mesh);
+        if (mesh.geometry) mesh.geometry.dispose();
+        entry.meshes.splice(i, 1);
+      }
+    }
   }
 
   function loadSingleTileAsync(tile) {
@@ -925,6 +971,7 @@
 
           removeSatPlaneForTile(tile.tile_id);
           const nearbyCutouts = getCutoutsForTile(tile);
+          const coveredBoxes = getCoveredMicroblockBoxesForTile(tile);
           const rawMeshes = [];
           gltf.scene.traverse(obj => {
             if (obj.isMesh) {
@@ -946,22 +993,35 @@
 
           rawMeshes.forEach(({ mesh, layer }) => {
             if (pbrStudio && layer === 'buildings') {
-              const upgraded = pbrStudio.upgradeBuildingMesh(mesh, nearbyCutouts);
+              const upgraded = pbrStudio.upgradeBuildingMesh(mesh, nearbyCutouts, coveredBoxes);
               upgraded.forEach(um => {
                 groups.buildings.add(um);
                 entry.meshes.push(um);
               });
             } else if (pbrStudio && layer === 'water') {
               mesh.updateWorldMatrix(true, false);
+              if (coveredBoxes.length && !pbrStudio.filterMeshTrianglesInPlace(mesh, coveredBoxes, null)) {
+                if (mesh.geometry) mesh.geometry.dispose();
+                return;
+              }
               pbrStudio.upgradeWaterMesh(mesh);
               groups.water.add(mesh);
               entry.meshes.push(mesh);
             } else if (pbrStudio && layer === 'roads') {
               mesh.updateWorldMatrix(true, false);
+              if (coveredBoxes.length && !pbrStudio.filterMeshTrianglesInPlace(mesh, coveredBoxes, null)) {
+                if (mesh.geometry) mesh.geometry.dispose();
+                return;
+              }
               pbrStudio.upgradeRoadMesh(mesh);
               groups.roads.add(mesh);
               entry.meshes.push(mesh);
             } else {
+              mesh.updateWorldMatrix(true, false);
+              if (pbrStudio && coveredBoxes.length && !pbrStudio.filterMeshTrianglesInPlace(mesh, coveredBoxes, null)) {
+                if (mesh.geometry) mesh.geometry.dispose();
+                return;
+              }
               mesh.castShadow = false;
               mesh.receiveShadow = true;
               if (mesh.material) {
@@ -973,7 +1033,6 @@
                   m.envMapIntensity = 0.42;
                 });
               }
-              mesh.updateWorldMatrix(true, false);
               groups[layer].add(mesh);
               entry.meshes.push(mesh);
             }
@@ -994,6 +1053,114 @@
         pumpTileQueue();
       }
     );
+  }
+
+  // LOD3 Q1 Microblocks Streamer (500x500m High-Detail PBR Blocks seamlessly replacing T_E00_S00 sub-quadrants)
+  const MAX_CONCURRENT_MB_LOADS = 3;
+  const loadedMicroblocks = new Map();
+  const queuedMicroblocks = new Set();
+  const microblockQueue = [];
+  let activeMbLoads = 0;
+
+  function disposeMicroblockFromVRAM(blockId) {
+    const entry = loadedMicroblocks.get(blockId);
+    if (!entry) return;
+    entry.meshes.forEach(mesh => {
+      if (mesh.parent) mesh.parent.remove(mesh);
+      if (mesh.geometry) mesh.geometry.dispose();
+      const mats = Array.isArray(mesh.material) ? mesh.material : (mesh.material ? [mesh.material] : []);
+      mats.forEach(m => {
+        if (!m || (m.userData && m.userData.isStudioShared)) return;
+        ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap'].forEach(k => {
+          if (m[k] && typeof m[k].dispose === 'function') m[k].dispose();
+        });
+        nightGlowMats.delete(m);
+        m.dispose();
+      });
+    });
+    loadedMicroblocks.delete(blockId);
+    markShadowDirty();
+  }
+
+  function queueNearbyMicroblocks(radiusM) {
+    if (!worldData || !worldData.microblocks || !worldData.microblocks.length) return;
+    const budget = getStreamBudget();
+    const tx = camState.goalTarget.x;
+    const tz = camState.goalTarget.z;
+    const unloadR = budget.unloadRadiusM + 500;
+
+    loadedMicroblocks.forEach((entry, bid) => {
+      const d = Math.hypot(entry.mb.center_x - tx, entry.mb.center_z - tz);
+      if (d > unloadR) disposeMicroblockFromVRAM(bid);
+    });
+
+    worldData.microblocks.forEach(mb => {
+      if (!mb.glb_url || loadedMicroblocks.has(mb.block_id) || queuedMicroblocks.has(mb.block_id)) return;
+      const d = Math.hypot(mb.center_x - tx, mb.center_z - tz);
+      if (d <= Math.max(radiusM, budget.streamRadiusM)) {
+        queuedMicroblocks.add(mb.block_id);
+        microblockQueue.push(mb);
+      }
+    });
+    pumpMicroblockQueue();
+  }
+
+  function pumpMicroblockQueue() {
+    while (activeMbLoads < MAX_CONCURRENT_MB_LOADS && microblockQueue.length > 0) {
+      const tx = camState.goalTarget.x;
+      const tz = camState.goalTarget.z;
+      microblockQueue.sort((a, b) =>
+        Math.hypot(a.center_x - tx, a.center_z - tz) - Math.hypot(b.center_x - tx, b.center_z - tz)
+      );
+      const mb = microblockQueue.shift();
+      activeMbLoads++;
+      gltfLoader.load(
+        mb.glb_url,
+        gltf => {
+          requestAnimationFrame(() => {
+            activeMbLoads--;
+            queuedMicroblocks.delete(mb.block_id);
+            if (loadedMicroblocks.has(mb.block_id)) {
+              pumpMicroblockQueue();
+              return;
+            }
+            const nearbyCutouts = getCutoutsForTile(mb);
+            const rawMeshes = [];
+            gltf.scene.traverse(obj => {
+              if (obj.isMesh) {
+                const layer = classifyMeshLayer(obj.name || (obj.parent && obj.parent.name) || '');
+                rawMeshes.push({ mesh: obj, layer });
+              }
+            });
+            // Dynamically cut out this exact 500x500m cell from parent tile at the exact frame microblock arrives!
+            suppressBoxOnLoadedTile(mb.parent_tile_id, mb.bounds);
+            const entry = { mb, meshes: [] };
+            rawMeshes.forEach(({ mesh, layer }) => {
+              mesh.updateWorldMatrix(true, false);
+              if (pbrStudio && pbrStudio.enhanceMicroblockMesh) {
+                const keep = pbrStudio.enhanceMicroblockMesh(mesh, layer, nearbyCutouts, registerNightMaterial);
+                if (!keep) {
+                  if (mesh.geometry) mesh.geometry.dispose();
+                  return;
+                }
+              }
+              groups[layer].add(mesh);
+              entry.meshes.push(mesh);
+            });
+            loadedMicroblocks.set(mb.block_id, entry);
+            markShadowDirty();
+            updateStatsUI();
+            pumpMicroblockQueue();
+          });
+        },
+        undefined,
+        () => {
+          activeMbLoads--;
+          queuedMicroblocks.delete(mb.block_id);
+          pumpMicroblockQueue();
+        }
+      );
+    }
   }
 
   // Fallback anchors covering Ring 1 extras + Ring 2 landmarks
@@ -1045,13 +1212,21 @@
     pumpLandmarkQueue();
   }
 
+  const HERO_LOD3_PRIORITY = new Set([
+    'bitexco_financial_tower', 'landmark_81', 'nha_tho_duc_ba', 'cho_ben_thanh',
+    'dinh_doc_lap', 'ubnd_tphcm', 'nha_hat_thanh_pho', 'buu_dien_trung_tam',
+    'vietcombank_tower', 'saigon_marina_ifc', 'saigon_centre_takashimaya', 'cau_ba_son',
+  ]);
+
   function pumpLandmarkQueue() {
     while (activeLmLoads < MAX_CONCURRENT_LM_LOADS && landmarkQueue.length > 0) {
       const tx = camState.goalTarget.x;
       const tz = camState.goalTarget.z;
       landmarkQueue.sort((a, b) => {
-        const da = Math.hypot(a.anchor.x - tx, a.anchor.z - tz) - (a.anchor.height_m >= 160 ? 2500 : 0);
-        const db = Math.hypot(b.anchor.x - tx, b.anchor.z - tz) - (b.anchor.height_m >= 160 ? 2500 : 0);
+        const pa = HERO_LOD3_PRIORITY.has(a.anchor.id) ? 6000 : (a.anchor.height_m >= 160 ? 2500 : 0);
+        const pb = HERO_LOD3_PRIORITY.has(b.anchor.id) ? 6000 : (b.anchor.height_m >= 160 ? 2500 : 0);
+        const da = Math.hypot(a.anchor.x - tx, a.anchor.z - tz) - pa;
+        const db = Math.hypot(b.anchor.x - tx, b.anchor.z - tz) - pb;
         return da - db;
       });
       const next = landmarkQueue.shift();
@@ -1068,8 +1243,14 @@
             const gy = typeof anchor.ground_y === 'number' ? anchor.ground_y : 4.2;
             const po = typeof anchor.plinth_offset === 'number' ? anchor.plinth_offset : 0;
             gltf.scene.position.set(anchor.x, gy + po, anchor.z);
+            if (typeof anchor.rotation_y === 'number' && Math.abs(anchor.rotation_y) > 1e-5) {
+              gltf.scene.rotation.y = anchor.rotation_y;
+            }
+            if (typeof anchor.scale_xz === 'number' && anchor.scale_xz > 0.35 && Math.abs(anchor.scale_xz - 1.0) > 1e-4) {
+              gltf.scene.scale.set(anchor.scale_xz, 1.0, anchor.scale_xz);
+            }
             if (pbrStudio) {
-              pbrStudio.enhanceLandmarkScene(gltf.scene, registerNightMaterial);
+              pbrStudio.enhanceLandmarkScene(gltf.scene, registerNightMaterial, anchor.id);
             } else {
               gltf.scene.traverse(obj => {
                 if (obj.isMesh) {
@@ -1250,9 +1431,10 @@
     const totalTiles = s.total_tiles || data.tiles.length;
     const readyTiles = s.ready_tiles || data.tiles.filter(t => t.glb_url).length;
     const lmCount = data.landmarks_assets ? data.landmarks_assets.length : (data.landmarks || []).length;
+    const mbCount = (data.microblocks || []).length;
     const areaKm2 = s.total_area_km2 || Math.round(totalTiles * 4);
 
-    subtitleEl.textContent = `${readyTiles}/${totalTiles} ô 3D (${areaKm2} km²) · ${lmCount} biểu tượng`;
+    subtitleEl.textContent = `${readyTiles}/${totalTiles} ô 3D (${areaKm2} km²) · ${lmCount} biểu tượng` + (mbCount ? ` · ${mbCount} tiểu ô LOD3` : '');
     document.getElementById('minimap-progress').textContent = `${readyTiles}/${totalTiles}`;
     if (minimapFabCount) minimapFabCount.textContent = `${readyTiles}/${totalTiles}`;
 
@@ -1732,7 +1914,9 @@
     getStats() {
       return {
         tilesLoaded: loadedTiles.size,
+        microblocksLoaded: loadedMicroblocks.size,
         landmarksLoaded: loadedLandmarks.size,
+        pendingLoads: activeLoads + activeMbLoads + activeLmLoads + tileQueue.length + microblockQueue.length + landmarkQueue.length,
         treesLoaded: totalTreesCount,
         realTreesReady: Boolean(pbrStudio && pbrStudio.treePrototypes && pbrStudio.treePrototypes.ready),
         hasEnvMap: Boolean(scene.environment),

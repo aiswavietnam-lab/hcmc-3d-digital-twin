@@ -1,0 +1,3572 @@
+{
+  "assets/archetypes/saigon_trees_lod_prototypes.glb": {
+    "id": "10SU-VJ7osSbdWiUaVhupqPUzv6DKApXZ",
+    "modifiedTime": "2026-11-27T12:04:07.937Z",
+    "size": "915300"
+  },
+  "assets/gis/T_E00_N01_satellite.jpg": {
+    "id": "1F90pjKySs6CCB2y9Pe8hshsueGdB0RjU",
+    "modifiedTime": "2026-11-26T17:05:03.343Z",
+    "size": "612589"
+  },
+  "assets/gis/T_E00_N02_satellite.jpg": {
+    "id": "1nqjJT6lnxg8i8N_Op6Q4mOSdv0jiZJTH",
+    "modifiedTime": "2026-11-28T13:23:36.052Z",
+    "size": "564536"
+  },
+  "assets/gis/T_E00_N03_satellite.jpg": {
+    "id": "1Uda6d_gAycAdHVIIul52oWbLijyXkTGU",
+    "modifiedTime": "2026-11-28T13:23:36.087Z",
+    "size": "438497"
+  },
+  "assets/gis/T_E00_N04_satellite.jpg": {
+    "id": "1tgdnttVC1mq5T1va-4F9i_fzm9V7TNg3",
+    "modifiedTime": "2026-11-28T13:23:35.985Z",
+    "size": "407312"
+  },
+  "assets/gis/T_E00_N05_satellite.jpg": {
+    "id": "134XL2lczE3XT2XQcFVZBX4Lx_BzYYayy",
+    "modifiedTime": "2026-11-28T13:23:35.967Z",
+    "size": "431078"
+  },
+  "assets/gis/T_E00_S00_satellite.jpg": {
+    "id": "1Z9oTyRxx6G0wcF3IElw0BgIj0PfmgOUo",
+    "modifiedTime": "2026-11-26T17:05:05.609Z",
+    "size": "553087"
+  },
+  "assets/gis/T_E00_S01_satellite.jpg": {
+    "id": "1pKiAe_eVP0_kxrr08h3Uuzxpo07LiOHd",
+    "modifiedTime": "2026-11-26T17:05:07.874Z",
+    "size": "608140"
+  },
+  "assets/gis/T_E00_S02_satellite.jpg": {
+    "id": "1PsKbpknnk9ZMYV5eaFGPkegdFHW6Li0k",
+    "modifiedTime": "2026-11-26T17:05:10.103Z",
+    "size": "546225"
+  },
+  "assets/gis/T_E00_S03_satellite.jpg": {
+    "id": "1qE4ULOIRex6sYRpPRjTCcMUrN9QTtQ1a",
+    "modifiedTime": "2026-11-26T17:05:12.305Z",
+    "size": "429143"
+  },
+  "assets/gis/T_E00_S04_satellite.jpg": {
+    "id": "1hg1gcKXK_8MPbx-TDQq-60dmB5-UHzmp",
+    "modifiedTime": "2026-11-28T13:23:36.056Z",
+    "size": "364044"
+  },
+  "assets/gis/T_E00_S05_satellite.jpg": {
+    "id": "1zjehCFmc7_CWzCEsSIgQH2EDVbYv5_iJ",
+    "modifiedTime": "2026-11-28T13:23:36.036Z",
+    "size": "326716"
+  },
+  "assets/gis/T_E01_N01_satellite.jpg": {
+    "id": "1NIA4nvWKl9sNVUfblIVPUANWVB7P2naR",
+    "modifiedTime": "2026-11-26T17:05:14.567Z",
+    "size": "568606"
+  },
+  "assets/gis/T_E01_N02_satellite.jpg": {
+    "id": "1_zBW7SRI0Rq7_p0k22coPCVTxDjULV2Y",
+    "modifiedTime": "2026-11-28T13:23:36.929Z",
+    "size": "452102"
+  },
+  "assets/gis/T_E01_N03_satellite.jpg": {
+    "id": "1J__K8P67JevfCt29ZvzWVxU65z3AsXeL",
+    "modifiedTime": "2026-11-28T13:23:36.881Z",
+    "size": "497563"
+  },
+  "assets/gis/T_E01_N04_satellite.jpg": {
+    "id": "1xqueXDHKMa3LtK-QeZCa2ygy9_S0-qqR",
+    "modifiedTime": "2026-11-28T13:23:36.921Z",
+    "size": "426550"
+  },
+  "assets/gis/T_E01_N05_satellite.jpg": {
+    "id": "1WfOe4AwgVU4Do_UYHFMEK2JJCUIN0IdX",
+    "modifiedTime": "2026-11-28T13:23:37.096Z",
+    "size": "401756"
+  },
+  "assets/gis/T_E01_S00_satellite.jpg": {
+    "id": "17jfGaXZe6HPdlK5V7-q6uQP-dP4e8N01",
+    "modifiedTime": "2026-11-26T17:05:16.752Z",
+    "size": "413895"
+  },
+  "assets/gis/T_E01_S01_satellite.jpg": {
+    "id": "1VBu8zUrwZmYGQOkyvFFthMEetbEZR1Ne",
+    "modifiedTime": "2026-11-26T17:05:18.945Z",
+    "size": "454613"
+  },
+  "assets/gis/T_E01_S02_satellite.jpg": {
+    "id": "1Pd9avs0OUtqe1rHe2GMPqnMxk44nv_Ru",
+    "modifiedTime": "2026-11-26T17:05:21.109Z",
+    "size": "547942"
+  },
+  "assets/gis/T_E01_S03_satellite.jpg": {
+    "id": "1B49G9lKD6toA5g4lS0pZKuzKah8IEVmx",
+    "modifiedTime": "2026-11-26T17:05:23.517Z",
+    "size": "439175"
+  },
+  "assets/gis/T_E01_S04_satellite.jpg": {
+    "id": "14ZZQV_431yT6TfEK6GmWMw1XxtkGhY2y",
+    "modifiedTime": "2026-11-28T13:23:37.346Z",
+    "size": "372196"
+  },
+  "assets/gis/T_E01_S05_satellite.jpg": {
+    "id": "12TrqY_LY5oS3jHt245OFTskplXPsXZdn",
+    "modifiedTime": "2026-11-28T13:23:37.279Z",
+    "size": "315739"
+  },
+  "assets/gis/T_E02_N01_satellite.jpg": {
+    "id": "1p6F-TdrQJGwfg4NZvYLyCZ_r25-3uJi-",
+    "modifiedTime": "2026-11-26T17:05:25.888Z",
+    "size": "571549"
+  },
+  "assets/gis/T_E02_N02_satellite.jpg": {
+    "id": "1cTKRqnv3Q5PMGRfF2ZX9BJX3h9AJQqac",
+    "modifiedTime": "2026-11-28T13:23:37.322Z",
+    "size": "389564"
+  },
+  "assets/gis/T_E02_N03_satellite.jpg": {
+    "id": "1gipxbbLIPcdXtlaloktKNdWkNn2_BN-S",
+    "modifiedTime": "2026-11-28T13:23:37.379Z",
+    "size": "418426"
+  },
+  "assets/gis/T_E02_N04_satellite.jpg": {
+    "id": "19Lc8fI3FKPL9ozWIB3TVkEizkI7YbiiD",
+    "modifiedTime": "2026-11-28T13:23:37.450Z",
+    "size": "432269"
+  },
+  "assets/gis/T_E02_N05_satellite.jpg": {
+    "id": "1sBOYm23GN_Q64aTn3QhEITpzpS2TiEj0",
+    "modifiedTime": "2026-11-28T13:23:37.583Z",
+    "size": "478801"
+  },
+  "assets/gis/T_E02_S00_satellite.jpg": {
+    "id": "1ZcquKQJSc0X4HVRerZkxSz50KaDL9nLp",
+    "modifiedTime": "2026-11-26T17:05:28.164Z",
+    "size": "418369"
+  },
+  "assets/gis/T_E02_S01_satellite.jpg": {
+    "id": "112qhhlMuNqfIDeiieX3oP3899eDiUD1E",
+    "modifiedTime": "2026-11-26T17:05:30.703Z",
+    "size": "438945"
+  },
+  "assets/gis/T_E02_S02_satellite.jpg": {
+    "id": "165ZnQfxlU0duCPBV6zCCPL72GvAFHoel",
+    "modifiedTime": "2026-11-26T17:05:32.899Z",
+    "size": "518684"
+  },
+  "assets/gis/T_E02_S03_satellite.jpg": {
+    "id": "1eRRjERGy3yiI1T-As6h516OoWBuKkD5x",
+    "modifiedTime": "2026-11-26T17:05:35.198Z",
+    "size": "509791"
+  },
+  "assets/gis/T_E02_S04_satellite.jpg": {
+    "id": "1P73HY-aIeONigJEvkbeKcM-nYofYdphA",
+    "modifiedTime": "2026-11-28T13:23:38.123Z",
+    "size": "440435"
+  },
+  "assets/gis/T_E02_S05_satellite.jpg": {
+    "id": "1D0ScktdrXv50_wd4gFMwUwRrAJFuYmSq",
+    "modifiedTime": "2026-11-28T13:23:38.152Z",
+    "size": "381937"
+  },
+  "assets/gis/T_E03_N01_satellite.jpg": {
+    "id": "1NWDOHIOuGFBoL3WMKGtIUhS1ELVmSaqO",
+    "modifiedTime": "2026-11-26T17:05:37.589Z",
+    "size": "464788"
+  },
+  "assets/gis/T_E03_N02_satellite.jpg": {
+    "id": "1S5ooA21Vbzp0BPvQCp7DQjUbHORSJU0U",
+    "modifiedTime": "2026-11-28T13:23:38.089Z",
+    "size": "404652"
+  },
+  "assets/gis/T_E03_N03_satellite.jpg": {
+    "id": "1briwC6NFxJ6Z3DvWm-n8l52n3nzJWTGj",
+    "modifiedTime": "2026-11-28T13:23:38.446Z",
+    "size": "451431"
+  },
+  "assets/gis/T_E03_N04_satellite.jpg": {
+    "id": "1OvvRhpqp0BnUSzGydfTNBfDIg7DCpcav",
+    "modifiedTime": "2026-11-28T13:23:38.357Z",
+    "size": "557083"
+  },
+  "assets/gis/T_E03_N05_satellite.jpg": {
+    "id": "1SAdeiSZwjZxmOZZTwdtYB3XC5MjBXrhQ",
+    "modifiedTime": "2026-11-28T13:23:38.649Z",
+    "size": "485174"
+  },
+  "assets/gis/T_E03_S00_satellite.jpg": {
+    "id": "1f_LgCMJjkgT__zA-uZzdO5TXPEAjpjv6",
+    "modifiedTime": "2026-11-26T17:05:39.858Z",
+    "size": "515646"
+  },
+  "assets/gis/T_E03_S01_satellite.jpg": {
+    "id": "1_AKdtTu0DvbXCNycCHFxOP17wGmoskf7",
+    "modifiedTime": "2026-11-26T17:05:42.182Z",
+    "size": "381647"
+  },
+  "assets/gis/T_E03_S02_satellite.jpg": {
+    "id": "1HEYcWyrs40dQHLKuVvMsvO3X4Fh6ewC2",
+    "modifiedTime": "2026-11-26T17:05:44.409Z",
+    "size": "314208"
+  },
+  "assets/gis/T_E03_S03_satellite.jpg": {
+    "id": "1kYopg1DgHmagRV0axbz6oBkJ8mbDFPSi",
+    "modifiedTime": "2026-11-26T17:05:46.784Z",
+    "size": "420002"
+  },
+  "assets/gis/T_E03_S04_satellite.jpg": {
+    "id": "1wOO8CghegN2aZR5DVDrDYroCQDoa7upl",
+    "modifiedTime": "2026-11-28T13:23:38.464Z",
+    "size": "353944"
+  },
+  "assets/gis/T_E03_S05_satellite.jpg": {
+    "id": "1WySQFeV3zeuUsyX-AvAlpQKsa0K-KoPx",
+    "modifiedTime": "2026-11-28T13:23:38.595Z",
+    "size": "390107"
+  },
+  "assets/gis/T_E04_N01_satellite.jpg": {
+    "id": "1AFxUG5fFz0SLbGbXodQTIRGTMsvSSBpr",
+    "modifiedTime": "2026-11-28T13:23:38.622Z",
+    "size": "403093"
+  },
+  "assets/gis/T_E04_N02_satellite.jpg": {
+    "id": "1SiToKsWu_iu57mjz-Dj9JpwgCSQDDiuP",
+    "modifiedTime": "2026-11-28T13:23:38.643Z",
+    "size": "481906"
+  },
+  "assets/gis/T_E04_N03_satellite.jpg": {
+    "id": "1cX9h6q9YJdQnlWQkdBeRZsQEGAJ-r7Az",
+    "modifiedTime": "2026-11-28T13:23:39.232Z",
+    "size": "532353"
+  },
+  "assets/gis/T_E04_N04_satellite.jpg": {
+    "id": "17SnUT3esMcbvrxIXLqmUMWwD828wmfI7",
+    "modifiedTime": "2026-11-28T13:23:39.295Z",
+    "size": "507695"
+  },
+  "assets/gis/T_E04_N05_satellite.jpg": {
+    "id": "1LyTPSv6sMYh5FIwZ7alWCI59xFoVb42v",
+    "modifiedTime": "2026-11-28T13:23:39.359Z",
+    "size": "414721"
+  },
+  "assets/gis/T_E04_S00_satellite.jpg": {
+    "id": "1NnNrrrACWQdfFEQDrMQ5GnnZPKfYYp12",
+    "modifiedTime": "2026-11-28T13:23:39.579Z",
+    "size": "483216"
+  },
+  "assets/gis/T_E04_S01_satellite.jpg": {
+    "id": "1jtFg_kYK02EKM8UtCAT8bUrJuww4pIm7",
+    "modifiedTime": "2026-11-28T13:23:39.661Z",
+    "size": "339301"
+  },
+  "assets/gis/T_E04_S02_satellite.jpg": {
+    "id": "1eOLBjW-SzUe_xiyjNiTa0PaS49kMjdaH",
+    "modifiedTime": "2026-11-28T13:23:39.736Z",
+    "size": "261667"
+  },
+  "assets/gis/T_E04_S03_satellite.jpg": {
+    "id": "107p72uDr3vwdXg3Ae5UYq5jU799zJ0Fy",
+    "modifiedTime": "2026-11-28T13:23:39.786Z",
+    "size": "297367"
+  },
+  "assets/gis/T_E04_S04_satellite.jpg": {
+    "id": "1sjSIeWR9fY7iQlflKHzGx0S7tEpbs74I",
+    "modifiedTime": "2026-11-28T13:23:39.834Z",
+    "size": "297236"
+  },
+  "assets/gis/T_E04_S05_satellite.jpg": {
+    "id": "14sg4VJeIinaHSp1pD8fHkGrKzbdNRsoG",
+    "modifiedTime": "2026-11-28T13:23:39.998Z",
+    "size": "301874"
+  },
+  "assets/gis/T_E05_N01_satellite.jpg": {
+    "id": "1i7EMg9wl6IcKE0nIJ0acLSfIlmCPGnfv",
+    "modifiedTime": "2026-11-28T13:23:40.169Z",
+    "size": "405030"
+  },
+  "assets/gis/T_E05_N02_satellite.jpg": {
+    "id": "1kr_EoNzwhc6Q2jXKHZGHZMr8tcFDwwc3",
+    "modifiedTime": "2026-11-28T13:23:40.466Z",
+    "size": "374480"
+  },
+  "assets/gis/T_E05_N03_satellite.jpg": {
+    "id": "1Uj_9LKj2GwRfAE4aJ3BNJOA0DI_nzLwY",
+    "modifiedTime": "2026-11-28T13:23:40.758Z",
+    "size": "404884"
+  },
+  "assets/gis/T_E05_N04_satellite.jpg": {
+    "id": "14dCyQRzG0ocvh587kMALYT9InEy4zLOh",
+    "modifiedTime": "2026-11-28T13:23:40.823Z",
+    "size": "361103"
+  },
+  "assets/gis/T_E05_N05_satellite.jpg": {
+    "id": "1qHyl7KE7WMVYP0kesVelOw2JF13Mghjm",
+    "modifiedTime": "2026-11-28T13:23:40.799Z",
+    "size": "353702"
+  },
+  "assets/gis/T_E05_S00_satellite.jpg": {
+    "id": "1cl2Wcv_blQDR4oCsw4-Heo3NqqDPbQsu",
+    "modifiedTime": "2026-11-28T13:23:40.851Z",
+    "size": "342721"
+  },
+  "assets/gis/T_E05_S01_satellite.jpg": {
+    "id": "1a99014VYaYJsxiMDix15aad3XnacOgW-",
+    "modifiedTime": "2026-11-28T13:23:40.919Z",
+    "size": "291170"
+  },
+  "assets/gis/T_E05_S02_satellite.jpg": {
+    "id": "1AXFgPsn4iOrhKkANI-dXDbhz1zbPEPNY",
+    "modifiedTime": "2026-11-28T13:23:40.933Z",
+    "size": "265934"
+  },
+  "assets/gis/T_E05_S03_satellite.jpg": {
+    "id": "1SmM7VNyuhba8UhCDPyZXBgfavCGhzElk",
+    "modifiedTime": "2026-11-28T13:23:41.253Z",
+    "size": "220881"
+  },
+  "assets/gis/T_E05_S04_satellite.jpg": {
+    "id": "1h_sGh_hyQ8B7Bh7f6EnjeE1VthRLIacU",
+    "modifiedTime": "2026-11-28T13:23:41.366Z",
+    "size": "183701"
+  },
+  "assets/gis/T_E05_S05_satellite.jpg": {
+    "id": "1LWM7jrQtiDgKM5AjIyvnnvv8oc0Dp9eJ",
+    "modifiedTime": "2026-11-28T13:23:41.416Z",
+    "size": "248869"
+  },
+  "assets/gis/T_E06_N01_satellite.jpg": {
+    "id": "17EfUs1-lLCc73FZw0Ek-zZg8Y1tB_DQ9",
+    "modifiedTime": "2026-11-28T13:23:41.546Z",
+    "size": "379586"
+  },
+  "assets/gis/T_E06_N02_satellite.jpg": {
+    "id": "1n5aCkJboA4btPSbBiX-XhfycxloV658H",
+    "modifiedTime": "2026-11-28T13:23:41.814Z",
+    "size": "354443"
+  },
+  "assets/gis/T_E06_N03_satellite.jpg": {
+    "id": "1E_wvVpIzxAYLYDprkpwVv-L-HcNTjQd8",
+    "modifiedTime": "2026-11-28T13:23:41.840Z",
+    "size": "324386"
+  },
+  "assets/gis/T_E06_N04_satellite.jpg": {
+    "id": "1OUaWcXz9jCUZtzkPCMVcW_DI4FVwdGlz",
+    "modifiedTime": "2026-11-28T13:23:41.963Z",
+    "size": "372916"
+  },
+  "assets/gis/T_E06_N05_satellite.jpg": {
+    "id": "1onxtUyGxYXHxz1cOKqdv00pYZM4f1uhD",
+    "modifiedTime": "2026-11-28T13:23:42.073Z",
+    "size": "362106"
+  },
+  "assets/gis/T_E06_S00_satellite.jpg": {
+    "id": "1YN2V3t8fyp3csSCNxGnHN5cjjv57OLl6",
+    "modifiedTime": "2026-11-28T13:23:42.084Z",
+    "size": "299274"
+  },
+  "assets/gis/T_E06_S01_satellite.jpg": {
+    "id": "15igY8FiDifSsvkBWY00F9oE7hT6ReM4Q",
+    "modifiedTime": "2026-11-28T13:23:42.370Z",
+    "size": "185084"
+  },
+  "assets/gis/T_E06_S02_satellite.jpg": {
+    "id": "1qtvwAxccDVFKKO_tg0JsPCo-6XQULPUw",
+    "modifiedTime": "2026-11-28T13:23:42.512Z",
+    "size": "296524"
+  },
+  "assets/gis/T_E06_S03_satellite.jpg": {
+    "id": "12CkmsR-TNSLNJIssU7R5xWpB03TDldCp",
+    "modifiedTime": "2026-11-28T13:23:42.673Z",
+    "size": "232457"
+  },
+  "assets/gis/T_E06_S04_satellite.jpg": {
+    "id": "1fdZN1GNLwfDIYGZvsSj3GGBhepJ0o4Nr",
+    "modifiedTime": "2026-11-28T13:23:42.851Z",
+    "size": "237106"
+  },
+  "assets/gis/T_E06_S05_satellite.jpg": {
+    "id": "1THQhfrl5qEHPCOyB5jP3Z7vdzjybyYmw",
+    "modifiedTime": "2026-11-28T13:23:42.933Z",
+    "size": "216273"
+  },
+  "assets/gis/T_E07_N01_satellite.jpg": {
+    "id": "1-b65DKJ7XSwJKNYT4J5MD49sCEhU8rjx",
+    "modifiedTime": "2026-11-28T13:23:42.991Z",
+    "size": "333581"
+  },
+  "assets/gis/T_E07_N02_satellite.jpg": {
+    "id": "1wxjlqVHDzRYDCk-0RZlPxgMb6zSu1Ohp",
+    "modifiedTime": "2026-11-28T13:23:43.043Z",
+    "size": "346007"
+  },
+  "assets/gis/T_E07_N03_satellite.jpg": {
+    "id": "1SP6_4P3qRPkKLneoNKZR-qu6dOj_tJw3",
+    "modifiedTime": "2026-11-28T13:23:43.044Z",
+    "size": "322609"
+  },
+  "assets/gis/T_E07_N04_satellite.jpg": {
+    "id": "1Ybn_XUPCZHdHxaLhL1N5xOwul3MgvV9V",
+    "modifiedTime": "2026-11-28T13:23:43.186Z",
+    "size": "342058"
+  },
+  "assets/gis/T_E07_N05_satellite.jpg": {
+    "id": "1B4nQBQYRxa0CYjlPbd7IydF2jEVQa231",
+    "modifiedTime": "2026-11-28T13:23:43.485Z",
+    "size": "278674"
+  },
+  "assets/gis/T_E07_S00_satellite.jpg": {
+    "id": "1KIEKbC2iXFz3r5QYfQXXcFMGzjxCnxGw",
+    "modifiedTime": "2026-11-28T13:23:43.681Z",
+    "size": "226186"
+  },
+  "assets/gis/T_E07_S01_satellite.jpg": {
+    "id": "18eJpZyHEjfl-7o3pK0gw0M45rBEZADud",
+    "modifiedTime": "2026-11-28T13:23:43.716Z",
+    "size": "152357"
+  },
+  "assets/gis/T_E07_S02_satellite.jpg": {
+    "id": "1PUW9WHEo9oMXuIUdF5xske58EeW1fiT0",
+    "modifiedTime": "2026-11-28T13:23:43.983Z",
+    "size": "279737"
+  },
+  "assets/gis/T_E07_S03_satellite.jpg": {
+    "id": "1rZabneLNIO5yWc1Vn8VvHLGeOjxJRUuI",
+    "modifiedTime": "2026-11-28T13:23:43.929Z",
+    "size": "344401"
+  },
+  "assets/gis/T_E07_S04_satellite.jpg": {
+    "id": "16CuU3w8OCFYXCWoqEyWSicb2YT3JGZDY",
+    "modifiedTime": "2026-11-28T13:23:43.938Z",
+    "size": "328583"
+  },
+  "assets/gis/T_E07_S05_satellite.jpg": {
+    "id": "1QvglXasgvE_gZwTjTEapBAHENoerrDMK",
+    "modifiedTime": "2026-11-28T13:23:44.191Z",
+    "size": "282663"
+  },
+  "assets/gis/T_W01_N01_satellite.jpg": {
+    "id": "15nc9H1s7qE7qVjGx2vn9Gy_VqZIiNC1U",
+    "modifiedTime": "2026-11-26T17:05:49.051Z",
+    "size": "627560"
+  },
+  "assets/gis/T_W01_N02_satellite.jpg": {
+    "id": "1RHbOYm_E07d-UP2w2pzYRD05jpfrXcql",
+    "modifiedTime": "2026-11-28T13:23:44.280Z",
+    "size": "528726"
+  },
+  "assets/gis/T_W01_N03_satellite.jpg": {
+    "id": "1E2yBl2f6eH40WQyCVFbuEcvX1lX6c5NR",
+    "modifiedTime": "2026-11-28T13:23:44.443Z",
+    "size": "471292"
+  },
+  "assets/gis/T_W01_N04_satellite.jpg": {
+    "id": "1-pBFFqSkU5QjDtqHXRVyY70heoodtih6",
+    "modifiedTime": "2026-11-28T13:23:44.592Z",
+    "size": "467903"
+  },
+  "assets/gis/T_W01_N05_satellite.jpg": {
+    "id": "1Y1i8M6k55RX5kb0A0tkbkPpwFqPrpJeu",
+    "modifiedTime": "2026-11-28T13:23:44.780Z",
+    "size": "507681"
+  },
+  "assets/gis/T_W01_S00_satellite.jpg": {
+    "id": "1d4agzP2bgApjDwIjDkIQupGbv3ou_mm4",
+    "modifiedTime": "2026-11-26T17:05:51.470Z",
+    "size": "613575"
+  },
+  "assets/gis/T_W01_S01_satellite.jpg": {
+    "id": "19qm9CanU4xK1hYrjpJxhbvpgdEcSxy3R",
+    "modifiedTime": "2026-11-26T17:05:53.810Z",
+    "size": "611713"
+  },
+  "assets/gis/T_W01_S02_satellite.jpg": {
+    "id": "1XaXVtqMYWv37baSeDM0JKjLxcKrbEtEz",
+    "modifiedTime": "2026-11-26T17:05:56.033Z",
+    "size": "553031"
+  },
+  "assets/gis/T_W01_S03_satellite.jpg": {
+    "id": "1DfS6PUOPJROBggTc20Ke6MmU8YmzYcn0",
+    "modifiedTime": "2026-11-26T17:05:58.557Z",
+    "size": "424574"
+  },
+  "assets/gis/T_W01_S04_satellite.jpg": {
+    "id": "1zQM3elJsetjzvsgyJcp_dUC3aZw6gVGs",
+    "modifiedTime": "2026-11-28T13:23:44.921Z",
+    "size": "300675"
+  },
+  "assets/gis/T_W01_S05_satellite.jpg": {
+    "id": "1MmifheBpKV-931YxI_ReNyPwrWYxTXo9",
+    "modifiedTime": "2026-11-28T13:23:45.040Z",
+    "size": "267369"
+  },
+  "assets/gis/T_W02_N01_satellite.jpg": {
+    "id": "1A-S3Ri8sEtfxruoo2vo9jfidplGJGjPp",
+    "modifiedTime": "2026-11-28T13:23:45.098Z",
+    "size": "527314"
+  },
+  "assets/gis/T_W02_N02_satellite.jpg": {
+    "id": "1qaEFt9whC3keJ3LiV-xAMwt53F9-s2tU",
+    "modifiedTime": "2026-11-28T13:23:45.379Z",
+    "size": "374613"
+  },
+  "assets/gis/T_W02_N03_satellite.jpg": {
+    "id": "1lc-TOi71v7CoCSvQ7MPZEUDDrZ3iiYHV",
+    "modifiedTime": "2026-11-28T13:23:45.338Z",
+    "size": "455429"
+  },
+  "assets/gis/T_W02_N04_satellite.jpg": {
+    "id": "1c6gSsYsfqW92XCuPi5lHKSbu3XJxxW-J",
+    "modifiedTime": "2026-11-28T13:23:45.518Z",
+    "size": "525300"
+  },
+  "assets/gis/T_W02_N05_satellite.jpg": {
+    "id": "1bcxw-jmVIIEHlmZpl0An6mDKjhECHf7l",
+    "modifiedTime": "2026-11-28T13:23:45.548Z",
+    "size": "414773"
+  },
+  "assets/gis/T_W02_S00_satellite.jpg": {
+    "id": "1XWBGTi7XRjC27Wl18KGdVDTriihJyrUg",
+    "modifiedTime": "2026-11-28T13:23:45.739Z",
+    "size": "552937"
+  },
+  "assets/gis/T_W02_S01_satellite.jpg": {
+    "id": "1T5x0XIAKTvipIUO5TOwDOFUX0bBAF6C5",
+    "modifiedTime": "2026-11-28T13:23:45.876Z",
+    "size": "516815"
+  },
+  "assets/gis/T_W02_S02_satellite.jpg": {
+    "id": "1evPXIuX0hlDZw-4haU_sGgP-y9Ms3mKs",
+    "modifiedTime": "2026-11-28T13:23:45.833Z",
+    "size": "446968"
+  },
+  "assets/gis/T_W02_S03_satellite.jpg": {
+    "id": "1cdrIeriI4uV-mR_4eZzqIUCxKwmVAqID",
+    "modifiedTime": "2026-11-28T13:23:46.113Z",
+    "size": "388374"
+  },
+  "assets/gis/T_W02_S04_satellite.jpg": {
+    "id": "1fK-zpyORIbjSE0vRAvw335kb3liex9le",
+    "modifiedTime": "2026-11-28T13:23:46.215Z",
+    "size": "307233"
+  },
+  "assets/gis/T_W02_S05_satellite.jpg": {
+    "id": "1fLi5ZWxw9AXawKkzypd4Ohg8XUPd0ovK",
+    "modifiedTime": "2026-11-28T13:23:46.272Z",
+    "size": "297005"
+  },
+  "assets/gis/T_W03_N01_satellite.jpg": {
+    "id": "18VmQqX574zxblxzc-kfp0yXfCzS9PYrL",
+    "modifiedTime": "2026-11-28T13:23:46.498Z",
+    "size": "525286"
+  },
+  "assets/gis/T_W03_N02_satellite.jpg": {
+    "id": "1s9TI3BHFMuBee-tfTxbt7I30QZ2rz9pd",
+    "modifiedTime": "2026-11-28T13:23:46.488Z",
+    "size": "328992"
+  },
+  "assets/gis/T_W03_N03_satellite.jpg": {
+    "id": "1a2zYG8z3eoF3xPEfAaoOvLqlByU9h5ZY",
+    "modifiedTime": "2026-11-28T13:23:46.665Z",
+    "size": "437234"
+  },
+  "assets/gis/T_W03_N04_satellite.jpg": {
+    "id": "1ZJvTfIMpHnZEyiG6F3g3ibwQzvksjZwp",
+    "modifiedTime": "2026-11-28T13:23:46.941Z",
+    "size": "473001"
+  },
+  "assets/gis/T_W03_N05_satellite.jpg": {
+    "id": "1A1EwpE5DspO1F28SkjD2SdsUn4E9_QUM",
+    "modifiedTime": "2026-11-28T13:23:47.059Z",
+    "size": "392061"
+  },
+  "assets/gis/T_W03_S00_satellite.jpg": {
+    "id": "14bUasVds9lgtpt3Cb7OZuTS6oSfeVEUY",
+    "modifiedTime": "2026-11-28T13:23:47.067Z",
+    "size": "536601"
+  },
+  "assets/gis/T_W03_S01_satellite.jpg": {
+    "id": "1YiBOqiqROHN96OuxkTDk1rtIZz2DVy6Q",
+    "modifiedTime": "2026-11-28T13:23:47.287Z",
+    "size": "551619"
+  },
+  "assets/gis/T_W03_S02_satellite.jpg": {
+    "id": "1tIUmwIEUcTfhUFkqblvmjCpWTj07kWPc",
+    "modifiedTime": "2026-11-28T13:23:47.332Z",
+    "size": "566105"
+  },
+  "assets/gis/T_W03_S03_satellite.jpg": {
+    "id": "1fuFlUekbHiaFV1_p8rntyf_yqI4aF_2M",
+    "modifiedTime": "2026-11-28T13:23:47.625Z",
+    "size": "425054"
+  },
+  "assets/gis/T_W03_S04_satellite.jpg": {
+    "id": "1GHhRjpnRLDx3BRzkt7H2wDLWj8jc9MLk",
+    "modifiedTime": "2026-11-28T13:23:48.262Z",
+    "size": "377653"
+  },
+  "assets/gis/T_W03_S05_satellite.jpg": {
+    "id": "1VyhXiPmFbvZ5X5YCU_g8g6iyjm0hgwoL",
+    "modifiedTime": "2026-11-28T13:23:48.263Z",
+    "size": "396454"
+  },
+  "assets/gis/T_W04_N01_satellite.jpg": {
+    "id": "1ifi_jvZ8O1Ebw_yHiBwb9KIErasbmBwf",
+    "modifiedTime": "2026-11-28T13:23:48.303Z",
+    "size": "592607"
+  },
+  "assets/gis/T_W04_N02_satellite.jpg": {
+    "id": "1opdJ4bF2AYB9_hCeNNMBiCfYm332hF0d",
+    "modifiedTime": "2026-11-28T13:23:48.458Z",
+    "size": "536621"
+  },
+  "assets/gis/T_W04_N03_satellite.jpg": {
+    "id": "10Tsl6GJxuWoo81mXdacYU78z1afurBqH",
+    "modifiedTime": "2026-11-28T13:23:48.569Z",
+    "size": "564356"
+  },
+  "assets/gis/T_W04_N04_satellite.jpg": {
+    "id": "1ztKeMdOxWRrLdv3U7bAcAb4y8RWP1o0O",
+    "modifiedTime": "2026-11-28T13:23:48.555Z",
+    "size": "484118"
+  },
+  "assets/gis/T_W04_N05_satellite.jpg": {
+    "id": "1HeFdEmFNsOuAO_yqCClldxnp3dnT2cqc",
+    "modifiedTime": "2026-11-28T13:23:48.782Z",
+    "size": "553609"
+  },
+  "assets/gis/T_W04_S00_satellite.jpg": {
+    "id": "1TCZAtxgxenv2djM9WsbFyIW8JaVM4Zg1",
+    "modifiedTime": "2026-11-28T13:23:48.861Z",
+    "size": "609507"
+  },
+  "assets/gis/T_W04_S01_satellite.jpg": {
+    "id": "1Z4Y1eXZxwdt2o7nU8VW2ok3Zvr640JYJ",
+    "modifiedTime": "2026-11-28T13:23:49.460Z",
+    "size": "585665"
+  },
+  "assets/gis/T_W04_S02_satellite.jpg": {
+    "id": "1BPPsheM63DDuXpmTZN8ac-EuJCNgBZuc",
+    "modifiedTime": "2026-11-28T13:23:49.451Z",
+    "size": "568503"
+  },
+  "assets/gis/T_W04_S03_satellite.jpg": {
+    "id": "1qUVIW07sXdfadOqZu-iA6YV3nJPnrXzr",
+    "modifiedTime": "2026-11-28T13:23:49.628Z",
+    "size": "532088"
+  },
+  "assets/gis/T_W04_S04_satellite.jpg": {
+    "id": "1L-2vOxoUcTxHVbYMxuC2UtSfaZKKLu9n",
+    "modifiedTime": "2026-11-28T13:23:49.737Z",
+    "size": "455776"
+  },
+  "assets/gis/T_W04_S05_satellite.jpg": {
+    "id": "17-HKak80M7RVGp-Sxcrfr1QV8IX3e2k8",
+    "modifiedTime": "2026-11-28T13:23:49.674Z",
+    "size": "353476"
+  },
+  "assets/gis/T_W05_N01_satellite.jpg": {
+    "id": "1uNvQi_aBgyEtspbzlF28dKB38_UxKC6V",
+    "modifiedTime": "2026-11-28T13:23:49.918Z",
+    "size": "531820"
+  },
+  "assets/gis/T_W05_N02_satellite.jpg": {
+    "id": "1qxiti9eImenx0oXhqTon-OIWDaYGFBOR",
+    "modifiedTime": "2026-11-28T13:23:49.974Z",
+    "size": "522948"
+  },
+  "assets/gis/T_W05_N03_satellite.jpg": {
+    "id": "1xNtZbIxyBUhCR3ACg0QrpbAPxOGpGwwb",
+    "modifiedTime": "2026-11-28T13:23:50.048Z",
+    "size": "548211"
+  },
+  "assets/gis/T_W05_N04_satellite.jpg": {
+    "id": "11mJZnPBPhAS2AKWT_CF02DAPTSm-mPfn",
+    "modifiedTime": "2026-11-28T13:23:50.070Z",
+    "size": "584841"
+  },
+  "assets/gis/T_W05_N05_satellite.jpg": {
+    "id": "1N114KHgLu7lEgVg27ke9g90qLcGBbXlO",
+    "modifiedTime": "2026-11-28T13:23:50.193Z",
+    "size": "586770"
+  },
+  "assets/gis/T_W05_S00_satellite.jpg": {
+    "id": "1nO-NPpSTWIpdX78fJYj9lYz5pvNBb_Dd",
+    "modifiedTime": "2026-11-28T13:23:50.799Z",
+    "size": "575491"
+  },
+  "assets/gis/T_W05_S01_satellite.jpg": {
+    "id": "12Cq4gh6CVrojdzqSEPyQZfOTbNfQ5on8",
+    "modifiedTime": "2026-11-28T13:23:50.739Z",
+    "size": "584403"
+  },
+  "assets/gis/T_W05_S02_satellite.jpg": {
+    "id": "15i90nj9V7hqRqAehzBUU15CcwRgzZ3M5",
+    "modifiedTime": "2026-11-28T13:23:50.792Z",
+    "size": "491484"
+  },
+  "assets/gis/T_W05_S03_satellite.jpg": {
+    "id": "1DRZl7xL4gYIRsR_RUPsHO_JdPBxOoRQ0",
+    "modifiedTime": "2026-11-28T13:23:50.886Z",
+    "size": "525310"
+  },
+  "assets/gis/T_W05_S04_satellite.jpg": {
+    "id": "119LLa7VuxSkhEYVptJMmMfP3aOswCXPo",
+    "modifiedTime": "2026-11-28T13:23:50.940Z",
+    "size": "399047"
+  },
+  "assets/gis/T_W05_S05_satellite.jpg": {
+    "id": "1bKJFlFRyq6-nsRTv16AM5hcr-HXxXSQs",
+    "modifiedTime": "2026-11-28T13:23:51.195Z",
+    "size": "407746"
+  },
+  "assets/landmarks/ab_tower_le_lai.glb": {
+    "id": "1y1b6i8xdX2H0sjRQqv9wsZ-LdmCe6YG1",
+    "modifiedTime": "2026-11-29T19:44:47.191Z",
+    "size": "1149304"
+  },
+  "assets/landmarks/bao_tang_chung_tich.glb": {
+    "id": "15YVnLca4XzOvs1nVe6cJI87s3bjaT5zw",
+    "modifiedTime": "2026-11-28T14:37:44.345Z",
+    "size": "206696"
+  },
+  "assets/landmarks/bao_tang_lich_su_tcv.glb": {
+    "id": "1rq-yzZTfEqXjFDRJHAmVmonx8EOXF-M_",
+    "modifiedTime": "2026-11-28T16:32:09.188Z",
+    "size": "418172"
+  },
+  "assets/landmarks/bao_tang_my_thuat.glb": {
+    "id": "1CvtHzw306wQ8CTys1TAgwEj24ag9FgcT",
+    "modifiedTime": "2026-11-28T12:46:47.159Z",
+    "size": "840092"
+  },
+  "assets/landmarks/bao_tang_tphcm_gia_long.glb": {
+    "id": "18MR-PxIrYnOY37Z2AKjFegKoThmzkOzs",
+    "modifiedTime": "2026-11-28T10:40:18.064Z",
+    "size": "1223916"
+  },
+  "assets/landmarks/ben_nha_rong.glb": {
+    "id": "1TdhQ5qayCRclLf30RBeT0aQ0u3xb_z25",
+    "modifiedTime": "2026-11-27T07:50:41.814Z",
+    "size": "748656"
+  },
+  "assets/landmarks/benh_vien_fv_tam_duc.glb": {
+    "id": "1q56efXMBiLxzMMMQr24MSH4GtxcDhNf4",
+    "modifiedTime": "2026-11-30T14:44:54.904Z",
+    "size": "863548"
+  },
+  "assets/landmarks/benh_vien_nhi_dong_2.glb": {
+    "id": "1oX_Leh2EWwhAi8SDpia9BCjjUkPCkVBH",
+    "modifiedTime": "2026-11-29T09:32:31.234Z",
+    "size": "3063424"
+  },
+  "assets/landmarks/benh_vien_tu_du.glb": {
+    "id": "1ju0tOoCDiz-KaHlmYaT9O9k_WguOWT37",
+    "modifiedTime": "2026-11-29T08:30:02.707Z",
+    "size": "3318992"
+  },
+  "assets/landmarks/bitexco_financial_tower.glb": {
+    "id": "17u0lB1opz-GYSZflcelWfLId4hMrpdhg",
+    "modifiedTime": "2026-12-03T03:47:04.608Z",
+    "size": "5132904"
+  },
+  "assets/landmarks/buu_dien_trung_tam.glb": {
+    "id": "1XGCujCaYfdDjs7C8sW_5Z8C2aoZCfNu-",
+    "modifiedTime": "2026-12-03T05:57:49.209Z",
+    "size": "4545932"
+  },
+  "assets/landmarks/cangio_mangrove_biosphere.glb": {
+    "id": "1kTmxCZf_SZSOl3fqKcp69x7nT_1tK3qh",
+    "modifiedTime": "2026-11-29T11:53:10.940Z",
+    "size": "3434560"
+  },
+  "assets/landmarks/cangio_superport.glb": {
+    "id": "1-HvHKoC24W9552ObVBNa4N4c9bSmPECh",
+    "modifiedTime": "2026-11-29T06:29:48.993Z",
+    "size": "3449172"
+  },
+  "assets/landmarks/catlai_port_south.glb": {
+    "id": "1SX03iqJ5Nwph7XTIlvZBd75uUssaAW9Y",
+    "modifiedTime": "2026-11-28T13:23:51.272Z",
+    "size": "836664"
+  },
+  "assets/landmarks/cau_anh_sao.glb": {
+    "id": "1s_HEHhM_hPAlf5ZCV7tPf5qA4EF5c8ZD",
+    "modifiedTime": "2026-11-27T12:31:25.820Z",
+    "size": "652508"
+  },
+  "assets/landmarks/cau_ba_son.glb": {
+    "id": "1eSNHhaCx1iSeAHZTjkT7bdG9tFSDmJBv",
+    "modifiedTime": "2026-12-03T06:09:48.211Z",
+    "size": "6485904"
+  },
+  "assets/landmarks/cau_calmette.glb": {
+    "id": "1j_GB0Ao0YQ5TGOWOrdQfiCHWH_LuscTM",
+    "modifiedTime": "2026-11-30T07:32:29.022Z",
+    "size": "942844"
+  },
+  "assets/landmarks/cau_chu_y_q8.glb": {
+    "id": "18bQ5iMrUgV8NKZl9BQoquyn4s3QDRy6N",
+    "modifiedTime": "2026-11-30T08:58:12.504Z",
+    "size": "692920"
+  },
+  "assets/landmarks/cau_kenh_te.glb": {
+    "id": "1qNXMHX_8ZGnUXcXCvCoK10tAqJUsFhIX",
+    "modifiedTime": "2026-11-30T08:55:35.181Z",
+    "size": "946856"
+  },
+  "assets/landmarks/cau_khanh_hoi.glb": {
+    "id": "1rkqwwIeZVIUeDL2yd2u4OMudN13XBVDQ",
+    "modifiedTime": "2026-11-30T07:23:52.148Z",
+    "size": "292820"
+  },
+  "assets/landmarks/cau_mong_heritage.glb": {
+    "id": "1FzgD5uPe2dXSguS8RSGPNh-j4HuWfFpF",
+    "modifiedTime": "2026-11-27T12:31:26.838Z",
+    "size": "587228"
+  },
+  "assets/landmarks/cau_nguyen_van_cu.glb": {
+    "id": "1rqTKpBNb3mvITotZ1eOtZOIYakD27_FE",
+    "modifiedTime": "2026-11-30T08:37:41.721Z",
+    "size": "2163924"
+  },
+  "assets/landmarks/cau_ong_lanh.glb": {
+    "id": "1fHZwaURt3My40PIZYmR2m6Y6yOB20TRe",
+    "modifiedTime": "2026-11-30T08:27:56.566Z",
+    "size": "1632928"
+  },
+  "assets/landmarks/cau_phu_my.glb": {
+    "id": "1jBwMzHhhRwCA3XM7rOTKED8nBIpQ3_P1",
+    "modifiedTime": "2026-11-27T12:31:24.799Z",
+    "size": "1001352"
+  },
+  "assets/landmarks/cau_sai_gon_1_2.glb": {
+    "id": "1_CGPgjLESqlVvsL4pCoUqwHf0ssisgim",
+    "modifiedTime": "2026-11-30T05:51:25.189Z",
+    "size": "915008"
+  },
+  "assets/landmarks/cau_thu_thiem_1.glb": {
+    "id": "1gwUlKQIedIv0igJH24zfiGbCKGQBpUe1",
+    "modifiedTime": "2026-11-30T05:46:22.066Z",
+    "size": "1100796"
+  },
+  "assets/landmarks/centec_tower_ntmk.glb": {
+    "id": "1WhPSUr01IpMhCkkRQCvjpjwcw_NwNL7b",
+    "modifiedTime": "2026-11-29T20:54:08.884Z",
+    "size": "326788"
+  },
+  "assets/landmarks/centric_ifc_one_saigon.glb": {
+    "id": "1Z2mNu9DGKLebhLRHBfPgnz2UMbYROzq3",
+    "modifiedTime": "2026-11-29T20:44:50.016Z",
+    "size": "1593768"
+  },
+  "assets/landmarks/cho_ben_thanh.glb": {
+    "id": "12tyhC0GGM_YUdjGCB91pCLF4KAJNDb8X",
+    "modifiedTime": "2026-12-03T04:09:18.939Z",
+    "size": "6676460"
+  },
+  "assets/landmarks/cholon_heritage_cluster.glb": {
+    "id": "1z8-Y2QEUi4t4kVC5_dS9VPT9_NdjVbb_",
+    "modifiedTime": "2026-11-28T13:23:51.390Z",
+    "size": "2327124"
+  },
+  "assets/landmarks/chua_ngoc_hoang.glb": {
+    "id": "1CPNFR2US-05h5cPGU0RKTbBpvVUQOiW5",
+    "modifiedTime": "2026-11-29T05:56:35.237Z",
+    "size": "4822668"
+  },
+  "assets/landmarks/chua_vinh_nghiem.glb": {
+    "id": "1ykIM8Z9LP1l1XWuWffssphcsuwcGjfgh",
+    "modifiedTime": "2026-11-29T07:23:16.600Z",
+    "size": "1922440"
+  },
+  "assets/landmarks/chua_xa_loi.glb": {
+    "id": "15-mWpIX11qBvbfi2zNvTEAQ7B0_lR7Ox",
+    "modifiedTime": "2026-11-29T06:20:26.415Z",
+    "size": "4733432"
+  },
+  "assets/landmarks/city_garden_binh_thanh.glb": {
+    "id": "1JJiZCd0zF2umxPS3w0npBRaOh_o4uCyA",
+    "modifiedTime": "2026-11-30T02:23:19.372Z",
+    "size": "3002232"
+  },
+  "assets/landmarks/cong_vien_tao_dan_dinh_thap.glb": {
+    "id": "1e6el_uaHa-xZFvPodR4pNhYRMkNleVcy",
+    "modifiedTime": "2026-11-29T11:30:36.106Z",
+    "size": "2244588"
+  },
+  "assets/landmarks/crescent_mall_secc_pmh.glb": {
+    "id": "1TPxILQ93o8GD-at2-L53CxSXsgB7sl9a",
+    "modifiedTime": "2026-11-27T16:46:49.786Z",
+    "size": "184044"
+  },
+  "assets/landmarks/cuchi_northwest_iz.glb": {
+    "id": "1vvsNxS5SPK_8-5CSm9euzI_o5NpWmE0g",
+    "modifiedTime": "2026-11-29T11:42:12.038Z",
+    "size": "2607148"
+  },
+  "assets/landmarks/cuchi_tunnels_benduoc.glb": {
+    "id": "1dJ53M_bGT5mBdZdojgJmobXvuVWfW-Tc",
+    "modifiedTime": "2026-11-29T06:19:19.647Z",
+    "size": "5177708"
+  },
+  "assets/landmarks/d_edge_thao_dien.glb": {
+    "id": "1QFU_fHfOQ7l0GMTgyDQNYgJyUZRBE775",
+    "modifiedTime": "2026-11-30T05:19:12.257Z",
+    "size": "542224"
+  },
+  "assets/landmarks/damsen_aeon_west.glb": {
+    "id": "1DWO4AAl7-WRwkEi6cHKPuYX3pUEdTwnS",
+    "modifiedTime": "2026-11-28T13:23:51.449Z",
+    "size": "979884"
+  },
+  "assets/landmarks/deutsches_haus_hcmc.glb": {
+    "id": "1oNaY9PguLp4tDEs3LFPX7LMvzI5-ZPIp",
+    "modifiedTime": "2026-11-29T14:20:27.592Z",
+    "size": "1656468"
+  },
+  "assets/landmarks/dh_khoa_hoc_tu_nhien_q5.glb": {
+    "id": "1azXqcchwuD-keIQl5Q6ZbDj-J6cm4La5",
+    "modifiedTime": "2026-11-29T09:40:07.995Z",
+    "size": "1017616"
+  },
+  "assets/landmarks/dh_kien_truc_tphcm.glb": {
+    "id": "19RTHVVtEWg4SnxGaXjAJWZSfU9ftvfQL",
+    "modifiedTime": "2026-11-29T11:27:20.377Z",
+    "size": "783680"
+  },
+  "assets/landmarks/dh_rmit_nam_sai_gon.glb": {
+    "id": "1UcuJCPLoqhy4zg20Sxr8h97hVAwaJFSg",
+    "modifiedTime": "2026-11-30T15:11:35.470Z",
+    "size": "343636"
+  },
+  "assets/landmarks/dh_su_pham_tphcm.glb": {
+    "id": "153WXfPhr5OUTz1rfACG5qcHHSIq4dw4o",
+    "modifiedTime": "2026-11-29T11:19:29.814Z",
+    "size": "916008"
+  },
+  "assets/landmarks/diamond_plaza.glb": {
+    "id": "1QWsrNnGy28NSQMdds34rwJUzuBl4doix",
+    "modifiedTime": "2026-11-29T15:08:07.650Z",
+    "size": "1426196"
+  },
+  "assets/landmarks/dinh_doc_lap.glb": {
+    "id": "16r8QCQhNuCoDS41zbyy_ED-bn1WLOzJV",
+    "modifiedTime": "2026-12-03T04:32:32.010Z",
+    "size": "7006584"
+  },
+  "assets/landmarks/empire_city_mua_88.glb": {
+    "id": "1_-e2wfkkQe-ETdPA3jbeM0bEX3Mm18PM",
+    "modifiedTime": "2026-11-30T11:32:23.344Z",
+    "size": "846560"
+  },
+  "assets/landmarks/friendship_tower_le_duan.glb": {
+    "id": "1qXMksRKuV8ReoKeOlO6LmdvaSuVv6OwD",
+    "modifiedTime": "2026-11-29T21:24:59.591Z",
+    "size": "949004"
+  },
+  "assets/landmarks/ga_ben_thanh_skylight.glb": {
+    "id": "1YzVE-2tnuRYpL5y_fPli5gJk9dgPCS6a",
+    "modifiedTime": "2026-11-27T14:23:44.834Z",
+    "size": "359148"
+  },
+  "assets/landmarks/ga_metro_ba_son_va_nha_hat.glb": {
+    "id": "1qVyc7-oqTZtKl8PmuHDbD-R5HEDnU69I",
+    "modifiedTime": "2026-11-30T11:58:03.322Z",
+    "size": "1522612"
+  },
+  "assets/landmarks/ga_sai_gon.glb": {
+    "id": "1OR0Qh92HuNv7jVsnrL060_4FQSyny5c0",
+    "modifiedTime": "2026-11-29T08:21:14.957Z",
+    "size": "2725208"
+  },
+  "assets/landmarks/gateway_thao_dien.glb": {
+    "id": "12M5aq-7Om3Ez8SvX_sB4Z0ITAvLLbtA_",
+    "modifiedTime": "2026-11-30T03:22:44.233Z",
+    "size": "449408"
+  },
+  "assets/landmarks/grand_hotel_saigon.glb": {
+    "id": "13_USI5UYuxIRkigvVsRq7C4MGKX_jUiI",
+    "modifiedTime": "2026-11-29T00:25:34.304Z",
+    "size": "2302916"
+  },
+  "assets/landmarks/hai_quan_tphcm_1887.glb": {
+    "id": "1oMRzbA2ReZbCSBxrmRal1gLyJgZSTyUR",
+    "modifiedTime": "2026-11-29T04:21:46.076Z",
+    "size": "524036"
+  },
+  "assets/landmarks/ham_thu_thiem_portal_q1_tt.glb": {
+    "id": "14yyg7ZlJaoPjU8XarxB3d0exD4NKePbK",
+    "modifiedTime": "2026-11-30T09:20:09.053Z",
+    "size": "390472"
+  },
+  "assets/landmarks/hiep_phuoc_port_iz.glb": {
+    "id": "1xLysluJ9hMawgNmDmF_jqnm6ivcF_-Au",
+    "modifiedTime": "2026-11-29T08:35:49.719Z",
+    "size": "1996976"
+  },
+  "assets/landmarks/hilton_saigon_melinh.glb": {
+    "id": "1J7s3F9lneY4cmseco6uJRjOxZ0hhbGKW",
+    "modifiedTime": "2026-11-29T17:23:16.537Z",
+    "size": "933468"
+  },
+  "assets/landmarks/ho_con_rua_q3.glb": {
+    "id": "1YN_OOVcbpH9FeKbwGsZR-2qVzVSkBeNU",
+    "modifiedTime": "2026-11-29T07:30:29.061Z",
+    "size": "1290104"
+  },
+  "assets/landmarks/hocmon_binhdien_hub.glb": {
+    "id": "1KshYw1RfCmau0MloQjhS6skanOB905oy",
+    "modifiedTime": "2026-11-29T14:45:38.099Z",
+    "size": "1520768"
+  },
+  "assets/landmarks/hotel_continental_saigon.glb": {
+    "id": "1cDXAnzOlHr02ppSUNhQqYeg0w2fRVYND",
+    "modifiedTime": "2026-11-28T18:24:09.958Z",
+    "size": "1208272"
+  },
+  "assets/landmarks/hotel_majestic_saigon.glb": {
+    "id": "1fMk4610iKnhVKy4MJNYxPQ7d8cl3UrR2",
+    "modifiedTime": "2026-11-28T20:30:23.789Z",
+    "size": "1012668"
+  },
+  "assets/landmarks/kcx_tan_thuan_hub.glb": {
+    "id": "13StWrJPXt3HCdI23PGFVzXE7wFmtYQTA",
+    "modifiedTime": "2026-11-30T17:11:55.957Z",
+    "size": "380544"
+  },
+  "assets/landmarks/landmark_81.glb": {
+    "id": "1ARd3pd1143iFYC_qf_-NpE2t0JSqbVce",
+    "modifiedTime": "2026-12-03T03:52:15.577Z",
+    "size": "5591156"
+  },
+  "assets/landmarks/le_meridien_saigon.glb": {
+    "id": "1Hd6I82ahIFl49Tj1MYVhHFd2u1x7J-IF",
+    "modifiedTime": "2026-11-29T17:18:56.917Z",
+    "size": "975976"
+  },
+  "assets/landmarks/lim_tower_1_ton_duc_thang.glb": {
+    "id": "1KL1CRLamJ0QUYsTz005fO2U3o8puxzvh",
+    "modifiedTime": "2026-11-29T19:04:30.039Z",
+    "size": "697056"
+  },
+  "assets/landmarks/lotter_mart_q7_nam_sai_gon.glb": {
+    "id": "1SQKzw2Ygqtqsb66xA9wRyEyu1KYwGzS2",
+    "modifiedTime": "2026-11-30T14:33:26.982Z",
+    "size": "227128"
+  },
+  "assets/landmarks/m_plaza_saigon.glb": {
+    "id": "1tKl2BMTuMNsby2_rpyoSG_lQpYH54E_F",
+    "modifiedTime": "2026-11-29T14:57:50.990Z",
+    "size": "509192"
+  },
+  "assets/landmarks/marriott_ba_son_grand_marina.glb": {
+    "id": "1O7T4QuGSiQi-CCVIBZIcYE7ifG4FlUWG",
+    "modifiedTime": "2026-11-29T17:56:48.221Z",
+    "size": "1336892"
+  },
+  "assets/landmarks/masteri_an_phu.glb": {
+    "id": "1ZfL-J4bhqbmOLWL0S1NFdK7aTKDVk5h9",
+    "modifiedTime": "2026-11-30T05:20:22.675Z",
+    "size": "2310204"
+  },
+  "assets/landmarks/mb_sunny_tower_q1.glb": {
+    "id": "1Uj9ZSXyITx1pQ9LUE0IHTwoXbTBU5HzU",
+    "modifiedTime": "2026-11-29T23:22:19.607Z",
+    "size": "1452628"
+  },
+  "assets/landmarks/me_linh_point_tower.glb": {
+    "id": "11DcvmKd7qRrPDbm89bZTROYqT4EEIkYY",
+    "modifiedTime": "2026-11-29T13:26:41.225Z",
+    "size": "999596"
+  },
+  "assets/landmarks/metro_line1_elevated_stations_viaduct.glb": {
+    "id": "16T90u932ZeYn6L3Wxg3MKKecrhGgx3OW",
+    "modifiedTime": "2026-11-27T14:23:46.087Z",
+    "size": "304484"
+  },
+  "assets/landmarks/new_world_saigon_hotel.glb": {
+    "id": "1s1DtvGLtCA_jYmYodhCcbrCwC2aMNpNt",
+    "modifiedTime": "2026-11-29T20:27:55.690Z",
+    "size": "1496048"
+  },
+  "assets/landmarks/nexus_tower_ton_duc_thang.glb": {
+    "id": "1JA1WUuhhmqCkuWcH1pIiduiyTWThkXWb",
+    "modifiedTime": "2026-11-29T17:27:58.644Z",
+    "size": "1666168"
+  },
+  "assets/landmarks/ngan_hang_nha_nuoc_tphcm.glb": {
+    "id": "1ZFiBxS-Kkq_E0uqxA0LZAqLDknJ1fGyN",
+    "modifiedTime": "2026-11-29T02:42:59.598Z",
+    "size": "661072"
+  },
+  "assets/landmarks/nha_hat_giao_huong_thuthiem.glb": {
+    "id": "1GuBaDeAM-1ExHMZFMo1sOXrBT3MkaBlS",
+    "modifiedTime": "2026-11-30T11:21:09.046Z",
+    "size": "251016"
+  },
+  "assets/landmarks/nha_hat_hoa_binh.glb": {
+    "id": "140ABaIYOKdQH0ZKnqT9NIUVxkAUhfgj_",
+    "modifiedTime": "2026-11-28T08:37:48.338Z",
+    "size": "276316"
+  },
+  "assets/landmarks/nha_hat_thanh_pho.glb": {
+    "id": "1lE_A7O-KB_5bwM2mBzBAfR-pDLrg6q0O",
+    "modifiedTime": "2026-12-03T05:24:11.411Z",
+    "size": "6965768"
+  },
+  "assets/landmarks/nha_tho_duc_ba.glb": {
+    "id": "107WILyh_SOhZ2Z-g3C7AIBmtImxcIGam",
+    "modifiedTime": "2026-12-03T04:04:44.583Z",
+    "size": "6673400"
+  },
+  "assets/landmarks/nha_tho_huyen_sy.glb": {
+    "id": "1J9jyMvpYGb0mR74Yh8Ob4a6sGSOQrICr",
+    "modifiedTime": "2026-11-29T05:55:50.541Z",
+    "size": "2213368"
+  },
+  "assets/landmarks/nha_tho_tan_dinh.glb": {
+    "id": "1wB1Mn4JbVw7vytK6gwPiuorFdEH8Sv8E",
+    "modifiedTime": "2026-11-29T05:19:10.887Z",
+    "size": "293800"
+  },
+  "assets/landmarks/nowzone_royal_tower_q5.glb": {
+    "id": "1vzstdMKXkbmyKl4C5Ot2MVx4A8QC3y9y",
+    "modifiedTime": "2026-11-29T23:31:50.657Z",
+    "size": "883200"
+  },
+  "assets/landmarks/pearl_plaza_dien_bien_phu.glb": {
+    "id": "1Cem2o2TE90Qwl5_XyTn4Bf_omxoDqKKk",
+    "modifiedTime": "2026-11-30T02:51:38.042Z",
+    "size": "850220"
+  },
+  "assets/landmarks/president_place_q1.glb": {
+    "id": "1COktPIsbRvej3kadpPk8Cwj0DaVv1b8a",
+    "modifiedTime": "2026-11-29T21:28:44.354Z",
+    "size": "978316"
+  },
+  "assets/landmarks/quang_truong_trung_tam_thuthiem.glb": {
+    "id": "1Ou-VbMESDWcQWYrbPJjXE93iN8Ef5eNj",
+    "modifiedTime": "2026-11-30T09:43:46.159Z",
+    "size": "241812"
+  },
+  "assets/landmarks/rex_hotel_saigon.glb": {
+    "id": "17lUkASGvmLEXhmRoNDBvKQWnQJq7dPNU",
+    "modifiedTime": "2026-11-28T22:21:53.169Z",
+    "size": "1363064"
+  },
+  "assets/landmarks/ring3_nhontrach_interchange.glb": {
+    "id": "1OhQLhZlt8gROIDDrZFrIzhWYXyNGG7Mp",
+    "modifiedTime": "2026-11-29T14:28:13.078Z",
+    "size": "2493100"
+  },
+  "assets/landmarks/riviera_point_phu_my_hung.glb": {
+    "id": "1tvqOdN7Ue_wjlRtKVPG-lERWpUz7Xd10",
+    "modifiedTime": "2026-11-30T14:39:07.631Z",
+    "size": "794944"
+  },
+  "assets/landmarks/saigon_centre_takashimaya.glb": {
+    "id": "1LApWVonV_b5L5urYB6AM8_uvOIL4HRAv",
+    "modifiedTime": "2026-12-03T06:14:45.816Z",
+    "size": "6946968"
+  },
+  "assets/landmarks/saigon_marina_ifc.glb": {
+    "id": "1NFZlxzx4E2IsNihFarqXeUhMqP6KBU8M",
+    "modifiedTime": "2026-12-03T06:01:27.837Z",
+    "size": "3834288"
+  },
+  "assets/landmarks/saigon_pearl_towers.glb": {
+    "id": "1KMmruW9lUreNAetoGsUu5a4udFa6ykIg",
+    "modifiedTime": "2026-11-30T01:27:41.920Z",
+    "size": "832768"
+  },
+  "assets/landmarks/saigon_prince_caravelle.glb": {
+    "id": "1ZhYCGxrwgs4Oo4-DCOsS93dClhuANhJ-",
+    "modifiedTime": "2026-11-29T20:37:34.095Z",
+    "size": "1313836"
+  },
+  "assets/landmarks/saigon_trade_center.glb": {
+    "id": "1kQRCSnMcvkNXgXSTQ7saTg7FPRBmKULY",
+    "modifiedTime": "2026-11-29T13:29:31.815Z",
+    "size": "878000"
+  },
+  "assets/landmarks/sala_sarimi_sarina_thuthiem.glb": {
+    "id": "155fzLeMlmKi1pn1Zn5vUaCq52wYcUrVR",
+    "modifiedTime": "2026-11-30T11:25:02.676Z",
+    "size": "494788"
+  },
+  "assets/landmarks/sc_vivocity_q7.glb": {
+    "id": "1F-SncD-9l_GnJeCDrVWOkyKte02haA20",
+    "modifiedTime": "2026-11-30T13:28:18.107Z",
+    "size": "281424"
+  },
+  "assets/landmarks/shtp_vnu_thuduc.glb": {
+    "id": "13q5qLazNQStdyMEWHCrHjnJH_UUEu1VP",
+    "modifiedTime": "2026-11-28T13:23:52.439Z",
+    "size": "479716"
+  },
+  "assets/landmarks/soho_riverview_binh_thanh.glb": {
+    "id": "1N91qaNc00MI33M_k5YaZW6WYsXBPlmlv",
+    "modifiedTime": "2026-11-30T02:35:36.877Z",
+    "size": "369360"
+  },
+  "assets/landmarks/sunrise_city_north_central_south.glb": {
+    "id": "14Z1j6Qt_6AHY7ka2MGEUIjbwEGEBXH_P",
+    "modifiedTime": "2026-11-30T13:44:45.653Z",
+    "size": "538932"
+  },
+  "assets/landmarks/sunwah_pearl_binh_thanh.glb": {
+    "id": "1HKVDmia1qynR0DzLsbHG5lxiUvgg8c9t",
+    "modifiedTime": "2026-11-30T01:37:38.825Z",
+    "size": "598412"
+  },
+  "assets/landmarks/sunwah_tower.glb": {
+    "id": "1kWKtXElEsLJaTD53NSqWzbD7IaSy_V1e",
+    "modifiedTime": "2026-11-29T11:38:32.386Z",
+    "size": "1816644"
+  },
+  "assets/landmarks/suoitien_metro_depot.glb": {
+    "id": "1_TMl6EZF0A0kqstMsJTEeZLtcvGdjJ1R",
+    "modifiedTime": "2026-11-28T13:23:52.483Z",
+    "size": "632700"
+  },
+  "assets/landmarks/tan_son_nhat_terminals_t1_t2_t3.glb": {
+    "id": "112e4IfK0W3t0x7Zzm2D8svNwG12pRM1i",
+    "modifiedTime": "2026-11-27T16:46:50.729Z",
+    "size": "139840"
+  },
+  "assets/landmarks/tansonnhhat_airfield_full.glb": {
+    "id": "1Dk2UtLxTnOvVO08TfOQ-aaTG9Tex9eFk",
+    "modifiedTime": "2026-11-28T13:23:52.575Z",
+    "size": "1446340"
+  },
+  "assets/landmarks/thao_dien_masteri_complex.glb": {
+    "id": "1jCU2p80WhyEtTFoarT3qWmSkL_OhcGqt",
+    "modifiedTime": "2026-11-30T03:17:08.614Z",
+    "size": "696700"
+  },
+  "assets/landmarks/the_lancaster_le_thanh_ton.glb": {
+    "id": "1frFrvGlRlJPr1un2iwYEXsdKIPJubp0t",
+    "modifiedTime": "2026-11-29T23:35:43.748Z",
+    "size": "794300"
+  },
+  "assets/landmarks/the_manor_officetel.glb": {
+    "id": "1QGUL_7fNanD-BbLvLqthxZ-oQB5bD_gy",
+    "modifiedTime": "2026-11-30T02:19:28.050Z",
+    "size": "1901888"
+  },
+  "assets/landmarks/the_metropole_thuthiem.glb": {
+    "id": "1UUACAhBd8rlROiKdn6qyO1HOBeKzaz6P",
+    "modifiedTime": "2026-11-30T11:29:46.563Z",
+    "size": "1731052"
+  },
+  "assets/landmarks/the_nassim_thao_dien.glb": {
+    "id": "1TiLiBrrZQf3OsgTewq8GFeYyQXzUe4tT",
+    "modifiedTime": "2026-11-30T05:16:34.179Z",
+    "size": "2677672"
+  },
+  "assets/landmarks/the_peak_midtown_pmh.glb": {
+    "id": "15ZaZDpP9xEITIsF6GX7iXJYTZqh20KtR",
+    "modifiedTime": "2026-11-30T14:43:55.687Z",
+    "size": "1535356"
+  },
+  "assets/landmarks/the_river_thuthiem_zeit.glb": {
+    "id": "1ClxDqxrUBvJWJbwVPyVIHQbEQnkslvW-",
+    "modifiedTime": "2026-11-30T11:35:24.200Z",
+    "size": "493192"
+  },
+  "assets/landmarks/the_vista_an_phu.glb": {
+    "id": "1VMzSHVThlrakh_QqBSfXxCp0a8YM6j7W",
+    "modifiedTime": "2026-11-30T05:45:36.574Z",
+    "size": "802056"
+  },
+  "assets/landmarks/thuthiem_exhibition_and_tower.glb": {
+    "id": "1osOjO560XaCh_mkNQpnqiH0OpW1WfQOk",
+    "modifiedTime": "2026-11-27T14:23:47.986Z",
+    "size": "417220"
+  },
+  "assets/landmarks/times_square_nguyen_hue.glb": {
+    "id": "1sPuQuQtALh2LdE5ne9r7TRkkelCtmUxC",
+    "modifiedTime": "2026-11-27T08:42:45.812Z",
+    "size": "209300"
+  },
+  "assets/landmarks/ubnd_tphcm.glb": {
+    "id": "1EUDU46FRN9r4jtgt4eZK1n7MR1zC37ob",
+    "modifiedTime": "2026-12-03T04:37:54.097Z",
+    "size": "6653656"
+  },
+  "assets/landmarks/vanphuc_binhloi_cluster.glb": {
+    "id": "1f0Vb3SLEks9Snc_YSGz0JDT7qG11P79W",
+    "modifiedTime": "2026-11-28T13:23:52.684Z",
+    "size": "1205484"
+  },
+  "assets/landmarks/vietcombank_tower.glb": {
+    "id": "1x4KJTBZl6mQZEs64z_JBInvRWnaU1T7U",
+    "modifiedTime": "2026-12-03T05:57:19.665Z",
+    "size": "4304852"
+  },
+  "assets/landmarks/viettel_complex_cmt8_q10.glb": {
+    "id": "1z_ysf5sSXe3Ws6yjlzAgvn8mDTJ_K82V",
+    "modifiedTime": "2026-11-29T23:54:39.485Z",
+    "size": "558004"
+  },
+  "assets/landmarks/vincom_center_dong_khoi.glb": {
+    "id": "1ERxY6NFDvsz8jYWW0gTzuKdtIc3_up7D",
+    "modifiedTime": "2026-11-29T15:28:37.134Z",
+    "size": "1026708"
+  },
+  "assets/landmarks/vinhomes_cangio_green_paradise.glb": {
+    "id": "1U4NY0quy70P0ogQGVTtR55GdZeieCgzO",
+    "modifiedTime": "2026-11-29T08:35:31.184Z",
+    "size": "3044976"
+  },
+  "assets/landmarks/vinhomes_central_park_cluster.glb": {
+    "id": "11wz5GLesXSKfl3hkFpGQYyfb84HydxVV",
+    "modifiedTime": "2026-11-27T10:34:09.746Z",
+    "size": "481040"
+  },
+  "assets/landmarks/vinhomes_grandpark.glb": {
+    "id": "18NTC3Z2i_UvD-95pJQrvzgVBrNePk1AI",
+    "modifiedTime": "2026-11-28T13:23:53.048Z",
+    "size": "1341252"
+  },
+  "assets/landmarks/vpbank_saigon_tower.glb": {
+    "id": "1n53ROs4Uu5IC-2-nlQQgh72OLamEMVDw",
+    "modifiedTime": "2026-11-29T17:41:40.296Z",
+    "size": "346584"
+  },
+  "assets/microblocks/M_E00_S00_C0_R0.glb": {
+    "id": "1Yj1oIeonN7NAB3-qHe5ZxQ0LVAarTYz4",
+    "modifiedTime": "2026-12-03T06:27:57.254Z",
+    "size": "7327848"
+  },
+  "assets/microblocks/M_E00_S00_C1_R0.glb": {
+    "id": "14j9vGnmq1MzmW6-pAePUWolA3szPg8qr",
+    "modifiedTime": "2026-12-03T06:29:59.673Z",
+    "size": "7285772"
+  },
+  "assets/microblocks/M_E00_S00_C1_R2.glb": {
+    "id": "1gOJhe9CCzKdAJ5FGW8B5EWgBrFQq4OwN",
+    "modifiedTime": "2026-12-03T04:19:00.213Z",
+    "size": "6998988"
+  },
+  "assets/microblocks/M_E00_S00_C1_R3.glb": {
+    "id": "1DJyfQfUAP4rq2UmwlKrTfOF7Bv0vtXpG",
+    "modifiedTime": "2026-12-03T04:35:53.412Z",
+    "size": "7051160"
+  },
+  "assets/microblocks/M_E00_S00_C2_R0.glb": {
+    "id": "1t_Yn-XaFFMHhusa5-V27DardtXEsJetX",
+    "modifiedTime": "2026-12-03T07:01:48.892Z",
+    "size": "7498872"
+  },
+  "assets/microblocks/M_E00_S00_C2_R1.glb": {
+    "id": "165NZq6nrbLoknUSDDAi2q3pGMyhGmaez",
+    "modifiedTime": "2026-12-03T04:11:44.098Z",
+    "size": "7031336"
+  },
+  "assets/microblocks/M_E00_S00_C2_R2.glb": {
+    "id": "1oHVm1z9f8MMWUPzICbkpc66R1bDWdXk2",
+    "modifiedTime": "2026-12-03T04:16:03.262Z",
+    "size": "6766100"
+  },
+  "assets/microblocks/M_E00_S00_C2_R3.glb": {
+    "id": "1ZBFxKpiW_87T3PN4II8p44VB4Q7EF7Bd",
+    "modifiedTime": "2026-12-03T04:40:10.154Z",
+    "size": "6399348"
+  },
+  "assets/microblocks/M_E00_S00_C3_R0.glb": {
+    "id": "1PVeSYycCVbCw0pa52Sg-TwnkvPcnvz3f",
+    "modifiedTime": "2026-12-03T07:10:20.211Z",
+    "size": "7136120"
+  },
+  "assets/microblocks/M_E00_S00_C3_R1.glb": {
+    "id": "1R_T-667sAHQ1M7_rG8Xys3apH5wkzVkY",
+    "modifiedTime": "2026-12-03T04:19:11.516Z",
+    "size": "7249400"
+  },
+  "assets/microblocks/M_E00_S00_C3_R2.glb": {
+    "id": "1Dg_teePDRV8nzSwJrCTPHWnRGi9_jD33",
+    "modifiedTime": "2026-12-03T04:35:39.931Z",
+    "size": "5934940"
+  },
+  "assets/microblocks/M_E00_S00_C3_R3.glb": {
+    "id": "17TjD-GOlN_7UOMvUXqVKZ0G30_h7qNq_",
+    "modifiedTime": "2026-12-03T05:19:42.315Z",
+    "size": "5833588"
+  },
+  "assets/tiles/T_E00_N01.glb": {
+    "id": "1n4e8NAAGfswFD7A-gcxUMIH7FmyLfwFF",
+    "modifiedTime": "2026-11-28T07:25:10.688Z",
+    "size": "6835588"
+  },
+  "assets/tiles/T_E00_N01_qa_gate1.json": {
+    "id": "1vpw-IdIpaWWgyKnnfL7NlU4Htd-igXAL",
+    "modifiedTime": "2026-11-27T12:58:30.339Z",
+    "size": "847"
+  },
+  "assets/tiles/T_E00_N01_scatter_trees.bin": {
+    "id": "1o4GdPuA_XVUqaqGE8cBCvNFs3SJeQ3Ed",
+    "modifiedTime": "2026-11-28T07:24:52.269Z",
+    "size": "86416"
+  },
+  "assets/tiles/T_E00_N02.glb": {
+    "id": "1pRSqHRwQR0r3RzA-NoovADeeMrq2YtZk",
+    "modifiedTime": "2026-11-28T13:23:53.438Z",
+    "size": "5751824"
+  },
+  "assets/tiles/T_E00_N02_qa_gate1.json": {
+    "id": "1IGWYFu7AQH0ki9nhVL6K90nzzabTM8QK",
+    "modifiedTime": "2026-11-28T13:23:53.124Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E00_N02_scatter_trees.bin": {
+    "id": "1LBZk_7fAeaAAo06vNa_kCFEDFJSaJxNI",
+    "modifiedTime": "2026-11-28T13:23:53.109Z",
+    "size": "72472"
+  },
+  "assets/tiles/T_E00_N03.glb": {
+    "id": "1a7spVKFndRRJDMMLCUuc73HVRYkcF1fF",
+    "modifiedTime": "2026-11-28T13:23:53.205Z",
+    "size": "4035284"
+  },
+  "assets/tiles/T_E00_N03_qa_gate1.json": {
+    "id": "1M3GEQ_1rri9Uxl8PVrBOMTJxSiKkfO_6",
+    "modifiedTime": "2026-11-28T13:23:53.160Z",
+    "size": "1247"
+  },
+  "assets/tiles/T_E00_N03_scatter_trees.bin": {
+    "id": "1to1i5mpa26xFyTgi1rzdENTiKHhlmCrh",
+    "modifiedTime": "2026-11-28T13:23:53.304Z",
+    "size": "42880"
+  },
+  "assets/tiles/T_E00_N04.glb": {
+    "id": "1rkFdJRkSkfwBd0PATwQk2jb2ZUMuH5Tu",
+    "modifiedTime": "2026-11-28T13:23:53.443Z",
+    "size": "2622880"
+  },
+  "assets/tiles/T_E00_N04_qa_gate1.json": {
+    "id": "1JebbELf2X0Y4P-iDwTtKgIEPJ9WMsct1",
+    "modifiedTime": "2026-11-28T13:23:53.367Z",
+    "size": "1249"
+  },
+  "assets/tiles/T_E00_N04_scatter_trees.bin": {
+    "id": "1AqQky41m7ngpgKRiJrPFbLns5kEXdpvk",
+    "modifiedTime": "2026-11-28T13:23:53.497Z",
+    "size": "106648"
+  },
+  "assets/tiles/T_E00_N05.glb": {
+    "id": "1r_TwBqOkUxRqOuo7NucERC3rNo0DkvG3",
+    "modifiedTime": "2026-11-28T13:23:54.197Z",
+    "size": "4918984"
+  },
+  "assets/tiles/T_E00_N05_qa_gate1.json": {
+    "id": "1u4PBkLeat02u2uUM__yhaawwEN3PLDoG",
+    "modifiedTime": "2026-11-28T13:23:54.031Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E00_N05_scatter_trees.bin": {
+    "id": "1plVmAm7RTorPO2EVUMcML66m3YIOErxp",
+    "modifiedTime": "2026-11-28T13:23:54.137Z",
+    "size": "81616"
+  },
+  "assets/tiles/T_E00_S00.glb": {
+    "id": "1QieK9-7T2JubSD7sxHoqW3D-E8zua5xp",
+    "modifiedTime": "2026-11-27T11:15:19.137Z",
+    "size": "4100376"
+  },
+  "assets/tiles/T_E00_S00_qa_gate1.json": {
+    "id": "1a4ZEoaYVjOqR_uYaX3hVFl1N30zyoDgm",
+    "modifiedTime": "2026-11-27T11:15:35.583Z",
+    "size": "2714"
+  },
+  "assets/tiles/T_E00_S00_scatter_trees.bin": {
+    "id": "1v8Nvk4_cfBp1lzZEQGr_SUqzs6PEJIo7",
+    "modifiedTime": "2026-11-27T11:15:20.013Z",
+    "size": "115216"
+  },
+  "assets/tiles/T_E00_S01.glb": {
+    "id": "1OK0Uwuu68YXPmQQWp_4oPQY7D6X5I7lo",
+    "modifiedTime": "2026-11-27T11:25:05.120Z",
+    "size": "6280444"
+  },
+  "assets/tiles/T_E00_S01_qa_gate1.json": {
+    "id": "1_HDgdrJwYAlXMeGgzthhaICapNH3g1zd",
+    "modifiedTime": "2026-11-27T11:24:48.922Z",
+    "size": "2881"
+  },
+  "assets/tiles/T_E00_S01_scatter_trees.bin": {
+    "id": "1WA5hWT8zxf4FaUNZ1W5GmsiiFBmhL1LU",
+    "modifiedTime": "2026-11-27T11:24:48.373Z",
+    "size": "75688"
+  },
+  "assets/tiles/T_E00_S02.glb": {
+    "id": "1YmUEWFtQIe5SSOU2RK6RcB3-_W99aUW3",
+    "modifiedTime": "2026-11-28T09:32:36.503Z",
+    "size": "5504440"
+  },
+  "assets/tiles/T_E00_S02_qa_gate1.json": {
+    "id": "1wQ_9TgW_BFExPDgX1PzCixDQvop_VR4b",
+    "modifiedTime": "2026-11-27T15:03:05.002Z",
+    "size": "846"
+  },
+  "assets/tiles/T_E00_S02_scatter_trees.bin": {
+    "id": "1f2GSxs5CCBRMhr6cFRxHK6Nb31cy-p2A",
+    "modifiedTime": "2026-11-28T09:32:29.780Z",
+    "size": "86416"
+  },
+  "assets/tiles/T_E00_S03.glb": {
+    "id": "1iEkS_Q8Kd6Rp64hFu6EO9-wg2r-MCsG9",
+    "modifiedTime": "2026-11-27T15:36:06.594Z",
+    "size": "2669456"
+  },
+  "assets/tiles/T_E00_S03_qa_gate1.json": {
+    "id": "1niWrUHet66b2eBMU2IDkykExz1v4fW4I",
+    "modifiedTime": "2026-11-27T15:36:06.945Z",
+    "size": "2100"
+  },
+  "assets/tiles/T_E00_S03_scatter_trees.bin": {
+    "id": "11uPmacrcjX7FL6nK9JYXVQFfBvwgv-g7",
+    "modifiedTime": "2026-11-27T15:36:06.183Z",
+    "size": "62080"
+  },
+  "assets/tiles/T_E00_S04.glb": {
+    "id": "1b8YVBn8t8pZ77bfRwEZWr9J-zBWBOpQG",
+    "modifiedTime": "2026-11-28T13:23:54.357Z",
+    "size": "4127852"
+  },
+  "assets/tiles/T_E00_S04_qa_gate1.json": {
+    "id": "1nImZ1HB4-Ejmigk4zqFzaeoiUyO6sD_F",
+    "modifiedTime": "2026-11-28T13:23:54.189Z",
+    "size": "1202"
+  },
+  "assets/tiles/T_E00_S04_scatter_trees.bin": {
+    "id": "1AUQO_00DgkLjrBcryazugQRNO9h09Ydz",
+    "modifiedTime": "2026-11-28T13:23:54.220Z",
+    "size": "107560"
+  },
+  "assets/tiles/T_E00_S05.glb": {
+    "id": "1dxBjevZqrjaDlR7pxCNSqz127IbdvoZ2",
+    "modifiedTime": "2026-11-28T13:23:54.371Z",
+    "size": "5239340"
+  },
+  "assets/tiles/T_E00_S05_qa_gate1.json": {
+    "id": "1MbdfpbytTlLKU6f7HgIoCa_3T8qszoBI",
+    "modifiedTime": "2026-11-28T13:23:54.325Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E00_S05_scatter_trees.bin": {
+    "id": "1w945C246kCm17zrw30HtTS6eHPCWxEeF",
+    "modifiedTime": "2026-11-28T13:23:54.460Z",
+    "size": "81616"
+  },
+  "assets/tiles/T_E01_N01.glb": {
+    "id": "15O3XdcR8HM4L4mvawmcha-xfNzqkOyr8",
+    "modifiedTime": "2026-11-27T09:36:10.687Z",
+    "size": "6187616"
+  },
+  "assets/tiles/T_E01_N01_qa_gate1.json": {
+    "id": "1NzPOlfzmyDjyuhTzCxXwRXSzlKKXSNm7",
+    "modifiedTime": "2026-11-27T09:36:19.238Z",
+    "size": "2531"
+  },
+  "assets/tiles/T_E01_N01_scatter_trees.bin": {
+    "id": "1px35qRqwvRrEjd47nLUCuXHoylUDTLuk",
+    "modifiedTime": "2026-11-27T09:36:15.360Z",
+    "size": "85984"
+  },
+  "assets/tiles/T_E01_N02.glb": {
+    "id": "10umO2fuwGNzprNV75jpPOpWcBYk5M1fL",
+    "modifiedTime": "2026-11-28T13:23:55.155Z",
+    "size": "5134660"
+  },
+  "assets/tiles/T_E01_N02_qa_gate1.json": {
+    "id": "1yqnfyCgs-aJYz_-J6sqJ7kni2NoY2glP",
+    "modifiedTime": "2026-11-28T13:23:55.051Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E01_N02_scatter_trees.bin": {
+    "id": "1AmQC9ezPMqTty7JCYlQ_M3H1pAocXAhX",
+    "modifiedTime": "2026-11-28T13:23:55.068Z",
+    "size": "66616"
+  },
+  "assets/tiles/T_E01_N03.glb": {
+    "id": "1_h7yLcUInJmjUBA25i-Vewn0rXrh37KV",
+    "modifiedTime": "2026-11-28T13:23:55.244Z",
+    "size": "4667676"
+  },
+  "assets/tiles/T_E01_N03_qa_gate1.json": {
+    "id": "1smlizmZEFKB5DtMDHJnyHyfBwnXpsNBY",
+    "modifiedTime": "2026-11-28T13:23:55.136Z",
+    "size": "1202"
+  },
+  "assets/tiles/T_E01_N03_scatter_trees.bin": {
+    "id": "1bXaNv6Jfz2HTEXcJL-1yXMY5Z8jeRAzU",
+    "modifiedTime": "2026-11-28T13:23:55.257Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_E01_N04.glb": {
+    "id": "1Kk1HYOTUXavmub_OfddANjlOtKMKYO_8",
+    "modifiedTime": "2026-11-28T13:23:55.453Z",
+    "size": "6422044"
+  },
+  "assets/tiles/T_E01_N04_qa_gate1.json": {
+    "id": "19moD5IzjwRdh0_PznYI9ZbsAj00pEMPB",
+    "modifiedTime": "2026-11-28T13:23:55.300Z",
+    "size": "1249"
+  },
+  "assets/tiles/T_E01_N04_scatter_trees.bin": {
+    "id": "1hga3T1W85CWGR6IMo47LwHzQ7_ETDf-C",
+    "modifiedTime": "2026-11-28T13:23:55.345Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_E01_N05.glb": {
+    "id": "1pc7QY8KK0wj_RndJd979s6lfDUeqoO-X",
+    "modifiedTime": "2026-11-28T13:23:55.991Z",
+    "size": "5880104"
+  },
+  "assets/tiles/T_E01_N05_qa_gate1.json": {
+    "id": "1PUbhQZUYaM6KrngvpI53GZ4rOP5UIYFz",
+    "modifiedTime": "2026-11-28T13:23:55.941Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E01_N05_scatter_trees.bin": {
+    "id": "1B9JyCT07qb5G6NnGR-7i_GIjBx-07yD6",
+    "modifiedTime": "2026-11-28T13:23:56.092Z",
+    "size": "81616"
+  },
+  "assets/tiles/T_E01_S00.glb": {
+    "id": "1eDj6DClqtOJQLMBhxO_OMwrSzjVSCwA_",
+    "modifiedTime": "2026-11-28T11:13:31.042Z",
+    "size": "1464040"
+  },
+  "assets/tiles/T_E01_S00_qa_gate1.json": {
+    "id": "1M4IIDsyXOqQHNZVl4pOS9aMa6NtK7SA-",
+    "modifiedTime": "2026-11-27T11:15:08.171Z",
+    "size": "2517"
+  },
+  "assets/tiles/T_E01_S00_scatter_trees.bin": {
+    "id": "1MuN_4IGO5Pj6ljLBbM3MV4rw7TkN24fR",
+    "modifiedTime": "2026-11-28T11:13:30.275Z",
+    "size": "100816"
+  },
+  "assets/tiles/T_E01_S01.glb": {
+    "id": "1X6bcrSxw0TBEP2QNJmmQnnGKMOdZCYK7",
+    "modifiedTime": "2026-11-28T02:56:52.248Z",
+    "size": "4275172"
+  },
+  "assets/tiles/T_E01_S01_qa_gate1.json": {
+    "id": "16fDQ1OC9rWtxpftXZT_F7Twut7D9mGO_",
+    "modifiedTime": "2026-11-27T11:53:52.401Z",
+    "size": "3457"
+  },
+  "assets/tiles/T_E01_S01_scatter_trees.bin": {
+    "id": "1jjLjn-VDZAvy1M_62TNgXPaBH0NAx19H",
+    "modifiedTime": "2026-11-27T11:53:51.480Z",
+    "size": "105616"
+  },
+  "assets/tiles/T_E01_S02.glb": {
+    "id": "14LOO-4VcF2riUVGan8V4Em0fOcVDPHQV",
+    "modifiedTime": "2026-11-28T13:07:38.508Z",
+    "size": "6707552"
+  },
+  "assets/tiles/T_E01_S02_qa_gate1.json": {
+    "id": "1NcGDS1BwXQvOBXxDWbKaTvwk0gj_VhX1",
+    "modifiedTime": "2026-11-27T16:53:05.059Z",
+    "size": "849"
+  },
+  "assets/tiles/T_E01_S02_scatter_trees.bin": {
+    "id": "12fUz7k1QueXdnTkf5JJwVd9jIRbRj9bF",
+    "modifiedTime": "2026-11-28T13:07:25.699Z",
+    "size": "86416"
+  },
+  "assets/tiles/T_E01_S03.glb": {
+    "id": "1xDQ-2WYV-fdutUztXKYMqHG5j3aizATf",
+    "modifiedTime": "2026-11-27T12:03:56.406Z",
+    "size": "3761036"
+  },
+  "assets/tiles/T_E01_S03_qa_gate1.json": {
+    "id": "1twrKyornPILSC9hUQ9L5jrRTUjFigQM2",
+    "modifiedTime": "2026-11-27T12:03:57.207Z",
+    "size": "1937"
+  },
+  "assets/tiles/T_E01_S03_scatter_trees.bin": {
+    "id": "1DNL9w8tqKNFHM_2d_TUyBXrCxFfR6ib3",
+    "modifiedTime": "2026-11-27T12:03:55.508Z",
+    "size": "62224"
+  },
+  "assets/tiles/T_E01_S04.glb": {
+    "id": "1FkDXSlAxDtjabtvkv9aU6e38pPHUXbGl",
+    "modifiedTime": "2026-11-28T13:23:56.101Z",
+    "size": "1623960"
+  },
+  "assets/tiles/T_E01_S04_qa_gate1.json": {
+    "id": "1VL7RMUvIlQif1Jc9r3ev3PRaZUftv7Hc",
+    "modifiedTime": "2026-11-28T13:23:56.042Z",
+    "size": "1249"
+  },
+  "assets/tiles/T_E01_S04_scatter_trees.bin": {
+    "id": "1CySP5swhQRbY-FVIQgdUf8Uic9nCOuRx",
+    "modifiedTime": "2026-11-28T13:23:56.161Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_E01_S05.glb": {
+    "id": "1Vs-iu1KOu_hBZF9yzlpC1VekAztm17k2",
+    "modifiedTime": "2026-11-28T13:23:56.206Z",
+    "size": "1657228"
+  },
+  "assets/tiles/T_E01_S05_qa_gate1.json": {
+    "id": "1YkDTURn5eqJEepiRhO9SeBXfHRUhm9zr",
+    "modifiedTime": "2026-11-28T13:23:56.242Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E01_S05_scatter_trees.bin": {
+    "id": "1toupSJ-abxKnNU23Weu1bCK0n7eP2ejE",
+    "modifiedTime": "2026-11-28T13:23:56.354Z",
+    "size": "81616"
+  },
+  "assets/tiles/T_E02_N01.glb": {
+    "id": "1QDffymomH6HVvKGIbsNNJc1mrQSeQixD",
+    "modifiedTime": "2026-11-27T09:47:36.941Z",
+    "size": "6251468"
+  },
+  "assets/tiles/T_E02_N01_qa_gate1.json": {
+    "id": "1eqkOP2nrWQejKjK72DTqimYjliQpquJ_",
+    "modifiedTime": "2026-11-27T09:47:37.652Z",
+    "size": "2882"
+  },
+  "assets/tiles/T_E02_N01_scatter_trees.bin": {
+    "id": "1E8YxNUT55gxqjuwagk_P8Ft04clFedXm",
+    "modifiedTime": "2026-11-27T09:47:36.815Z",
+    "size": "94648"
+  },
+  "assets/tiles/T_E02_N02.glb": {
+    "id": "1b5K6eO-p_b56gpcE-6h63Q_WyAaKybir",
+    "modifiedTime": "2026-11-28T13:23:56.947Z",
+    "size": "3877488"
+  },
+  "assets/tiles/T_E02_N02_qa_gate1.json": {
+    "id": "1fmxBWEIFIJKBDm8wfUpD7CUVK9dlXWEl",
+    "modifiedTime": "2026-11-28T13:23:56.912Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E02_N02_scatter_trees.bin": {
+    "id": "1Kw_XS2LU02E4A1NdJqsUW4c3-9WMktE1",
+    "modifiedTime": "2026-11-28T13:23:56.981Z",
+    "size": "86416"
+  },
+  "assets/tiles/T_E02_N03.glb": {
+    "id": "1OCD4MC6BA7PQVMaTnqYxEE9CkblvinCP",
+    "modifiedTime": "2026-11-28T13:23:57.275Z",
+    "size": "6014056"
+  },
+  "assets/tiles/T_E02_N03_qa_gate1.json": {
+    "id": "1ieC3fjKyYeVkJ2wdj-ke9017P603jYd-",
+    "modifiedTime": "2026-11-28T13:23:56.975Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E02_N03_scatter_trees.bin": {
+    "id": "1P-Fv1Dtd6PGMLdQIDtjvNs1WB7P1I9rE",
+    "modifiedTime": "2026-11-28T13:23:56.996Z",
+    "size": "44848"
+  },
+  "assets/tiles/T_E02_N04.glb": {
+    "id": "1k7T5ug5PXq7s6AZbrYjj3B_FqW19PkyC",
+    "modifiedTime": "2026-11-28T13:23:57.405Z",
+    "size": "6787828"
+  },
+  "assets/tiles/T_E02_N04_qa_gate1.json": {
+    "id": "1gbQiHuvJJ737S4ZD95uPIGLlanzcLvWX",
+    "modifiedTime": "2026-11-28T13:23:57.180Z",
+    "size": "1249"
+  },
+  "assets/tiles/T_E02_N04_scatter_trees.bin": {
+    "id": "1Krsjj53yx2fv7y-dXrBA5vnTqTBbY_il",
+    "modifiedTime": "2026-11-28T13:23:57.101Z",
+    "size": "50272"
+  },
+  "assets/tiles/T_E02_N05.glb": {
+    "id": "1hGpc_XuljuasAWto0dhYG-L545Ytt2_a",
+    "modifiedTime": "2026-11-28T13:23:57.612Z",
+    "size": "6323924"
+  },
+  "assets/tiles/T_E02_N05_qa_gate1.json": {
+    "id": "1i_ROfAqI4D-TUzzzDkgYninDb39WUHjK",
+    "modifiedTime": "2026-11-28T13:23:57.778Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E02_N05_scatter_trees.bin": {
+    "id": "1HQSMNAxV4vb5UdfL2n7xXjuNZFMMlfKl",
+    "modifiedTime": "2026-11-28T13:23:57.878Z",
+    "size": "46192"
+  },
+  "assets/tiles/T_E02_S00.glb": {
+    "id": "1mS8d7ke0CE02UkZusBHJwMM_p8QTvK1e",
+    "modifiedTime": "2026-11-28T15:28:18.362Z",
+    "size": "1682224"
+  },
+  "assets/tiles/T_E02_S00_qa_gate1.json": {
+    "id": "1t9shpSH_scTY0jMZmxbL6iW3-YPkIF1O",
+    "modifiedTime": "2026-11-27T13:11:05.563Z",
+    "size": "2546"
+  },
+  "assets/tiles/T_E02_S00_scatter_trees.bin": {
+    "id": "1i6jmwX6pYYnVJHnXOORWjTwRc1FGs1fP",
+    "modifiedTime": "2026-11-28T15:28:16.602Z",
+    "size": "100816"
+  },
+  "assets/tiles/T_E02_S01.glb": {
+    "id": "1YU-4PyJXH7L5GjjVW_mA4bzsZKWVpDLh",
+    "modifiedTime": "2026-11-28T02:23:01.235Z",
+    "size": "1984460"
+  },
+  "assets/tiles/T_E02_S01_qa_gate1.json": {
+    "id": "13hZo2IBLqzoMM3Wu6KSDCOmIEUbuaJOK",
+    "modifiedTime": "2026-11-28T02:23:11.718Z",
+    "size": "2694"
+  },
+  "assets/tiles/T_E02_S01_scatter_trees.bin": {
+    "id": "15wcA7hMPWnSa42KK11_VXYc3p7AltG94",
+    "modifiedTime": "2026-11-28T02:23:02.342Z",
+    "size": "83776"
+  },
+  "assets/tiles/T_E02_S02.glb": {
+    "id": "1myemUZN1q05kgGwUbiIUPZHcuuQQT30c",
+    "modifiedTime": "2026-11-28T17:17:45.341Z",
+    "size": "5905564"
+  },
+  "assets/tiles/T_E02_S02_qa_gate1.json": {
+    "id": "1ZvZEad4QQjQ3XxDRiuxlTgt_ZpZh8hxY",
+    "modifiedTime": "2026-11-27T21:00:39.280Z",
+    "size": "846"
+  },
+  "assets/tiles/T_E02_S02_scatter_trees.bin": {
+    "id": "1LNd6ihFbX2jN5689MMmphCp-lPsro-qd",
+    "modifiedTime": "2026-11-28T17:17:45.018Z",
+    "size": "61888"
+  },
+  "assets/tiles/T_E02_S03.glb": {
+    "id": "10wa1QuVRZMy2kTjOL4Kcez31MxjQm7Cr",
+    "modifiedTime": "2026-11-28T17:29:36.573Z",
+    "size": "5922036"
+  },
+  "assets/tiles/T_E02_S03_qa_gate1.json": {
+    "id": "10v5XP8J8tTwBo_BgFdOGK0jWM_QoK_b5",
+    "modifiedTime": "2026-11-27T15:55:43.054Z",
+    "size": "1956"
+  },
+  "assets/tiles/T_E02_S03_scatter_trees.bin": {
+    "id": "1r1Znh3mKc4ZGabb4nWYwhphByIh3iZNL",
+    "modifiedTime": "2026-11-28T17:29:37.195Z",
+    "size": "86416"
+  },
+  "assets/tiles/T_E02_S04.glb": {
+    "id": "16RcPTs610unhcKdsbuAdRlsyt0HUO-5V",
+    "modifiedTime": "2026-11-28T13:23:57.988Z",
+    "size": "6990184"
+  },
+  "assets/tiles/T_E02_S04_qa_gate1.json": {
+    "id": "1Kj-4X-wS2kBoVnEHmSMIsBGD8HaM7wiV",
+    "modifiedTime": "2026-11-28T13:23:57.966Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E02_S04_scatter_trees.bin": {
+    "id": "1jnmq9CWZHTw546E6DS-RMeBuQHSseUyH",
+    "modifiedTime": "2026-11-28T13:23:57.973Z",
+    "size": "65512"
+  },
+  "assets/tiles/T_E02_S05.glb": {
+    "id": "1e8Q1jiciZDITuxsJcq1Sbk9BdE61oSbZ",
+    "modifiedTime": "2026-11-28T13:23:58.277Z",
+    "size": "5274384"
+  },
+  "assets/tiles/T_E02_S05_qa_gate1.json": {
+    "id": "152AN6AA8WkGCCTwMqTricD8wjJujUaCh",
+    "modifiedTime": "2026-11-28T13:23:58.217Z",
+    "size": "1247"
+  },
+  "assets/tiles/T_E02_S05_scatter_trees.bin": {
+    "id": "1VFnV2R_Nfrzu6R-wmkUCfDRHezgfwS0I",
+    "modifiedTime": "2026-11-28T13:23:58.211Z",
+    "size": "100816"
+  },
+  "assets/tiles/T_E03_N01.glb": {
+    "id": "15zlJklGUbmU65zlQnIkFYlz03EMoMbCd",
+    "modifiedTime": "2026-11-28T17:58:57.724Z",
+    "size": "2705796"
+  },
+  "assets/tiles/T_E03_N01_qa_gate1.json": {
+    "id": "1n_lamA9Do9ynXBJtMCNjeOnjumtHB2cg",
+    "modifiedTime": "2026-11-27T20:12:48.257Z",
+    "size": "2709"
+  },
+  "assets/tiles/T_E03_N01_scatter_trees.bin": {
+    "id": "1FXLU5sCN0MZSFQ8HMGhaquoiJ2qPcPI6",
+    "modifiedTime": "2026-11-28T17:58:58.008Z",
+    "size": "122536"
+  },
+  "assets/tiles/T_E03_N02.glb": {
+    "id": "1tpqgkNcGXwDHsIJeKFg5TQRdrq8Qy2-7",
+    "modifiedTime": "2026-11-28T13:23:58.469Z",
+    "size": "4135648"
+  },
+  "assets/tiles/T_E03_N02_qa_gate1.json": {
+    "id": "1QxC1k7Ruj_lTBnbCUhxpqvVFzlBUf-82",
+    "modifiedTime": "2026-11-28T13:23:58.428Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E03_N02_scatter_trees.bin": {
+    "id": "1U4TT2PY2cFaqS4K5MRzMcm6plVAFJjns",
+    "modifiedTime": "2026-11-28T13:23:58.784Z",
+    "size": "59800"
+  },
+  "assets/tiles/T_E03_N03.glb": {
+    "id": "1QQdXb4DDgOmhTM1t2dFBT_pGejeUA0TO",
+    "modifiedTime": "2026-11-28T13:23:59.093Z",
+    "size": "4158952"
+  },
+  "assets/tiles/T_E03_N03_qa_gate1.json": {
+    "id": "1_PQGEKpjTo7CLbTTInjXAil_OzC7TDCT",
+    "modifiedTime": "2026-11-28T13:23:58.836Z",
+    "size": "1201"
+  },
+  "assets/tiles/T_E03_N03_scatter_trees.bin": {
+    "id": "1n8baTb-3PwvIwt6O1uWDP-Mid00ufsd6",
+    "modifiedTime": "2026-11-28T13:23:59.012Z",
+    "size": "56656"
+  },
+  "assets/tiles/T_E03_N04.glb": {
+    "id": "1W8hXBk8yriVSHwaT1PjPfPkveHwMF57o",
+    "modifiedTime": "2026-11-28T13:23:59.286Z",
+    "size": "6452452"
+  },
+  "assets/tiles/T_E03_N04_qa_gate1.json": {
+    "id": "1MKd2wI9oHRFiUp2jAfUScNHqCSaUOXat",
+    "modifiedTime": "2026-11-28T13:23:59.340Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E03_N04_scatter_trees.bin": {
+    "id": "1qX0Y-s1mHC7loPdcF9kZIl8eJbVsGKFP",
+    "modifiedTime": "2026-11-28T13:23:59.307Z",
+    "size": "86416"
+  },
+  "assets/tiles/T_E03_N05.glb": {
+    "id": "1Ll3j9bF4e0GFBsr2q_K1Zq_GUm_4QAX1",
+    "modifiedTime": "2026-11-28T13:23:59.583Z",
+    "size": "6067328"
+  },
+  "assets/tiles/T_E03_N05_qa_gate1.json": {
+    "id": "1H-CudxDg_mdk4mO5-iz-4mYg3tXcJEHV",
+    "modifiedTime": "2026-11-28T13:23:59.314Z",
+    "size": "1249"
+  },
+  "assets/tiles/T_E03_N05_scatter_trees.bin": {
+    "id": "1fKNcxsXWhOjNSqek_mWaR1lLq_5tWBqN",
+    "modifiedTime": "2026-11-28T13:23:59.587Z",
+    "size": "45832"
+  },
+  "assets/tiles/T_E03_S00.glb": {
+    "id": "1lfoghO9tGCIQUqMQ6pxLSJkx8meVTC8U",
+    "modifiedTime": "2026-11-27T18:28:05.080Z",
+    "size": "6312152"
+  },
+  "assets/tiles/T_E03_S00_qa_gate1.json": {
+    "id": "1BqUOUy5l8gJ1NsMisnVFy1qx0jQVgRTn",
+    "modifiedTime": "2026-11-27T18:27:57.794Z",
+    "size": "2701"
+  },
+  "assets/tiles/T_E03_S00_scatter_trees.bin": {
+    "id": "1nnjfXZv6X-TwWtVsx6ZPLKkyX6tAiazp",
+    "modifiedTime": "2026-11-27T18:27:56.760Z",
+    "size": "36400"
+  },
+  "assets/tiles/T_E03_S01.glb": {
+    "id": "1P_EywOoDajlA-7cp0TsWIMO9iQfcYkTb",
+    "modifiedTime": "2026-11-28T20:05:40.409Z",
+    "size": "1245764"
+  },
+  "assets/tiles/T_E03_S01_qa_gate1.json": {
+    "id": "1GK83MxVNnOc-1bii2F-O7l4S4EdMUhxy",
+    "modifiedTime": "2026-11-28T05:26:32.358Z",
+    "size": "2689"
+  },
+  "assets/tiles/T_E03_S01_scatter_trees.bin": {
+    "id": "1_4SJ-84Qnmt0TEbw8q_dtasA2g2mgkMJ",
+    "modifiedTime": "2026-11-28T20:05:40.905Z",
+    "size": "123472"
+  },
+  "assets/tiles/T_E03_S02.glb": {
+    "id": "1_8I87y6uvVU-lSHdPKt-FdUUpMHLzsKb",
+    "modifiedTime": "2026-11-28T20:29:44.544Z",
+    "size": "747188"
+  },
+  "assets/tiles/T_E03_S02_qa_gate1.json": {
+    "id": "1zjlo3wbnnTyD0ui5fmbAv28YqV5UztJb",
+    "modifiedTime": "2026-11-27T11:54:37.706Z",
+    "size": "2072"
+  },
+  "assets/tiles/T_E03_S02_scatter_trees.bin": {
+    "id": "1q5KkFV5pgdGTuvrGFcM1Yb34b4Fm86ij",
+    "modifiedTime": "2026-11-28T20:29:44.623Z",
+    "size": "59128"
+  },
+  "assets/tiles/T_E03_S03.glb": {
+    "id": "1BW0zkK0wvILAfwinqAGD4B_Tc8IeR2JO",
+    "modifiedTime": "2026-11-28T21:20:40.102Z",
+    "size": "858124"
+  },
+  "assets/tiles/T_E03_S03_qa_gate1.json": {
+    "id": "1N31GCrJxH0kTZou03St-7KWw9V_ortC4",
+    "modifiedTime": "2026-11-27T17:17:04.792Z",
+    "size": "2680"
+  },
+  "assets/tiles/T_E03_S03_scatter_trees.bin": {
+    "id": "1r1Sb1BRLKSUx70qs5L42XvrLey1l4PPc",
+    "modifiedTime": "2026-11-28T21:20:38.740Z",
+    "size": "61336"
+  },
+  "assets/tiles/T_E03_S04.glb": {
+    "id": "17ZVFhE-YkGCnNebyBno9ZeMJwHoKi1aj",
+    "modifiedTime": "2026-11-28T13:23:59.911Z",
+    "size": "6100564"
+  },
+  "assets/tiles/T_E03_S04_qa_gate1.json": {
+    "id": "1UOLVesIdTd2yNspRMYLTgKxkSbOaHd_t",
+    "modifiedTime": "2026-11-28T13:23:59.877Z",
+    "size": "1200"
+  },
+  "assets/tiles/T_E03_S04_scatter_trees.bin": {
+    "id": "1E2Hlj_r696q0EORZY1SG37YOK3dkbWI6",
+    "modifiedTime": "2026-11-28T13:23:59.930Z",
+    "size": "53752"
+  },
+  "assets/tiles/T_E03_S05.glb": {
+    "id": "19rYq1RLgRc1jRciwk2oO4bfw0isNwGcw",
+    "modifiedTime": "2026-11-28T13:24:00.232Z",
+    "size": "3807448"
+  },
+  "assets/tiles/T_E03_S05_qa_gate1.json": {
+    "id": "1v1PB9uGr3aDQUZtRjJ3ZstSKfmIaTbRb",
+    "modifiedTime": "2026-11-28T13:24:00.275Z",
+    "size": "1201"
+  },
+  "assets/tiles/T_E03_S05_scatter_trees.bin": {
+    "id": "1PTYYJY6YA7taGQB0abo5idP9pS71QvOU",
+    "modifiedTime": "2026-11-28T13:24:00.230Z",
+    "size": "33616"
+  },
+  "assets/tiles/T_E04_N01.glb": {
+    "id": "1Mtml4v1siis5tqbq-kfwpn0BgclHiYZo",
+    "modifiedTime": "2026-11-28T13:24:00.447Z",
+    "size": "2779488"
+  },
+  "assets/tiles/T_E04_N01_qa_gate1.json": {
+    "id": "14e3RtlB0Yan6-V1UOQfEM87Vx1vrvZrt",
+    "modifiedTime": "2026-11-28T13:24:00.474Z",
+    "size": "1202"
+  },
+  "assets/tiles/T_E04_N01_scatter_trees.bin": {
+    "id": "12febcSBLxrmJ-v8UfefI3om5GUm7qmu4",
+    "modifiedTime": "2026-11-28T13:24:00.547Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_E04_N02.glb": {
+    "id": "1b_w7ysiz-AOyfZ8-0E5Y-ESIFQoFFJYD",
+    "modifiedTime": "2026-11-28T13:24:00.638Z",
+    "size": "7001284"
+  },
+  "assets/tiles/T_E04_N02_qa_gate1.json": {
+    "id": "103EDdsueLH9MyrLnuOC-25j1wlz2H40_",
+    "modifiedTime": "2026-11-28T13:24:00.761Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E04_N02_scatter_trees.bin": {
+    "id": "12yWo34Yeyd6NrXm8BeYgTdN5vEvXQYKs",
+    "modifiedTime": "2026-11-28T13:24:00.760Z",
+    "size": "86416"
+  },
+  "assets/tiles/T_E04_N03.glb": {
+    "id": "1yQMO9VFl-xPAO1KZ4Ik2BKmltT2RqXy0",
+    "modifiedTime": "2026-11-28T13:24:01.088Z",
+    "size": "6788704"
+  },
+  "assets/tiles/T_E04_N03_qa_gate1.json": {
+    "id": "1zTT44n99aOen-8g6T9rB8p-xJ5272Mm9",
+    "modifiedTime": "2026-11-28T13:24:01.178Z",
+    "size": "1193"
+  },
+  "assets/tiles/T_E04_N03_scatter_trees.bin": {
+    "id": "12RQDtcHmjk8Oh3BjIU53KpqFKqPedU8E",
+    "modifiedTime": "2026-11-28T13:24:01.106Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_E04_N04.glb": {
+    "id": "1-rtgqiE9EzwTEyS5EPOfR6YSpn9Qz_fy",
+    "modifiedTime": "2026-11-28T13:24:01.362Z",
+    "size": "6306904"
+  },
+  "assets/tiles/T_E04_N04_qa_gate1.json": {
+    "id": "1QhUXq62nWThuFa2J0xIIUHVx660nupRH",
+    "modifiedTime": "2026-11-28T13:24:01.240Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E04_N04_scatter_trees.bin": {
+    "id": "1KoA7hu3wymsZOOO0eAavUcsW9gfqYXoa",
+    "modifiedTime": "2026-11-28T13:24:01.370Z",
+    "size": "86416"
+  },
+  "assets/tiles/T_E04_N05.glb": {
+    "id": "1pxXuJJkMJT7oURn7hIJyFihl0aubwHXZ",
+    "modifiedTime": "2026-11-28T13:24:01.615Z",
+    "size": "5460916"
+  },
+  "assets/tiles/T_E04_N05_qa_gate1.json": {
+    "id": "1dSoSzS3bezBRTS7AWFoN85S7TeRg6eMX",
+    "modifiedTime": "2026-11-28T13:24:01.581Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E04_N05_scatter_trees.bin": {
+    "id": "1KCZP_ff_Bhq52hbRPi9EHQL2vq3G3CKv",
+    "modifiedTime": "2026-11-28T13:24:01.619Z",
+    "size": "86416"
+  },
+  "assets/tiles/T_E04_S00.glb": {
+    "id": "1txJA-_dgwulPxt_0JDDAtsTK2X6YIzML",
+    "modifiedTime": "2026-11-28T13:24:01.912Z",
+    "size": "6809528"
+  },
+  "assets/tiles/T_E04_S00_qa_gate1.json": {
+    "id": "1uQpnHa6pNeVaMXruGu-uYCHB2D5whIcG",
+    "modifiedTime": "2026-11-28T13:24:01.973Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E04_S00_scatter_trees.bin": {
+    "id": "13LpPLRjtMTc7aBqwS-TqJ-S2MNaKfPZD",
+    "modifiedTime": "2026-11-28T13:24:02.057Z",
+    "size": "77152"
+  },
+  "assets/tiles/T_E04_S01.glb": {
+    "id": "1aRfrICkt0aOKco3ILzoI381XUmHp2FPc",
+    "modifiedTime": "2026-11-28T13:24:02.160Z",
+    "size": "1781368"
+  },
+  "assets/tiles/T_E04_S01_qa_gate1.json": {
+    "id": "1IZRgKDDqQ-u-UcIWnFYPwkM-Thl3rp4B",
+    "modifiedTime": "2026-11-28T13:24:02.118Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E04_S01_scatter_trees.bin": {
+    "id": "1bBbrt1QdWIcuJ9aNbTm8btLCu_EE3ulK",
+    "modifiedTime": "2026-11-28T13:24:02.253Z",
+    "size": "61816"
+  },
+  "assets/tiles/T_E04_S02.glb": {
+    "id": "1kaPGRdkW9MdfTAknzUuzmGyaJuECkHqa",
+    "modifiedTime": "2026-11-28T13:24:02.257Z",
+    "size": "638564"
+  },
+  "assets/tiles/T_E04_S02_qa_gate1.json": {
+    "id": "1FvNVnJRJTGcsUmYVclOoqgg_v3s_ptXz",
+    "modifiedTime": "2026-11-28T13:24:02.380Z",
+    "size": "1244"
+  },
+  "assets/tiles/T_E04_S02_scatter_trees.bin": {
+    "id": "1Yu3wkpdEMJOgC9_agwhn3a0crB6lljrb",
+    "modifiedTime": "2026-11-28T13:24:02.482Z",
+    "size": "18976"
+  },
+  "assets/tiles/T_E04_S03.glb": {
+    "id": "1qvLmqtfsQjJnR7MXBJrRV7FxL6mQSgwk",
+    "modifiedTime": "2026-11-28T13:24:02.519Z",
+    "size": "1066648"
+  },
+  "assets/tiles/T_E04_S03_qa_gate1.json": {
+    "id": "1pM_M7gV6I95W6jZTPSpYouYOgmaB_9SO",
+    "modifiedTime": "2026-11-28T13:24:02.694Z",
+    "size": "1247"
+  },
+  "assets/tiles/T_E04_S03_scatter_trees.bin": {
+    "id": "1FV_854e_-bR8ko70H9CJumLRxcl6kY3e",
+    "modifiedTime": "2026-11-28T13:24:02.920Z",
+    "size": "81616"
+  },
+  "assets/tiles/T_E04_S04.glb": {
+    "id": "1BWjBmcpLWpbudPue0H3jaATU4qods461",
+    "modifiedTime": "2026-11-28T13:24:02.900Z",
+    "size": "707216"
+  },
+  "assets/tiles/T_E04_S04_qa_gate1.json": {
+    "id": "1tlc9oYIAsftyv_8Stk8S1Rpg-SAhdNCw",
+    "modifiedTime": "2026-11-28T13:24:03.055Z",
+    "size": "1246"
+  },
+  "assets/tiles/T_E04_S04_scatter_trees.bin": {
+    "id": "15MTYTAqfYRKVQSc8c2BMkA_VupljZpQA",
+    "modifiedTime": "2026-11-28T13:24:02.964Z",
+    "size": "64816"
+  },
+  "assets/tiles/T_E04_S05.glb": {
+    "id": "1hgjEn6JHsfy7X3F8_AvevGMwjMFaxD4R",
+    "modifiedTime": "2026-11-28T13:24:03.047Z",
+    "size": "1098872"
+  },
+  "assets/tiles/T_E04_S05_qa_gate1.json": {
+    "id": "1odlMhzYhk1IulUrpIkuWqFwy3GYASjO5",
+    "modifiedTime": "2026-11-28T13:24:03.080Z",
+    "size": "1246"
+  },
+  "assets/tiles/T_E04_S05_scatter_trees.bin": {
+    "id": "1Snu_wKAp1kt1jttUI7N08LC59xEm4MuO",
+    "modifiedTime": "2026-11-28T13:24:03.213Z",
+    "size": "78376"
+  },
+  "assets/tiles/T_E05_N01.glb": {
+    "id": "1YMi-ygddJ6-Tt3DRgpWbtCjIGbZacoWV",
+    "modifiedTime": "2026-11-28T13:24:03.503Z",
+    "size": "3736664"
+  },
+  "assets/tiles/T_E05_N01_qa_gate1.json": {
+    "id": "1mV7nSzQeKxdGbyF0o1kKL2cxIDnNGERT",
+    "modifiedTime": "2026-11-28T13:24:03.371Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E05_N01_scatter_trees.bin": {
+    "id": "11OVgE7m8WwZQKHuQsrkEi1dglFVV_uNO",
+    "modifiedTime": "2026-11-28T13:24:03.514Z",
+    "size": "81616"
+  },
+  "assets/tiles/T_E05_N02.glb": {
+    "id": "1BiBb2z7j9kAgOaSXsdOFQFVQXGtChNI7",
+    "modifiedTime": "2026-11-28T13:24:03.726Z",
+    "size": "2916084"
+  },
+  "assets/tiles/T_E05_N02_qa_gate1.json": {
+    "id": "1abDnW5Q6dGEJh1ulW3rBGP_kJcA3PZn5",
+    "modifiedTime": "2026-11-28T13:24:03.811Z",
+    "size": "1247"
+  },
+  "assets/tiles/T_E05_N02_scatter_trees.bin": {
+    "id": "1AcQg11otM4_LxPjSr_mmGND_PNjMSmA7",
+    "modifiedTime": "2026-11-28T13:24:03.786Z",
+    "size": "81616"
+  },
+  "assets/tiles/T_E05_N03.glb": {
+    "id": "1grNEZ3uOmMPaQzgvo6qQePx5PJYrDrkv",
+    "modifiedTime": "2026-11-28T13:24:04.094Z",
+    "size": "4745892"
+  },
+  "assets/tiles/T_E05_N03_qa_gate1.json": {
+    "id": "1dUR82tsnBEkLeDzTd-E9XMSLybnT1GYx",
+    "modifiedTime": "2026-11-28T13:24:03.972Z",
+    "size": "1247"
+  },
+  "assets/tiles/T_E05_N03_scatter_trees.bin": {
+    "id": "1xn420q2X-pKc55ZcAMGLdYxyUbbgmFI9",
+    "modifiedTime": "2026-11-28T13:24:03.926Z",
+    "size": "73336"
+  },
+  "assets/tiles/T_E05_N04.glb": {
+    "id": "1IwIukcOk5xqAtJjZjBdfqEGAtYIUsgYu",
+    "modifiedTime": "2026-11-28T13:24:04.315Z",
+    "size": "4755848"
+  },
+  "assets/tiles/T_E05_N04_qa_gate1.json": {
+    "id": "1m30faGugi2gVHFtpLlOKyNKFY0WmVgbm",
+    "modifiedTime": "2026-11-28T13:24:04.143Z",
+    "size": "2248"
+  },
+  "assets/tiles/T_E05_N04_scatter_trees.bin": {
+    "id": "1CXF_2A8eK1pI_oUF7zXpPbsd3RIJDjC_",
+    "modifiedTime": "2026-11-28T13:24:04.356Z",
+    "size": "52888"
+  },
+  "assets/tiles/T_E05_N05.glb": {
+    "id": "1c8MAM_54PiyItDN4UHrnXD-s67fw1cJP",
+    "modifiedTime": "2026-11-28T13:24:04.474Z",
+    "size": "3327180"
+  },
+  "assets/tiles/T_E05_N05_qa_gate1.json": {
+    "id": "16EEgTOxgSwlyupZX5OFImuQwE7iPh3Fv",
+    "modifiedTime": "2026-11-28T13:24:04.504Z",
+    "size": "2247"
+  },
+  "assets/tiles/T_E05_N05_scatter_trees.bin": {
+    "id": "1C55IWJ40QnW18b7m-FrZKD7RcXbSJPRR",
+    "modifiedTime": "2026-11-28T13:24:04.585Z",
+    "size": "69808"
+  },
+  "assets/tiles/T_E05_S00.glb": {
+    "id": "1hEF00MLd7zAL9ruxgw6hif8XQbH5BDu_",
+    "modifiedTime": "2026-11-28T13:24:04.771Z",
+    "size": "1647816"
+  },
+  "assets/tiles/T_E05_S00_qa_gate1.json": {
+    "id": "18I8PL7dqeVfWyqAfBzbW49YP-7wSpKOc",
+    "modifiedTime": "2026-11-28T13:24:04.718Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E05_S00_scatter_trees.bin": {
+    "id": "1SHkNovadi47YG6c1X2IffgQt6H0NCR1W",
+    "modifiedTime": "2026-11-28T13:24:04.818Z",
+    "size": "74920"
+  },
+  "assets/tiles/T_E05_S01.glb": {
+    "id": "1e47QWL9ZazSudUDa7JjTkC1b47VqFUKK",
+    "modifiedTime": "2026-11-28T13:24:05.040Z",
+    "size": "1821592"
+  },
+  "assets/tiles/T_E05_S01_qa_gate1.json": {
+    "id": "1rVAET0Wbtp4sUruCsHaWazShVJKHwu9L",
+    "modifiedTime": "2026-11-28T13:24:04.938Z",
+    "size": "1249"
+  },
+  "assets/tiles/T_E05_S01_scatter_trees.bin": {
+    "id": "1TuSLhsvTvZ3-i2NK9PkTk7ne1L1eaJ_i",
+    "modifiedTime": "2026-11-28T13:24:05.203Z",
+    "size": "100816"
+  },
+  "assets/tiles/T_E05_S02.glb": {
+    "id": "1uMp9ny0Ok8CgOiHlZ6NwshgfzBbW0Hhy",
+    "modifiedTime": "2026-11-28T13:24:05.413Z",
+    "size": "2856992"
+  },
+  "assets/tiles/T_E05_S02_qa_gate1.json": {
+    "id": "1IOS2iEbmW524rt7wejgHmW44yJ3Sf1wm",
+    "modifiedTime": "2026-11-28T13:24:05.223Z",
+    "size": "1249"
+  },
+  "assets/tiles/T_E05_S02_scatter_trees.bin": {
+    "id": "1VwneuZV7DVigzQ7Z96Z4yByUDcN9h7eB",
+    "modifiedTime": "2026-11-28T13:24:05.343Z",
+    "size": "100816"
+  },
+  "assets/tiles/T_E05_S03.glb": {
+    "id": "1J7ICV3grFVvaDwL8gvcq7WHcnfLtkRFx",
+    "modifiedTime": "2026-11-28T13:24:05.397Z",
+    "size": "812636"
+  },
+  "assets/tiles/T_E05_S03_qa_gate1.json": {
+    "id": "1ytnuCvIBtbFm4gZvg1ZJeNHgwVq7SE3d",
+    "modifiedTime": "2026-11-28T13:24:05.585Z",
+    "size": "2241"
+  },
+  "assets/tiles/T_E05_S03_scatter_trees.bin": {
+    "id": "1D2uQ92qb0UHI8m-rnTx3mb2tpb5lFiWq",
+    "modifiedTime": "2026-11-28T13:24:05.727Z",
+    "size": "82336"
+  },
+  "assets/tiles/T_E05_S04.glb": {
+    "id": "1nWZ0_c7pIHWk4pqVN10ujLpuRinySTfz",
+    "modifiedTime": "2026-11-28T13:24:05.641Z",
+    "size": "400000"
+  },
+  "assets/tiles/T_E05_S04_qa_gate1.json": {
+    "id": "188E9EqIxnAyw4c71TkhD1zEg5AAFMHqD",
+    "modifiedTime": "2026-11-28T13:24:05.769Z",
+    "size": "2236"
+  },
+  "assets/tiles/T_E05_S04_scatter_trees.bin": {
+    "id": "1rlzjvXWVvEXH0hc1GzT39Qr6REbgp9q9",
+    "modifiedTime": "2026-11-28T13:24:05.825Z",
+    "size": "85072"
+  },
+  "assets/tiles/T_E05_S05.glb": {
+    "id": "1Mlc8dp_keMzI8-iIUYXsKcrj1ehh7e3P",
+    "modifiedTime": "2026-11-28T13:24:06.118Z",
+    "size": "1358356"
+  },
+  "assets/tiles/T_E05_S05_qa_gate1.json": {
+    "id": "1rVmYSysqvSyOiBDZUq9rEiiGt1uSNTxX",
+    "modifiedTime": "2026-11-28T13:24:06.182Z",
+    "size": "2248"
+  },
+  "assets/tiles/T_E05_S05_scatter_trees.bin": {
+    "id": "1clacstiMhTPccaCMIoWGmutRbrvvtXYT",
+    "modifiedTime": "2026-11-28T13:24:06.221Z",
+    "size": "83128"
+  },
+  "assets/tiles/T_E06_N01.glb": {
+    "id": "1munQ4fSbzKJmrD0mCqCinLXl7Aj57hyn",
+    "modifiedTime": "2026-11-28T13:24:06.391Z",
+    "size": "3974448"
+  },
+  "assets/tiles/T_E06_N01_qa_gate1.json": {
+    "id": "1mykwNIPPpQk6K-NJSqJqbTa5NiU6kXJS",
+    "modifiedTime": "2026-11-28T13:24:06.396Z",
+    "size": "2248"
+  },
+  "assets/tiles/T_E06_N01_scatter_trees.bin": {
+    "id": "1FVYp_nbm5HfhzOOwzunKkrtBzziNaJSJ",
+    "modifiedTime": "2026-11-28T13:24:06.444Z",
+    "size": "65056"
+  },
+  "assets/tiles/T_E06_N02.glb": {
+    "id": "19ysAeq24uTS9nHynUUiRPq89v--sX4Et",
+    "modifiedTime": "2026-11-28T13:24:06.597Z",
+    "size": "5026260"
+  },
+  "assets/tiles/T_E06_N02_qa_gate1.json": {
+    "id": "1oTxo9YS4aaRDQPsJtbwKO1pduo_dHfRQ",
+    "modifiedTime": "2026-11-28T13:24:06.598Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E06_N02_scatter_trees.bin": {
+    "id": "1AQWyqCssnTjTJ9CltLac7xQNwMbIf044",
+    "modifiedTime": "2026-11-28T13:24:06.655Z",
+    "size": "81616"
+  },
+  "assets/tiles/T_E06_N03.glb": {
+    "id": "1A6FxtsMiTLYSHEVI8xuZ_f7ukU0uqL61",
+    "modifiedTime": "2026-11-28T13:24:06.827Z",
+    "size": "2376632"
+  },
+  "assets/tiles/T_E06_N03_qa_gate1.json": {
+    "id": "1KLtdhjZz_qHpOzu3BTqz7ww5dGlSH_3-",
+    "modifiedTime": "2026-11-28T13:24:06.969Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E06_N03_scatter_trees.bin": {
+    "id": "1919Gc5Llta5MmdLPn3HXK5PSbR5qd8jV",
+    "modifiedTime": "2026-11-28T13:24:07.080Z",
+    "size": "73744"
+  },
+  "assets/tiles/T_E06_N04.glb": {
+    "id": "1-r2sspDlkTZMvOd9PV13IFew9695t2nX",
+    "modifiedTime": "2026-11-28T13:24:07.209Z",
+    "size": "4160460"
+  },
+  "assets/tiles/T_E06_N04_qa_gate1.json": {
+    "id": "15m7rzvkhr6OTBVFgVj4g3vUslJDeCaLK",
+    "modifiedTime": "2026-11-28T13:24:07.270Z",
+    "size": "1191"
+  },
+  "assets/tiles/T_E06_N04_scatter_trees.bin": {
+    "id": "1b6-Vun93eSvALvwh5H8yLqZ-WS86kM6D",
+    "modifiedTime": "2026-11-28T13:24:07.173Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_E06_N05.glb": {
+    "id": "1in9WCdEOj-DnxKKFwbaatYj_E2_uTknK",
+    "modifiedTime": "2026-11-28T13:24:07.374Z",
+    "size": "4327664"
+  },
+  "assets/tiles/T_E06_N05_qa_gate1.json": {
+    "id": "15Yakfa7DaPUxo3ffFA8WlV1-16Uf51F5",
+    "modifiedTime": "2026-11-28T13:24:07.439Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E06_N05_scatter_trees.bin": {
+    "id": "1yF-HZUkrHgs5aaoVekpir6Uqp1bml8vI",
+    "modifiedTime": "2026-11-28T13:24:07.525Z",
+    "size": "70720"
+  },
+  "assets/tiles/T_E06_S00.glb": {
+    "id": "1A2saghmVoaGU7dezMNes6LrPuYX56xiS",
+    "modifiedTime": "2026-11-28T13:24:07.479Z",
+    "size": "1351168"
+  },
+  "assets/tiles/T_E06_S00_qa_gate1.json": {
+    "id": "1SGAiQ2yJLZGTfYjR3-_OOam7w0aPStci",
+    "modifiedTime": "2026-11-28T13:24:07.724Z",
+    "size": "1190"
+  },
+  "assets/tiles/T_E06_S00_scatter_trees.bin": {
+    "id": "1pz6aBwpxNiLqSgp_zUKJYz-DvXUV8vR1",
+    "modifiedTime": "2026-11-28T13:24:07.709Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_E06_S01.glb": {
+    "id": "18OyUNgA9FwZESjk8UXGzEvYkkBEhYiGQ",
+    "modifiedTime": "2026-11-28T13:24:08.011Z",
+    "size": "645684"
+  },
+  "assets/tiles/T_E06_S01_qa_gate1.json": {
+    "id": "1KZyz5LGKMHWab91p9mBTLUO7T_HZNoIa",
+    "modifiedTime": "2026-11-28T13:24:07.940Z",
+    "size": "1246"
+  },
+  "assets/tiles/T_E06_S01_scatter_trees.bin": {
+    "id": "1mvSnnMHCbJ4gM3wIQrHwBwp8Ad9TmFaV",
+    "modifiedTime": "2026-11-28T13:24:08.087Z",
+    "size": "83584"
+  },
+  "assets/tiles/T_E06_S02.glb": {
+    "id": "1ioH4J_VBx47z5-9PDr1pj7qPWr3alj5A",
+    "modifiedTime": "2026-11-28T13:24:08.366Z",
+    "size": "2726368"
+  },
+  "assets/tiles/T_E06_S02_qa_gate1.json": {
+    "id": "1qmkJ77yFSUwEUsRgnMusboASgg4WM2_d",
+    "modifiedTime": "2026-11-28T13:24:08.280Z",
+    "size": "1249"
+  },
+  "assets/tiles/T_E06_S02_scatter_trees.bin": {
+    "id": "1sRTeYkBaP_B2iXAd5yV07cjejJytLcSY",
+    "modifiedTime": "2026-11-28T13:24:08.275Z",
+    "size": "100816"
+  },
+  "assets/tiles/T_E06_S03.glb": {
+    "id": "1ZBvb8k_TxPxSTYoN-agwka63hA_ZccSx",
+    "modifiedTime": "2026-11-28T13:24:08.284Z",
+    "size": "1329896"
+  },
+  "assets/tiles/T_E06_S03_qa_gate1.json": {
+    "id": "1vyBYfmQkqcQjPrPr4G4tjcpMCU8Gfqsf",
+    "modifiedTime": "2026-11-28T13:24:08.430Z",
+    "size": "1191"
+  },
+  "assets/tiles/T_E06_S03_scatter_trees.bin": {
+    "id": "1wuQmnYB1X9cZckxAYA0u6UR7-IQt8M0M",
+    "modifiedTime": "2026-11-28T13:24:08.600Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_E06_S04.glb": {
+    "id": "1K8mU8uQ8oYlxSTmDTDC9qtmBfGI6If2U",
+    "modifiedTime": "2026-11-28T13:24:08.566Z",
+    "size": "1637008"
+  },
+  "assets/tiles/T_E06_S04_qa_gate1.json": {
+    "id": "1tJP87PuZlHZGkLEQ42_9pBJdwDOvmR4W",
+    "modifiedTime": "2026-11-28T13:24:08.808Z",
+    "size": "1247"
+  },
+  "assets/tiles/T_E06_S04_scatter_trees.bin": {
+    "id": "1o7szqinAbc18_pCgCO1m3JRW_W4TGFiN",
+    "modifiedTime": "2026-11-28T13:24:08.822Z",
+    "size": "76816"
+  },
+  "assets/tiles/T_E06_S05.glb": {
+    "id": "1Y-yD5sdOg2BiwNAGzOdLiXBUQ92-5ZVt",
+    "modifiedTime": "2026-11-28T13:24:08.930Z",
+    "size": "764872"
+  },
+  "assets/tiles/T_E06_S05_qa_gate1.json": {
+    "id": "1eBMwDtOpfANghBvIuxTVXzS-e2sMGcY9",
+    "modifiedTime": "2026-11-28T13:24:09.181Z",
+    "size": "1247"
+  },
+  "assets/tiles/T_E06_S05_scatter_trees.bin": {
+    "id": "1HsVphKEzsdaCX_Tp0VCx6gaBA_jnB8oy",
+    "modifiedTime": "2026-11-28T13:24:09.186Z",
+    "size": "100816"
+  },
+  "assets/tiles/T_E07_N01.glb": {
+    "id": "1rAWQT9ng7VQI4s6uz1eDsczEQKgiHehR",
+    "modifiedTime": "2026-11-28T13:24:09.274Z",
+    "size": "1820524"
+  },
+  "assets/tiles/T_E07_N01_qa_gate1.json": {
+    "id": "1j6Uj1mGYN9k1oEa3bV9V95iE3XX1syO9",
+    "modifiedTime": "2026-11-28T13:24:09.289Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E07_N01_scatter_trees.bin": {
+    "id": "16zVDZ1QgVVE8gM93DjRyajyRCrCdND_R",
+    "modifiedTime": "2026-11-28T13:24:09.313Z",
+    "size": "81616"
+  },
+  "assets/tiles/T_E07_N02.glb": {
+    "id": "1O9iQMZatg31IAMUAFSym-0kcKAsT5t8Q",
+    "modifiedTime": "2026-11-28T13:24:09.532Z",
+    "size": "3574164"
+  },
+  "assets/tiles/T_E07_N02_qa_gate1.json": {
+    "id": "1qORhRJcAt1RaEIlPdfYf_pDrBP4KI2JK",
+    "modifiedTime": "2026-11-28T13:24:09.552Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E07_N02_scatter_trees.bin": {
+    "id": "1tJX_bUWr5ytjAV4OBqBsatKSIivP2j0U",
+    "modifiedTime": "2026-11-28T13:24:09.622Z",
+    "size": "70408"
+  },
+  "assets/tiles/T_E07_N03.glb": {
+    "id": "1eySXf3fd9gLH6YPnABxE-GVRqOAB-dzs",
+    "modifiedTime": "2026-11-28T13:24:09.864Z",
+    "size": "3069532"
+  },
+  "assets/tiles/T_E07_N03_qa_gate1.json": {
+    "id": "1U4Zke_3y_zo2OS9bREQVzjuOLpziDNwP",
+    "modifiedTime": "2026-11-28T13:24:09.762Z",
+    "size": "1201"
+  },
+  "assets/tiles/T_E07_N03_scatter_trees.bin": {
+    "id": "1-2fyqSVrN3Ld7qNKQo-Ctp88vv8w7kAu",
+    "modifiedTime": "2026-11-28T13:24:10.016Z",
+    "size": "51160"
+  },
+  "assets/tiles/T_E07_N04.glb": {
+    "id": "13Tm4nYed7eU83qbs3lAzuXo5T6YVl7qa",
+    "modifiedTime": "2026-11-28T13:24:10.247Z",
+    "size": "3509476"
+  },
+  "assets/tiles/T_E07_N04_qa_gate1.json": {
+    "id": "1cn09K7dF16nVePXw_BWmJawQw0y5mKrg",
+    "modifiedTime": "2026-11-28T13:24:10.131Z",
+    "size": "1201"
+  },
+  "assets/tiles/T_E07_N04_scatter_trees.bin": {
+    "id": "1k1h62rnARv8lM_etRj_GNeO2y4DkPGyo",
+    "modifiedTime": "2026-11-28T13:24:10.209Z",
+    "size": "79720"
+  },
+  "assets/tiles/T_E07_N05.glb": {
+    "id": "139X64trguzkwiH2StdMvrmZ9j22J0Jtz",
+    "modifiedTime": "2026-11-28T13:24:10.289Z",
+    "size": "1409560"
+  },
+  "assets/tiles/T_E07_N05_qa_gate1.json": {
+    "id": "1iZvrjaP9uDvVfZ6XP34uaTU-SH_0wTZa",
+    "modifiedTime": "2026-11-28T13:24:10.397Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E07_N05_scatter_trees.bin": {
+    "id": "1LJpm6zbfwoamefGiS7wCFcvHsV1xdxlO",
+    "modifiedTime": "2026-11-28T13:24:10.474Z",
+    "size": "84016"
+  },
+  "assets/tiles/T_E07_S00.glb": {
+    "id": "1zE5eU2_hqRfB8YeeNK_burlbI4AGvVtu",
+    "modifiedTime": "2026-11-28T13:24:10.403Z",
+    "size": "573060"
+  },
+  "assets/tiles/T_E07_S00_qa_gate1.json": {
+    "id": "142lbbAsWXNzn4y-aZVZXkJwHw8pf1LKJ",
+    "modifiedTime": "2026-11-28T13:24:10.544Z",
+    "size": "1244"
+  },
+  "assets/tiles/T_E07_S00_scatter_trees.bin": {
+    "id": "1J1LdCpFb-l2J2LhsOxh5RdLoDn9xaFw4",
+    "modifiedTime": "2026-11-28T13:24:10.710Z",
+    "size": "81616"
+  },
+  "assets/tiles/T_E07_S01.glb": {
+    "id": "1t_KZkABejEFKNl4BqQAqp7dncBsggZNg",
+    "modifiedTime": "2026-11-28T13:24:10.845Z",
+    "size": "417616"
+  },
+  "assets/tiles/T_E07_S01_qa_gate1.json": {
+    "id": "18ILYsQpql3WnBV0Jwbhv5d9Y7U23dEkJ",
+    "modifiedTime": "2026-11-28T13:24:10.944Z",
+    "size": "1244"
+  },
+  "assets/tiles/T_E07_S01_scatter_trees.bin": {
+    "id": "1YwXhzq9VDQLnTOsEnZMpYIQq4Q6JkcfC",
+    "modifiedTime": "2026-11-28T13:24:11.097Z",
+    "size": "34792"
+  },
+  "assets/tiles/T_E07_S02.glb": {
+    "id": "1b_ubMv3gyHT4rNrtFwji0t-TPHnzWp1w",
+    "modifiedTime": "2026-11-28T13:24:11.146Z",
+    "size": "1106016"
+  },
+  "assets/tiles/T_E07_S02_qa_gate1.json": {
+    "id": "13mAAJob8vWDQbioUFoG3r38Z7u05-0pU",
+    "modifiedTime": "2026-11-28T13:24:11.218Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_E07_S02_scatter_trees.bin": {
+    "id": "1PuAxN5W-lTNCFOsL0oyPVn4hOUC70T_Q",
+    "modifiedTime": "2026-11-28T13:24:11.249Z",
+    "size": "40336"
+  },
+  "assets/tiles/T_E07_S03.glb": {
+    "id": "1NDLnXOZY5GrqkKr9bD3PhEXhwq_zsbJF",
+    "modifiedTime": "2026-11-28T13:24:11.297Z",
+    "size": "5102904"
+  },
+  "assets/tiles/T_E07_S03_qa_gate1.json": {
+    "id": "1JH8P1pM7fisHO-GJq6ZnQFm6qimepncn",
+    "modifiedTime": "2026-11-28T13:24:11.419Z",
+    "size": "1201"
+  },
+  "assets/tiles/T_E07_S03_scatter_trees.bin": {
+    "id": "1-itfMMstqqvZs6HG_ez1f3JhAnihjhVt",
+    "modifiedTime": "2026-11-28T13:24:11.410Z",
+    "size": "57544"
+  },
+  "assets/tiles/T_E07_S04.glb": {
+    "id": "1gGNLOzSlsOFqzyWaE0D2UkpSUtcY5xcw",
+    "modifiedTime": "2026-11-28T13:24:11.599Z",
+    "size": "2394412"
+  },
+  "assets/tiles/T_E07_S04_qa_gate1.json": {
+    "id": "1tmHPjlUVjA7UNRUz9Ot4-6JxE3dMRz_G",
+    "modifiedTime": "2026-11-28T13:24:11.690Z",
+    "size": "1249"
+  },
+  "assets/tiles/T_E07_S04_scatter_trees.bin": {
+    "id": "1JJo3g60Kj5KVewrjRa1tOQyXDg8eStpy",
+    "modifiedTime": "2026-11-28T13:24:11.779Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_E07_S05.glb": {
+    "id": "1gCZR1Fx6qA4lRLkNwQN_VhQtpQZ4GnwZ",
+    "modifiedTime": "2026-11-28T13:24:12.047Z",
+    "size": "1914480"
+  },
+  "assets/tiles/T_E07_S05_qa_gate1.json": {
+    "id": "1GGYUbidax-CHTQG17jbSPrffXusWved3",
+    "modifiedTime": "2026-11-28T13:24:12.079Z",
+    "size": "1249"
+  },
+  "assets/tiles/T_E07_S05_scatter_trees.bin": {
+    "id": "1y-V7Wn--zWSxJnDa2eTFRp257w3QjYeu",
+    "modifiedTime": "2026-11-28T13:24:12.036Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_W01_N01.glb": {
+    "id": "1nfevgkcbgLVTcmZqxTYdPkTXM55r4u4L",
+    "modifiedTime": "2026-11-27T12:08:38.377Z",
+    "size": "6097008"
+  },
+  "assets/tiles/T_W01_N01_qa_gate1.json": {
+    "id": "1g9UOxR29_CPyzFRUzIqy1vDh5EbZnS1b",
+    "modifiedTime": "2026-11-27T12:08:38.030Z",
+    "size": "1964"
+  },
+  "assets/tiles/T_W01_N01_scatter_trees.bin": {
+    "id": "1qlzaVp4MNG0c7PX5mNLI45DY5ILjo8Gl",
+    "modifiedTime": "2026-11-27T12:08:37.106Z",
+    "size": "61408"
+  },
+  "assets/tiles/T_W01_N02.glb": {
+    "id": "1ITjBlZAb3fuFSi1CHQU6-WmPixGTWYOW",
+    "modifiedTime": "2026-11-28T13:24:12.380Z",
+    "size": "6379816"
+  },
+  "assets/tiles/T_W01_N02_qa_gate1.json": {
+    "id": "19r25YhCysmOVgcYP0rD1xgkFBhiDLrAI",
+    "modifiedTime": "2026-11-28T13:24:12.201Z",
+    "size": "2250"
+  },
+  "assets/tiles/T_W01_N02_scatter_trees.bin": {
+    "id": "1kKkC6bn8aF4gk0EPdcq6rUKvt7vC1fIF",
+    "modifiedTime": "2026-11-28T13:24:12.326Z",
+    "size": "50224"
+  },
+  "assets/tiles/T_W01_N03.glb": {
+    "id": "1nhp5XVf5EQsFtE77sTY8Hz2MH2Sv3a55",
+    "modifiedTime": "2026-11-28T13:24:12.626Z",
+    "size": "5829280"
+  },
+  "assets/tiles/T_W01_N03_qa_gate1.json": {
+    "id": "14BDnPPxH3O7ipfbuJm-2912VrQXAZI8J",
+    "modifiedTime": "2026-11-28T13:24:12.584Z",
+    "size": "1190"
+  },
+  "assets/tiles/T_W01_N03_scatter_trees.bin": {
+    "id": "17mtXGYhrc064Cpxy1YAdDJaVCLhQKiju",
+    "modifiedTime": "2026-11-28T13:24:12.509Z",
+    "size": "94648"
+  },
+  "assets/tiles/T_W01_N04.glb": {
+    "id": "1yoYr3D03Eo_G2lQ2VHkjd-Gwfdu_QrF_",
+    "modifiedTime": "2026-11-28T13:24:12.861Z",
+    "size": "4776036"
+  },
+  "assets/tiles/T_W01_N04_qa_gate1.json": {
+    "id": "1fi3jUuua6XFahnnai_3foXNv1VLOnkMK",
+    "modifiedTime": "2026-11-28T13:24:12.926Z",
+    "size": "1247"
+  },
+  "assets/tiles/T_W01_N04_scatter_trees.bin": {
+    "id": "15b5gXE8hHFaQuLPXv0ahMz-ojiDP7nhe",
+    "modifiedTime": "2026-11-28T13:24:12.889Z",
+    "size": "23272"
+  },
+  "assets/tiles/T_W01_N05.glb": {
+    "id": "1hHG9InDw_Ren5cNv3mO00zDZB1hM0L4Q",
+    "modifiedTime": "2026-11-28T13:24:13.150Z",
+    "size": "6437632"
+  },
+  "assets/tiles/T_W01_N05_qa_gate1.json": {
+    "id": "1RqPZebgPU6___4_UYtn0ZugW1Se9NDun",
+    "modifiedTime": "2026-11-28T13:24:13.063Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W01_N05_scatter_trees.bin": {
+    "id": "1iEKLoWQIx18uWwoLJz3FI6XW6txESRXr",
+    "modifiedTime": "2026-11-28T13:24:13.125Z",
+    "size": "86416"
+  },
+  "assets/tiles/T_W01_S00.glb": {
+    "id": "1VtWpZNA3MGssTIG2GgXM-LHdpe1HSN2u",
+    "modifiedTime": "2026-11-28T23:17:55.681Z",
+    "size": "4392088"
+  },
+  "assets/tiles/T_W01_S00_qa_gate1.json": {
+    "id": "1aElzVl042tm6zYPox24Nns73LtFWXjPR",
+    "modifiedTime": "2026-11-27T10:11:30.856Z",
+    "size": "1966"
+  },
+  "assets/tiles/T_W01_S00_scatter_trees.bin": {
+    "id": "1wGGF7jVDbobaaE5UuQduk-YElHY5NMP_",
+    "modifiedTime": "2026-11-28T23:17:55.830Z",
+    "size": "105880"
+  },
+  "assets/tiles/T_W01_S01.glb": {
+    "id": "1qTjsaNjXy0Mf5Ph-9LrKTUzAjkX_6Wq7",
+    "modifiedTime": "2026-11-28T23:24:01.167Z",
+    "size": "5632060"
+  },
+  "assets/tiles/T_W01_S01_qa_gate1.json": {
+    "id": "1meHwY9sXbR0aimkZ4r1Hj4BK8PrS0KOP",
+    "modifiedTime": "2026-11-27T23:19:56.576Z",
+    "size": "2706"
+  },
+  "assets/tiles/T_W01_S01_scatter_trees.bin": {
+    "id": "1mMBb7S602TpOHuCCrOr-B9uz2bJ5dXSi",
+    "modifiedTime": "2026-11-28T23:23:56.610Z",
+    "size": "86416"
+  },
+  "assets/tiles/T_W01_S02.glb": {
+    "id": "1-SIXecQ3P8x0pQzP6w6_uU8cZXTab8j9",
+    "modifiedTime": "2026-11-27T14:40:14.071Z",
+    "size": "4939196"
+  },
+  "assets/tiles/T_W01_S02_qa_gate1.json": {
+    "id": "1V1e8wBoCFwWlRoYhu0DnVRw0Ihl1lbxd",
+    "modifiedTime": "2026-11-27T14:40:26.668Z",
+    "size": "2710"
+  },
+  "assets/tiles/T_W01_S02_scatter_trees.bin": {
+    "id": "1w2VluPIHt-E1aCQ6fM8Gap1K-qnyghU5",
+    "modifiedTime": "2026-11-27T14:40:14.090Z",
+    "size": "68224"
+  },
+  "assets/tiles/T_W01_S03.glb": {
+    "id": "1wz5DHCUJ1N2NgS98-QQICt5wlXZqAa8h",
+    "modifiedTime": "2026-11-27T15:34:15.741Z",
+    "size": "3864840"
+  },
+  "assets/tiles/T_W01_S03_qa_gate1.json": {
+    "id": "1rMc0BIcMe92cU7JZt2ErElJJhUmtzBDm",
+    "modifiedTime": "2026-11-27T15:34:10.166Z",
+    "size": "2877"
+  },
+  "assets/tiles/T_W01_S03_scatter_trees.bin": {
+    "id": "1yjjoK0-rTVrBEu-CT56tVAeiLz3ozjCj",
+    "modifiedTime": "2026-11-27T15:34:09.701Z",
+    "size": "100816"
+  },
+  "assets/tiles/T_W01_S04.glb": {
+    "id": "1EzC7z9ZAb8JVSaDqDrd_ZKK9CA3Jk_r5",
+    "modifiedTime": "2026-11-28T13:24:13.537Z",
+    "size": "2720496"
+  },
+  "assets/tiles/T_W01_S04_qa_gate1.json": {
+    "id": "1r9sMm0JpGBWWpDz8XsUxnMOsK8P9WiWU",
+    "modifiedTime": "2026-11-28T13:24:13.377Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W01_S04_scatter_trees.bin": {
+    "id": "1YQ325dGK4p6b21TOAaY36g1brcl8MVLP",
+    "modifiedTime": "2026-11-28T13:24:13.510Z",
+    "size": "61648"
+  },
+  "assets/tiles/T_W01_S05.glb": {
+    "id": "10J6EeNSj4dMW3XmESLMzPaD8VjuP2gNh",
+    "modifiedTime": "2026-11-28T13:24:13.591Z",
+    "size": "1366464"
+  },
+  "assets/tiles/T_W01_S05_qa_gate1.json": {
+    "id": "1EmlHCibPSScpL1zqyCMn7LpXvl8rgvQA",
+    "modifiedTime": "2026-11-28T13:24:13.793Z",
+    "size": "1191"
+  },
+  "assets/tiles/T_W01_S05_scatter_trees.bin": {
+    "id": "1svyOL0ns-Px9fa43-ijvrA9uyAvpxpiX",
+    "modifiedTime": "2026-11-28T13:24:13.810Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_W02_N01.glb": {
+    "id": "1A1QSGyI7RzWI2VFR5qVNpLkG7LVj0ULu",
+    "modifiedTime": "2026-11-28T13:24:14.079Z",
+    "size": "5232684"
+  },
+  "assets/tiles/T_W02_N01_qa_gate1.json": {
+    "id": "1voSPQm4zw-1YU-IWKv-lCiB1HJznt9YB",
+    "modifiedTime": "2026-11-28T13:24:13.940Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W02_N01_scatter_trees.bin": {
+    "id": "1HXOD0zocxsR4p12BiLQmsaw4OlAsb8JP",
+    "modifiedTime": "2026-11-28T13:24:14.032Z",
+    "size": "86416"
+  },
+  "assets/tiles/T_W02_N02.glb": {
+    "id": "1XCPf2_ZnWFC9iOdOTiCrMianWEwCmSk_",
+    "modifiedTime": "2026-11-28T13:24:14.166Z",
+    "size": "1906324"
+  },
+  "assets/tiles/T_W02_N02_qa_gate1.json": {
+    "id": "1reEUoANY594Wb2LzAcmPkLAPGWyPTR0L",
+    "modifiedTime": "2026-11-28T13:24:14.269Z",
+    "size": "1247"
+  },
+  "assets/tiles/T_W02_N02_scatter_trees.bin": {
+    "id": "1Zo6LyD4negaGEnONqmZvopsijTJJKO8_",
+    "modifiedTime": "2026-11-28T13:24:14.296Z",
+    "size": "86416"
+  },
+  "assets/tiles/T_W02_N03.glb": {
+    "id": "1SEpANbe1SLHL_QForLuxlYxWKDHpsmNU",
+    "modifiedTime": "2026-11-28T13:24:14.664Z",
+    "size": "5709456"
+  },
+  "assets/tiles/T_W02_N03_qa_gate1.json": {
+    "id": "13It69KegVUGdyjsjJNt5QR0zpJAOFt_j",
+    "modifiedTime": "2026-11-28T13:24:14.524Z",
+    "size": "1202"
+  },
+  "assets/tiles/T_W02_N03_scatter_trees.bin": {
+    "id": "1rcLXhw51u37HeKcpuytq1Lor_7pNm3Tc",
+    "modifiedTime": "2026-11-28T13:24:14.664Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_W02_N04.glb": {
+    "id": "1NGFJ6UWzcG-W8LqPhbfpcBkveWHORFo5",
+    "modifiedTime": "2026-11-28T13:24:14.975Z",
+    "size": "5918996"
+  },
+  "assets/tiles/T_W02_N04_qa_gate1.json": {
+    "id": "1W1Eu3mbuKccLleFCTHPo6qrl6JASrKDL",
+    "modifiedTime": "2026-11-28T13:24:14.772Z",
+    "size": "1249"
+  },
+  "assets/tiles/T_W02_N04_scatter_trees.bin": {
+    "id": "1ydadYPf53BFhNrIxY2Pe8cirOalYDN-t",
+    "modifiedTime": "2026-11-28T13:24:14.815Z",
+    "size": "37888"
+  },
+  "assets/tiles/T_W02_N05.glb": {
+    "id": "1lAXq0NGHSNrwn6jMBOKP0aOrtfwS-op1",
+    "modifiedTime": "2026-11-28T13:24:15.164Z",
+    "size": "4401444"
+  },
+  "assets/tiles/T_W02_N05_qa_gate1.json": {
+    "id": "1DNanbMkNF2cdSTY-aVX-Q8QMCKPF_UQp",
+    "modifiedTime": "2026-11-28T13:24:15.168Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W02_N05_scatter_trees.bin": {
+    "id": "1xJCluN-fZtwekEkgtiltW1uPcrJSwTR_",
+    "modifiedTime": "2026-11-28T13:24:15.202Z",
+    "size": "43072"
+  },
+  "assets/tiles/T_W02_S00.glb": {
+    "id": "1-rV5LekQfRu6YOCs1bSxiHhgaxpACa5O",
+    "modifiedTime": "2026-11-28T13:24:15.438Z",
+    "size": "6033292"
+  },
+  "assets/tiles/T_W02_S00_qa_gate1.json": {
+    "id": "1w4FsK19NROI6cODxhagcBlNEZFlsXUvQ",
+    "modifiedTime": "2026-11-28T13:24:15.421Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W02_S00_scatter_trees.bin": {
+    "id": "1BUcj1d9i_h9lg1temLYbZJUbF7GHZpOF",
+    "modifiedTime": "2026-11-28T13:24:15.472Z",
+    "size": "86416"
+  },
+  "assets/tiles/T_W02_S01.glb": {
+    "id": "1-Axlp0oQQ2zkGOa3j3oFIYNvqrMTo6AU",
+    "modifiedTime": "2026-11-28T13:24:15.732Z",
+    "size": "3344184"
+  },
+  "assets/tiles/T_W02_S01_qa_gate1.json": {
+    "id": "1fNwxqLfvh_9Kh13amUpyscwoekqhmhht",
+    "modifiedTime": "2026-11-28T13:24:15.767Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W02_S01_scatter_trees.bin": {
+    "id": "1z0cQwqVOx7KgUxtocoI4WbiV23ZQ1FaZ",
+    "modifiedTime": "2026-11-28T13:24:15.746Z",
+    "size": "89920"
+  },
+  "assets/tiles/T_W02_S02.glb": {
+    "id": "1Omwtnakc8CzSe9TL_chSJGQUIuwaRjrM",
+    "modifiedTime": "2026-11-28T13:24:16.065Z",
+    "size": "4635112"
+  },
+  "assets/tiles/T_W02_S02_qa_gate1.json": {
+    "id": "1VA0C6FLs0Q8ZJ5mIxoBeHOyjOBFbggem",
+    "modifiedTime": "2026-11-28T13:24:16.020Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W02_S02_scatter_trees.bin": {
+    "id": "1AaBh5o_pQlHfYExPPkxXf9LmhOoF_3Kn",
+    "modifiedTime": "2026-11-28T13:24:16.089Z",
+    "size": "55624"
+  },
+  "assets/tiles/T_W02_S03.glb": {
+    "id": "1toyRsc7n5J4piTuh6VrLEkX82A5mcJtI",
+    "modifiedTime": "2026-11-28T13:24:16.348Z",
+    "size": "5221684"
+  },
+  "assets/tiles/T_W02_S03_qa_gate1.json": {
+    "id": "1kqeQrOhPuN8EPGUr1kJqLTXnnURpbCpO",
+    "modifiedTime": "2026-11-28T13:24:16.235Z",
+    "size": "1249"
+  },
+  "assets/tiles/T_W02_S03_scatter_trees.bin": {
+    "id": "1MIStWpRW7Hx90_3yr5B9H4nvdtAVsZ9H",
+    "modifiedTime": "2026-11-28T13:24:16.306Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_W02_S04.glb": {
+    "id": "1VsJliOYUmdBmJs47SYTeBCTod48g-NJc",
+    "modifiedTime": "2026-11-28T13:24:16.595Z",
+    "size": "6128840"
+  },
+  "assets/tiles/T_W02_S04_qa_gate1.json": {
+    "id": "1l-IGsVqH8JRS9_Dy41ja7HD57WPA43zD",
+    "modifiedTime": "2026-11-28T13:24:16.595Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W02_S04_scatter_trees.bin": {
+    "id": "1dcuxZkJ6Yp8jN6L7XsUBZY0FtoLee8Ax",
+    "modifiedTime": "2026-11-28T13:24:16.639Z",
+    "size": "81616"
+  },
+  "assets/tiles/T_W02_S05.glb": {
+    "id": "1axiePPPorHAxwco7cSUTzMcvaku1r5G-",
+    "modifiedTime": "2026-11-28T13:24:16.798Z",
+    "size": "2787060"
+  },
+  "assets/tiles/T_W02_S05_qa_gate1.json": {
+    "id": "1iKUgzphlIcbHkBFWoMgURU5w0Qv9Zgad",
+    "modifiedTime": "2026-11-28T13:24:17.014Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W02_S05_scatter_trees.bin": {
+    "id": "1fBesJ8eQ-lwfycpkqTRHcmDAbyWxulBJ",
+    "modifiedTime": "2026-11-28T13:24:17.088Z",
+    "size": "76072"
+  },
+  "assets/tiles/T_W03_N01.glb": {
+    "id": "1z_EwQ8qAMPIdFrQ1AJC1rgm7WgnLvT2G",
+    "modifiedTime": "2026-11-28T13:24:17.229Z",
+    "size": "4347820"
+  },
+  "assets/tiles/T_W03_N01_qa_gate1.json": {
+    "id": "1a-SjD84huWWhiHW6QbYHTEb_85nFAOhU",
+    "modifiedTime": "2026-11-28T13:24:17.034Z",
+    "size": "1191"
+  },
+  "assets/tiles/T_W03_N01_scatter_trees.bin": {
+    "id": "1X1Szl7O8zc0232sxCY7xe41eLTkSi1E6",
+    "modifiedTime": "2026-11-28T13:24:17.188Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_W03_N02.glb": {
+    "id": "1YKJMY68cZid2qCCi2IWo-wNZFpqefBC-",
+    "modifiedTime": "2026-11-28T13:24:17.406Z",
+    "size": "3534588"
+  },
+  "assets/tiles/T_W03_N02_qa_gate1.json": {
+    "id": "184EPyAcFu-uFXD0BdWo_LMXlhPeLvaz8",
+    "modifiedTime": "2026-11-28T13:24:17.433Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W03_N02_scatter_trees.bin": {
+    "id": "1QNdE0VdEPv9_PzdwVAVHVMqaOhNoQ9Pf",
+    "modifiedTime": "2026-11-28T13:24:17.494Z",
+    "size": "84016"
+  },
+  "assets/tiles/T_W03_N03.glb": {
+    "id": "1Ehbikm3Xmm31yLYmAtpSHP4fYmReU1SJ",
+    "modifiedTime": "2026-11-28T13:24:17.727Z",
+    "size": "6683412"
+  },
+  "assets/tiles/T_W03_N03_qa_gate1.json": {
+    "id": "1m6QOmWEhapeMSJ_jDlcXavPh8gJoNH9K",
+    "modifiedTime": "2026-11-28T13:24:17.674Z",
+    "size": "1250"
+  },
+  "assets/tiles/T_W03_N03_scatter_trees.bin": {
+    "id": "1cjqD_Oivk4rvsKCZUTvtNDWR6geBAstq",
+    "modifiedTime": "2026-11-28T13:24:17.806Z",
+    "size": "100816"
+  },
+  "assets/tiles/T_W03_N04.glb": {
+    "id": "1S5vUSaMsEuk3TJJftS1ZCzltl9h-6o3W",
+    "modifiedTime": "2026-11-28T13:24:18.132Z",
+    "size": "6304984"
+  },
+  "assets/tiles/T_W03_N04_qa_gate1.json": {
+    "id": "1iZvu2-A3cjKwBYD9p2UzsIPbDKJQf-Ji",
+    "modifiedTime": "2026-11-28T13:24:18.035Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W03_N04_scatter_trees.bin": {
+    "id": "1PMvNBMBYebu_tbgCZ7t785Z3CGi6jgZz",
+    "modifiedTime": "2026-11-28T13:24:18.097Z",
+    "size": "86416"
+  },
+  "assets/tiles/T_W03_N05.glb": {
+    "id": "1iyoPmMnCy_kilnjdAyv5hSJ5gJkJqhG7",
+    "modifiedTime": "2026-11-28T13:24:18.415Z",
+    "size": "6339908"
+  },
+  "assets/tiles/T_W03_N05_qa_gate1.json": {
+    "id": "1WO765uDjc1LqGY4xgz0YHWX3BJpHO_SI",
+    "modifiedTime": "2026-11-28T13:24:18.393Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W03_N05_scatter_trees.bin": {
+    "id": "1pLUXdiqLcogPG0SJeXGaERc7Dt7tF5UA",
+    "modifiedTime": "2026-11-28T13:24:18.395Z",
+    "size": "81616"
+  },
+  "assets/tiles/T_W03_S00.glb": {
+    "id": "1RuaUi_jvg7fD2Nqrw3vceY-7Yk0R-iWF",
+    "modifiedTime": "2026-11-28T13:24:18.607Z",
+    "size": "4816928"
+  },
+  "assets/tiles/T_W03_S00_qa_gate1.json": {
+    "id": "1F3nGdwVXXNAd5MWDFPcWWxrAA0ux4H1S",
+    "modifiedTime": "2026-11-28T13:24:18.512Z",
+    "size": "1191"
+  },
+  "assets/tiles/T_W03_S00_scatter_trees.bin": {
+    "id": "1jyVOkWfsvO9FjFzNV1A6eRA3XP8_Nt0J",
+    "modifiedTime": "2026-11-28T13:24:18.594Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_W03_S01.glb": {
+    "id": "17tY1bPAZlh3kZZ9Pt98FlxWzIVxHvPQF",
+    "modifiedTime": "2026-11-28T13:24:18.827Z",
+    "size": "6733452"
+  },
+  "assets/tiles/T_W03_S01_qa_gate1.json": {
+    "id": "190lBWhafj52NOY0H3fXK1tCGsQD_EUQr",
+    "modifiedTime": "2026-11-28T13:24:18.901Z",
+    "size": "1249"
+  },
+  "assets/tiles/T_W03_S01_scatter_trees.bin": {
+    "id": "1wVQm-lD0hlHsjvdq-_TizrB19bkldblD",
+    "modifiedTime": "2026-11-28T13:24:19.015Z",
+    "size": "45808"
+  },
+  "assets/tiles/T_W03_S02.glb": {
+    "id": "19pIVDegCiTtIKAai_KsU2o-lXxC0MjVi",
+    "modifiedTime": "2026-11-28T13:24:19.129Z",
+    "size": "5820824"
+  },
+  "assets/tiles/T_W03_S02_qa_gate1.json": {
+    "id": "11IuQjQRClLHRDLWiq-9pQuj8SlN6k3is",
+    "modifiedTime": "2026-11-28T13:24:19.137Z",
+    "size": "1190"
+  },
+  "assets/tiles/T_W03_S02_scatter_trees.bin": {
+    "id": "1Y3E8-MzBwDFKsILzvr4Cj3Bmlpo-PnYf",
+    "modifiedTime": "2026-11-28T13:24:19.231Z",
+    "size": "68296"
+  },
+  "assets/tiles/T_W03_S03.glb": {
+    "id": "1WZBmSf-15gNStDt3lCwfau60Ao77IDaE",
+    "modifiedTime": "2026-11-28T13:24:19.530Z",
+    "size": "6997764"
+  },
+  "assets/tiles/T_W03_S03_qa_gate1.json": {
+    "id": "1y1fC1C_l8QN4-i0Zn8-CtxuJcGF4sJZC",
+    "modifiedTime": "2026-11-28T13:24:19.467Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W03_S03_scatter_trees.bin": {
+    "id": "1lEGsO2k_DfwRJdcA13dDbG6mCFCwQ3TV",
+    "modifiedTime": "2026-11-28T13:24:19.498Z",
+    "size": "54376"
+  },
+  "assets/tiles/T_W03_S04.glb": {
+    "id": "1I3_G3-9HpNdumfnjyYT-7gHtCY_dZpLk",
+    "modifiedTime": "2026-11-28T13:24:19.597Z",
+    "size": "2151268"
+  },
+  "assets/tiles/T_W03_S04_qa_gate1.json": {
+    "id": "1zu2th7zytRjK0ORZqj9f-6G0l2rhxkKT",
+    "modifiedTime": "2026-11-28T13:24:19.638Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W03_S04_scatter_trees.bin": {
+    "id": "1YgZpcd90iCXOtBjcSLHgoJxi8phKW6rV",
+    "modifiedTime": "2026-11-28T13:24:19.672Z",
+    "size": "71032"
+  },
+  "assets/tiles/T_W03_S05.glb": {
+    "id": "1LN8VOp66yrpLzQFtSt_SGAIRDeQsrQ51",
+    "modifiedTime": "2026-11-28T13:24:20.206Z",
+    "size": "4138496"
+  },
+  "assets/tiles/T_W03_S05_qa_gate1.json": {
+    "id": "1Z3bca_rX4WUn7-5Ty240KJExE2YIxt74",
+    "modifiedTime": "2026-11-28T13:24:20.029Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W03_S05_scatter_trees.bin": {
+    "id": "1-yoELWRxzYJqY8kjcC40KL3P2YTtGZPH",
+    "modifiedTime": "2026-11-28T13:24:20.079Z",
+    "size": "76816"
+  },
+  "assets/tiles/T_W04_N01.glb": {
+    "id": "1LgftJIWjVhIdztAxqGD25KGBjI3i3JcW",
+    "modifiedTime": "2026-11-28T13:24:20.340Z",
+    "size": "6594368"
+  },
+  "assets/tiles/T_W04_N01_qa_gate1.json": {
+    "id": "1hyLM1AarWDoN64L71tyrK7NK63HPVN17",
+    "modifiedTime": "2026-11-28T13:24:20.392Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W04_N01_scatter_trees.bin": {
+    "id": "1xpbDBted7DWkeuT-_JTsy9BS1lD3qNJf",
+    "modifiedTime": "2026-11-28T13:24:20.325Z",
+    "size": "79552"
+  },
+  "assets/tiles/T_W04_N02.glb": {
+    "id": "1OTRjiT4Z2B-mOaItpM8x294oVFWazHB8",
+    "modifiedTime": "2026-11-28T13:24:20.610Z",
+    "size": "6463164"
+  },
+  "assets/tiles/T_W04_N02_qa_gate1.json": {
+    "id": "17HA8NP53CDJ-BNvJvE9jNn2ZRZj8w_mH",
+    "modifiedTime": "2026-11-28T13:24:20.474Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W04_N02_scatter_trees.bin": {
+    "id": "1BIfSqckEozahyIyc4GR9xjvNkr3FJ947",
+    "modifiedTime": "2026-11-28T13:24:20.497Z",
+    "size": "81616"
+  },
+  "assets/tiles/T_W04_N03.glb": {
+    "id": "1f9HRPU-kWgREaB29U_8JzOBlYqdKeMMW",
+    "modifiedTime": "2026-11-28T13:24:20.758Z",
+    "size": "6117364"
+  },
+  "assets/tiles/T_W04_N03_qa_gate1.json": {
+    "id": "1wwAhOeviFIkvCEf7RyCPoJLcUCrCkTXN",
+    "modifiedTime": "2026-11-28T13:24:20.846Z",
+    "size": "1247"
+  },
+  "assets/tiles/T_W04_N03_scatter_trees.bin": {
+    "id": "1aVGxzlCXkaCrHxPL1X1M_Wu5dxIDRta0",
+    "modifiedTime": "2026-11-28T13:24:21.028Z",
+    "size": "81616"
+  },
+  "assets/tiles/T_W04_N04.glb": {
+    "id": "1xkBVCcBRWTrhKz4MXwcoSfFSD-MoLyIP",
+    "modifiedTime": "2026-11-28T13:24:21.221Z",
+    "size": "6106084"
+  },
+  "assets/tiles/T_W04_N04_qa_gate1.json": {
+    "id": "1oj4mbFeTM0LobnnnzdYY-dYwZTPqsrsD",
+    "modifiedTime": "2026-11-28T13:24:21.190Z",
+    "size": "2248"
+  },
+  "assets/tiles/T_W04_N04_scatter_trees.bin": {
+    "id": "1FPi8DK4EVciw8ykJNqkT2kjVl87nDO2W",
+    "modifiedTime": "2026-11-28T13:24:21.218Z",
+    "size": "59992"
+  },
+  "assets/tiles/T_W04_N05.glb": {
+    "id": "19wGb-mPlJjyRf__FbjJviQbwkCecDqDe",
+    "modifiedTime": "2026-11-28T13:24:21.919Z",
+    "size": "6202476"
+  },
+  "assets/tiles/T_W04_N05_qa_gate1.json": {
+    "id": "1qECYnFjeFSIYwC9addn35fE1DL7XFr76",
+    "modifiedTime": "2026-11-28T13:24:21.306Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W04_N05_scatter_trees.bin": {
+    "id": "1dUqn5S3Nd9kH7G743Hhm-yzu54B6BfDQ",
+    "modifiedTime": "2026-11-28T13:24:21.371Z",
+    "size": "81616"
+  },
+  "assets/tiles/T_W04_S00.glb": {
+    "id": "1hPhFBWKtClaSQjv2-1CXIUFYOJAswpRY",
+    "modifiedTime": "2026-11-28T13:24:21.731Z",
+    "size": "3945732"
+  },
+  "assets/tiles/T_W04_S00_qa_gate1.json": {
+    "id": "1L0HJ5yzUrDeh8M1KnuHDHQq-q3j5xlQr",
+    "modifiedTime": "2026-11-28T13:24:21.708Z",
+    "size": "2248"
+  },
+  "assets/tiles/T_W04_S00_scatter_trees.bin": {
+    "id": "17n1GEQ5EIGBXpYDcfwX2cZZykrU0W9Vy",
+    "modifiedTime": "2026-11-28T13:24:21.698Z",
+    "size": "52312"
+  },
+  "assets/tiles/T_W04_S01.glb": {
+    "id": "1VJyh3wH_i_LjZWa7iBqc_lrt4QcV_agD",
+    "modifiedTime": "2026-11-28T13:24:22.044Z",
+    "size": "6403508"
+  },
+  "assets/tiles/T_W04_S01_qa_gate1.json": {
+    "id": "1N36cvASLqmW9M4ZRwxy5ulIFQIc-umel",
+    "modifiedTime": "2026-11-28T13:24:22.084Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W04_S01_scatter_trees.bin": {
+    "id": "1J9TJGrMLvfV3PpgjvUI1NnsHsSxGeXuD",
+    "modifiedTime": "2026-11-28T13:24:22.237Z",
+    "size": "46096"
+  },
+  "assets/tiles/T_W04_S02.glb": {
+    "id": "1-y1MIHfibLTuMB7kbcoeuhmDhz8HCF8I",
+    "modifiedTime": "2026-11-28T13:24:22.337Z",
+    "size": "6277664"
+  },
+  "assets/tiles/T_W04_S02_qa_gate1.json": {
+    "id": "1LmAo38SRbmZh56j2LHm2Z71O_rk91an6",
+    "modifiedTime": "2026-11-28T13:24:22.273Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W04_S02_scatter_trees.bin": {
+    "id": "1VPTofDV8Fut7rJPU5lB21wxUa7u_tM7_",
+    "modifiedTime": "2026-11-28T13:24:22.213Z",
+    "size": "33496"
+  },
+  "assets/tiles/T_W04_S03.glb": {
+    "id": "1gU8jg34Zep2ok9f7fKdq_WbpR6j_XrQU",
+    "modifiedTime": "2026-11-28T13:24:22.651Z",
+    "size": "6415696"
+  },
+  "assets/tiles/T_W04_S03_qa_gate1.json": {
+    "id": "1ZcOgJBi0wydVPm-TV-WJr_nkUgbiC5pi",
+    "modifiedTime": "2026-11-28T13:24:22.645Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W04_S03_scatter_trees.bin": {
+    "id": "1rZrkcxZTYTXzKATkg8f2HSrBlfxCyyR6",
+    "modifiedTime": "2026-11-28T13:24:22.669Z",
+    "size": "36832"
+  },
+  "assets/tiles/T_W04_S04.glb": {
+    "id": "1di_dgq3dAzDmkhDrVxxglZpC_gbAL_dL",
+    "modifiedTime": "2026-11-28T13:24:22.980Z",
+    "size": "5754788"
+  },
+  "assets/tiles/T_W04_S04_qa_gate1.json": {
+    "id": "1McuhC3jfQvEQMn4Pn0ZYZswoNv_NwwMf",
+    "modifiedTime": "2026-11-28T13:24:22.939Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W04_S04_scatter_trees.bin": {
+    "id": "1hA1waCxlZItQbM6bmNaaOsprPeY219HZ",
+    "modifiedTime": "2026-11-28T13:24:23.008Z",
+    "size": "49432"
+  },
+  "assets/tiles/T_W04_S05.glb": {
+    "id": "1ZSNJ8F-UbcMflQqzZ2LZ0HABbxDhtRX5",
+    "modifiedTime": "2026-11-28T13:24:23.015Z",
+    "size": "1383780"
+  },
+  "assets/tiles/T_W04_S05_qa_gate1.json": {
+    "id": "1caAMNvumWv4JRitY1C9lwaebnC2WHQpg",
+    "modifiedTime": "2026-11-28T13:24:23.117Z",
+    "size": "1191"
+  },
+  "assets/tiles/T_W04_S05_scatter_trees.bin": {
+    "id": "1MewHGd95Wsti-XoCZzu8WCCxiO2rRxmn",
+    "modifiedTime": "2026-11-28T13:24:23.089Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_W05_N01.glb": {
+    "id": "1pJ3xg4pCIl7FCBN0J3gjDgNbZPSygU4-",
+    "modifiedTime": "2026-11-28T13:24:23.430Z",
+    "size": "5298096"
+  },
+  "assets/tiles/T_W05_N01_qa_gate1.json": {
+    "id": "1fWlnBzvfwbJ4rK17UGXCRoCRCp76ocOO",
+    "modifiedTime": "2026-11-28T13:24:23.462Z",
+    "size": "1191"
+  },
+  "assets/tiles/T_W05_N01_scatter_trees.bin": {
+    "id": "1mrJCkuYHU8ulP0WwRYNXWY-8-B7z1GIT",
+    "modifiedTime": "2026-11-28T13:24:23.616Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_W05_N02.glb": {
+    "id": "1S_YIkz2_h079XOupRIuAn-tqgQXinxCT",
+    "modifiedTime": "2026-11-28T13:24:23.736Z",
+    "size": "5439240"
+  },
+  "assets/tiles/T_W05_N02_qa_gate1.json": {
+    "id": "1erI5UCSUVQ9FQVZw9MBZ8HUimBpeTku5",
+    "modifiedTime": "2026-11-28T13:24:23.765Z",
+    "size": "1191"
+  },
+  "assets/tiles/T_W05_N02_scatter_trees.bin": {
+    "id": "1i8xKc0CY754TOthIbmP9LABVKliZS69V",
+    "modifiedTime": "2026-11-28T13:24:23.800Z",
+    "size": "108016"
+  },
+  "assets/tiles/T_W05_N03.glb": {
+    "id": "1Je8bJejo4Sa5wsRh7R6xODDlx_OP2foN",
+    "modifiedTime": "2026-11-28T13:24:24.108Z",
+    "size": "6446744"
+  },
+  "assets/tiles/T_W05_N03_qa_gate1.json": {
+    "id": "1fCJmnTMYVszNEVj065Y_bGq0W3k7dG6F",
+    "modifiedTime": "2026-11-28T13:24:23.841Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W05_N03_scatter_trees.bin": {
+    "id": "1t8Gv84RGllXQE2jdP252dneol3OhkeZo",
+    "modifiedTime": "2026-11-28T13:24:23.998Z",
+    "size": "59872"
+  },
+  "assets/tiles/T_W05_N04.glb": {
+    "id": "1hb9GRY7eOkV6cVHSDuCDfG09o9ae0Em0",
+    "modifiedTime": "2026-11-28T13:24:24.259Z",
+    "size": "7070052"
+  },
+  "assets/tiles/T_W05_N04_qa_gate1.json": {
+    "id": "1bGk1BVjHQ2QsPkn3cAiUk5nBPNFiP6V8",
+    "modifiedTime": "2026-11-28T13:24:24.284Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W05_N04_scatter_trees.bin": {
+    "id": "1y4EiLMtOZCDgw1H8puhfe4VKneXz8lcl",
+    "modifiedTime": "2026-11-28T13:24:24.304Z",
+    "size": "62992"
+  },
+  "assets/tiles/T_W05_N05.glb": {
+    "id": "1uFvpdXC5h7r88iFsvx8rFFGHGAeLh3aA",
+    "modifiedTime": "2026-11-28T13:24:24.687Z",
+    "size": "6561672"
+  },
+  "assets/tiles/T_W05_N05_qa_gate1.json": {
+    "id": "1qCOhfsDnFwzPy7iJzZXy3MLNFWE6qYux",
+    "modifiedTime": "2026-11-28T13:24:24.626Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W05_N05_scatter_trees.bin": {
+    "id": "1A7cOLqP_5oTUgoDfZWDKUNxm2tVX8hth",
+    "modifiedTime": "2026-11-28T13:24:24.625Z",
+    "size": "63616"
+  },
+  "assets/tiles/T_W05_S00.glb": {
+    "id": "1D5AkoHZkJJkCdrg_yIbPU0m2vKWlDTJ2",
+    "modifiedTime": "2026-11-28T13:24:24.820Z",
+    "size": "6775792"
+  },
+  "assets/tiles/T_W05_S00_qa_gate1.json": {
+    "id": "1AD9tcLqHoOnHc4lC3QetErsX9v81ZHV8",
+    "modifiedTime": "2026-11-28T13:24:24.725Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W05_S00_scatter_trees.bin": {
+    "id": "1e1JrWoK20WVDDS-UNUVREEknW-fM8m86",
+    "modifiedTime": "2026-11-28T13:24:24.918Z",
+    "size": "52720"
+  },
+  "assets/tiles/T_W05_S01.glb": {
+    "id": "1k5BeLEZXYt-Ms_G2Ik6l-xxmPIwCTDcx",
+    "modifiedTime": "2026-11-28T13:24:25.199Z",
+    "size": "6885428"
+  },
+  "assets/tiles/T_W05_S01_qa_gate1.json": {
+    "id": "1YrNMEJ2KVvNkpz72Ep_2mtwkpfL6z0wn",
+    "modifiedTime": "2026-11-28T13:24:25.210Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W05_S01_scatter_trees.bin": {
+    "id": "1sjgCloXP6zG1jJ34hBry7nok1x4dVgtR",
+    "modifiedTime": "2026-11-28T13:24:25.088Z",
+    "size": "62920"
+  },
+  "assets/tiles/T_W05_S02.glb": {
+    "id": "11YBHsbxS0Os6dlKTTFyE2P_l0M__JQuc",
+    "modifiedTime": "2026-11-28T13:24:25.249Z",
+    "size": "3690948"
+  },
+  "assets/tiles/T_W05_S02_qa_gate1.json": {
+    "id": "1OC84rRgW3sZPxclHdiYvBjyKreLi_VAQ",
+    "modifiedTime": "2026-11-28T13:24:25.420Z",
+    "size": "1202"
+  },
+  "assets/tiles/T_W05_S02_scatter_trees.bin": {
+    "id": "1LWfWGUkw275ehspEx5GunZoO31J2mLpZ",
+    "modifiedTime": "2026-11-28T13:24:25.446Z",
+    "size": "51208"
+  },
+  "assets/tiles/T_W05_S03.glb": {
+    "id": "17kfpnkTShjnfH0hxuTppqAsI-8wMWrUS",
+    "modifiedTime": "2026-11-28T13:24:25.830Z",
+    "size": "6278144"
+  },
+  "assets/tiles/T_W05_S03_qa_gate1.json": {
+    "id": "11_LyzRotWJ491amvnp1sWnqVc09SOhgc",
+    "modifiedTime": "2026-11-28T13:24:25.616Z",
+    "size": "1249"
+  },
+  "assets/tiles/T_W05_S03_scatter_trees.bin": {
+    "id": "1SaFQ-v-jp18Ck_mxZFKGDuN5muYXiloR",
+    "modifiedTime": "2026-11-28T13:24:25.657Z",
+    "size": "40312"
+  },
+  "assets/tiles/T_W05_S04.glb": {
+    "id": "1EicFrOihj8xAywfo1TdYGFtvUv_YEh3v",
+    "modifiedTime": "2026-11-28T13:24:25.986Z",
+    "size": "2519468"
+  },
+  "assets/tiles/T_W05_S04_qa_gate1.json": {
+    "id": "1BPow4ye-cBFVc5eC3papk_LFnyD4A4w2",
+    "modifiedTime": "2026-11-28T13:24:25.852Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W05_S04_scatter_trees.bin": {
+    "id": "1e6kRTqoYopdgBrpWFSvhJKaKkTvtAu-g",
+    "modifiedTime": "2026-11-28T13:24:26.079Z",
+    "size": "49384"
+  },
+  "assets/tiles/T_W05_S05.glb": {
+    "id": "150jA-IQxOqAys3qzIWSbj8zCoxg9ok4d",
+    "modifiedTime": "2026-11-28T13:24:26.255Z",
+    "size": "3380388"
+  },
+  "assets/tiles/T_W05_S05_qa_gate1.json": {
+    "id": "1DGl1LPqrVmSKf16BClr2EioULRP88ys9",
+    "modifiedTime": "2026-11-28T13:24:26.196Z",
+    "size": "1248"
+  },
+  "assets/tiles/T_W05_S05_scatter_trees.bin": {
+    "id": "1QcaH7aSF06S2YPlPhFO692s2IkV0jXwm",
+    "modifiedTime": "2026-11-28T13:24:26.325Z",
+    "size": "81616"
+  },
+  "state/TASK_BOARD.json": {
+    "id": "1A360XSKPya9mismHa_fIN_FBRxpC0ySK",
+    "modifiedTime": "2026-12-03T02:07:43.469Z",
+    "size": "119043"
+  },
+  "state/contracts/GRID_CONTRACT.json": {
+    "id": "1yJ4YptUtF3C7obCpHahplrwMvfbNUB8x",
+    "modifiedTime": "2026-11-28T02:55:47.276Z",
+    "size": "120224"
+  },
+  "state/contracts/GRID_CONTRACT_R2.json": {
+    "id": "1maMAzHRal-NjscjDnJWSh_U1t7Vk6g0b",
+    "modifiedTime": "2026-11-28T13:23:35.979Z",
+    "size": "527638"
+  },
+  "state/contracts/LANDMARKS_MASTER_REGISTRY.json": {
+    "id": "12VsKhMmkm4vYgoIIbzlTgDTJEVpNwJ8P",
+    "modifiedTime": "2026-12-01T16:18:59.805Z",
+    "size": "97595"
+  },
+  "state/contracts/LOD3_PBR_HERO_CONTRACT.json": {
+    "id": "1NL1VgKMINQZZjwFeQUHr9zmKfQmn3HCq",
+    "modifiedTime": "2026-12-01T09:25:27.654Z",
+    "size": "17661"
+  },
+  "assets/microblocks/M_E00_S00_C0_R1.glb": {
+    "id": "1NzxaI3lCFMCLfZ_81ajLJn4FJvJiBmL6",
+    "modifiedTime": "2026-12-03T07:32:44.335Z",
+    "size": "6225400"
+  }
+}
