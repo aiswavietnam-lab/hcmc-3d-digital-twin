@@ -1,21 +1,21 @@
 /* ============================================================================
- * pbr_studio_engine.js — HCMC 3D Digital Twin Photorealistic PBR Studio v5.0
+ * pbr_studio_engine.js — HCMC 3D Digital Twin Photorealistic PBR Studio v6.0
  *  - Dynamic Sky Dome + PMREMGenerator IBL Reflections (synced with Saigon Sun)
- *  - World-Space Metric Architectural Wall/Roof Re-UV & 1024x1024 PBR Facades
- *  - Normalized UINT8/UINT16/FLOAT32 COLOR_0 Support (Fixes 98-tile White/Neon Bug)
- *  - Automatic Hero Landmark Cutout & LOD3 Microblock Subregion Suppression
- *  - Anti-Z-Fighting Saigon River Water & Asphalt Road Materials + Native LOD3 PBR
+ *  - Whole-Building Connected-Component Grouping (Zero Sliced Neighbor Buildings!)
+ *  - 3 Specialized Zero-Checkerboard Roof PBR Materials (Concrete / Clay Tile / Metal)
+ *  - True Wall-Tangent Metric Re-UV + Ground-Aligned Floors + Sun-Aware Day/Night Emissive
+ *  - Normalized UINT8/UINT16/FLOAT32 COLOR_0 Support & Runtime VRAM Texture Governor
  * ============================================================================ */
 (function () {
   'use strict';
 
   const ARCH_METRICS = {
-    tube_house:     { key: 'facade_tube_house',     w: 16.0, h: 13.6, metal: 0.08, rough: 0.92, env: 0.72, roofTint: 0xc97b5d, emiMax: 0.95 },
-    shophouse:      { key: 'facade_shophouse',      w: 20.0, h: 16.5, metal: 0.14, rough: 0.88, env: 0.85, roofTint: 0xb8765c, emiMax: 1.05 },
-    villa_colonial: { key: 'facade_villa_colonial', w: 18.0, h: 12.0, metal: 0.06, rough: 0.94, env: 0.68, roofTint: 0xa64b34, emiMax: 0.85 },
-    apartment:      { key: 'facade_apartment',      w: 28.0, h: 27.2, metal: 0.18, rough: 0.85, env: 0.98, roofTint: 0xbec3c9, emiMax: 1.15 },
-    modern_tower:   { key: 'facade_modern_tower',   w: 28.0, h: 32.0, metal: 0.64, rough: 0.52, env: 1.65, roofTint: 0x9aa4b2, emiMax: 1.45 },
-    industrial:     { key: 'facade_industrial',     w: 24.0, h: 12.0, metal: 0.32, rough: 0.82, env: 0.82, roofTint: 0x7b8ea3, emiMax: 0.65 },
+    tube_house:     { key: 'facade_tube_house',     w: 16.0, h: 13.6, metal: 0.06, rough: 0.90, env: 0.72, emiMax: 0.92 },
+    shophouse:      { key: 'facade_shophouse',      w: 20.0, h: 16.0, metal: 0.12, rough: 0.86, env: 0.84, emiMax: 1.00 },
+    villa_colonial: { key: 'facade_villa_colonial', w: 18.0, h: 12.0, metal: 0.05, rough: 0.92, env: 0.68, emiMax: 0.82 },
+    apartment:      { key: 'facade_apartment',      w: 28.0, h: 24.0, metal: 0.16, rough: 0.82, env: 0.96, emiMax: 1.08 },
+    modern_tower:   { key: 'facade_modern_tower',   w: 28.0, h: 32.0, metal: 0.62, rough: 0.44, env: 1.65, emiMax: 1.35 },
+    industrial:     { key: 'facade_industrial',     w: 24.0, h: 12.0, metal: 0.34, rough: 0.78, env: 0.82, emiMax: 0.62 },
   };
 
   function hash2D(x, z) {
@@ -113,6 +113,18 @@
 
     let envRT = null;
     let lastPmremMinutes = -999;
+    let lastDayFactor = 0.85;
+    let lastNightSlider = 0.38;
+
+    function computeEffectiveNightFactor(sliderVal, dayF) {
+      // Smooth twilight transition: clean sky-reflective glass in broad daylight (no yellow caro!),
+      // warming up richly across sunset & night. If user pushes slider > 65%, allow gentle manual preview.
+      const t = Math.max(0.0, Math.min(1.0, (0.62 - dayF) / 0.40));
+      const twilightWeight = t * t * (3.0 - 2.0 * t);
+      const manualPreview = sliderVal > 0.65 ? ((sliderVal - 0.65) / 0.35) * 0.45 : 0.0;
+      const weight = Math.max(twilightWeight, manualPreview);
+      return sliderVal * (0.04 + 0.96 * weight);
+    }
 
     function paintEquirectSky(topHex, horHex, gndHex, sunHex, sunU, sunV, sunGlow) {
       const w = skyCanvas.width;
@@ -148,47 +160,76 @@
       envRT = nextRT;
     }
 
-    // 2. Shared Saigon 1024x1024 PBR Materials (Zero VRAM duplication across 143+ tiles!)
+    // 2. Shared Saigon 1024x1024 Photorealistic PBR Materials (Zero Checkerboard, Zero VRAM Duplication!)
+    const PBR_VER = '?v=6';
     const sharedWallMats = {};
-    const sharedRoofMats = {};
-    const roofAlbedo = loadRepeatTex('./assets/pbr/roof_saigon_albedo.jpg', true);
-    const roofNormal = loadRepeatTex('./assets/pbr/roof_saigon_normal.jpg', false);
-    const roofRough  = loadRepeatTex('./assets/pbr/roof_saigon_rough.jpg', false);
+    const sharedRoofPool = {
+      concrete: new THREE.MeshStandardMaterial({
+        name: 'STUDIO_PBR_ROOF_CONCRETE',
+        color: new THREE.Color(0xffffff),
+        map: loadRepeatTex('./assets/pbr/roof_concrete_albedo.jpg' + PBR_VER, true),
+        normalMap: loadRepeatTex('./assets/pbr/roof_concrete_normal.jpg' + PBR_VER, false),
+        normalScale: new THREE.Vector2(0.55, 0.55),
+        roughnessMap: loadRepeatTex('./assets/pbr/roof_concrete_rough.jpg' + PBR_VER, false),
+        roughness: 0.90,
+        metalness: 0.05,
+        vertexColors: true,
+        envMapIntensity: 0.62,
+      }),
+      terracotta: new THREE.MeshStandardMaterial({
+        name: 'STUDIO_PBR_ROOF_TERRACOTTA',
+        color: new THREE.Color(0xffffff),
+        map: loadRepeatTex('./assets/pbr/roof_terracotta_albedo.jpg' + PBR_VER, true),
+        normalMap: loadRepeatTex('./assets/pbr/roof_terracotta_normal.jpg' + PBR_VER, false),
+        normalScale: new THREE.Vector2(0.85, 0.85),
+        roughnessMap: loadRepeatTex('./assets/pbr/roof_terracotta_rough.jpg' + PBR_VER, false),
+        roughness: 0.86,
+        metalness: 0.04,
+        vertexColors: true,
+        envMapIntensity: 0.65,
+      }),
+      metal: new THREE.MeshStandardMaterial({
+        name: 'STUDIO_PBR_ROOF_METAL',
+        color: new THREE.Color(0xffffff),
+        map: loadRepeatTex('./assets/pbr/roof_metal_albedo.jpg' + PBR_VER, true),
+        normalMap: loadRepeatTex('./assets/pbr/roof_metal_normal.jpg' + PBR_VER, false),
+        normalScale: new THREE.Vector2(0.70, 0.70),
+        roughnessMap: loadRepeatTex('./assets/pbr/roof_metal_rough.jpg' + PBR_VER, false),
+        roughness: 0.56,
+        metalness: 0.34,
+        vertexColors: true,
+        envMapIntensity: 0.88,
+      }),
+    };
+    Object.values(sharedRoofPool).forEach(m => { m.userData = { isStudioShared: true }; });
+    const sharedRoofMats = {
+      tube_house: sharedRoofPool.terracotta,
+      shophouse: sharedRoofPool.terracotta,
+      villa_colonial: sharedRoofPool.terracotta,
+      apartment: sharedRoofPool.concrete,
+      modern_tower: sharedRoofPool.concrete,
+      industrial: sharedRoofPool.metal,
+    };
 
     Object.keys(ARCH_METRICS).forEach(arch => {
       const cfg = ARCH_METRICS[arch];
       const base = './assets/pbr/' + cfg.key;
       const wallMat = new THREE.MeshStandardMaterial({
         name: 'STUDIO_PBR_WALL_' + arch.toUpperCase(),
-        map: loadRepeatTex(base + '_albedo.jpg', true),
-        normalMap: loadRepeatTex(base + '_normal.jpg', false),
-        normalScale: new THREE.Vector2(0.85, 0.85),
-        roughnessMap: loadRepeatTex(base + '_rough.jpg', false),
+        map: loadRepeatTex(base + '_albedo.jpg' + PBR_VER, true),
+        normalMap: loadRepeatTex(base + '_normal.jpg' + PBR_VER, false),
+        normalScale: new THREE.Vector2(0.78, 0.78),
+        roughnessMap: loadRepeatTex(base + '_rough.jpg' + PBR_VER, false),
         roughness: cfg.rough,
         metalness: cfg.metal,
         emissive: new THREE.Color(0xffffff),
-        emissiveMap: loadRepeatTex(base + '_emissive.jpg', true),
-        emissiveIntensity: 0.38 * cfg.emiMax,
+        emissiveMap: loadRepeatTex(base + '_emissive.jpg' + PBR_VER, true),
+        emissiveIntensity: 0.03 * cfg.emiMax,
         vertexColors: true,
         envMapIntensity: cfg.env,
       });
       wallMat.userData = { isStudioShared: true, emiMax: cfg.emiMax };
       sharedWallMats[arch] = wallMat;
-
-      const roofMat = new THREE.MeshStandardMaterial({
-        name: 'STUDIO_PBR_ROOF_' + arch.toUpperCase(),
-        color: new THREE.Color(cfg.roofTint),
-        map: roofAlbedo,
-        normalMap: roofNormal,
-        normalScale: new THREE.Vector2(0.65, 0.65),
-        roughnessMap: roofRough,
-        roughness: 0.86,
-        metalness: arch === 'modern_tower' || arch === 'industrial' ? 0.28 : 0.10,
-        vertexColors: true,
-        envMapIntensity: 0.72,
-      });
-      roofMat.userData = { isStudioShared: true };
-      sharedRoofMats[arch] = roofMat;
     });
 
     // Shared Animated Saigon River PBR Water Material (with Anti-Z-Fighting polygonOffset)
@@ -330,21 +371,28 @@
         }
         return true;
       } else {
-        // Non-indexed fallback: collapse removed triangles to degenerate zero-area
+        // Non-indexed fallback: use whole-building component centroids when available so buildings are never sliced in half!
+        const triCenters = (mesh.userData && mesh.userData.triCenters) ? mesh.userData.triCenters : null;
         let keptAny = false;
         let changed = false;
         for (let t = 0; t < triCount; t++) {
           const i0 = t * 3, i1 = i0 + 1, i2 = i0 + 2;
-          v0.fromBufferAttribute(posAttr, i0);
-          v1.fromBufferAttribute(posAttr, i1);
-          v2.fromBufferAttribute(posAttr, i2);
-          if (!isIdentity) {
-            v0.applyMatrix4(mat4);
-            v1.applyMatrix4(mat4);
-            v2.applyMatrix4(mat4);
+          let cx, cz;
+          if (triCenters) {
+            cx = triCenters[t * 2];
+            cz = triCenters[t * 2 + 1];
+          } else {
+            v0.fromBufferAttribute(posAttr, i0);
+            v1.fromBufferAttribute(posAttr, i1);
+            v2.fromBufferAttribute(posAttr, i2);
+            if (!isIdentity) {
+              v0.applyMatrix4(mat4);
+              v1.applyMatrix4(mat4);
+              v2.applyMatrix4(mat4);
+            }
+            cx = (v0.x + v1.x + v2.x) * 0.333333;
+            cz = (v0.z + v1.z + v2.z) * 0.333333;
           }
-          const cx = (v0.x + v1.x + v2.x) * 0.333333;
-          const cz = (v0.z + v1.z + v2.z) * 0.333333;
           if ((hasBoxes && pointInAnyBox(cx, cz, excludeBoxes)) || (hasCutouts && pointInAnyCutout(cx, cz, excludeCutouts))) {
             posAttr.setXYZ(i1, posAttr.getX(i0), posAttr.getY(i0), posAttr.getZ(i0));
             posAttr.setXYZ(i2, posAttr.getX(i0), posAttr.getY(i0), posAttr.getZ(i0));
@@ -361,7 +409,7 @@
       }
     }
 
-    // 5. Metric World-Space Re-UV + Wall/Roof Split + Landmark Cutout + Microblock Subregion Cutout Engine
+    // 5. Whole-Building Connected-Component Re-UV + 3-Roof PBR Split + Atomic Cutout Engine (Zero Caro, Zero Sliced Buildings!)
     function upgradeBuildingMesh(origMesh, nearbyCutouts, coveredBoxes) {
       const geo = origMesh.geometry;
       if (!geo || !geo.attributes || !geo.attributes.position) return [origMesh];
@@ -379,82 +427,218 @@
         mat4.elements[0] === 1 && mat4.elements[5] === 1 && mat4.elements[10] === 1 &&
         mat4.elements[12] === 0 && mat4.elements[13] === 0 && mat4.elements[14] === 0;
 
-      const triCount = idxAttr ? (idxAttr.count / 3) : (posAttr.count / 3);
-      const wPos = [], wNrm = [], wUv = [], wCol = [];
-      const rPos = [], rNrm = [], rUv = [], rCol = [];
+      const vCount = posAttr.count;
+      const triCount = Math.floor(idxAttr ? (idxAttr.count / 3) : (vCount / 3));
+      if (triCount <= 0) return [];
 
-      const v0 = new THREE.Vector3(), v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
-      const e1 = new THREE.Vector3(), e2 = new THREE.Vector3(), fn = new THREE.Vector3();
-      const hasCutouts = nearbyCutouts && nearbyCutouts.length > 0;
-      const hasBoxes = coveredBoxes && coveredBoxes.length > 0;
+      // Pre-transform all vertices into world space once
+      const wVerts = new Float32Array(vCount * 3);
+      const tmpV = new THREE.Vector3();
+      for (let i = 0; i < vCount; i++) {
+        tmpV.fromBufferAttribute(posAttr, i);
+        if (!isIdentity) tmpV.applyMatrix4(mat4);
+        wVerts[i * 3]     = tmpV.x;
+        wVerts[i * 3 + 1] = tmpV.y;
+        wVerts[i * 3 + 2] = tmpV.z;
+      }
 
+      // Fast Union-Find over 1cm quantized vertices to group each individual building atomically
+      const parent = new Int32Array(triCount);
+      for (let t = 0; t < triCount; t++) parent[t] = t;
+      function findRoot(x) {
+        while (parent[x] !== x) {
+          parent[x] = parent[parent[x]];
+          x = parent[x];
+        }
+        return x;
+      }
+
+      const vMap = new Map();
       for (let t = 0; t < triCount; t++) {
         const i0 = idxAttr ? idxAttr.getX(t * 3) : t * 3;
         const i1 = idxAttr ? idxAttr.getX(t * 3 + 1) : t * 3 + 1;
         const i2 = idxAttr ? idxAttr.getX(t * 3 + 2) : t * 3 + 2;
-
-        v0.fromBufferAttribute(posAttr, i0);
-        v1.fromBufferAttribute(posAttr, i1);
-        v2.fromBufferAttribute(posAttr, i2);
-        if (!isIdentity) {
-          v0.applyMatrix4(mat4);
-          v1.applyMatrix4(mat4);
-          v2.applyMatrix4(mat4);
+        let r = findRoot(t);
+        const verts = [i0, i1, i2];
+        for (let k = 0; k < 3; k++) {
+          const vi = verts[k] * 3;
+          const key = Math.round(wVerts[vi] * 100) + '|' + Math.round(wVerts[vi + 1] * 100) + '|' + Math.round(wVerts[vi + 2] * 100);
+          const prev = vMap.get(key);
+          if (prev === undefined) {
+            vMap.set(key, r);
+          } else {
+            const pr = findRoot(prev);
+            if (pr !== r) {
+              parent[pr] = r;
+            }
+          }
         }
+      }
+      vMap.clear();
 
-        const cx = (v0.x + v1.x + v2.x) * 0.333333;
-        const cz = (v0.z + v1.z + v2.z) * 0.333333;
+      // Accumulate exact world-space bounding box per building component
+      const cInit = new Uint8Array(triCount);
+      const cMinX = new Float32Array(triCount);
+      const cMaxX = new Float32Array(triCount);
+      const cMinY = new Float32Array(triCount);
+      const cMinZ = new Float32Array(triCount);
+      const cMaxZ = new Float32Array(triCount);
 
-        // Suppress triangles covered by a high-detail LOD3 Microblock (500x500m)
-        if (hasBoxes && pointInAnyBox(cx, cz, coveredBoxes)) continue;
+      for (let t = 0; t < triCount; t++) {
+        const r = findRoot(t);
+        const i0 = (idxAttr ? idxAttr.getX(t * 3) : t * 3) * 3;
+        const i1 = (idxAttr ? idxAttr.getX(t * 3 + 1) : t * 3 + 1) * 3;
+        const i2 = (idxAttr ? idxAttr.getX(t * 3 + 2) : t * 3 + 2) * 3;
+        const x0 = wVerts[i0], y0 = wVerts[i0 + 1], z0 = wVerts[i0 + 2];
+        const x1 = wVerts[i1], y1 = wVerts[i1 + 1], z1 = wVerts[i1 + 2];
+        const x2 = wVerts[i2], y2 = wVerts[i2 + 1], z2 = wVerts[i2 + 2];
+        const lxMin = Math.min(x0, x1, x2), lxMax = Math.max(x0, x1, x2);
+        const lyMin = Math.min(y0, y1, y2);
+        const lzMin = Math.min(z0, z1, z2), lzMax = Math.max(z0, z1, z2);
+        if (!cInit[r]) {
+          cInit[r] = 1;
+          cMinX[r] = lxMin; cMaxX[r] = lxMax;
+          cMinY[r] = lyMin;
+          cMinZ[r] = lzMin; cMaxZ[r] = lzMax;
+        } else {
+          if (lxMin < cMinX[r]) cMinX[r] = lxMin;
+          if (lxMax > cMaxX[r]) cMaxX[r] = lxMax;
+          if (lyMin < cMinY[r]) cMinY[r] = lyMin;
+          if (lzMin < cMinZ[r]) cMinZ[r] = lzMin;
+          if (lzMax > cMaxZ[r]) cMaxZ[r] = lzMax;
+        }
+      }
 
-        // Suppress redundant LOD1 box triangles overlapping a Hero Landmark!
-        if (hasCutouts && pointInAnyCutout(cx, cz, nearbyCutouts)) continue;
+      // Whole-building cutout decision (NEVER slices a building in half!)
+      const hasCutouts = nearbyCutouts && nearbyCutouts.length > 0;
+      const hasBoxes = coveredBoxes && coveredBoxes.length > 0;
+      const cCulled = new Uint8Array(triCount);
+      if (hasBoxes || hasCutouts) {
+        for (let r = 0; r < triCount; r++) {
+          if (!cInit[r]) continue;
+          const bx = 0.5 * (cMinX[r] + cMaxX[r]);
+          const bz = 0.5 * (cMinZ[r] + cMaxZ[r]);
+          if ((hasBoxes && pointInAnyBox(bx, bz, coveredBoxes)) || (hasCutouts && pointInAnyCutout(bx, bz, nearbyCutouts))) {
+            cCulled[r] = 1;
+          }
+        }
+      }
 
-        e1.subVectors(v1, v0);
-        e2.subVectors(v2, v0);
-        fn.crossVectors(e1, e2);
-        const len = fn.length();
-        if (len < 1e-6) continue;
-        fn.multiplyScalar(1.0 / len);
+      const wPos = [], wNrm = [], wUv = [], wCol = [], wCent = [];
+      // 3 specialized roof buckets: 0 = concrete terrace, 1 = terracotta clay tile, 2 = corrugated metal
+      const rBuckets = [
+        { key: 'concrete',   mat: sharedRoofPool.concrete,   scale: 16.0, pos: [], nrm: [], uv: [], col: [], cent: [] },
+        { key: 'terracotta', mat: sharedRoofPool.terracotta, scale: 7.5,  pos: [], nrm: [], uv: [], col: [], cent: [] },
+        { key: 'metal',      mat: sharedRoofPool.metal,      scale: 8.5,  pos: [], nrm: [], uv: [], col: [], cent: [] },
+      ];
+      const ROT_COS = [1, 0, -1, 0];
+      const ROT_SIN = [0, 1, 0, -1];
 
-        // Coarse spatial hash -> organic Saigon color variety per building block
-        const hSeed = hash2D(Math.floor(cx / 14.0), Math.floor(cz / 14.0));
-        let cr = 0.86 + hSeed * 0.14;
-        let cg = 0.86 + ((hSeed * 7.13) % 1) * 0.13;
-        let cb = 0.86 + ((hSeed * 13.37) % 1) * 0.13;
+      for (let t = 0; t < triCount; t++) {
+        const r = findRoot(t);
+        if (cCulled[r]) continue;
+
+        const vi0 = idxAttr ? idxAttr.getX(t * 3) : t * 3;
+        const vi1 = idxAttr ? idxAttr.getX(t * 3 + 1) : t * 3 + 1;
+        const vi2 = idxAttr ? idxAttr.getX(t * 3 + 2) : t * 3 + 2;
+        const x0 = wVerts[vi0 * 3], y0 = wVerts[vi0 * 3 + 1], z0 = wVerts[vi0 * 3 + 2];
+        const x1 = wVerts[vi1 * 3], y1 = wVerts[vi1 * 3 + 1], z1 = wVerts[vi1 * 3 + 2];
+        const x2 = wVerts[vi2 * 3], y2 = wVerts[vi2 * 3 + 1], z2 = wVerts[vi2 * 3 + 2];
+
+        const e1x = x1 - x0, e1y = y1 - y0, e1z = z1 - z0;
+        const e2x = x2 - x0, e2y = y2 - y0, e2z = z2 - z0;
+        let fnx = e1y * e2z - e1z * e2y;
+        let fny = e1z * e2x - e1x * e2z;
+        let fnz = e1x * e2y - e1y * e2x;
+        const flen = Math.hypot(fnx, fny, fnz);
+        if (flen < 1e-6) continue;
+        fnx /= flen; fny /= flen; fnz /= flen;
+
+        // Deterministic per-building architectural identity (consistent across entire building!)
+        const bx = 0.5 * (cMinX[r] + cMaxX[r]);
+        const bz = 0.5 * (cMinZ[r] + cMaxZ[r]);
+        const bMinY = cMinY[r];
+        const h1 = hash2D(Math.round(bx * 0.5), Math.round(bz * 0.5));
+        const h2 = hash2D(Math.round(bx * 0.37 + 17.1), Math.round(bz * 0.43 + 31.7));
+
+        let cr = 0.88 + h1 * 0.13;
+        let cg = 0.88 + ((h1 * 5.73 + h2 * 0.4) % 1) * 0.12;
+        let cb = 0.87 + ((h2 * 7.19 + h1 * 0.3) % 1) * 0.13;
 
         // Properly normalized vertex color tint (prevents UINT8/UINT16 255x HDR blow-out!)
         if (colAttr) {
-          const nc = readNormalizedColor(colAttr, i0);
-          cr *= (0.72 + 0.28 * nc[0]);
-          cg *= (0.72 + 0.28 * nc[1]);
-          cb *= (0.72 + 0.28 * nc[2]);
+          const nc = readNormalizedColor(colAttr, vi0);
+          cr *= (0.78 + 0.22 * nc[0]);
+          cg *= (0.78 + 0.22 * nc[1]);
+          cb *= (0.78 + 0.22 * nc[2]);
         }
 
-        const isRoof = Math.abs(fn.y) > 0.65;
+        const isRoof = Math.abs(fny) > 0.65;
         if (isRoof) {
-          if (arch === 'tube_house' || arch === 'shophouse') {
-            if (hSeed < 0.32) { cr *= 1.04; cg *= 0.72; cb *= 0.62; }      // Ngói / tôn đỏ
-            else if (hSeed < 0.58) { cr *= 0.68; cg *= 0.84; cb *= 1.02; } // Tôn xanh Sài Gòn
-            else { cr *= 0.90; cg *= 0.90; cb *= 0.88; }                   // Sân thượng bê tông
+          let bIdx = 0; // concrete terrace
+          let rr = cr, rg = cg, rb = cb;
+          if (arch === 'villa_colonial') {
+            bIdx = 1;
+            rr *= 1.04; rg *= 0.96; rb *= 0.92;
+          } else if (arch === 'industrial') {
+            bIdx = 2;
+            if (h2 < 0.45) { rr *= 0.62; rg *= 0.74; rb *= 0.88; }
+            else { rr *= 0.84; rg *= 0.87; rb *= 0.90; }
+          } else if (arch === 'tube_house' || arch === 'shophouse') {
+            if (h1 < 0.38) {
+              bIdx = 1; // Ngói đất nung Sài Gòn
+              rr *= 1.04; rg *= 0.95; rb *= 0.90;
+            } else if (h1 < 0.72) {
+              bIdx = 2; // Tôn lạnh / tôn sóng Sài Gòn
+              if (h2 < 0.40) { rr *= 0.56; rg *= 0.74; rb *= 0.88; }      // Tôn xanh dương
+              else if (h2 < 0.70) { rr *= 0.88; rg *= 0.54; rb *= 0.48; } // Tôn đỏ đô
+              else { rr *= 0.86; rg *= 0.89; rb *= 0.91; }                // Tôn kẽm xám sáng
+            } else {
+              bIdx = 0; // Sân thượng bê tông nhà phố
+              rr *= 0.94; rg *= 0.94; rb *= 0.92;
+            }
+          } else {
+            // Apartment & Modern Tower flat concrete roofs
+            bIdx = 0;
+            rr *= 0.92; rg *= 0.93; rb *= 0.94;
           }
-          rPos.push(v0.x, v0.y, v0.z, v1.x, v1.y, v1.z, v2.x, v2.y, v2.z);
-          rNrm.push(fn.x, fn.y, fn.z, fn.x, fn.y, fn.z, fn.x, fn.y, fn.z);
-          rUv.push(v0.x / 32.0, v0.z / 32.0, v1.x / 32.0, v1.z / 32.0, v2.x / 32.0, v2.z / 32.0);
-          rCol.push(cr, cg, cb, cr, cg, cb, cr, cg, cb);
+
+          const bk = rBuckets[bIdx];
+          const rotIdx = Math.floor(h2 * 4) & 3;
+          const rCos = ROT_COS[rotIdx], rSin = ROT_SIN[rotIdx];
+          const invS = 1.0 / bk.scale;
+          const dx0 = x0 - bx, dz0 = z0 - bz;
+          const dx1 = x1 - bx, dz1 = z1 - bz;
+          const dx2 = x2 - bx, dz2 = z2 - bz;
+
+          bk.pos.push(x0, y0, z0, x1, y1, z1, x2, y2, z2);
+          bk.nrm.push(fnx, fny, fnz, fnx, fny, fnz, fnx, fny, fnz);
+          bk.uv.push(
+            (dx0 * rCos - dz0 * rSin) * invS + h1, (dx0 * rSin + dz0 * rCos) * invS + h2,
+            (dx1 * rCos - dz1 * rSin) * invS + h1, (dx1 * rSin + dz1 * rCos) * invS + h2,
+            (dx2 * rCos - dz2 * rSin) * invS + h1, (dx2 * rSin + dz2 * rCos) * invS + h2
+          );
+          bk.col.push(rr, rg, rb, rr, rg, rb, rr, rg, rb);
+          bk.cent.push(bx, bz);
         } else {
-          const useZ = Math.abs(fn.x) > Math.abs(fn.z);
-          const u0 = (useZ ? v0.z : v0.x) / cfg.w;
-          const u1 = (useZ ? v1.z : v1.x) / cfg.w;
-          const u2 = (useZ ? v2.z : v2.x) / cfg.w;
-          const uvY0 = v0.y / cfg.h;
-          const uvY1 = v1.y / cfg.h;
-          const uvY2 = v2.y / cfg.h;
-          wPos.push(v0.x, v0.y, v0.z, v1.x, v1.y, v1.z, v2.x, v2.y, v2.z);
-          wNrm.push(fn.x, fn.y, fn.z, fn.x, fn.y, fn.z, fn.x, fn.y, fn.z);
+          // True horizontal wall-tangent UV (zero diagonal stretching!) + ground-base aligned vertical floors
+          let tx = -fnz, tz = fnx;
+          const tlen = Math.hypot(tx, tz) || 1.0;
+          tx /= tlen; tz /= tlen;
+          const invW = 1.0 / cfg.w;
+          const invH = 1.0 / cfg.h;
+          const u0 = ((x0 - bx) * tx + (z0 - bz) * tz) * invW + h1;
+          const u1 = ((x1 - bx) * tx + (z1 - bz) * tz) * invW + h1;
+          const u2 = ((x2 - bx) * tx + (z2 - bz) * tz) * invW + h1;
+          const uvY0 = Math.max(0.0, y0 - bMinY) * invH;
+          const uvY1 = Math.max(0.0, y1 - bMinY) * invH;
+          const uvY2 = Math.max(0.0, y2 - bMinY) * invH;
+
+          wPos.push(x0, y0, z0, x1, y1, z1, x2, y2, z2);
+          wNrm.push(fnx, fny, fnz, fnx, fny, fnz, fnx, fny, fnz);
           wUv.push(u0, uvY0, u1, uvY1, u2, uvY2);
           wCol.push(cr, cg, cb, cr, cg, cb, cr, cg, cb);
+          wCent.push(bx, bz);
         }
       }
 
@@ -478,19 +662,23 @@
         wg.computeBoundingSphere();
         const wm = new THREE.Mesh(wg, sharedWallMats[arch]);
         wm.name = origMesh.name + '_WALL';
+        wm.userData.triCenters = new Float32Array(wCent);
         wm.castShadow = true;
         wm.receiveShadow = true;
         outMeshes.push(wm);
       }
-      if (rPos.length > 0) {
+      for (let bIdx = 0; bIdx < rBuckets.length; bIdx++) {
+        const bk = rBuckets[bIdx];
+        if (bk.pos.length === 0) continue;
         const rg = new THREE.BufferGeometry();
-        rg.setAttribute('position', new THREE.Float32BufferAttribute(rPos, 3));
-        rg.setAttribute('normal', new THREE.Float32BufferAttribute(rNrm, 3));
-        rg.setAttribute('uv', new THREE.Float32BufferAttribute(rUv, 2));
-        rg.setAttribute('color', new THREE.Float32BufferAttribute(rCol, 3));
+        rg.setAttribute('position', new THREE.Float32BufferAttribute(bk.pos, 3));
+        rg.setAttribute('normal', new THREE.Float32BufferAttribute(bk.nrm, 3));
+        rg.setAttribute('uv', new THREE.Float32BufferAttribute(bk.uv, 2));
+        rg.setAttribute('color', new THREE.Float32BufferAttribute(bk.col, 3));
         rg.computeBoundingSphere();
-        const rm = new THREE.Mesh(rg, sharedRoofMats[arch]);
-        rm.name = origMesh.name + '_ROOF';
+        const rm = new THREE.Mesh(rg, bk.mat);
+        rm.name = origMesh.name + '_ROOF_' + bk.key.toUpperCase();
+        rm.userData.triCenters = new Float32Array(bk.cent);
         rm.castShadow = true;
         rm.receiveShadow = true;
         outMeshes.push(rm);
@@ -755,6 +943,7 @@
       const waterNight = new THREE.Color(0x061622), waterDay = new THREE.Color(0x135368), waterGolden = new THREE.Color(0x254959);
       sharedWaterMat.color.copy(waterNight).lerp(isGolden ? waterGolden : waterDay, dayFactor);
 
+      lastDayFactor = dayFactor;
       updateNightFactor(nightFactor);
 
       if (Math.abs(minutes - lastPmremMinutes) >= 24 || !envRT) {
@@ -763,11 +952,18 @@
       }
     }
 
+    function getEffectiveNightFactor() {
+      return computeEffectiveNightFactor(lastNightSlider, lastDayFactor);
+    }
+
     function updateNightFactor(nightFactor) {
+      lastNightSlider = nightFactor;
+      const eff = computeEffectiveNightFactor(lastNightSlider, lastDayFactor);
       Object.values(sharedWallMats).forEach(m => {
-        m.emissiveIntensity = nightFactor * (m.userData.emiMax || 1.0);
+        m.emissiveIntensity = eff * (m.userData.emiMax || 1.0);
       });
-      sharedRoadMat.emissiveIntensity = nightFactor * 0.14;
+      sharedRoadMat.emissiveIntensity = eff * 0.14;
+      return eff;
     }
 
     function tick(dt, camPos) {
@@ -779,6 +975,7 @@
     return {
       sharedWallMats,
       sharedRoofMats,
+      sharedRoofPool,
       sharedWaterMat,
       sharedRoadMat,
       treePrototypes,
@@ -790,6 +987,7 @@
       enhanceMicroblockMesh,
       updateEnvironment,
       updateNightFactor,
+      getEffectiveNightFactor,
       tick,
     };
   }

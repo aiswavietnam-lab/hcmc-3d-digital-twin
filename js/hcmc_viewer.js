@@ -554,13 +554,14 @@
 
   function applyMaterialNightGlow(mat) {
     if (!mat.userData || !mat.userData.nightColor) return;
+    const eff = (pbrStudio && pbrStudio.getEffectiveNightFactor) ? pbrStudio.getEffectiveNightFactor() : currentNightFactor;
     mat.emissive.copy(mat.userData.nightColor);
-    mat.emissiveIntensity = currentNightFactor * mat.userData.nightMax;
+    mat.emissiveIntensity = eff * mat.userData.nightMax;
   }
 
   function updateAllNightGlow() {
-    nightGlowMats.forEach(applyMaterialNightGlow);
     if (pbrStudio) pbrStudio.updateNightFactor(currentNightFactor);
+    nightGlowMats.forEach(applyMaterialNightGlow);
   }
 
   // Dynamic Radius Streaming + VRAM Governor (Tiles + 123 Hero Landmarks)
@@ -1601,6 +1602,7 @@
     if (pbrStudio) {
       pbrStudio.updateEnvironment(minutes, dayFactor, sunElev, sunAzim, currentNightFactor);
     }
+    nightGlowMats.forEach(applyMaterialNightGlow);
     updateSmartSunShadow(true);
   }
 

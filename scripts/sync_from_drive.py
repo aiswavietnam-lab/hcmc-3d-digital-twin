@@ -1076,18 +1076,25 @@ def rebuild_world_index() -> dict:
                 b = mspec["bounds_m"]
                 focus = mspec.get("district_focus", bid)
             else:
-                # Suy luận bounds 500x500m từ mã M_E00_S00_C{c}_R{r}
+                # Suy luận bounds 500x500m từ ô cha bất kỳ trong toàn thành phố (hỗ trợ nâng cấp LOD3 dần toàn TP.HCM!)
                 m = re.match(r"M_([EW]\d{2}_[NS]\d{2})_C(\d+)_R(\d+)", bid)
                 if not m:
                     continue
+                parent_tid_inferred = "T_" + m.group(1)
                 col, row = int(m.group(2)), int(m.group(3))
+                parent_spec = tile_specs.get(parent_tid_inferred)
+                if parent_spec and "bounds" in parent_spec:
+                    px0 = float(parent_spec["bounds"]["x_min"])
+                    pz0 = float(parent_spec["bounds"]["z_min"])
+                else:
+                    px0, pz0 = -1000.0, -1000.0
                 b = {
-                    "x_min": -1000.0 + col * 500.0,
-                    "x_max": -500.0 + col * 500.0,
-                    "z_min": -1000.0 + row * 500.0,
-                    "z_max": -500.0 + row * 500.0,
+                    "x_min": px0 + col * 500.0,
+                    "x_max": px0 + (col + 1) * 500.0,
+                    "z_min": pz0 + row * 500.0,
+                    "z_max": pz0 + (row + 1) * 500.0,
                 }
-                focus = bid
+                focus = parent_spec.get("district", bid) if parent_spec else bid
             parent_tid = "T_" + "_".join(bid.split("_")[1:3])
             microblocks_out.append(
                 {
@@ -1472,6 +1479,17 @@ def main() -> int:
                     elif rel_path.startswith("assets/microblocks/"):
                         bid = pathlib.Path(rel_path).stem
                         exp_b = mb_bounds_map.get(bid)
+                        if not exp_b:
+                            mm = re.match(r"M_([EW]\d{2}_[NS]\d{2})_C(\d+)_R(\d+)", bid)
+                            if mm and ("T_" + mm.group(1)) in tile_specs:
+                                pb = tile_specs["T_" + mm.group(1)]["bounds"]
+                                c_i, r_i = int(mm.group(2)), int(mm.group(3))
+                                exp_b = {
+                                    "x_min": float(pb["x_min"]) + c_i * 500.0,
+                                    "x_max": float(pb["x_min"]) + (c_i + 1) * 500.0,
+                                    "z_min": float(pb["z_min"]) + r_i * 500.0,
+                                    "z_max": float(pb["z_min"]) + (r_i + 1) * 500.0,
+                                }
                         ok, note = is_valid_hcmc_microblock_glb(tmp_path, exp_b)
                         if not ok:
                             return rel_path, False, note
