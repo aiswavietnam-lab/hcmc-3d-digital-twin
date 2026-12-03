@@ -189,16 +189,18 @@ def run_webgl_suite(mode: str, out_dir: pathlib.Path, live_url: str) -> dict:
                 t_v = time.time()
                 x, z, dist, yaw, pitch, minutes, night_pct = view
                 page.evaluate(f"() => window.__hcmcViewer.setView({x}, {z}, {dist}, {yaw}, {pitch}, {minutes}, {night_pct})")
+                time.sleep(1.0)  # allow dynamic streamer to enqueue new tiles/landmarks around target
 
-                # Wait up to 45s per view for tiles, microblocks, and landmarks in range
-                deadline = time.time() + 45.0
+                # Wait up to 50s per view for tiles, microblocks, landmarks & newly enqueued nearby loads
+                deadline = time.time() + 50.0
                 st = {}
                 while time.time() < deadline:
                     st = page.evaluate("() => window.__hcmcViewer.getStats()")
                     ok_t = st.get("tilesLoaded", 0) >= min_tiles
                     ok_m = st.get("microblocksLoaded", 0) >= min_mbs
                     ok_l = st.get("landmarksLoaded", 0) >= min_lms
-                    if ok_t and ok_m and ok_l:
+                    ok_q = st.get("pendingLoads", 0) <= (25 if dist >= 1600 else 95)
+                    if ok_t and ok_m and ok_l and ok_q:
                         break
                     time.sleep(0.35)
 
