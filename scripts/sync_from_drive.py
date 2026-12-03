@@ -438,6 +438,89 @@ def _has_corrupt_bw_stripe_texture(raw: bytes, g: dict, bo: int) -> bool:
     return False
 
 
+def _is_checkerboard_caro_image(img_bytes: bytes) -> tuple[bool, float]:
+    """
+    Phát hiện họa tiết bàn cờ caro lặp tuần hoàn (checkerboard/caro pattern) bằng phổ FFT 2D.
+    Loại trừ UV atlas 4 ô khác màu (quadrant spread > 28) để tránh báo nhầm, và bắt chính xác
+    đỉnh phổ cộng hưởng 2 chiều off-axis (kx, ky in [3..16]) có tỷ số tín hiệu/nhiễu SNR >= 25.
+    """
+    try:
+        from PIL import Image
+        import numpy as np
+    except ImportError:
+        return False, 0.0
+    try:
+        im = Image.open(io.BytesIO(img_bytes)).convert("RGB").resize((256, 256), Image.Resampling.BILINEAR)
+        rgb = np.asarray(im, dtype=np.float64)
+        q_means = [
+            rgb[:128, :128].mean(axis=(0, 1)),
+            rgb[:128, 128:].mean(axis=(0, 1)),
+            rgb[128:, :128].mean(axis=(0, 1)),
+            rgb[128:, 128:].mean(axis=(0, 1)),
+        ]
+        q_spread = max(
+            float(np.linalg.norm(q_means[i] - q_means[j]))
+            for i in range(4)
+            for j in range(i + 1, 4)
+        )
+        if q_spread > 28.0:
+            return False, 0.0
+        gray = rgb.mean(axis=2)
+        gray -= gray.mean()
+        std = float(gray.std())
+        if std < 2.0:
+            return False, 0.0
+        gray /= std
+        F = np.abs(np.fft.fft2(gray)) ** 2
+        total_e = float(F.sum()) + 1e-12
+        best_snr = 0.0
+        for ky in range(3, 17):
+            for kx in range(3, 17):
+                e1, e2 = F[ky, kx], F[256 - ky, kx]
+                if float((e1 + e2) / total_e) < 0.008:
+                    continue
+                nb = F[ky - 2 : ky + 3, kx - 2 : kx + 3].copy()
+                nb[2, 2] = np.nan
+                snr = float(min(e1, e2) / (float(np.nanmedian(nb)) + 1e-9))
+                if snr > best_snr:
+                    best_snr = snr
+        return (best_snr >= 25.0), best_snr
+    except Exception:
+        return False, 0.0
+
+
+def _has_checkerboard_roof_or_terrain(raw: bytes, g: dict, bin_offset: int) -> tuple[bool, str]:
+    bvs = g.get("bufferViews", [])
+    for idx, img in enumerate(g.get("images", [])):
+        if "bufferView" not in img:
+            continue
+        nm = str(img.get("name", f"img_{idx}")).upper()
+        # Chỉ kiểm định map mái/địa hình (không kiểm tra mặt đứng cửa sổ hay map ORM/Normal)
+        if any(k in nm for k in ("WALL", "FACADE", "ATLAS", "WINDOW", "BLDG", "ORM", "NORMAL", "ROUGH", "EMISSIVE")):
+            continue
+        bv = bvs[img["bufferView"]]
+        s = bin_offset + bv.get("byteOffset", 0)
+        e = s + bv["byteLength"]
+        if e > len(raw):
+            continue
+        is_caro, snr = _is_checkerboard_caro_image(raw[s:e])
+        if is_caro:
+            return True, f"checkerboard/caro pattern in {nm} (FFT SNR={snr:.1f})"
+    return False, ""
+
+
+def audit_shared_pbr_textures() -> list[str]:
+    """Kiểm định toàn bộ kho texture mái dùng chung assets/pbr/roof_*_albedo.jpg chống hồi quy map caro."""
+    issues: list[str] = []
+    if not ASSETS_PBR_DIR.exists():
+        return ["missing assets/pbr directory"]
+    for p in sorted(ASSETS_PBR_DIR.glob("roof_*_albedo.jpg")):
+        is_caro, snr = _is_checkerboard_caro_image(p.read_bytes())
+        if is_caro:
+            issues.append(f"{p.name}: checkerboard/caro pattern detected (FFT SNR={snr:.1f})")
+    return issues
+
+
 def is_valid_glb(path: pathlib.Path) -> tuple[bool, str]:
     parsed = _parse_glb_header_and_json(path)
     if parsed is None:
@@ -513,6 +596,9 @@ def is_valid_hcmc_tile_glb(path: pathlib.Path, expected_bounds: dict | None = No
         return False, f"missing or degenerate terrain surface (verts={terrain_verts})"
     if _has_corrupt_bw_stripe_texture(raw, g, bo):
         return False, "corrupt B&W striped texture detected"
+    caro_bad, caro_note = _has_checkerboard_roof_or_terrain(raw, g, bo)
+    if caro_bad:
+        return False, caro_note
     return True, "ok"
 
 
@@ -558,6 +644,9 @@ def is_valid_hcmc_microblock_glb(path: pathlib.Path, expected_bounds: dict | Non
         return False, f"microblock missing terrain/buildings (t={terrain_verts}, b={bldg_verts})"
     if _has_corrupt_bw_stripe_texture(raw, g, bo):
         return False, "corrupt B&W striped texture in microblock"
+    caro_bad, caro_note = _has_checkerboard_roof_or_terrain(raw, g, bo)
+    if caro_bad:
+        return False, caro_note
     return True, "ok"
 
 
@@ -593,6 +682,9 @@ def is_valid_hcmc_landmark_glb(path: pathlib.Path, reg_entry: dict | None = None
             return False, f"landmark height {h:.1f}m mismatches registry {rh:.1f}m (ratio={ratio:.2f})"
     if _has_corrupt_bw_stripe_texture(raw, g, bo):
         return False, "corrupt B&W striped texture in landmark"
+    caro_bad, caro_note = _has_checkerboard_roof_or_terrain(raw, g, bo)
+    if caro_bad:
+        return False, caro_note
     return True, "ok"
 
 
@@ -1227,7 +1319,8 @@ def main() -> int:
     parser.add_argument("--sync-viewer", action="store_true", help="Cho phép đồng bộ HTML/CSS/JS từ Drive (mặc định TẮT để bảo vệ viewer)")
     parser.add_argument("--no-prune", action="store_true", help="Không dọn tệp cũ bị phủ")
     parser.add_argument("--rebuild-index-only", action="store_true", help="Chỉ xây dựng lại api/world-index.json từ thư mục assets cục bộ")
-    parser.add_argument("--sanitize-all-tiles", action="store_true", help="Chuẩn hóa hình học (đỉnh địa hình OOB + đường âm nước) toàn bộ 143 ô")
+    parser.add_argument("--sanitize-all-tiles", action="store_true", help="Chuẩn hóa hình học (đỉnh địa hình OOB + đường âm nước + winding) toàn bộ ô & microblock")
+    parser.add_argument("--audit-pbr", action="store_true", help="Kiểm định phổ FFT 2D chống map caro trên kho texture assets/pbr/")
     parser.add_argument("--local-drive", default="", help="Đường dẫn thư mục HCMC_3D_DIGITAL_TWIN cục bộ (Google Drive for Desktop)")
     parser.add_argument("--folders", default="", help="Chỉ đồng bộ nhóm chỉ định (tiles,landmarks,microblocks,gis,contracts,archetypes)")
     parser.add_argument("--sync-mode", choices=["web_curated", "full"], default="web_curated")
@@ -1245,6 +1338,16 @@ def main() -> int:
         CONTRACTS_DIR,
     ):
         d.mkdir(parents=True, exist_ok=True)
+
+    if args.audit_pbr:
+        pbr_issues = audit_shared_pbr_textures()
+        if pbr_issues:
+            for iss in pbr_issues:
+                print(f"[HCMC PBR AUDIT FAIL] {iss}", flush=True)
+            return 1
+        print("[HCMC PBR AUDIT OK] All shared roof PBR textures passed 2D FFT anti-checkerboard check.", flush=True)
+        if not (args.sanitize_all_tiles or args.rebuild_index_only or args.dry_run or args.push):
+            return 0
 
     if args.sanitize_all_tiles:
         contract, contract_r2, contract_r3, _, _, _ = _load_contracts_local()
