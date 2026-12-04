@@ -163,6 +163,18 @@
           <label class="layer-item"><input type="checkbox" data-layer="satFloor" checked><span>Nền vệ tinh các ô đang chờ</span></label>
           <label class="layer-item"><input type="checkbox" data-layer="grid"><span>Khung ranh giới các ô quy hoạch</span></label>
           <label class="layer-item"><input type="checkbox" data-layer="labels" checked><span>Nhãn tên Địa danh thông minh</span></label>
+          <label class="layer-item"><input type="checkbox" id="toggle-water-shader" checked><span>Mặt nước phản chiếu &amp; Sóng thực</span></label>
+        </div>
+
+        <h3>Cấu hình đồ họa AAA</h3>
+        <div class="range-row">
+          <div class="row-between-tight"><label for="quality-tier-select">Mức chất lượng tự động</label></div>
+          <select id="quality-tier-select" class="small-btn" style="width:100%;text-align:left;margin-top:4px;">
+            <option value="auto" selected>Tự động theo thiết bị</option>
+            <option value="ultra">Desktop Ultra (60 FPS)</option>
+            <option value="balanced">Cân bằng (Laptop)</option>
+            <option value="mobile">Tiết kiệm pin (Mobile)</option>
+          </select>
         </div>
 
         <h3>Thông số đồ họa thời gian thực</h3>

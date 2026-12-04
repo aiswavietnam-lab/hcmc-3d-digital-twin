@@ -1745,6 +1745,33 @@
     });
   });
 
+  const waterShaderToggle = document.getElementById('toggle-water-shader');
+  if (waterShaderToggle) {
+    waterShaderToggle.addEventListener('change', () => {
+      if (pbrStudio && pbrStudio.setGraphicsOption) {
+        pbrStudio.setGraphicsOption('waterShader', waterShaderToggle.checked);
+      }
+    });
+  }
+
+  const qualityTierSelect = document.getElementById('quality-tier-select');
+  if (qualityTierSelect) {
+    qualityTierSelect.addEventListener('change', () => {
+      const tier = qualityTierSelect.value;
+      if (pbrStudio && pbrStudio.setGraphicsOption) {
+        pbrStudio.setGraphicsOption('qualityTier', tier);
+      }
+      if (tier === 'mobile') {
+        renderer.setPixelRatio(1);
+      } else if (tier === 'balanced') {
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      } else {
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      }
+      markShadowDirty();
+    });
+  }
+
   // Instant Search
   searchInp.addEventListener('input', () => {
     const q = searchInp.value.trim().toLowerCase();

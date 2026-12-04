@@ -232,20 +232,85 @@
       sharedWallMats[arch] = wallMat;
     });
 
-    // Shared Animated Saigon River PBR Water Material (with Anti-Z-Fighting polygonOffset)
+    // Shared Animated Saigon River PBR Water Material (AAA Custom Shader via onBeforeCompile + Anti-Z-Fighting)
     const waterNormalTex = loadRepeatTex('./assets/pbr/water_normal.png', false);
+    const waterUniforms = {
+      uWaterTime: { value: 0.0 },
+      uWaterNightFactor: { value: 0.25 },
+      uWaterSunDir: { value: new THREE.Vector3(0.4, 0.7, 0.4) },
+      uWaterSkyColor: { value: new THREE.Color(0x6ab4d8) },
+      uWaterEnabled: { value: 1.0 },
+    };
     const sharedWaterMat = new THREE.MeshStandardMaterial({
       name: 'STUDIO_SAIGON_RIVER_WATER',
       color: new THREE.Color(0x11495c),
       normalMap: waterNormalTex,
-      normalScale: new THREE.Vector2(0.72, 0.72),
-      roughness: 0.18,
-      metalness: 0.42,
-      envMapIntensity: 1.12,
+      normalScale: new THREE.Vector2(0.78, 0.78),
+      roughness: 0.14,
+      metalness: 0.48,
+      envMapIntensity: 1.24,
       polygonOffset: true,
       polygonOffsetFactor: -1,
       polygonOffsetUnits: -1,
     });
+    sharedWaterMat.onBeforeCompile = function (shader) {
+      shader.uniforms.uWaterTime = waterUniforms.uWaterTime;
+      shader.uniforms.uWaterNightFactor = waterUniforms.uWaterNightFactor;
+      shader.uniforms.uWaterSunDir = waterUniforms.uWaterSunDir;
+      shader.uniforms.uWaterSkyColor = waterUniforms.uWaterSkyColor;
+      shader.uniforms.uWaterEnabled = waterUniforms.uWaterEnabled;
+
+      shader.vertexShader = 'varying vec3 vWaterWorldPos;\n' + shader.vertexShader.replace(
+        '#include <worldpos_vertex>',
+        '#include <worldpos_vertex>\n  vWaterWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;'
+      );
+
+      shader.fragmentShader = [
+        'varying vec3 vWaterWorldPos;',
+        'uniform float uWaterTime;',
+        'uniform float uWaterNightFactor;',
+        'uniform vec3 uWaterSunDir;',
+        'uniform vec3 uWaterSkyColor;',
+        'uniform float uWaterEnabled;',
+      ].join('\n') + '\n' + shader.fragmentShader.replace(
+        '#include <normal_fragment_maps>',
+        `#include <normal_fragment_maps>
+        if (uWaterEnabled > 0.5) {
+          vec2 wp = vWaterWorldPos.xz;
+          float tW = uWaterTime;
+          float w1 = sin(wp.x * 0.11 + wp.y * 0.07 + tW * 1.65) * cos(wp.y * 0.13 - wp.x * 0.05 + tW * 1.25);
+          float w2 = sin(wp.x * 0.27 - wp.y * 0.21 + tW * 2.35) * 0.5;
+          float w3 = cos(wp.x * 0.43 + wp.y * 0.37 - tW * 2.95) * 0.28;
+          vec3 rippleOffset = vec3((w1 + w2) * 0.14, 0.0, (w2 - w3) * 0.14);
+          normal = normalize(normal + rippleOffset);
+        }`
+      ).replace(
+        '#include <dithering_fragment>',
+        `if (uWaterEnabled > 0.5) {
+          vec3 viewDirW = normalize(cameraPosition - vWaterWorldPos);
+          float fresnel = pow(1.0 - clamp(dot(vec3(0.0, 1.0, 0.0), viewDirW), 0.0, 1.0), 3.4);
+          // Alluvial Saigon River silt tint subtly blended with deeper channel blue
+          float channelMask = smoothstep(220.0, 1100.0, abs(vWaterWorldPos.x - 1080.0));
+          vec3 siltColor = vec3(0.08, 0.24, 0.27);
+          vec3 deepRiver = vec3(0.04, 0.18, 0.25);
+          vec3 baseRiver = mix(deepRiver, siltColor, channelMask * 0.38);
+          gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(baseRiver, uWaterSkyColor, fresnel * 0.72), 0.42);
+          // Sun & Golden-hour specular sparkle
+          vec3 halfV = normalize(normalize(uWaterSunDir) + viewDirW);
+          float sunSpec = pow(max(dot(normalize(vec3(0.0, 1.0, 0.0) + vec3(sin(vWaterWorldPos.x*0.18+uWaterTime*2.1)*0.12, 0.0, cos(vWaterWorldPos.z*0.18-uWaterTime*1.7)*0.12)), halfV), 0.0), 96.0);
+          gl_FragColor.rgb += vec3(1.0, 0.90, 0.72) * sunSpec * (0.45 * (1.0 - uWaterNightFactor * 0.7));
+          // Night skyline shimmer along Saigon River (Ba Son, Bach Dang, Thu Thiem)
+          if (uWaterNightFactor > 0.02) {
+            float shimmer = 0.5 + 0.5 * sin(vWaterWorldPos.x * 0.22 + uWaterTime * 2.4) * cos(vWaterWorldPos.z * 0.16 - uWaterTime * 1.9);
+            float shoreBand = exp(-abs(vWaterWorldPos.x - 1040.0) * 0.0022);
+            vec3 cityGlow = mix(vec3(0.18, 0.52, 0.85), vec3(1.0, 0.72, 0.34), shimmer);
+            gl_FragColor.rgb += cityGlow * (uWaterNightFactor * 0.24 * fresnel + uWaterNightFactor * 0.16 * shoreBand * shimmer);
+          }
+        }
+        #include <dithering_fragment>`
+      );
+    };
+    sharedWaterMat.customProgramCacheKey = () => 'hcmc-saigon-water-v1';
     sharedWaterMat.userData = { isStudioShared: true };
 
     // Shared Tropical Saigon Asphalt Road Material (Dark Asphalt + Strong Anti-Z-Fighting polygonOffset)
@@ -939,12 +1004,15 @@
         Math.max(0.06, dayFactor)
       );
 
-      // Tint Saigon River dynamically with sun phase (richer deep teal-blue)
+      // Tint Saigon River dynamically with sun phase (richer deep teal-blue) & sync AAA water shader uniforms
       const waterNight = new THREE.Color(0x061622), waterDay = new THREE.Color(0x135368), waterGolden = new THREE.Color(0x254959);
       sharedWaterMat.color.copy(waterNight).lerp(isGolden ? waterGolden : waterDay, dayFactor);
+      waterUniforms.uWaterSkyColor.value.copy(cHor).lerp(cTop, 0.45);
+      waterUniforms.uWaterSunDir.value.set(sunAzim, Math.max(0.18, sunElev), 0.5).normalize();
 
       lastDayFactor = dayFactor;
-      updateNightFactor(nightFactor);
+      const effNight = updateNightFactor(nightFactor);
+      waterUniforms.uWaterNightFactor.value = effNight;
 
       if (Math.abs(minutes - lastPmremMinutes) >= 24 || !envRT) {
         lastPmremMinutes = minutes;
@@ -963,11 +1031,28 @@
         m.emissiveIntensity = eff * (m.userData.emiMax || 1.0);
       });
       sharedRoadMat.emissiveIntensity = eff * 0.14;
+      waterUniforms.uWaterNightFactor.value = eff;
       return eff;
+    }
+
+    const graphicsOptions = {
+      waterShader: true,
+      atmosphereSky: true,
+      cityLife: true,
+      roofDetails: true,
+      qualityTier: 'auto',
+    };
+
+    function setGraphicsOption(key, val) {
+      graphicsOptions[key] = val;
+      if (key === 'waterShader') {
+        waterUniforms.uWaterEnabled.value = val ? 1.0 : 0.0;
+      }
     }
 
     function tick(dt, camPos) {
       if (camPos) visibleSkyDome.position.copy(camPos);
+      waterUniforms.uWaterTime.value += dt;
       waterNormalTex.offset.x = (waterNormalTex.offset.x + dt * 0.024) % 1.0;
       waterNormalTex.offset.y = (waterNormalTex.offset.y + dt * 0.015) % 1.0;
     }
@@ -979,6 +1064,8 @@
       sharedWaterMat,
       sharedRoadMat,
       treePrototypes,
+      graphicsOptions,
+      setGraphicsOption,
       filterMeshTrianglesInPlace,
       upgradeBuildingMesh,
       upgradeWaterMesh,
