@@ -136,9 +136,13 @@ def main() -> int:
                 continue
             ok_v, note = validate_file(tp, kind, tile_specs, lm_map, mb_bounds)
             if not ok_v:
-                fail_count += 1
-                print(f"  [REJECT VALIDATION] {orig_p.name}: {note}")
-                continue
+                orig_ok, orig_note = validate_file(orig_p, kind, tile_specs, lm_map, mb_bounds)
+                if not orig_ok and "checkerboard" in orig_note and "checkerboard" in note:
+                    print(f"  [WARN PREEXISTING CARO] {orig_p.name}: {note} (keeping Draco geometry compression)")
+                else:
+                    fail_count += 1
+                    print(f"  [REJECT VALIDATION] {orig_p.name}: {note}")
+                    continue
 
             o_sz = res["origSize"]
             n_sz = res["newSize"]

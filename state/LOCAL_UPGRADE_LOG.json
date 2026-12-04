@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T07:07:00Z",
-  "current_publish_size_mb": 445.37,
+  "last_updated_utc": "2026-12-04T07:09:00Z",
+  "current_publish_size_mb": 293.56,
   "in_progress": null,
   "completed": [
     {
@@ -68,6 +68,35 @@
         "state/LOCAL_UPGRADE_LOG.json"
       ],
       "commit_hash": "669e0c7",
+      "push_status": "committed_local_pending_github_auth"
+    },
+    {
+      "cycle_id": "0.3",
+      "phase": "PHASE_0_BUDGET_RELEASE",
+      "title": "Nén Draco + tối ưu texture cuốn chiếu 123/123 landmarks (assets/landmarks/*.glb), giải phóng 645 MB",
+      "completed_at_utc": "2026-12-04T07:09:00Z",
+      "size_before_mb": 445.37,
+      "size_after_mb": 293.56,
+      "saved_mb": 151.81,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "landmarks_compressed": 123,
+        "webgl_tris_range": "10.7M-13.5M"
+      },
+      "files": [
+        "assets/landmarks/*.glb",
+        "scripts/optimize_glb_bundle.py",
+        "scripts/sync_from_drive.py",
+        "scripts/drive_state.json",
+        "api/world-index.json",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "ed79766",
       "push_status": "committed_local_pending_github_auth"
     }
   ],

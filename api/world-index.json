@@ -1,7 +1,7 @@
 {
   "project": "HCMC_3D_DIGITAL_TWIN",
   "viewer_engine_version": "5.0.0-pbr-lod3-verified",
-  "generated_at_utc": "2026-12-04T07:05:30.192759+00:00",
+  "generated_at_utc": "2026-12-04T07:07:51.409249+00:00",
   "origin": {
     "origin_name": "Tâm Quận 1 TP.HCM (Nhà thờ Đức Bà / Bưu điện Trung tâm)",
     "origin_wgs84": {
@@ -1765,617 +1765,617 @@
     {
       "name": "ab_tower_le_lai.glb",
       "url": "./assets/landmarks/ab_tower_le_lai.glb",
-      "size": 1149304
+      "size": 33308
     },
     {
       "name": "bao_tang_chung_tich.glb",
       "url": "./assets/landmarks/bao_tang_chung_tich.glb",
-      "size": 206696
+      "size": 16284
     },
     {
       "name": "bao_tang_lich_su_tcv.glb",
       "url": "./assets/landmarks/bao_tang_lich_su_tcv.glb",
-      "size": 418172
+      "size": 25196
     },
     {
       "name": "bao_tang_my_thuat.glb",
       "url": "./assets/landmarks/bao_tang_my_thuat.glb",
-      "size": 840092
+      "size": 42436
     },
     {
       "name": "bao_tang_tphcm_gia_long.glb",
       "url": "./assets/landmarks/bao_tang_tphcm_gia_long.glb",
-      "size": 1223916
+      "size": 53132
     },
     {
       "name": "ben_nha_rong.glb",
       "url": "./assets/landmarks/ben_nha_rong.glb",
-      "size": 748656
+      "size": 40864
     },
     {
       "name": "benh_vien_fv_tam_duc.glb",
       "url": "./assets/landmarks/benh_vien_fv_tam_duc.glb",
-      "size": 863548
+      "size": 58732
     },
     {
       "name": "benh_vien_nhi_dong_2.glb",
       "url": "./assets/landmarks/benh_vien_nhi_dong_2.glb",
-      "size": 3063424
+      "size": 128304
     },
     {
       "name": "benh_vien_tu_du.glb",
       "url": "./assets/landmarks/benh_vien_tu_du.glb",
-      "size": 3318992
+      "size": 836252
     },
     {
       "name": "bitexco_financial_tower.glb",
       "url": "./assets/landmarks/bitexco_financial_tower.glb",
-      "size": 5132904
+      "size": 1970552
     },
     {
       "name": "buu_dien_trung_tam.glb",
       "url": "./assets/landmarks/buu_dien_trung_tam.glb",
-      "size": 4545932
+      "size": 1569336
     },
     {
       "name": "cangio_mangrove_biosphere.glb",
       "url": "./assets/landmarks/cangio_mangrove_biosphere.glb",
-      "size": 3434560
+      "size": 246504
     },
     {
       "name": "cangio_superport.glb",
       "url": "./assets/landmarks/cangio_superport.glb",
-      "size": 3449172
+      "size": 245236
     },
     {
       "name": "catlai_port_south.glb",
       "url": "./assets/landmarks/catlai_port_south.glb",
-      "size": 836664
+      "size": 211676
     },
     {
       "name": "cau_anh_sao.glb",
       "url": "./assets/landmarks/cau_anh_sao.glb",
-      "size": 652508
+      "size": 34752
     },
     {
       "name": "cau_ba_son.glb",
       "url": "./assets/landmarks/cau_ba_son.glb",
-      "size": 6485904
+      "size": 4095172
     },
     {
       "name": "cau_calmette.glb",
       "url": "./assets/landmarks/cau_calmette.glb",
-      "size": 942844
+      "size": 47996
     },
     {
       "name": "cau_chu_y_q8.glb",
       "url": "./assets/landmarks/cau_chu_y_q8.glb",
-      "size": 692920
+      "size": 46380
     },
     {
       "name": "cau_kenh_te.glb",
       "url": "./assets/landmarks/cau_kenh_te.glb",
-      "size": 946856
+      "size": 183436
     },
     {
       "name": "cau_khanh_hoi.glb",
       "url": "./assets/landmarks/cau_khanh_hoi.glb",
-      "size": 292820
+      "size": 31108
     },
     {
       "name": "cau_mong_heritage.glb",
       "url": "./assets/landmarks/cau_mong_heritage.glb",
-      "size": 587228
+      "size": 32168
     },
     {
       "name": "cau_nguyen_van_cu.glb",
       "url": "./assets/landmarks/cau_nguyen_van_cu.glb",
-      "size": 2163924
+      "size": 414516
     },
     {
       "name": "cau_ong_lanh.glb",
       "url": "./assets/landmarks/cau_ong_lanh.glb",
-      "size": 1632928
+      "size": 66192
     },
     {
       "name": "cau_phu_my.glb",
       "url": "./assets/landmarks/cau_phu_my.glb",
-      "size": 1001352
+      "size": 57788
     },
     {
       "name": "cau_sai_gon_1_2.glb",
       "url": "./assets/landmarks/cau_sai_gon_1_2.glb",
-      "size": 915008
+      "size": 57872
     },
     {
       "name": "cau_thu_thiem_1.glb",
       "url": "./assets/landmarks/cau_thu_thiem_1.glb",
-      "size": 1100796
+      "size": 48612
     },
     {
       "name": "centec_tower_ntmk.glb",
       "url": "./assets/landmarks/centec_tower_ntmk.glb",
-      "size": 326788
+      "size": 25312
     },
     {
       "name": "centric_ifc_one_saigon.glb",
       "url": "./assets/landmarks/centric_ifc_one_saigon.glb",
-      "size": 1593768
+      "size": 125356
     },
     {
       "name": "cho_ben_thanh.glb",
       "url": "./assets/landmarks/cho_ben_thanh.glb",
-      "size": 6676460
+      "size": 4135776
     },
     {
       "name": "cholon_heritage_cluster.glb",
       "url": "./assets/landmarks/cholon_heritage_cluster.glb",
-      "size": 2327124
+      "size": 446652
     },
     {
       "name": "chua_ngoc_hoang.glb",
       "url": "./assets/landmarks/chua_ngoc_hoang.glb",
-      "size": 4822668
+      "size": 303012
     },
     {
       "name": "chua_vinh_nghiem.glb",
       "url": "./assets/landmarks/chua_vinh_nghiem.glb",
-      "size": 1922440
+      "size": 91828
     },
     {
       "name": "chua_xa_loi.glb",
       "url": "./assets/landmarks/chua_xa_loi.glb",
-      "size": 4733432
+      "size": 1327052
     },
     {
       "name": "city_garden_binh_thanh.glb",
       "url": "./assets/landmarks/city_garden_binh_thanh.glb",
-      "size": 3002232
+      "size": 531576
     },
     {
       "name": "cong_vien_tao_dan_dinh_thap.glb",
       "url": "./assets/landmarks/cong_vien_tao_dan_dinh_thap.glb",
-      "size": 2244588
+      "size": 427048
     },
     {
       "name": "crescent_mall_secc_pmh.glb",
       "url": "./assets/landmarks/crescent_mall_secc_pmh.glb",
-      "size": 184044
+      "size": 22148
     },
     {
       "name": "cuchi_northwest_iz.glb",
       "url": "./assets/landmarks/cuchi_northwest_iz.glb",
-      "size": 2607148
+      "size": 116780
     },
     {
       "name": "cuchi_tunnels_benduoc.glb",
       "url": "./assets/landmarks/cuchi_tunnels_benduoc.glb",
-      "size": 5177708
+      "size": 231152
     },
     {
       "name": "d_edge_thao_dien.glb",
       "url": "./assets/landmarks/d_edge_thao_dien.glb",
-      "size": 542224
+      "size": 48384
     },
     {
       "name": "damsen_aeon_west.glb",
       "url": "./assets/landmarks/damsen_aeon_west.glb",
-      "size": 979884
+      "size": 194224
     },
     {
       "name": "deutsches_haus_hcmc.glb",
       "url": "./assets/landmarks/deutsches_haus_hcmc.glb",
-      "size": 1656468
+      "size": 292352
     },
     {
       "name": "dh_khoa_hoc_tu_nhien_q5.glb",
       "url": "./assets/landmarks/dh_khoa_hoc_tu_nhien_q5.glb",
-      "size": 1017616
+      "size": 60872
     },
     {
       "name": "dh_kien_truc_tphcm.glb",
       "url": "./assets/landmarks/dh_kien_truc_tphcm.glb",
-      "size": 783680
+      "size": 47956
     },
     {
       "name": "dh_rmit_nam_sai_gon.glb",
       "url": "./assets/landmarks/dh_rmit_nam_sai_gon.glb",
-      "size": 343636
+      "size": 79580
     },
     {
       "name": "dh_su_pham_tphcm.glb",
       "url": "./assets/landmarks/dh_su_pham_tphcm.glb",
-      "size": 916008
+      "size": 46820
     },
     {
       "name": "diamond_plaza.glb",
       "url": "./assets/landmarks/diamond_plaza.glb",
-      "size": 1426196
+      "size": 62628
     },
     {
       "name": "dinh_doc_lap.glb",
       "url": "./assets/landmarks/dinh_doc_lap.glb",
-      "size": 7006584
+      "size": 2907972
     },
     {
       "name": "empire_city_mua_88.glb",
       "url": "./assets/landmarks/empire_city_mua_88.glb",
-      "size": 846560
+      "size": 64332
     },
     {
       "name": "friendship_tower_le_duan.glb",
       "url": "./assets/landmarks/friendship_tower_le_duan.glb",
-      "size": 949004
+      "size": 39092
     },
     {
       "name": "ga_ben_thanh_skylight.glb",
       "url": "./assets/landmarks/ga_ben_thanh_skylight.glb",
-      "size": 359148
+      "size": 24520
     },
     {
       "name": "ga_metro_ba_son_va_nha_hat.glb",
       "url": "./assets/landmarks/ga_metro_ba_son_va_nha_hat.glb",
-      "size": 1522612
+      "size": 305472
     },
     {
       "name": "ga_sai_gon.glb",
       "url": "./assets/landmarks/ga_sai_gon.glb",
-      "size": 2725208
+      "size": 478228
     },
     {
       "name": "gateway_thao_dien.glb",
       "url": "./assets/landmarks/gateway_thao_dien.glb",
-      "size": 449408
+      "size": 27944
     },
     {
       "name": "grand_hotel_saigon.glb",
       "url": "./assets/landmarks/grand_hotel_saigon.glb",
-      "size": 2302916
+      "size": 89396
     },
     {
       "name": "hai_quan_tphcm_1887.glb",
       "url": "./assets/landmarks/hai_quan_tphcm_1887.glb",
-      "size": 524036
+      "size": 30312
     },
     {
       "name": "ham_thu_thiem_portal_q1_tt.glb",
       "url": "./assets/landmarks/ham_thu_thiem_portal_q1_tt.glb",
-      "size": 390472
+      "size": 35676
     },
     {
       "name": "hiep_phuoc_port_iz.glb",
       "url": "./assets/landmarks/hiep_phuoc_port_iz.glb",
-      "size": 1996976
+      "size": 149500
     },
     {
       "name": "hilton_saigon_melinh.glb",
       "url": "./assets/landmarks/hilton_saigon_melinh.glb",
-      "size": 933468
+      "size": 42408
     },
     {
       "name": "ho_con_rua_q3.glb",
       "url": "./assets/landmarks/ho_con_rua_q3.glb",
-      "size": 1290104
+      "size": 83976
     },
     {
       "name": "hocmon_binhdien_hub.glb",
       "url": "./assets/landmarks/hocmon_binhdien_hub.glb",
-      "size": 1520768
+      "size": 364604
     },
     {
       "name": "hotel_continental_saigon.glb",
       "url": "./assets/landmarks/hotel_continental_saigon.glb",
-      "size": 1208272
+      "size": 56124
     },
     {
       "name": "hotel_majestic_saigon.glb",
       "url": "./assets/landmarks/hotel_majestic_saigon.glb",
-      "size": 1012668
+      "size": 45448
     },
     {
       "name": "kcx_tan_thuan_hub.glb",
       "url": "./assets/landmarks/kcx_tan_thuan_hub.glb",
-      "size": 380544
+      "size": 88212
     },
     {
       "name": "landmark_81.glb",
       "url": "./assets/landmarks/landmark_81.glb",
-      "size": 5591156
+      "size": 2523520
     },
     {
       "name": "le_meridien_saigon.glb",
       "url": "./assets/landmarks/le_meridien_saigon.glb",
-      "size": 975976
+      "size": 47892
     },
     {
       "name": "lim_tower_1_ton_duc_thang.glb",
       "url": "./assets/landmarks/lim_tower_1_ton_duc_thang.glb",
-      "size": 697056
+      "size": 35284
     },
     {
       "name": "lotter_mart_q7_nam_sai_gon.glb",
       "url": "./assets/landmarks/lotter_mart_q7_nam_sai_gon.glb",
-      "size": 227128
+      "size": 27024
     },
     {
       "name": "m_plaza_saigon.glb",
       "url": "./assets/landmarks/m_plaza_saigon.glb",
-      "size": 509192
+      "size": 33780
     },
     {
       "name": "marriott_ba_son_grand_marina.glb",
       "url": "./assets/landmarks/marriott_ba_son_grand_marina.glb",
-      "size": 1336892
+      "size": 244872
     },
     {
       "name": "masteri_an_phu.glb",
       "url": "./assets/landmarks/masteri_an_phu.glb",
-      "size": 2310204
+      "size": 143876
     },
     {
       "name": "mb_sunny_tower_q1.glb",
       "url": "./assets/landmarks/mb_sunny_tower_q1.glb",
-      "size": 1452628
+      "size": 82616
     },
     {
       "name": "me_linh_point_tower.glb",
       "url": "./assets/landmarks/me_linh_point_tower.glb",
-      "size": 999596
+      "size": 36388
     },
     {
       "name": "metro_line1_elevated_stations_viaduct.glb",
       "url": "./assets/landmarks/metro_line1_elevated_stations_viaduct.glb",
-      "size": 304484
+      "size": 19976
     },
     {
       "name": "new_world_saigon_hotel.glb",
       "url": "./assets/landmarks/new_world_saigon_hotel.glb",
-      "size": 1496048
+      "size": 277888
     },
     {
       "name": "nexus_tower_ton_duc_thang.glb",
       "url": "./assets/landmarks/nexus_tower_ton_duc_thang.glb",
-      "size": 1666168
+      "size": 295564
     },
     {
       "name": "ngan_hang_nha_nuoc_tphcm.glb",
       "url": "./assets/landmarks/ngan_hang_nha_nuoc_tphcm.glb",
-      "size": 661072
+      "size": 32804
     },
     {
       "name": "nha_hat_giao_huong_thuthiem.glb",
       "url": "./assets/landmarks/nha_hat_giao_huong_thuthiem.glb",
-      "size": 251016
+      "size": 30052
     },
     {
       "name": "nha_hat_hoa_binh.glb",
       "url": "./assets/landmarks/nha_hat_hoa_binh.glb",
-      "size": 276316
+      "size": 19596
     },
     {
       "name": "nha_hat_thanh_pho.glb",
       "url": "./assets/landmarks/nha_hat_thanh_pho.glb",
-      "size": 6965768
+      "size": 3495156
     },
     {
       "name": "nha_tho_duc_ba.glb",
       "url": "./assets/landmarks/nha_tho_duc_ba.glb",
-      "size": 6673400
+      "size": 3629232
     },
     {
       "name": "nha_tho_huyen_sy.glb",
       "url": "./assets/landmarks/nha_tho_huyen_sy.glb",
-      "size": 2213368
+      "size": 101396
     },
     {
       "name": "nha_tho_tan_dinh.glb",
       "url": "./assets/landmarks/nha_tho_tan_dinh.glb",
-      "size": 293800
+      "size": 29216
     },
     {
       "name": "nowzone_royal_tower_q5.glb",
       "url": "./assets/landmarks/nowzone_royal_tower_q5.glb",
-      "size": 883200
+      "size": 70488
     },
     {
       "name": "pearl_plaza_dien_bien_phu.glb",
       "url": "./assets/landmarks/pearl_plaza_dien_bien_phu.glb",
-      "size": 850220
+      "size": 162336
     },
     {
       "name": "president_place_q1.glb",
       "url": "./assets/landmarks/president_place_q1.glb",
-      "size": 978316
+      "size": 59372
     },
     {
       "name": "quang_truong_trung_tam_thuthiem.glb",
       "url": "./assets/landmarks/quang_truong_trung_tam_thuthiem.glb",
-      "size": 241812
+      "size": 22460
     },
     {
       "name": "rex_hotel_saigon.glb",
       "url": "./assets/landmarks/rex_hotel_saigon.glb",
-      "size": 1363064
+      "size": 58688
     },
     {
       "name": "ring3_nhontrach_interchange.glb",
       "url": "./assets/landmarks/ring3_nhontrach_interchange.glb",
-      "size": 2493100
+      "size": 117004
     },
     {
       "name": "riviera_point_phu_my_hung.glb",
       "url": "./assets/landmarks/riviera_point_phu_my_hung.glb",
-      "size": 794944
+      "size": 47524
     },
     {
       "name": "saigon_centre_takashimaya.glb",
       "url": "./assets/landmarks/saigon_centre_takashimaya.glb",
-      "size": 6946968
+      "size": 3444312
     },
     {
       "name": "saigon_marina_ifc.glb",
       "url": "./assets/landmarks/saigon_marina_ifc.glb",
-      "size": 3834288
+      "size": 1770056
     },
     {
       "name": "saigon_pearl_towers.glb",
       "url": "./assets/landmarks/saigon_pearl_towers.glb",
-      "size": 832768
+      "size": 64612
     },
     {
       "name": "saigon_prince_caravelle.glb",
       "url": "./assets/landmarks/saigon_prince_caravelle.glb",
-      "size": 1313836
+      "size": 241632
     },
     {
       "name": "saigon_trade_center.glb",
       "url": "./assets/landmarks/saigon_trade_center.glb",
-      "size": 878000
+      "size": 41324
     },
     {
       "name": "sala_sarimi_sarina_thuthiem.glb",
       "url": "./assets/landmarks/sala_sarimi_sarina_thuthiem.glb",
-      "size": 494788
+      "size": 45628
     },
     {
       "name": "sc_vivocity_q7.glb",
       "url": "./assets/landmarks/sc_vivocity_q7.glb",
-      "size": 281424
+      "size": 27256
     },
     {
       "name": "shtp_vnu_thuduc.glb",
       "url": "./assets/landmarks/shtp_vnu_thuduc.glb",
-      "size": 479716
+      "size": 121500
     },
     {
       "name": "soho_riverview_binh_thanh.glb",
       "url": "./assets/landmarks/soho_riverview_binh_thanh.glb",
-      "size": 369360
+      "size": 27796
     },
     {
       "name": "sunrise_city_north_central_south.glb",
       "url": "./assets/landmarks/sunrise_city_north_central_south.glb",
-      "size": 538932
+      "size": 33204
     },
     {
       "name": "sunwah_pearl_binh_thanh.glb",
       "url": "./assets/landmarks/sunwah_pearl_binh_thanh.glb",
-      "size": 598412
+      "size": 31516
     },
     {
       "name": "sunwah_tower.glb",
       "url": "./assets/landmarks/sunwah_tower.glb",
-      "size": 1816644
+      "size": 449716
     },
     {
       "name": "suoitien_metro_depot.glb",
       "url": "./assets/landmarks/suoitien_metro_depot.glb",
-      "size": 632700
+      "size": 161740
     },
     {
       "name": "tan_son_nhat_terminals_t1_t2_t3.glb",
       "url": "./assets/landmarks/tan_son_nhat_terminals_t1_t2_t3.glb",
-      "size": 139840
+      "size": 11936
     },
     {
       "name": "tansonnhhat_airfield_full.glb",
       "url": "./assets/landmarks/tansonnhhat_airfield_full.glb",
-      "size": 1446340
+      "size": 356572
     },
     {
       "name": "thao_dien_masteri_complex.glb",
       "url": "./assets/landmarks/thao_dien_masteri_complex.glb",
-      "size": 696700
+      "size": 59004
     },
     {
       "name": "the_lancaster_le_thanh_ton.glb",
       "url": "./assets/landmarks/the_lancaster_le_thanh_ton.glb",
-      "size": 794300
+      "size": 29468
     },
     {
       "name": "the_manor_officetel.glb",
       "url": "./assets/landmarks/the_manor_officetel.glb",
-      "size": 1901888
+      "size": 98736
     },
     {
       "name": "the_metropole_thuthiem.glb",
       "url": "./assets/landmarks/the_metropole_thuthiem.glb",
-      "size": 1731052
+      "size": 99836
     },
     {
       "name": "the_nassim_thao_dien.glb",
       "url": "./assets/landmarks/the_nassim_thao_dien.glb",
-      "size": 2677672
+      "size": 470000
     },
     {
       "name": "the_peak_midtown_pmh.glb",
       "url": "./assets/landmarks/the_peak_midtown_pmh.glb",
-      "size": 1535356
+      "size": 301668
     },
     {
       "name": "the_river_thuthiem_zeit.glb",
       "url": "./assets/landmarks/the_river_thuthiem_zeit.glb",
-      "size": 493192
+      "size": 34712
     },
     {
       "name": "the_vista_an_phu.glb",
       "url": "./assets/landmarks/the_vista_an_phu.glb",
-      "size": 802056
+      "size": 158212
     },
     {
       "name": "thuthiem_exhibition_and_tower.glb",
       "url": "./assets/landmarks/thuthiem_exhibition_and_tower.glb",
-      "size": 417220
+      "size": 23004
     },
     {
       "name": "times_square_nguyen_hue.glb",
       "url": "./assets/landmarks/times_square_nguyen_hue.glb",
-      "size": 209300
+      "size": 18168
     },
     {
       "name": "ubnd_tphcm.glb",
       "url": "./assets/landmarks/ubnd_tphcm.glb",
-      "size": 6653656
+      "size": 2886048
     },
     {
       "name": "vanphuc_binhloi_cluster.glb",
       "url": "./assets/landmarks/vanphuc_binhloi_cluster.glb",
-      "size": 1205484
+      "size": 305448
     },
     {
       "name": "vietcombank_tower.glb",
       "url": "./assets/landmarks/vietcombank_tower.glb",
-      "size": 4304852
+      "size": 1961256
     },
     {
       "name": "viettel_complex_cmt8_q10.glb",
       "url": "./assets/landmarks/viettel_complex_cmt8_q10.glb",
-      "size": 558004
+      "size": 38128
     },
     {
       "name": "vincom_center_dong_khoi.glb",
       "url": "./assets/landmarks/vincom_center_dong_khoi.glb",
-      "size": 1026708
+      "size": 36192
     },
     {
       "name": "vinhomes_cangio_green_paradise.glb",
       "url": "./assets/landmarks/vinhomes_cangio_green_paradise.glb",
-      "size": 3044976
+      "size": 152096
     },
     {
       "name": "vinhomes_central_park_cluster.glb",
       "url": "./assets/landmarks/vinhomes_central_park_cluster.glb",
-      "size": 481040
+      "size": 26784
     },
     {
       "name": "vinhomes_grandpark.glb",
       "url": "./assets/landmarks/vinhomes_grandpark.glb",
-      "size": 1341252
+      "size": 257456
     },
     {
       "name": "vpbank_saigon_tower.glb",
       "url": "./assets/landmarks/vpbank_saigon_tower.glb",
-      "size": 346584
+      "size": 25032
     }
   ],
   "microblocks": [

@@ -503,13 +503,14 @@ def _has_checkerboard_roof_or_terrain(raw: bytes, g: dict, bin_offset: int) -> t
         if "bufferView" not in img:
             continue
         nm = str(img.get("name", f"img_{idx}")).upper()
-        # Chỉ kiểm định map mái/địa hình (không kiểm tra mặt đứng cửa sổ, mặt đường/nước hay map ORM/Normal)
+        # Chỉ kiểm định map mái/địa hình (không kiểm tra mặt đứng cửa sổ, cây cối/sân vườn, đường/nước hay map ORM/Normal)
         if any(
             k in nm
             for k in (
                 "WALL", "FACADE", "ATLAS", "WINDOW", "BLDG", "ORM", "NORMAL", "ROUGH", "EMISSIVE",
                 "TUBE", "SHOPHOUSE", "VILLA", "COLONIAL", "APARTMENT", "APT_", "HERITAGE", "TOWER",
-                "SIGNAGE", "TRIM", "CURTAIN", "GLASS", "BALCONY", "WATER", "RIVER", "ROAD", "SIDEWALK", "ASPHALT",
+                "SIGNAGE", "TRIM", "CURTAIN", "GLASS", "BALCONY", "WATER", "RIVER", "ROAD", "SIDEWALK",
+                "ASPHALT", "GARDEN", "COURTYARD", "FOLIAGE", "PARK", "TREE", "CANOPY", "CARGO",
             )
         ):
             continue

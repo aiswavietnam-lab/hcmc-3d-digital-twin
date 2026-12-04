@@ -722,617 +722,740 @@
   "assets/landmarks/ab_tower_le_lai.glb": {
     "id": "1y1b6i8xdX2H0sjRQqv9wsZ-LdmCe6YG1",
     "modifiedTime": "2026-11-29T19:44:47.191Z",
-    "size": "1149304"
+    "size": "1149304",
+    "draco_optimized": true
   },
   "assets/landmarks/bao_tang_chung_tich.glb": {
     "id": "15YVnLca4XzOvs1nVe6cJI87s3bjaT5zw",
     "modifiedTime": "2026-11-28T14:37:44.345Z",
-    "size": "206696"
+    "size": "206696",
+    "draco_optimized": true
   },
   "assets/landmarks/bao_tang_lich_su_tcv.glb": {
     "id": "1rq-yzZTfEqXjFDRJHAmVmonx8EOXF-M_",
     "modifiedTime": "2026-11-28T16:32:09.188Z",
-    "size": "418172"
+    "size": "418172",
+    "draco_optimized": true
   },
   "assets/landmarks/bao_tang_my_thuat.glb": {
     "id": "1CvtHzw306wQ8CTys1TAgwEj24ag9FgcT",
     "modifiedTime": "2026-11-28T12:46:47.159Z",
-    "size": "840092"
+    "size": "840092",
+    "draco_optimized": true
   },
   "assets/landmarks/bao_tang_tphcm_gia_long.glb": {
     "id": "18MR-PxIrYnOY37Z2AKjFegKoThmzkOzs",
     "modifiedTime": "2026-11-28T10:40:18.064Z",
-    "size": "1223916"
+    "size": "1223916",
+    "draco_optimized": true
   },
   "assets/landmarks/ben_nha_rong.glb": {
     "id": "1TdhQ5qayCRclLf30RBeT0aQ0u3xb_z25",
     "modifiedTime": "2026-11-27T07:50:41.814Z",
-    "size": "748656"
+    "size": "748656",
+    "draco_optimized": true
   },
   "assets/landmarks/benh_vien_fv_tam_duc.glb": {
     "id": "1q56efXMBiLxzMMMQr24MSH4GtxcDhNf4",
     "modifiedTime": "2026-11-30T14:44:54.904Z",
-    "size": "863548"
+    "size": "863548",
+    "draco_optimized": true
   },
   "assets/landmarks/benh_vien_nhi_dong_2.glb": {
     "id": "1oX_Leh2EWwhAi8SDpia9BCjjUkPCkVBH",
     "modifiedTime": "2026-11-29T09:32:31.234Z",
-    "size": "3063424"
+    "size": "3063424",
+    "draco_optimized": true
   },
   "assets/landmarks/benh_vien_tu_du.glb": {
     "id": "1ju0tOoCDiz-KaHlmYaT9O9k_WguOWT37",
     "modifiedTime": "2026-11-29T08:30:02.707Z",
-    "size": "3318992"
+    "size": "3318992",
+    "draco_optimized": true
   },
   "assets/landmarks/bitexco_financial_tower.glb": {
     "id": "17u0lB1opz-GYSZflcelWfLId4hMrpdhg",
     "modifiedTime": "2026-12-03T03:47:04.608Z",
-    "size": "5132904"
+    "size": "5132904",
+    "draco_optimized": true
   },
   "assets/landmarks/buu_dien_trung_tam.glb": {
     "id": "1XGCujCaYfdDjs7C8sW_5Z8C2aoZCfNu-",
     "modifiedTime": "2026-12-03T05:57:49.209Z",
-    "size": "4545932"
+    "size": "4545932",
+    "draco_optimized": true
   },
   "assets/landmarks/cangio_mangrove_biosphere.glb": {
     "id": "1kTmxCZf_SZSOl3fqKcp69x7nT_1tK3qh",
     "modifiedTime": "2026-11-29T11:53:10.940Z",
-    "size": "3434560"
+    "size": "3434560",
+    "draco_optimized": true
   },
   "assets/landmarks/cangio_superport.glb": {
     "id": "1-HvHKoC24W9552ObVBNa4N4c9bSmPECh",
     "modifiedTime": "2026-11-29T06:29:48.993Z",
-    "size": "3449172"
+    "size": "3449172",
+    "draco_optimized": true
   },
   "assets/landmarks/catlai_port_south.glb": {
     "id": "1SX03iqJ5Nwph7XTIlvZBd75uUssaAW9Y",
     "modifiedTime": "2026-11-28T13:23:51.272Z",
-    "size": "836664"
+    "size": "836664",
+    "draco_optimized": true
   },
   "assets/landmarks/cau_anh_sao.glb": {
     "id": "1s_HEHhM_hPAlf5ZCV7tPf5qA4EF5c8ZD",
     "modifiedTime": "2026-11-27T12:31:25.820Z",
-    "size": "652508"
+    "size": "652508",
+    "draco_optimized": true
   },
   "assets/landmarks/cau_ba_son.glb": {
     "id": "1eSNHhaCx1iSeAHZTjkT7bdG9tFSDmJBv",
     "modifiedTime": "2026-12-03T06:09:48.211Z",
-    "size": "6485904"
+    "size": "6485904",
+    "draco_optimized": true
   },
   "assets/landmarks/cau_calmette.glb": {
     "id": "1j_GB0Ao0YQ5TGOWOrdQfiCHWH_LuscTM",
     "modifiedTime": "2026-11-30T07:32:29.022Z",
-    "size": "942844"
+    "size": "942844",
+    "draco_optimized": true
   },
   "assets/landmarks/cau_chu_y_q8.glb": {
     "id": "18bQ5iMrUgV8NKZl9BQoquyn4s3QDRy6N",
     "modifiedTime": "2026-11-30T08:58:12.504Z",
-    "size": "692920"
+    "size": "692920",
+    "draco_optimized": true
   },
   "assets/landmarks/cau_kenh_te.glb": {
     "id": "1qNXMHX_8ZGnUXcXCvCoK10tAqJUsFhIX",
     "modifiedTime": "2026-11-30T08:55:35.181Z",
-    "size": "946856"
+    "size": "946856",
+    "draco_optimized": true
   },
   "assets/landmarks/cau_khanh_hoi.glb": {
     "id": "1rkqwwIeZVIUeDL2yd2u4OMudN13XBVDQ",
     "modifiedTime": "2026-11-30T07:23:52.148Z",
-    "size": "292820"
+    "size": "292820",
+    "draco_optimized": true
   },
   "assets/landmarks/cau_mong_heritage.glb": {
     "id": "1FzgD5uPe2dXSguS8RSGPNh-j4HuWfFpF",
     "modifiedTime": "2026-11-27T12:31:26.838Z",
-    "size": "587228"
+    "size": "587228",
+    "draco_optimized": true
   },
   "assets/landmarks/cau_nguyen_van_cu.glb": {
     "id": "1rqTKpBNb3mvITotZ1eOtZOIYakD27_FE",
     "modifiedTime": "2026-11-30T08:37:41.721Z",
-    "size": "2163924"
+    "size": "2163924",
+    "draco_optimized": true
   },
   "assets/landmarks/cau_ong_lanh.glb": {
     "id": "1fHZwaURt3My40PIZYmR2m6Y6yOB20TRe",
     "modifiedTime": "2026-11-30T08:27:56.566Z",
-    "size": "1632928"
+    "size": "1632928",
+    "draco_optimized": true
   },
   "assets/landmarks/cau_phu_my.glb": {
     "id": "1jBwMzHhhRwCA3XM7rOTKED8nBIpQ3_P1",
     "modifiedTime": "2026-11-27T12:31:24.799Z",
-    "size": "1001352"
+    "size": "1001352",
+    "draco_optimized": true
   },
   "assets/landmarks/cau_sai_gon_1_2.glb": {
     "id": "1_CGPgjLESqlVvsL4pCoUqwHf0ssisgim",
     "modifiedTime": "2026-11-30T05:51:25.189Z",
-    "size": "915008"
+    "size": "915008",
+    "draco_optimized": true
   },
   "assets/landmarks/cau_thu_thiem_1.glb": {
     "id": "1gwUlKQIedIv0igJH24zfiGbCKGQBpUe1",
     "modifiedTime": "2026-11-30T05:46:22.066Z",
-    "size": "1100796"
+    "size": "1100796",
+    "draco_optimized": true
   },
   "assets/landmarks/centec_tower_ntmk.glb": {
     "id": "1WhPSUr01IpMhCkkRQCvjpjwcw_NwNL7b",
     "modifiedTime": "2026-11-29T20:54:08.884Z",
-    "size": "326788"
+    "size": "326788",
+    "draco_optimized": true
   },
   "assets/landmarks/centric_ifc_one_saigon.glb": {
     "id": "1Z2mNu9DGKLebhLRHBfPgnz2UMbYROzq3",
     "modifiedTime": "2026-11-29T20:44:50.016Z",
-    "size": "1593768"
+    "size": "1593768",
+    "draco_optimized": true
   },
   "assets/landmarks/cho_ben_thanh.glb": {
     "id": "12tyhC0GGM_YUdjGCB91pCLF4KAJNDb8X",
     "modifiedTime": "2026-12-03T04:09:18.939Z",
-    "size": "6676460"
+    "size": "6676460",
+    "draco_optimized": true
   },
   "assets/landmarks/cholon_heritage_cluster.glb": {
     "id": "1z8-Y2QEUi4t4kVC5_dS9VPT9_NdjVbb_",
     "modifiedTime": "2026-11-28T13:23:51.390Z",
-    "size": "2327124"
+    "size": "2327124",
+    "draco_optimized": true
   },
   "assets/landmarks/chua_ngoc_hoang.glb": {
     "id": "1CPNFR2US-05h5cPGU0RKTbBpvVUQOiW5",
     "modifiedTime": "2026-11-29T05:56:35.237Z",
-    "size": "4822668"
+    "size": "4822668",
+    "draco_optimized": true
   },
   "assets/landmarks/chua_vinh_nghiem.glb": {
     "id": "1ykIM8Z9LP1l1XWuWffssphcsuwcGjfgh",
     "modifiedTime": "2026-11-29T07:23:16.600Z",
-    "size": "1922440"
+    "size": "1922440",
+    "draco_optimized": true
   },
   "assets/landmarks/chua_xa_loi.glb": {
     "id": "15-mWpIX11qBvbfi2zNvTEAQ7B0_lR7Ox",
     "modifiedTime": "2026-11-29T06:20:26.415Z",
-    "size": "4733432"
+    "size": "4733432",
+    "draco_optimized": true
   },
   "assets/landmarks/city_garden_binh_thanh.glb": {
     "id": "1JJiZCd0zF2umxPS3w0npBRaOh_o4uCyA",
     "modifiedTime": "2026-11-30T02:23:19.372Z",
-    "size": "3002232"
+    "size": "3002232",
+    "draco_optimized": true
   },
   "assets/landmarks/cong_vien_tao_dan_dinh_thap.glb": {
     "id": "1e6el_uaHa-xZFvPodR4pNhYRMkNleVcy",
     "modifiedTime": "2026-11-29T11:30:36.106Z",
-    "size": "2244588"
+    "size": "2244588",
+    "draco_optimized": true
   },
   "assets/landmarks/crescent_mall_secc_pmh.glb": {
     "id": "1TPxILQ93o8GD-at2-L53CxSXsgB7sl9a",
     "modifiedTime": "2026-11-27T16:46:49.786Z",
-    "size": "184044"
+    "size": "184044",
+    "draco_optimized": true
   },
   "assets/landmarks/cuchi_northwest_iz.glb": {
     "id": "1vvsNxS5SPK_8-5CSm9euzI_o5NpWmE0g",
     "modifiedTime": "2026-11-29T11:42:12.038Z",
-    "size": "2607148"
+    "size": "2607148",
+    "draco_optimized": true
   },
   "assets/landmarks/cuchi_tunnels_benduoc.glb": {
     "id": "1dJ53M_bGT5mBdZdojgJmobXvuVWfW-Tc",
     "modifiedTime": "2026-11-29T06:19:19.647Z",
-    "size": "5177708"
+    "size": "5177708",
+    "draco_optimized": true
   },
   "assets/landmarks/d_edge_thao_dien.glb": {
     "id": "1QFU_fHfOQ7l0GMTgyDQNYgJyUZRBE775",
     "modifiedTime": "2026-11-30T05:19:12.257Z",
-    "size": "542224"
+    "size": "542224",
+    "draco_optimized": true
   },
   "assets/landmarks/damsen_aeon_west.glb": {
     "id": "1DWO4AAl7-WRwkEi6cHKPuYX3pUEdTwnS",
     "modifiedTime": "2026-11-28T13:23:51.449Z",
-    "size": "979884"
+    "size": "979884",
+    "draco_optimized": true
   },
   "assets/landmarks/deutsches_haus_hcmc.glb": {
     "id": "1oNaY9PguLp4tDEs3LFPX7LMvzI5-ZPIp",
     "modifiedTime": "2026-11-29T14:20:27.592Z",
-    "size": "1656468"
+    "size": "1656468",
+    "draco_optimized": true
   },
   "assets/landmarks/dh_khoa_hoc_tu_nhien_q5.glb": {
     "id": "1azXqcchwuD-keIQl5Q6ZbDj-J6cm4La5",
     "modifiedTime": "2026-11-29T09:40:07.995Z",
-    "size": "1017616"
+    "size": "1017616",
+    "draco_optimized": true
   },
   "assets/landmarks/dh_kien_truc_tphcm.glb": {
     "id": "19RTHVVtEWg4SnxGaXjAJWZSfU9ftvfQL",
     "modifiedTime": "2026-11-29T11:27:20.377Z",
-    "size": "783680"
+    "size": "783680",
+    "draco_optimized": true
   },
   "assets/landmarks/dh_rmit_nam_sai_gon.glb": {
     "id": "1UcuJCPLoqhy4zg20Sxr8h97hVAwaJFSg",
     "modifiedTime": "2026-11-30T15:11:35.470Z",
-    "size": "343636"
+    "size": "343636",
+    "draco_optimized": true
   },
   "assets/landmarks/dh_su_pham_tphcm.glb": {
     "id": "153WXfPhr5OUTz1rfACG5qcHHSIq4dw4o",
     "modifiedTime": "2026-11-29T11:19:29.814Z",
-    "size": "916008"
+    "size": "916008",
+    "draco_optimized": true
   },
   "assets/landmarks/diamond_plaza.glb": {
     "id": "1QWsrNnGy28NSQMdds34rwJUzuBl4doix",
     "modifiedTime": "2026-11-29T15:08:07.650Z",
-    "size": "1426196"
+    "size": "1426196",
+    "draco_optimized": true
   },
   "assets/landmarks/dinh_doc_lap.glb": {
     "id": "16r8QCQhNuCoDS41zbyy_ED-bn1WLOzJV",
     "modifiedTime": "2026-12-03T04:32:32.010Z",
-    "size": "7006584"
+    "size": "7006584",
+    "draco_optimized": true
   },
   "assets/landmarks/empire_city_mua_88.glb": {
     "id": "1_-e2wfkkQe-ETdPA3jbeM0bEX3Mm18PM",
     "modifiedTime": "2026-11-30T11:32:23.344Z",
-    "size": "846560"
+    "size": "846560",
+    "draco_optimized": true
   },
   "assets/landmarks/friendship_tower_le_duan.glb": {
     "id": "1qXMksRKuV8ReoKeOlO6LmdvaSuVv6OwD",
     "modifiedTime": "2026-11-29T21:24:59.591Z",
-    "size": "949004"
+    "size": "949004",
+    "draco_optimized": true
   },
   "assets/landmarks/ga_ben_thanh_skylight.glb": {
     "id": "1YzVE-2tnuRYpL5y_fPli5gJk9dgPCS6a",
     "modifiedTime": "2026-11-27T14:23:44.834Z",
-    "size": "359148"
+    "size": "359148",
+    "draco_optimized": true
   },
   "assets/landmarks/ga_metro_ba_son_va_nha_hat.glb": {
     "id": "1qVyc7-oqTZtKl8PmuHDbD-R5HEDnU69I",
     "modifiedTime": "2026-11-30T11:58:03.322Z",
-    "size": "1522612"
+    "size": "1522612",
+    "draco_optimized": true
   },
   "assets/landmarks/ga_sai_gon.glb": {
     "id": "1OR0Qh92HuNv7jVsnrL060_4FQSyny5c0",
     "modifiedTime": "2026-11-29T08:21:14.957Z",
-    "size": "2725208"
+    "size": "2725208",
+    "draco_optimized": true
   },
   "assets/landmarks/gateway_thao_dien.glb": {
     "id": "12M5aq-7Om3Ez8SvX_sB4Z0ITAvLLbtA_",
     "modifiedTime": "2026-11-30T03:22:44.233Z",
-    "size": "449408"
+    "size": "449408",
+    "draco_optimized": true
   },
   "assets/landmarks/grand_hotel_saigon.glb": {
     "id": "13_USI5UYuxIRkigvVsRq7C4MGKX_jUiI",
     "modifiedTime": "2026-11-29T00:25:34.304Z",
-    "size": "2302916"
+    "size": "2302916",
+    "draco_optimized": true
   },
   "assets/landmarks/hai_quan_tphcm_1887.glb": {
     "id": "1oMRzbA2ReZbCSBxrmRal1gLyJgZSTyUR",
     "modifiedTime": "2026-11-29T04:21:46.076Z",
-    "size": "524036"
+    "size": "524036",
+    "draco_optimized": true
   },
   "assets/landmarks/ham_thu_thiem_portal_q1_tt.glb": {
     "id": "14yyg7ZlJaoPjU8XarxB3d0exD4NKePbK",
     "modifiedTime": "2026-11-30T09:20:09.053Z",
-    "size": "390472"
+    "size": "390472",
+    "draco_optimized": true
   },
   "assets/landmarks/hiep_phuoc_port_iz.glb": {
     "id": "1xLysluJ9hMawgNmDmF_jqnm6ivcF_-Au",
     "modifiedTime": "2026-11-29T08:35:49.719Z",
-    "size": "1996976"
+    "size": "1996976",
+    "draco_optimized": true
   },
   "assets/landmarks/hilton_saigon_melinh.glb": {
     "id": "1J7s3F9lneY4cmseco6uJRjOxZ0hhbGKW",
     "modifiedTime": "2026-11-29T17:23:16.537Z",
-    "size": "933468"
+    "size": "933468",
+    "draco_optimized": true
   },
   "assets/landmarks/ho_con_rua_q3.glb": {
     "id": "1YN_OOVcbpH9FeKbwGsZR-2qVzVSkBeNU",
     "modifiedTime": "2026-11-29T07:30:29.061Z",
-    "size": "1290104"
+    "size": "1290104",
+    "draco_optimized": true
   },
   "assets/landmarks/hocmon_binhdien_hub.glb": {
     "id": "1KshYw1RfCmau0MloQjhS6skanOB905oy",
     "modifiedTime": "2026-11-29T14:45:38.099Z",
-    "size": "1520768"
+    "size": "1520768",
+    "draco_optimized": true
   },
   "assets/landmarks/hotel_continental_saigon.glb": {
     "id": "1cDXAnzOlHr02ppSUNhQqYeg0w2fRVYND",
     "modifiedTime": "2026-11-28T18:24:09.958Z",
-    "size": "1208272"
+    "size": "1208272",
+    "draco_optimized": true
   },
   "assets/landmarks/hotel_majestic_saigon.glb": {
     "id": "1fMk4610iKnhVKy4MJNYxPQ7d8cl3UrR2",
     "modifiedTime": "2026-11-28T20:30:23.789Z",
-    "size": "1012668"
+    "size": "1012668",
+    "draco_optimized": true
   },
   "assets/landmarks/kcx_tan_thuan_hub.glb": {
     "id": "13StWrJPXt3HCdI23PGFVzXE7wFmtYQTA",
     "modifiedTime": "2026-11-30T17:11:55.957Z",
-    "size": "380544"
+    "size": "380544",
+    "draco_optimized": true
   },
   "assets/landmarks/landmark_81.glb": {
     "id": "1ARd3pd1143iFYC_qf_-NpE2t0JSqbVce",
     "modifiedTime": "2026-12-03T03:52:15.577Z",
-    "size": "5591156"
+    "size": "5591156",
+    "draco_optimized": true
   },
   "assets/landmarks/le_meridien_saigon.glb": {
     "id": "1Hd6I82ahIFl49Tj1MYVhHFd2u1x7J-IF",
     "modifiedTime": "2026-11-29T17:18:56.917Z",
-    "size": "975976"
+    "size": "975976",
+    "draco_optimized": true
   },
   "assets/landmarks/lim_tower_1_ton_duc_thang.glb": {
     "id": "1KL1CRLamJ0QUYsTz005fO2U3o8puxzvh",
     "modifiedTime": "2026-11-29T19:04:30.039Z",
-    "size": "697056"
+    "size": "697056",
+    "draco_optimized": true
   },
   "assets/landmarks/lotter_mart_q7_nam_sai_gon.glb": {
     "id": "1SQKzw2Ygqtqsb66xA9wRyEyu1KYwGzS2",
     "modifiedTime": "2026-11-30T14:33:26.982Z",
-    "size": "227128"
+    "size": "227128",
+    "draco_optimized": true
   },
   "assets/landmarks/m_plaza_saigon.glb": {
     "id": "1tKl2BMTuMNsby2_rpyoSG_lQpYH54E_F",
     "modifiedTime": "2026-11-29T14:57:50.990Z",
-    "size": "509192"
+    "size": "509192",
+    "draco_optimized": true
   },
   "assets/landmarks/marriott_ba_son_grand_marina.glb": {
     "id": "1O7T4QuGSiQi-CCVIBZIcYE7ifG4FlUWG",
     "modifiedTime": "2026-11-29T17:56:48.221Z",
-    "size": "1336892"
+    "size": "1336892",
+    "draco_optimized": true
   },
   "assets/landmarks/masteri_an_phu.glb": {
     "id": "1ZfL-J4bhqbmOLWL0S1NFdK7aTKDVk5h9",
     "modifiedTime": "2026-11-30T05:20:22.675Z",
-    "size": "2310204"
+    "size": "2310204",
+    "draco_optimized": true
   },
   "assets/landmarks/mb_sunny_tower_q1.glb": {
     "id": "1Uj9ZSXyITx1pQ9LUE0IHTwoXbTBU5HzU",
     "modifiedTime": "2026-11-29T23:22:19.607Z",
-    "size": "1452628"
+    "size": "1452628",
+    "draco_optimized": true
   },
   "assets/landmarks/me_linh_point_tower.glb": {
     "id": "11DcvmKd7qRrPDbm89bZTROYqT4EEIkYY",
     "modifiedTime": "2026-11-29T13:26:41.225Z",
-    "size": "999596"
+    "size": "999596",
+    "draco_optimized": true
   },
   "assets/landmarks/metro_line1_elevated_stations_viaduct.glb": {
     "id": "16T90u932ZeYn6L3Wxg3MKKecrhGgx3OW",
     "modifiedTime": "2026-11-27T14:23:46.087Z",
-    "size": "304484"
+    "size": "304484",
+    "draco_optimized": true
   },
   "assets/landmarks/new_world_saigon_hotel.glb": {
     "id": "1s1DtvGLtCA_jYmYodhCcbrCwC2aMNpNt",
     "modifiedTime": "2026-11-29T20:27:55.690Z",
-    "size": "1496048"
+    "size": "1496048",
+    "draco_optimized": true
   },
   "assets/landmarks/nexus_tower_ton_duc_thang.glb": {
     "id": "1JA1WUuhhmqCkuWcH1pIiduiyTWThkXWb",
     "modifiedTime": "2026-11-29T17:27:58.644Z",
-    "size": "1666168"
+    "size": "1666168",
+    "draco_optimized": true
   },
   "assets/landmarks/ngan_hang_nha_nuoc_tphcm.glb": {
     "id": "1ZFiBxS-Kkq_E0uqxA0LZAqLDknJ1fGyN",
     "modifiedTime": "2026-11-29T02:42:59.598Z",
-    "size": "661072"
+    "size": "661072",
+    "draco_optimized": true
   },
   "assets/landmarks/nha_hat_giao_huong_thuthiem.glb": {
     "id": "1GuBaDeAM-1ExHMZFMo1sOXrBT3MkaBlS",
     "modifiedTime": "2026-11-30T11:21:09.046Z",
-    "size": "251016"
+    "size": "251016",
+    "draco_optimized": true
   },
   "assets/landmarks/nha_hat_hoa_binh.glb": {
     "id": "140ABaIYOKdQH0ZKnqT9NIUVxkAUhfgj_",
     "modifiedTime": "2026-11-28T08:37:48.338Z",
-    "size": "276316"
+    "size": "276316",
+    "draco_optimized": true
   },
   "assets/landmarks/nha_hat_thanh_pho.glb": {
     "id": "1lE_A7O-KB_5bwM2mBzBAfR-pDLrg6q0O",
     "modifiedTime": "2026-12-03T05:24:11.411Z",
-    "size": "6965768"
+    "size": "6965768",
+    "draco_optimized": true
   },
   "assets/landmarks/nha_tho_duc_ba.glb": {
     "id": "107WILyh_SOhZ2Z-g3C7AIBmtImxcIGam",
     "modifiedTime": "2026-12-03T04:04:44.583Z",
-    "size": "6673400"
+    "size": "6673400",
+    "draco_optimized": true
   },
   "assets/landmarks/nha_tho_huyen_sy.glb": {
     "id": "1J9jyMvpYGb0mR74Yh8Ob4a6sGSOQrICr",
     "modifiedTime": "2026-11-29T05:55:50.541Z",
-    "size": "2213368"
+    "size": "2213368",
+    "draco_optimized": true
   },
   "assets/landmarks/nha_tho_tan_dinh.glb": {
     "id": "1wB1Mn4JbVw7vytK6gwPiuorFdEH8Sv8E",
     "modifiedTime": "2026-11-29T05:19:10.887Z",
-    "size": "293800"
+    "size": "293800",
+    "draco_optimized": true
   },
   "assets/landmarks/nowzone_royal_tower_q5.glb": {
     "id": "1vzstdMKXkbmyKl4C5Ot2MVx4A8QC3y9y",
     "modifiedTime": "2026-11-29T23:31:50.657Z",
-    "size": "883200"
+    "size": "883200",
+    "draco_optimized": true
   },
   "assets/landmarks/pearl_plaza_dien_bien_phu.glb": {
     "id": "1Cem2o2TE90Qwl5_XyTn4Bf_omxoDqKKk",
     "modifiedTime": "2026-11-30T02:51:38.042Z",
-    "size": "850220"
+    "size": "850220",
+    "draco_optimized": true
   },
   "assets/landmarks/president_place_q1.glb": {
     "id": "1COktPIsbRvej3kadpPk8Cwj0DaVv1b8a",
     "modifiedTime": "2026-11-29T21:28:44.354Z",
-    "size": "978316"
+    "size": "978316",
+    "draco_optimized": true
   },
   "assets/landmarks/quang_truong_trung_tam_thuthiem.glb": {
     "id": "1Ou-VbMESDWcQWYrbPJjXE93iN8Ef5eNj",
     "modifiedTime": "2026-11-30T09:43:46.159Z",
-    "size": "241812"
+    "size": "241812",
+    "draco_optimized": true
   },
   "assets/landmarks/rex_hotel_saigon.glb": {
     "id": "17lUkASGvmLEXhmRoNDBvKQWnQJq7dPNU",
     "modifiedTime": "2026-11-28T22:21:53.169Z",
-    "size": "1363064"
+    "size": "1363064",
+    "draco_optimized": true
   },
   "assets/landmarks/ring3_nhontrach_interchange.glb": {
     "id": "1OhQLhZlt8gROIDDrZFrIzhWYXyNGG7Mp",
     "modifiedTime": "2026-11-29T14:28:13.078Z",
-    "size": "2493100"
+    "size": "2493100",
+    "draco_optimized": true
   },
   "assets/landmarks/riviera_point_phu_my_hung.glb": {
     "id": "1tvqOdN7Ue_wjlRtKVPG-lERWpUz7Xd10",
     "modifiedTime": "2026-11-30T14:39:07.631Z",
-    "size": "794944"
+    "size": "794944",
+    "draco_optimized": true
   },
   "assets/landmarks/saigon_centre_takashimaya.glb": {
     "id": "1LApWVonV_b5L5urYB6AM8_uvOIL4HRAv",
     "modifiedTime": "2026-12-03T06:14:45.816Z",
-    "size": "6946968"
+    "size": "6946968",
+    "draco_optimized": true
   },
   "assets/landmarks/saigon_marina_ifc.glb": {
     "id": "1NFZlxzx4E2IsNihFarqXeUhMqP6KBU8M",
     "modifiedTime": "2026-12-03T06:01:27.837Z",
-    "size": "3834288"
+    "size": "3834288",
+    "draco_optimized": true
   },
   "assets/landmarks/saigon_pearl_towers.glb": {
     "id": "1KMmruW9lUreNAetoGsUu5a4udFa6ykIg",
     "modifiedTime": "2026-11-30T01:27:41.920Z",
-    "size": "832768"
+    "size": "832768",
+    "draco_optimized": true
   },
   "assets/landmarks/saigon_prince_caravelle.glb": {
     "id": "1ZhYCGxrwgs4Oo4-DCOsS93dClhuANhJ-",
     "modifiedTime": "2026-11-29T20:37:34.095Z",
-    "size": "1313836"
+    "size": "1313836",
+    "draco_optimized": true
   },
   "assets/landmarks/saigon_trade_center.glb": {
     "id": "1kQRCSnMcvkNXgXSTQ7saTg7FPRBmKULY",
     "modifiedTime": "2026-11-29T13:29:31.815Z",
-    "size": "878000"
+    "size": "878000",
+    "draco_optimized": true
   },
   "assets/landmarks/sala_sarimi_sarina_thuthiem.glb": {
     "id": "155fzLeMlmKi1pn1Zn5vUaCq52wYcUrVR",
     "modifiedTime": "2026-11-30T11:25:02.676Z",
-    "size": "494788"
+    "size": "494788",
+    "draco_optimized": true
   },
   "assets/landmarks/sc_vivocity_q7.glb": {
     "id": "1F-SncD-9l_GnJeCDrVWOkyKte02haA20",
     "modifiedTime": "2026-11-30T13:28:18.107Z",
-    "size": "281424"
+    "size": "281424",
+    "draco_optimized": true
   },
   "assets/landmarks/shtp_vnu_thuduc.glb": {
     "id": "13q5qLazNQStdyMEWHCrHjnJH_UUEu1VP",
     "modifiedTime": "2026-11-28T13:23:52.439Z",
-    "size": "479716"
+    "size": "479716",
+    "draco_optimized": true
   },
   "assets/landmarks/soho_riverview_binh_thanh.glb": {
     "id": "1N91qaNc00MI33M_k5YaZW6WYsXBPlmlv",
     "modifiedTime": "2026-11-30T02:35:36.877Z",
-    "size": "369360"
+    "size": "369360",
+    "draco_optimized": true
   },
   "assets/landmarks/sunrise_city_north_central_south.glb": {
     "id": "14Z1j6Qt_6AHY7ka2MGEUIjbwEGEBXH_P",
     "modifiedTime": "2026-11-30T13:44:45.653Z",
-    "size": "538932"
+    "size": "538932",
+    "draco_optimized": true
   },
   "assets/landmarks/sunwah_pearl_binh_thanh.glb": {
     "id": "1HKVDmia1qynR0DzLsbHG5lxiUvgg8c9t",
     "modifiedTime": "2026-11-30T01:37:38.825Z",
-    "size": "598412"
+    "size": "598412",
+    "draco_optimized": true
   },
   "assets/landmarks/sunwah_tower.glb": {
     "id": "1kWKtXElEsLJaTD53NSqWzbD7IaSy_V1e",
     "modifiedTime": "2026-11-29T11:38:32.386Z",
-    "size": "1816644"
+    "size": "1816644",
+    "draco_optimized": true
   },
   "assets/landmarks/suoitien_metro_depot.glb": {
     "id": "1_TMl6EZF0A0kqstMsJTEeZLtcvGdjJ1R",
     "modifiedTime": "2026-11-28T13:23:52.483Z",
-    "size": "632700"
+    "size": "632700",
+    "draco_optimized": true
   },
   "assets/landmarks/tan_son_nhat_terminals_t1_t2_t3.glb": {
     "id": "112e4IfK0W3t0x7Zzm2D8svNwG12pRM1i",
     "modifiedTime": "2026-11-27T16:46:50.729Z",
-    "size": "139840"
+    "size": "139840",
+    "draco_optimized": true
   },
   "assets/landmarks/tansonnhhat_airfield_full.glb": {
     "id": "1Dk2UtLxTnOvVO08TfOQ-aaTG9Tex9eFk",
     "modifiedTime": "2026-11-28T13:23:52.575Z",
-    "size": "1446340"
+    "size": "1446340",
+    "draco_optimized": true
   },
   "assets/landmarks/thao_dien_masteri_complex.glb": {
     "id": "1jCU2p80WhyEtTFoarT3qWmSkL_OhcGqt",
     "modifiedTime": "2026-11-30T03:17:08.614Z",
-    "size": "696700"
+    "size": "696700",
+    "draco_optimized": true
   },
   "assets/landmarks/the_lancaster_le_thanh_ton.glb": {
     "id": "1frFrvGlRlJPr1un2iwYEXsdKIPJubp0t",
     "modifiedTime": "2026-11-29T23:35:43.748Z",
-    "size": "794300"
+    "size": "794300",
+    "draco_optimized": true
   },
   "assets/landmarks/the_manor_officetel.glb": {
     "id": "1QGUL_7fNanD-BbLvLqthxZ-oQB5bD_gy",
     "modifiedTime": "2026-11-30T02:19:28.050Z",
-    "size": "1901888"
+    "size": "1901888",
+    "draco_optimized": true
   },
   "assets/landmarks/the_metropole_thuthiem.glb": {
     "id": "1UUACAhBd8rlROiKdn6qyO1HOBeKzaz6P",
     "modifiedTime": "2026-11-30T11:29:46.563Z",
-    "size": "1731052"
+    "size": "1731052",
+    "draco_optimized": true
   },
   "assets/landmarks/the_nassim_thao_dien.glb": {
     "id": "1TiLiBrrZQf3OsgTewq8GFeYyQXzUe4tT",
     "modifiedTime": "2026-11-30T05:16:34.179Z",
-    "size": "2677672"
+    "size": "2677672",
+    "draco_optimized": true
   },
   "assets/landmarks/the_peak_midtown_pmh.glb": {
     "id": "15ZaZDpP9xEITIsF6GX7iXJYTZqh20KtR",
     "modifiedTime": "2026-11-30T14:43:55.687Z",
-    "size": "1535356"
+    "size": "1535356",
+    "draco_optimized": true
   },
   "assets/landmarks/the_river_thuthiem_zeit.glb": {
     "id": "1ClxDqxrUBvJWJbwVPyVIHQbEQnkslvW-",
     "modifiedTime": "2026-11-30T11:35:24.200Z",
-    "size": "493192"
+    "size": "493192",
+    "draco_optimized": true
   },
   "assets/landmarks/the_vista_an_phu.glb": {
     "id": "1VMzSHVThlrakh_QqBSfXxCp0a8YM6j7W",
     "modifiedTime": "2026-11-30T05:45:36.574Z",
-    "size": "802056"
+    "size": "802056",
+    "draco_optimized": true
   },
   "assets/landmarks/thuthiem_exhibition_and_tower.glb": {
     "id": "1osOjO560XaCh_mkNQpnqiH0OpW1WfQOk",
     "modifiedTime": "2026-11-27T14:23:47.986Z",
-    "size": "417220"
+    "size": "417220",
+    "draco_optimized": true
   },
   "assets/landmarks/times_square_nguyen_hue.glb": {
     "id": "1sPuQuQtALh2LdE5ne9r7TRkkelCtmUxC",
     "modifiedTime": "2026-11-27T08:42:45.812Z",
-    "size": "209300"
+    "size": "209300",
+    "draco_optimized": true
   },
   "assets/landmarks/ubnd_tphcm.glb": {
     "id": "1EUDU46FRN9r4jtgt4eZK1n7MR1zC37ob",
     "modifiedTime": "2026-12-03T04:37:54.097Z",
-    "size": "6653656"
+    "size": "6653656",
+    "draco_optimized": true
   },
   "assets/landmarks/vanphuc_binhloi_cluster.glb": {
     "id": "1f0Vb3SLEks9Snc_YSGz0JDT7qG11P79W",
     "modifiedTime": "2026-11-28T13:23:52.684Z",
-    "size": "1205484"
+    "size": "1205484",
+    "draco_optimized": true
   },
   "assets/landmarks/vietcombank_tower.glb": {
     "id": "1x4KJTBZl6mQZEs64z_JBInvRWnaU1T7U",
     "modifiedTime": "2026-12-03T05:57:19.665Z",
-    "size": "4304852"
+    "size": "4304852",
+    "draco_optimized": true
   },
   "assets/landmarks/viettel_complex_cmt8_q10.glb": {
     "id": "1z_ysf5sSXe3Ws6yjlzAgvn8mDTJ_K82V",
     "modifiedTime": "2026-11-29T23:54:39.485Z",
-    "size": "558004"
+    "size": "558004",
+    "draco_optimized": true
   },
   "assets/landmarks/vincom_center_dong_khoi.glb": {
     "id": "1ERxY6NFDvsz8jYWW0gTzuKdtIc3_up7D",
     "modifiedTime": "2026-11-29T15:28:37.134Z",
-    "size": "1026708"
+    "size": "1026708",
+    "draco_optimized": true
   },
   "assets/landmarks/vinhomes_cangio_green_paradise.glb": {
     "id": "1U4NY0quy70P0ogQGVTtR55GdZeieCgzO",
     "modifiedTime": "2026-11-29T08:35:31.184Z",
-    "size": "3044976"
+    "size": "3044976",
+    "draco_optimized": true
   },
   "assets/landmarks/vinhomes_central_park_cluster.glb": {
     "id": "11wz5GLesXSKfl3hkFpGQYyfb84HydxVV",
     "modifiedTime": "2026-11-27T10:34:09.746Z",
-    "size": "481040"
+    "size": "481040",
+    "draco_optimized": true
   },
   "assets/landmarks/vinhomes_grandpark.glb": {
     "id": "18NTC3Z2i_UvD-95pJQrvzgVBrNePk1AI",
     "modifiedTime": "2026-11-28T13:23:53.048Z",
-    "size": "1341252"
+    "size": "1341252",
+    "draco_optimized": true
   },
   "assets/landmarks/vpbank_saigon_tower.glb": {
     "id": "1n53ROs4Uu5IC-2-nlQQgh72OLamEMVDw",
     "modifiedTime": "2026-11-29T17:41:40.296Z",
-    "size": "346584"
+    "size": "346584",
+    "draco_optimized": true
   },
   "assets/microblocks/M_E00_S00_C0_R0.glb": {
     "id": "1Yj1oIeonN7NAB3-qHe5ZxQ0LVAarTYz4",
