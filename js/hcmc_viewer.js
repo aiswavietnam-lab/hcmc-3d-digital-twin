@@ -592,6 +592,12 @@
   let totalTreesCount = 0;
   let labelItems = [];
 
+  const ASSET_CACHE_VER = '20261204b';
+  function withAssetVer(url) {
+    if (!url) return url;
+    return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + ASSET_CACHE_VER;
+  }
+
   const gltfLoader = new THREE.GLTFLoader();
   if (THREE.DRACOLoader) {
     const dracoLoader = new THREE.DRACOLoader();
@@ -750,10 +756,6 @@
       if (t.glb_url && d <= budget.streamRadiusM) {
         candidates.push({ t, d });
       }
-      if (!loadedTiles.has(t.tile_id)) {
-        if (d <= budget.satRadiusM) ensureSatPlaneForTile(t);
-        else removeSatPlaneForTile(t.tile_id);
-      }
     }
     candidates.sort((a, b) => a.d - b.d);
 
@@ -767,6 +769,21 @@
     }
 
     const desired = candidates.slice(0, budget.maxActiveTiles);
+    const desiredIds = new Set(desired.map(c => c.t.tile_id));
+
+    // Only stream background satellite planes for distant tiles after central 3D tiles begin arriving
+    let newSatCount = 0;
+    for (let i = 0; i < worldData.tiles.length; i++) {
+      const t = worldData.tiles[i];
+      if (loadedTiles.has(t.tile_id) || desiredIds.has(t.tile_id)) continue;
+      const d = Math.hypot(t.center_x - tx, t.center_z - tz);
+      if (d > budget.satRadiusM) {
+        removeSatPlaneForTile(t.tile_id);
+      } else if (t.satellite_url && loadedTiles.size >= 4 && !satTilesLoaded.has(t.tile_id) && newSatCount < 8) {
+        ensureSatPlaneForTile(t);
+        newSatCount++;
+      }
+    }
     if (loadedTiles.size + desired.filter(c => !loadedTiles.has(c.t.tile_id)).length > budget.maxActiveTiles) {
       const loadedRanked = Array.from(loadedTiles.values())
         .map(e => ({ tid: e.tile.tile_id, d: Math.hypot(e.tile.center_x - tx, e.tile.center_z - tz) }))
@@ -972,7 +989,7 @@
   function loadSingleTileAsync(tile) {
     activeLoads++;
     gltfLoader.load(
-      tile.glb_url,
+      withAssetVer(tile.glb_url),
       gltf => {
         requestAnimationFrame(() => {
           activeLoads--;
@@ -1199,7 +1216,7 @@
       const mb = microblockQueue.shift();
       activeMbLoads++;
       gltfLoader.load(
-        mb.glb_url,
+        withAssetVer(mb.glb_url),
         gltf => {
           requestAnimationFrame(() => {
             activeMbLoads--;
@@ -1331,7 +1348,7 @@
       const next = landmarkQueue.shift();
       activeLmLoads++;
       gltfLoader.load(
-        next.item.url,
+        withAssetVer(next.item.url),
         gltf => {
           requestAnimationFrame(() => {
             activeLmLoads--;
@@ -1575,6 +1592,41 @@
       }
     }
 
+    const mbCountByParent = new Map();
+    (data.microblocks || []).forEach(mb => {
+      if (mb.parent_tile_id) {
+        mbCountByParent.set(mb.parent_tile_id, (mbCountByParent.get(mb.parent_tile_id) || 0) + 1);
+      }
+    });
+
+    const lod3ZonesList = document.getElementById('lod3-zones-list');
+    if (lod3ZonesList) {
+      lod3ZonesList.innerHTML = '';
+      const lod3Zones = [
+        { title: 'Quận 1 — Lõi CBD', tid: 'T_E00_S00', x: 150, z: 100, dist: 720 },
+        { title: 'Thủ Thiêm — Đô thị mới', tid: 'T_E01_S00', x: 1550, z: 150, dist: 750 },
+        { title: 'Bình Thạnh — Landmark 81', tid: 'T_E01_N01', x: 1950, z: -1550, dist: 720 },
+        { title: 'Quận 3 — Trung tâm & Ga SG', tid: 'T_W01_S00', x: -1850, z: -250, dist: 720 },
+        { title: 'Quận 4 — Bến Nhà Rồng', tid: 'T_E00_S01', x: 100, z: 1650, dist: 680 },
+        { title: 'Quận 5 — Chợ Lớn', tid: 'T_W01_S01', x: -1850, z: 1850, dist: 720 },
+        { title: 'Bắc Quận 1 — Tân Định & Thị Nghè', tid: 'T_E00_N01', x: 200, z: -1800, dist: 680 },
+        { title: 'Kênh Tẻ — Him Lam Bắc Q7', tid: 'T_E00_S02', x: 100, z: 3600, dist: 720 },
+        { title: 'Phú Mỹ Hưng — Nam Sài Gòn', tid: 'T_E00_S03', x: 200, z: 5800, dist: 780 },
+      ];
+      lod3Zones.forEach(z => {
+        const cnt = mbCountByParent.get(z.tid) || 0;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'item-btn';
+        btn.innerHTML = `<span>${z.title}</span><span class="badge lod3">LOD3 · ${cnt} ô</span>`;
+        btn.addEventListener('click', () => {
+          flyTo(z.x, z.z, z.dist, 14);
+          if (deviceProfile.isMobile) setPanelOpen(false);
+        });
+        lod3ZonesList.appendChild(btn);
+      });
+    }
+
     const lmList = document.getElementById('landmarks-list');
     lmList.innerHTML = '';
     const mergedLms = [...(data.landmarks || [])];
@@ -1608,8 +1660,13 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'item-btn';
-      const label = t.glb_url ? (t.ring === 'RING_1' ? 'R1 3D' : (t.ring === 'RING_3' ? 'R3 3D' : 'R2 3D')) : (t.status === 'locked' ? 'Đang dựng' : 'Chờ');
-      b.innerHTML = `<span>${t.tile_id} <small class="muted">(${t.buildings_gis || 0} nhà)</small></span><span class="badge ${t.status}">${label}</span>`;
+      const nMb = mbCountByParent.get(t.tile_id) || 0;
+      const label = nMb > 0
+        ? `LOD3 (${nMb}/16)`
+        : (t.glb_url ? (t.ring === 'RING_1' ? 'R1 3D' : (t.ring === 'RING_3' ? 'R3 3D' : 'R2 3D')) : (t.status === 'locked' ? 'Đang dựng' : 'Chờ'));
+      const badgeCls = nMb > 0 ? 'lod3' : t.status;
+      const lod3Note = nMb > 0 ? ` · ${nMb}/16 LOD3` : '';
+      b.innerHTML = `<span>${t.tile_id} <small class="muted">(${t.buildings_gis || 0} nhà${lod3Note})</small></span><span class="badge ${badgeCls}">${label}</span>`;
       b.addEventListener('click', () => {
         flyTo(t.center_x, t.center_z, 1750, 14);
         if (deviceProfile.isMobile) setPanelOpen(false);
@@ -1621,12 +1678,22 @@
   function updateStatsUI() {
     const readyCount = worldData ? worldData.tiles.filter(t => t.glb_url).length : 0;
     document.getElementById('stat-tiles').textContent = `${loadedTiles.size} / ${readyCount || 143}`;
+    const mbStatEl = document.getElementById('stat-microblocks');
+    if (mbStatEl) {
+      const totalMb = (worldData && worldData.microblocks) ? worldData.microblocks.length : 128;
+      mbStatEl.textContent = `${loadedMicroblocks.size} / ${totalMb}`;
+    }
+    const lmStatEl = document.getElementById('stat-landmarks');
+    if (lmStatEl) {
+      const totalLm = (worldData && worldData.landmarks_assets) ? worldData.landmarks_assets.length : 123;
+      lmStatEl.textContent = `${loadedLandmarks.size} / ${totalLm}`;
+    }
     document.getElementById('stat-calls').textContent = renderer.info.render.calls.toLocaleString('vi-VN');
     document.getElementById('stat-tris').textContent = renderer.info.render.triangles.toLocaleString('vi-VN');
   }
 
   async function fetchWorldIndex(force = false) {
-    const r2 = await fetch('./api/world-index.json' + (force ? '?t=' + Date.now() : ''), { cache: 'no-cache' });
+    const r2 = await fetch('./api/world-index.json?v=' + ASSET_CACHE_VER + (force ? '&t=' + Date.now() : ''), { cache: 'no-cache' });
     if (r2.ok) return await r2.json();
     if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
       const r = await fetch('/api/world-index' + (force ? '?refresh=1' : ''), { cache: 'no-cache' });

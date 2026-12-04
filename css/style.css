@@ -523,6 +523,7 @@ input[type="range"] {
 
 .badge { font-size: 10.5px; padding: 2px 7px; border-radius: 6px; font-weight: 600; flex-shrink: 0; }
 .badge.ready { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+.badge.lod3 { background: rgba(56, 189, 248, 0.24); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.42); }
 .badge.locked { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
 .badge.pending { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
 

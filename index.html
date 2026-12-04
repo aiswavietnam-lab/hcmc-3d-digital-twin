@@ -6,9 +6,10 @@
   <meta name="theme-color" content="#07111a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <title>TP.HCM 3D · Studio Bản Sao Số Đa Thiết Bị</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b1d2e'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='800' font-size='24' fill='%2338bdf8'>HCM</text></svg>">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/style.css?v=20261204b">
 </head>
 <body>
   <main id="viewport-container" aria-label="Khung cảnh 3D TP.HCM"></main>
@@ -182,7 +183,9 @@
 
         <h3>Thông số đồ họa thời gian thực</h3>
         <dl class="metrics">
-          <div><dt>Ô 3D trong VRAM</dt><dd id="stat-tiles">0</dd></div>
+          <div><dt>Ô nền 3D</dt><dd id="stat-tiles">0 / 143</dd></div>
+          <div><dt>Tiểu ô LOD3 PBR</dt><dd id="stat-microblocks">0 / 128</dd></div>
+          <div><dt>Biểu tượng 3D</dt><dd id="stat-landmarks">0 / 123</dd></div>
           <div><dt>Tổng cây 3D</dt><dd id="stat-trees">0</dd></div>
           <div><dt>Lệnh vẽ (Draw Calls)</dt><dd id="stat-calls">0</dd></div>
           <div><dt>Tam giác (Tris)</dt><dd id="stat-tris">0</dd></div>
@@ -190,6 +193,9 @@
       </section>
 
       <section id="pane-places" class="tab-pane">
+        <h3>Khu đô thị LOD3 PBR (128 ô · 32 km²)</h3>
+        <div id="lod3-zones-list" class="item-list"></div>
+
         <h3>Công trình biểu tượng TP.HCM</h3>
         <div id="landmarks-list" class="item-list"></div>
 
@@ -205,10 +211,10 @@
   <!-- Tâm phản hồi trực quan khi chạm đúp / nhấp đúp bay tới -->
   <div id="focus-ping" class="focus-ping" hidden></div>
 
-  <script src="./js/vendor/three.min.js"></script>
-  <script src="./js/vendor/GLTFLoader.js"></script>
-  <script src="./js/vendor/DRACOLoader.js"></script>
-  <script src="./js/pbr_studio_engine.js?v=6"></script>
-  <script src="./js/hcmc_viewer.js?v=6"></script>
+  <script src="./js/vendor/three.min.js?v=20261204b"></script>
+  <script src="./js/vendor/GLTFLoader.js?v=20261204b"></script>
+  <script src="./js/vendor/DRACOLoader.js?v=20261204b"></script>
+  <script src="./js/pbr_studio_engine.js?v=20261204b"></script>
+  <script src="./js/hcmc_viewer.js?v=20261204b"></script>
 </body>
 </html>
