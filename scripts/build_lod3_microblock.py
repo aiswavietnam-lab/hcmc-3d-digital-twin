@@ -486,6 +486,7 @@ def build_microblock(block_id: str, out_raw_path: pathlib.Path, drive_root: path
         cand_buildings.append(b)
     is_sparse_block = len(cand_buildings) < 95
     is_dense_block = len(cand_buildings) > 520
+    is_ultra_dense = len(cand_buildings) > 780
 
     # 1. TERRAIN (33x33 normal, 65x65 for sparse waterfront/park blocks, exact 0.000m seam lock!)
     water_y = float(gis.get("water_level_msl_m", 0.4))
@@ -673,7 +674,7 @@ def build_microblock(block_id: str, out_raw_path: pathlib.Path, drive_root: path
             s_acc += elen
 
         # Add LOD3 balconies / pilasters / awning on primary facade (NOTE: rot_y = atan2(nz, nx) aligns +X with (nx, nz)!)
-        if longest_edge and longest_len >= 2.8 and h >= 5.0:
+        if longest_edge and longest_len >= 2.8 and h >= 5.0 and (not is_ultra_dense or poly.area >= 28.0):
             ax, az, bx, bz, nx, nz, elen = longest_edge
             rot_y = math.atan2(nz, nx)
             mx_e = 0.5 * (ax + bx) + nx * 0.24
@@ -682,7 +683,7 @@ def build_microblock(block_id: str, out_raw_path: pathlib.Path, drive_root: path
             aw_y = gy + min(3.3, (y_top - gy) * 0.42)
             bm.add_box(mx_e, aw_y, mz_e, 0.52, 0.20, span_w, rot_y=rot_y, uv_scale=0.3, rgba=(0.86, 0.85, 0.82, 1.0))
 
-            max_fl_cap = 4 if is_dense_block else 8
+            max_fl_cap = 3 if is_ultra_dense else (4 if is_dense_block else 8)
             n_floors = min(max_fl_cap, int((y_top - gy) / 3.3))
             for fl in range(2, n_floors):
                 fy = gy + fl * 3.3 - 0.14
@@ -698,7 +699,7 @@ def build_microblock(block_id: str, out_raw_path: pathlib.Path, drive_root: path
                         bm.add_box(px, fy + 0.24, pz, 0.20, 0.85, 0.20, rot_y=rot_y, uv_scale=0.4, rgba=(0.82, 0.83, 0.85, 1.0))
 
         # Cornice band near top of building edges
-        if h >= 6.0 and poly.area >= (36.0 if is_dense_block else 20.0):
+        if h >= 6.0 and poly.area >= (55.0 if is_ultra_dense else (36.0 if is_dense_block else 20.0)):
             for i in range(n_c):
                 ax, az = coords[i]
                 bx, bz = coords[(i + 1) % n_c]
