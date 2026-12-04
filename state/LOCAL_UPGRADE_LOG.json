@@ -3,7 +3,7 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T10:06:01Z",
+  "last_updated_utc": "2026-12-04T13:12:51Z",
   "current_publish_size_mb": 767.84,
   "in_progress": null,
   "completed": [
@@ -640,6 +640,34 @@
       ],
       "commit_hash": "b4d2af5",
       "push_status": "pushed_origin_main"
+    },
+    {
+      "cycle_id": "3.10",
+      "phase": "PHASE_3_CITYWIDE_LOD3_EXPANSION",
+      "title": "Xóa bẫy bộ nhớ đệm (?v=20261204b) cho HTML/CSS/JS/GLB/JSON, ưu tiên băng thông tải 3D Internet trước ảnh vệ tinh vùng xa, bổ sung bộ đếm 128 tiểu ô LOD3 & 9 khu đô thị bay nhanh trên giao diện, đồng bộ 100% Cloud ID Google Drive",
+      "completed_at_utc": "2026-12-04T13:12:51Z",
+      "size_before_mb": 767.84,
+      "size_after_mb": 767.84,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "microblocks_total": 128,
+        "drive_local_ids_remaining": 0,
+        "webgl_qa_elapsed_s": 33.2
+      },
+      "files": [
+        "index.html",
+        "css/style.css",
+        "js/hcmc_viewer.js",
+        "scripts/drive_state.json",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "c4e67a9",
+      "push_status": "pushed_origin_main"
     }
   ],
   "skipped_with_reason": [
@@ -685,9 +713,9 @@
     }
   ],
   "release_packaged": {
-    "packaged_at_utc": "2026-12-04T10:06:01Z",
+    "packaged_at_utc": "2026-12-04T13:12:51Z",
     "package_dir": "D:\\MAA\\HCMC_3D_DIGITAL_TWIN\\OUTPUT\\01_SAN_PHAM_TRUC_QUAN\\GOI_SAN_PHAM_HCMC_3D_DIGITAL_TWIN",
-    "total_cycles_completed": 23,
+    "total_cycles_completed": 24,
     "microblocks_count": 128,
     "landmarks_count": 123,
     "tiles_count": 143,
