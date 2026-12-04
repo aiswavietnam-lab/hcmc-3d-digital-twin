@@ -4009,5 +4009,29 @@
     "modifiedTime": "2026-12-04T09:17:01.711Z",
     "size": "8250492",
     "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S00_C0_R1.glb": {
+    "id": "local-1562703",
+    "modifiedTime": "2026-12-04T09:20:40.442Z",
+    "size": "4007264",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S00_C0_R2.glb": {
+    "id": "local-1562705",
+    "modifiedTime": "2026-12-04T09:20:41.596Z",
+    "size": "4049200",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S00_C1_R2.glb": {
+    "id": "local-1562707",
+    "modifiedTime": "2026-12-04T09:20:42.883Z",
+    "size": "4261568",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S00_C3_R1.glb": {
+    "id": "local-1562709",
+    "modifiedTime": "2026-12-04T09:20:44.367Z",
+    "size": "4721112",
+    "draco_optimized": true
   }
 }

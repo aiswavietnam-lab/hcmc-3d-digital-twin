@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T09:19:30Z",
-  "current_publish_size_mb": 503.3,
+  "last_updated_utc": "2026-12-04T09:28:30Z",
+  "current_publish_size_mb": 515.82,
   "in_progress": null,
   "completed": [
     {
@@ -557,6 +557,31 @@
         "state/LOCAL_UPGRADE_LOG.json"
       ],
       "commit_hash": "49168bc",
+      "push_status": "pushed_origin_main"
+    },
+    {
+      "cycle_id": "3.7",
+      "phase": "PHASE_3_HCMC_MICROBLOCKS_EXPANSION",
+      "title": "Phủ kín mặt tiền sông & trung tâm Thủ Thiêm (T_E01_S00 Đợt 2: C0_R1, C0_R2, C1_R2, C3_R1 — đạt 44 microblocks)",
+      "completed_at_utc": "2026-12-04T09:28:30Z",
+      "size_before_mb": 503.3,
+      "size_after_mb": 515.82,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "microblocks_total": 44
+      },
+      "files": [
+        "scripts/drive_state.json",
+        "assets/microblocks/M_E01_S00_*.glb",
+        "api/world-index.json",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "c8d617b",
       "push_status": "pushed_origin_main"
     }
   ],

@@ -1,7 +1,7 @@
 {
   "project": "HCMC_3D_DIGITAL_TWIN",
   "viewer_engine_version": "5.0.0-pbr-lod3-verified",
-  "generated_at_utc": "2026-12-04T09:17:12.526037+00:00",
+  "generated_at_utc": "2026-12-04T09:20:53.217443+00:00",
   "origin": {
     "origin_name": "Tâm Quận 1 TP.HCM (Nhà thờ Đức Bà / Bưu điện Trung tâm)",
     "origin_wgs84": {
@@ -2815,6 +2815,36 @@
       "glb_bytes": 2581360
     },
     {
+      "block_id": "M_E01_S00_C0_R1",
+      "parent_tile_id": "T_E01_S00",
+      "district_focus": "M_E01_S00_C0_R1",
+      "bounds": {
+        "x_min": 1000.0,
+        "x_max": 1500.0,
+        "z_min": -500.0,
+        "z_max": 0.0
+      },
+      "center_x": 1250.0,
+      "center_z": -250.0,
+      "glb_url": "./assets/microblocks/M_E01_S00_C0_R1.glb",
+      "glb_bytes": 3237296
+    },
+    {
+      "block_id": "M_E01_S00_C0_R2",
+      "parent_tile_id": "T_E01_S00",
+      "district_focus": "M_E01_S00_C0_R2",
+      "bounds": {
+        "x_min": 1000.0,
+        "x_max": 1500.0,
+        "z_min": 0.0,
+        "z_max": 500.0
+      },
+      "center_x": 1250.0,
+      "center_z": 250.0,
+      "glb_url": "./assets/microblocks/M_E01_S00_C0_R2.glb",
+      "glb_bytes": 3241508
+    },
+    {
       "block_id": "M_E01_S00_C0_R3",
       "parent_tile_id": "T_E01_S00",
       "district_focus": "M_E01_S00_C0_R3",
@@ -2845,6 +2875,21 @@
       "glb_bytes": 2765216
     },
     {
+      "block_id": "M_E01_S00_C1_R2",
+      "parent_tile_id": "T_E01_S00",
+      "district_focus": "M_E01_S00_C1_R2",
+      "bounds": {
+        "x_min": 1500.0,
+        "x_max": 2000.0,
+        "z_min": 0.0,
+        "z_max": 500.0
+      },
+      "center_x": 1750.0,
+      "center_z": 250.0,
+      "glb_url": "./assets/microblocks/M_E01_S00_C1_R2.glb",
+      "glb_bytes": 3292524
+    },
+    {
       "block_id": "M_E01_S00_C3_R0",
       "parent_tile_id": "T_E01_S00",
       "district_focus": "M_E01_S00_C3_R0",
@@ -2858,6 +2903,21 @@
       "center_z": -750.0,
       "glb_url": "./assets/microblocks/M_E01_S00_C3_R0.glb",
       "glb_bytes": 2576552
+    },
+    {
+      "block_id": "M_E01_S00_C3_R1",
+      "parent_tile_id": "T_E01_S00",
+      "district_focus": "M_E01_S00_C3_R1",
+      "bounds": {
+        "x_min": 2500.0,
+        "x_max": 3000.0,
+        "z_min": -500.0,
+        "z_max": 0.0
+      },
+      "center_x": 2750.0,
+      "center_z": -250.0,
+      "glb_url": "./assets/microblocks/M_E01_S00_C3_R1.glb",
+      "glb_bytes": 3349104
     },
     {
       "block_id": "M_W01_S00_C2_R1",
@@ -14474,7 +14534,7 @@
     "locked_tiles": 0,
     "total_area_km2": 572.0,
     "landmarks_count": 123,
-    "microblocks_count": 40,
+    "microblocks_count": 44,
     "total_tasks": 67
   }
 }
