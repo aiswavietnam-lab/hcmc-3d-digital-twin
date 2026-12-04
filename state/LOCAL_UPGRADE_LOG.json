@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T09:28:30Z",
-  "current_publish_size_mb": 515.82,
+  "last_updated_utc": "2026-12-04T09:31:00Z",
+  "current_publish_size_mb": 528.46,
   "in_progress": null,
   "completed": [
     {
@@ -582,6 +582,32 @@
         "state/LOCAL_UPGRADE_LOG.json"
       ],
       "commit_hash": "c8d617b",
+      "push_status": "pushed_origin_main"
+    },
+    {
+      "cycle_id": "3.8",
+      "phase": "PHASE_3_HCMC_MICROBLOCKS_EXPANSION",
+      "title": "Khép kín hành lang ven sông Bình Thạnh – Bến Nhà Rồng Quận 4 (M_E01_N01_C0_R0, C1_R0 & M_E00_S01_C2_R1, C3_R0 — đạt mốc 48 microblocks)",
+      "completed_at_utc": "2026-12-04T09:31:00Z",
+      "size_before_mb": 515.82,
+      "size_after_mb": 528.46,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "microblocks_total": 48
+      },
+      "files": [
+        "scripts/drive_state.json",
+        "assets/microblocks/M_E01_N01_*.glb",
+        "assets/microblocks/M_E00_S01_*.glb",
+        "api/world-index.json",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "32a8302",
       "push_status": "pushed_origin_main"
     }
   ],
