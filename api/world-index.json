@@ -1,7 +1,7 @@
 {
   "project": "HCMC_3D_DIGITAL_TWIN",
   "viewer_engine_version": "5.0.0-pbr-lod3-verified",
-  "generated_at_utc": "2026-12-04T07:33:52.690220+00:00",
+  "generated_at_utc": "2026-12-04T08:00:42.183892+00:00",
   "origin": {
     "origin_name": "Tâm Quận 1 TP.HCM (Nhà thờ Đức Bà / Bưu điện Trung tâm)",
     "origin_wgs84": {
@@ -2618,6 +2618,66 @@
       "center_z": 750.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C3_R3.glb",
       "glb_bytes": 2841700
+    },
+    {
+      "block_id": "M_E01_S00_C0_R0",
+      "parent_tile_id": "T_E01_S00",
+      "district_focus": "M_E01_S00_C0_R0",
+      "bounds": {
+        "x_min": 1000.0,
+        "x_max": 1500.0,
+        "z_min": -1000.0,
+        "z_max": -500.0
+      },
+      "center_x": 1250.0,
+      "center_z": -750.0,
+      "glb_url": "./assets/microblocks/M_E01_S00_C0_R0.glb",
+      "glb_bytes": 2581360
+    },
+    {
+      "block_id": "M_E01_S00_C0_R3",
+      "parent_tile_id": "T_E01_S00",
+      "district_focus": "M_E01_S00_C0_R3",
+      "bounds": {
+        "x_min": 1000.0,
+        "x_max": 1500.0,
+        "z_min": 500.0,
+        "z_max": 1000.0
+      },
+      "center_x": 1250.0,
+      "center_z": 750.0,
+      "glb_url": "./assets/microblocks/M_E01_S00_C0_R3.glb",
+      "glb_bytes": 3355176
+    },
+    {
+      "block_id": "M_E01_S00_C1_R0",
+      "parent_tile_id": "T_E01_S00",
+      "district_focus": "M_E01_S00_C1_R0",
+      "bounds": {
+        "x_min": 1500.0,
+        "x_max": 2000.0,
+        "z_min": -1000.0,
+        "z_max": -500.0
+      },
+      "center_x": 1750.0,
+      "center_z": -750.0,
+      "glb_url": "./assets/microblocks/M_E01_S00_C1_R0.glb",
+      "glb_bytes": 2765216
+    },
+    {
+      "block_id": "M_E01_S00_C3_R0",
+      "parent_tile_id": "T_E01_S00",
+      "district_focus": "M_E01_S00_C3_R0",
+      "bounds": {
+        "x_min": 2500.0,
+        "x_max": 3000.0,
+        "z_min": -1000.0,
+        "z_max": -500.0
+      },
+      "center_x": 2750.0,
+      "center_z": -750.0,
+      "glb_url": "./assets/microblocks/M_E01_S00_C3_R0.glb",
+      "glb_bytes": 2576552
     }
   ],
   "tiles": [
@@ -14114,7 +14174,7 @@
     "locked_tiles": 0,
     "total_area_km2": 572.0,
     "landmarks_count": 123,
-    "microblocks_count": 16,
+    "microblocks_count": 20,
     "total_tasks": 67
   }
 }

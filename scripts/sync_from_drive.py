@@ -1196,7 +1196,7 @@ def rebuild_world_index() -> dict:
                     continue
                 parent_tid_inferred = "T_" + m.group(1)
                 col, row = int(m.group(2)), int(m.group(3))
-                parent_spec = tile_specs.get(parent_tid_inferred)
+                parent_spec = merged_specs.get(parent_tid_inferred)
                 if parent_spec and "bounds" in parent_spec:
                     px0 = float(parent_spec["bounds"]["x_min"])
                     pz0 = float(parent_spec["bounds"]["z_min"])

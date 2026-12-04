@@ -955,6 +955,8 @@
     const boxes = [box];
     for (let i = entry.meshes.length - 1; i >= 0; i--) {
       const mesh = entry.meshes[i];
+      // Never slice parent river/canal water triangles (water tris often span >500m across sub-cell borders!)
+      if (mesh.userData && mesh.userData.layer === 'water') continue;
       const kept = pbrStudio.filterMeshTrianglesInPlace(mesh, boxes, null);
       if (!kept) {
         if (mesh.parent) mesh.parent.remove(mesh);
@@ -1018,16 +1020,15 @@
             if (pbrStudio && layer === 'buildings') {
               const upgraded = pbrStudio.upgradeBuildingMesh(mesh, nearbyCutouts, coveredBoxes);
               upgraded.forEach(um => {
+                um.userData.layer = 'buildings';
                 groups.buildings.add(um);
                 entry.meshes.push(um);
               });
             } else if (pbrStudio && layer === 'water') {
               mesh.updateWorldMatrix(true, false);
-              if (coveredBoxes.length && !pbrStudio.filterMeshTrianglesInPlace(mesh, coveredBoxes, null)) {
-                if (mesh.geometry) mesh.geometry.dispose();
-                return;
-              }
+              // Keep parent Saigon River / canal water contiguous (do not slice water by coveredBoxes!)
               pbrStudio.upgradeWaterMesh(mesh);
+              mesh.userData.layer = 'water';
               groups.water.add(mesh);
               entry.meshes.push(mesh);
             } else if (pbrStudio && layer === 'roads') {
@@ -1037,6 +1038,7 @@
                 return;
               }
               pbrStudio.upgradeRoadMesh(mesh);
+              mesh.userData.layer = 'roads';
               groups.roads.add(mesh);
               entry.meshes.push(mesh);
             } else {
@@ -1056,6 +1058,7 @@
                   m.envMapIntensity = 0.42;
                 });
               }
+              mesh.userData.layer = layer;
               groups[layer].add(mesh);
               entry.meshes.push(mesh);
             }

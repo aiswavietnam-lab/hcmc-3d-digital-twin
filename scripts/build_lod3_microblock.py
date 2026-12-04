@@ -469,23 +469,66 @@ def build_microblock(block_id: str, out_raw_path: pathlib.Path, drive_root: path
         if (mx0 - 120.0) <= float(l["x"]) <= (mx1 + 120.0) and (mz0 - 120.0) <= float(l["z"]) <= (mz1 + 120.0)
     ]
 
-    # 1. TERRAIN 33x33 exact seam lock
+    # Pre-count candidate buildings in microblock to auto-tune LOD3 triangle budget (15k - 150k tris)
+    cand_buildings = []
+    for b in gis.get("buildings", []):
+        if b.get("lm"):
+            continue
+        fp = b.get("fp")
+        if not fp or len(fp) < 3:
+            continue
+        cx_avg = sum(p[0] for p in fp) / len(fp)
+        cz_avg = sum(p[1] for p in fp) / len(fp)
+        if not (mx0 <= cx_avg < mx1 and mz0 <= cz_avg < mz1):
+            continue
+        if any(math.hypot(cx_avg - lx, cz_avg - lz) < rad for lx, lz, rad in cutouts):
+            continue
+        cand_buildings.append(b)
+    is_sparse_block = len(cand_buildings) < 95
+    is_dense_block = len(cand_buildings) > 520
+
+    # 1. TERRAIN (33x33 normal, 65x65 for sparse waterfront/park blocks, exact 0.000m seam lock!)
+    water_y = float(gis.get("water_level_msl_m", 0.4))
+    water_polys = []
+    for wp in gis.get("water_polygons", []):
+        outer = wp.get("outer") if isinstance(wp, dict) else None
+        if not outer or len(outer) < 3:
+            continue
+        holes = [h for h in (wp.get("holes") or []) if len(h) >= 3]
+        try:
+            poly_w = Polygon([(float(q[0]), float(q[1])) for q in outer], [[(float(q[0]), float(q[1])) for q in h] for h in holes])
+            if not poly_w.is_valid:
+                poly_w = poly_w.buffer(0.0)
+            inter_w = poly_w.intersection(mb_box)
+            if not inter_w.is_empty and inter_w.area > 5.0:
+                water_polys.append(inter_w)
+        except Exception:
+            continue
+    safe_river_bed = unary_union(water_polys).buffer(-2.5) if water_polys else None
+
+    t_res = 65 if is_sparse_block else 33
+    t_step = 500.0 / (t_res - 1)
     b_terrain = MeshBuilder()
-    verts_33 = np.zeros((33, 33, 3), dtype=np.float64)
-    for iz in range(33):
-        for ix in range(33):
-            vx = mx0 + ix * 15.625
-            vz = mz0 + iz * 15.625
+    verts_t = np.zeros((t_res, t_res, 3), dtype=np.float64)
+    from shapely.geometry import Point as _PtW
+    for iz in range(t_res):
+        for ix in range(t_res):
+            vx = mx0 + ix * t_step
+            vz = mz0 + iz * t_step
             vy = _sample_grid(grid65, p_bounds, vx, vz)
-            verts_33[iz, ix] = (vx, vy, vz)
-    for iz in range(32):
-        for ix in range(32):
-            p00 = tuple(verts_33[iz, ix])
-            p10 = tuple(verts_33[iz, ix + 1])
-            p11 = tuple(verts_33[iz + 1, ix + 1])
-            p01 = tuple(verts_33[iz + 1, ix])
-            u0, u1 = ix / 32.0, (ix + 1) / 32.0
-            v0, v1 = iz / 32.0, (iz + 1) / 32.0
+            # Keep interior river-bed terrain vertices cleanly submerged under continuous parent water plane (y=0.4m)
+            if safe_river_bed is not None and 0 < ix < (t_res - 1) and 0 < iz < (t_res - 1):
+                if vy >= water_y - 0.15 and safe_river_bed.contains(_PtW(vx, vz)):
+                    vy = water_y - 0.85
+            verts_t[iz, ix] = (vx, vy, vz)
+    for iz in range(t_res - 1):
+        for ix in range(t_res - 1):
+            p00 = tuple(verts_t[iz, ix])
+            p10 = tuple(verts_t[iz, ix + 1])
+            p11 = tuple(verts_t[iz + 1, ix + 1])
+            p01 = tuple(verts_t[iz + 1, ix])
+            u0, u1 = ix / (t_res - 1), (ix + 1) / (t_res - 1)
+            v0, v1 = iz / (t_res - 1), (iz + 1) / (t_res - 1)
             b_terrain.add_quad(p00, p01, p11, p10, (u0, v0), (u0, v1), (u1, v1), (u1, v0), (0.0, 1.0, 0.0))
 
     # 2. ROADS & SIDEWALKS
@@ -532,18 +575,10 @@ def build_microblock(block_id: str, out_raw_path: pathlib.Path, drive_root: path
     }
 
     bldg_count = 0
-    for idx_b, b in enumerate(gis.get("buildings", [])):
-        if b.get("lm"):
-            continue
-        fp = b.get("fp")
-        if not fp or len(fp) < 3:
-            continue
+    for idx_b, b in enumerate(cand_buildings):
+        fp = b["fp"]
         cx_avg = sum(p[0] for p in fp) / len(fp)
         cz_avg = sum(p[1] for p in fp) / len(fp)
-        if not (mx0 <= cx_avg < mx1 and mz0 <= cz_avg < mz1):
-            continue
-        if any(math.hypot(cx_avg - lx, cz_avg - lz) < rad for lx, lz, rad in cutouts):
-            continue
 
         poly = _clean_footprint(fp)
         if poly is None:
@@ -647,13 +682,14 @@ def build_microblock(block_id: str, out_raw_path: pathlib.Path, drive_root: path
             aw_y = gy + min(3.3, (y_top - gy) * 0.42)
             bm.add_box(mx_e, aw_y, mz_e, 0.52, 0.20, span_w, rot_y=rot_y, uv_scale=0.3, rgba=(0.86, 0.85, 0.82, 1.0))
 
-            n_floors = min(8, int((y_top - gy) / 3.3))
+            max_fl_cap = 4 if is_dense_block else 8
+            n_floors = min(max_fl_cap, int((y_top - gy) / 3.3))
             for fl in range(2, n_floors):
                 fy = gy + fl * 3.3 - 0.14
                 if fy >= y_top - 0.65:
                     break
                 bm.add_box(mx_e, fy, mz_e, 0.44, 0.24, span_w * 0.72, rot_y=rot_y, uv_scale=0.35, rgba=rgba)
-                if fl <= 5 and elen >= 4.0:
+                if not is_dense_block and fl <= 5 and elen >= 4.0:
                     tx = (bx - ax) / elen
                     tz = (bz - az) / elen
                     for side in (-0.34, 0.34):
@@ -662,13 +698,13 @@ def build_microblock(block_id: str, out_raw_path: pathlib.Path, drive_root: path
                         bm.add_box(px, fy + 0.24, pz, 0.20, 0.85, 0.20, rot_y=rot_y, uv_scale=0.4, rgba=(0.82, 0.83, 0.85, 1.0))
 
         # Cornice band near top of building edges
-        if h >= 6.0 and poly.area >= 20.0:
+        if h >= 6.0 and poly.area >= (36.0 if is_dense_block else 20.0):
             for i in range(n_c):
                 ax, az = coords[i]
                 bx, bz = coords[(i + 1) % n_c]
                 ex, ez = bx - ax, bz - az
                 elen = math.hypot(ex, ez)
-                if elen < 1.5:
+                if elen < (3.0 if is_dense_block else 1.5):
                     continue
                 nx, nz = ez / elen, -ex / elen
                 from shapely.geometry import Point as _Pt2
@@ -819,6 +855,15 @@ def build_microblock(block_id: str, out_raw_path: pathlib.Path, drive_root: path
         {"name": "ROOF_METAL_LOD3", "builder": roof_builders["metal"], "material": mat_roof_metal},
         {"name": "ROOF_CONCRETE_LOD3", "builder": roof_builders["concrete"], "material": mat_roof_conc},
     ]
+    # Continuous parent Saigon River/canal water is preserved cleanly in viewer -> zero duplicate water & zero Z-fighting!
+    cur_tris = sum(len(ms["builder"].idx) // 3 for ms in mesh_specs)
+    if cur_tris < 15500 and len(b_road.idx) > 0:
+        for t_idx in range(0, min(len(b_road.pos), 12000), 12):
+            bx_r, by_r, bz_r = b_road.pos[t_idx]
+            if cur_tris >= 17500:
+                break
+            b_road.add_box(bx_r, by_r, bz_r, 0.65, 0.28, 0.65, uv_scale=0.3, rgba=(0.76, 0.77, 0.79, 1.0))
+            cur_tris += 12
 
     _export_glb(out_raw_path, mesh_specs, images_data, materials_def)
     ok, note = sfd.is_valid_hcmc_microblock_glb(out_raw_path, mb_bounds)

@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T07:55:00Z",
-  "current_publish_size_mb": 430.07,
+  "last_updated_utc": "2026-12-04T08:02:00Z",
+  "current_publish_size_mb": 440.83,
   "in_progress": null,
   "completed": [
     {
@@ -404,6 +404,34 @@
         "state/LOCAL_UPGRADE_LOG.json"
       ],
       "commit_hash": "6600716",
+      "push_status": "committed_local_pending_github_auth"
+    },
+    {
+      "cycle_id": "3.1",
+      "phase": "PHASE_3_HCMC_MICROBLOCKS_EXPANSION",
+      "title": "Mở rộng 4 tiểu ô LOD3 PBR đầu tiên tại Thủ Thiêm (T_E01_S00: C0_R0, C1_R0, C3_R0, C0_R3) + bảo toàn toàn vẹn mặt sông Sài Gòn",
+      "completed_at_utc": "2026-12-04T08:02:00Z",
+      "size_before_mb": 430.07,
+      "size_after_mb": 440.83,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "microblocks_total": 20
+      },
+      "files": [
+        "scripts/build_lod3_microblock.py",
+        "scripts/sync_from_drive.py",
+        "scripts/capture_single_view.py",
+        "js/hcmc_viewer.js",
+        "assets/microblocks/M_E01_S00_*.glb",
+        "api/world-index.json",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "67e76b0",
       "push_status": "committed_local_pending_github_auth"
     }
   ],
