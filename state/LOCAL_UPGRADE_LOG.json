@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T07:28:00Z",
-  "current_publish_size_mb": 313.33,
+  "last_updated_utc": "2026-12-04T07:30:00Z",
+  "current_publish_size_mb": 321.87,
   "in_progress": null,
   "completed": [
     {
@@ -193,6 +193,39 @@
         "state/LOCAL_UPGRADE_LOG.json"
       ],
       "commit_hash": "9f4287b",
+      "push_status": "committed_local_pending_github_auth"
+    },
+    {
+      "cycle_id": "1.4",
+      "phase": "PHASE_1_Q1_MICROBLOCKS_AND_HEROES",
+      "title": "Hoàn tất Top 10 Priority: crescent_mall_secc_pmh, nha_hat_hoa_binh, sc_vivocity_q7, lotter_mart_q7_nam_sai_gon lên HERO_LOD3_PBR",
+      "completed_at_utc": "2026-12-04T07:30:00Z",
+      "size_before_mb": 313.33,
+      "size_after_mb": 321.87,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "landmarks_tris": {
+          "crescent_mall_secc_pmh": 41640,
+          "nha_hat_hoa_binh": 26950,
+          "sc_vivocity_q7": 41580,
+          "lotter_mart_q7_nam_sai_gon": 41640
+        },
+        "drive_synced_raw": true
+      },
+      "files": [
+        "assets/landmarks/crescent_mall_secc_pmh.glb",
+        "assets/landmarks/nha_hat_hoa_binh.glb",
+        "assets/landmarks/sc_vivocity_q7.glb",
+        "assets/landmarks/lotter_mart_q7_nam_sai_gon.glb",
+        "api/world-index.json",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "4ab6591",
       "push_status": "committed_local_pending_github_auth"
     }
   ],

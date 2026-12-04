@@ -1,7 +1,7 @@
 {
   "project": "HCMC_3D_DIGITAL_TWIN",
   "viewer_engine_version": "5.0.0-pbr-lod3-verified",
-  "generated_at_utc": "2026-12-04T07:26:17.637039+00:00",
+  "generated_at_utc": "2026-12-04T07:27:53.626767+00:00",
   "origin": {
     "origin_name": "Tâm Quận 1 TP.HCM (Nhà thờ Đức Bà / Bưu điện Trung tâm)",
     "origin_wgs84": {
@@ -1940,7 +1940,7 @@
     {
       "name": "crescent_mall_secc_pmh.glb",
       "url": "./assets/landmarks/crescent_mall_secc_pmh.glb",
-      "size": 22148
+      "size": 2271692
     },
     {
       "name": "cuchi_northwest_iz.glb",
@@ -2095,7 +2095,7 @@
     {
       "name": "lotter_mart_q7_nam_sai_gon.glb",
       "url": "./assets/landmarks/lotter_mart_q7_nam_sai_gon.glb",
-      "size": 27024
+      "size": 2267812
     },
     {
       "name": "m_plaza_saigon.glb",
@@ -2150,7 +2150,7 @@
     {
       "name": "nha_hat_hoa_binh.glb",
       "url": "./assets/landmarks/nha_hat_hoa_binh.glb",
-      "size": 19596
+      "size": 2231884
     },
     {
       "name": "nha_hat_thanh_pho.glb",
@@ -2240,7 +2240,7 @@
     {
       "name": "sc_vivocity_q7.glb",
       "url": "./assets/landmarks/sc_vivocity_q7.glb",
-      "size": 27256
+      "size": 2272688
     },
     {
       "name": "shtp_vnu_thuduc.glb",
