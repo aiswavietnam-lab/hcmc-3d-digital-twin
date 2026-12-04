@@ -458,6 +458,10 @@
       speciesScaleBias: [0.46, 0.72, 0.85, 0.92],
       onReadyCallbacks: [],
     };
+    const windUniforms = {
+      uWindTime: { value: 0.0 },
+      uWindEnabled: { value: 1.0 },
+    };
 
     if (gltfLoader) {
       gltfLoader.load(
@@ -487,6 +491,23 @@
                 sharedMat.metalness = 0.04;
                 sharedMat.roughness = 0.86;
                 sharedMat.envMapIntensity = 0.55;
+                sharedMat.onBeforeCompile = function (shader) {
+                  shader.uniforms.uWindTime = windUniforms.uWindTime;
+                  shader.uniforms.uWindEnabled = windUniforms.uWindEnabled;
+                  shader.vertexShader = 'uniform float uWindTime;\nuniform float uWindEnabled;\n' + shader.vertexShader.replace(
+                    '#include <begin_vertex>',
+                    `#include <begin_vertex>
+                    #ifdef USE_INSTANCING
+                      float crownWeight = smoothstep(1.2, 4.6, transformed.y);
+                      float wx = instanceMatrix[3].x;
+                      float wz = instanceMatrix[3].z;
+                      float gust = sin(uWindTime * 1.65 + wx * 0.14 + wz * 0.11) * 0.65 + cos(uWindTime * 2.55 - wx * 0.23 + wz * 0.19) * 0.35;
+                      transformed.x += gust * 0.22 * crownWeight * uWindEnabled;
+                      transformed.z += sin(uWindTime * 1.35 + wz * 0.16) * 0.14 * crownWeight * uWindEnabled;
+                    #endif`
+                  );
+                };
+                sharedMat.customProgramCacheKey = () => 'hcmc-tree-wind-v1';
                 sharedMat.userData = { isStudioShared: true };
               }
             }
@@ -1166,6 +1187,222 @@
       return eff;
     }
 
+    // 8B. Real-Time Urban Vitality System (5 GPU InstancedMesh Draw Calls: Vehicles + Waterbuses + River Wakes)
+    const cityLifeGroup = new THREE.Group();
+    cityLifeGroup.name = 'SAIGON_CITY_LIFE_INSTANCED';
+    scene.add(cityLifeGroup);
+
+    const cityLifeState = {
+      ready: false,
+      cars: [],
+      boats: [],
+      carBodyInst: null,
+      carHeadInst: null,
+      carTailInst: null,
+      carHeadMat: null,
+      carTailMat: null,
+      boatHullInst: null,
+      boatWakeInst: null,
+      dummy: new THREE.Object3D(),
+      upVec: new THREE.Vector3(0, 1, 0),
+    };
+
+    function buildPolylineRunner(rawPts) {
+      const cum = [0];
+      let total = 0;
+      for (let i = 1; i < rawPts.length; i++) {
+        const dx = rawPts[i][0] - rawPts[i - 1][0];
+        const dy = rawPts[i][1] - rawPts[i - 1][1];
+        const dz = rawPts[i][2] - rawPts[i - 1][2];
+        total += Math.hypot(dx, dy, dz);
+        cum.push(total);
+      }
+      return { pts: rawPts, cum, total };
+    }
+
+    function samplePolyline(runner, dist, outPos, outDir) {
+      const d = ((dist % runner.total) + runner.total) % runner.total;
+      const pts = runner.pts;
+      const cum = runner.cum;
+      let seg = 0;
+      while (seg < cum.length - 2 && cum[seg + 1] < d) seg++;
+      const segLen = Math.max(0.01, cum[seg + 1] - cum[seg]);
+      const t = (d - cum[seg]) / segLen;
+      const a = pts[seg], b = pts[seg + 1];
+      outPos.set(
+        a[0] + (b[0] - a[0]) * t,
+        a[1] + (b[1] - a[1]) * t,
+        a[2] + (b[2] - a[2]) * t
+      );
+      outDir.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize();
+    }
+
+    function updateCityLifeMatrices(dt) {
+      if (!cityLifeState.ready || !cityLifeGroup.visible) return;
+      const dummy = cityLifeState.dummy;
+      const pos = new THREE.Vector3();
+      const dir = new THREE.Vector3();
+
+      const cars = cityLifeState.cars;
+      for (let i = 0; i < cars.length; i++) {
+        const c = cars[i];
+        c.dist += c.speed * c.dirSign * dt;
+        samplePolyline(c.runner, c.dist, pos, dir);
+        if (c.dirSign < 0) dir.negate();
+        // Keep right-hand traffic lane offset (2.3m right of centerline)
+        const rightX = -dir.z;
+        const rightZ = dir.x;
+        const wx = pos.x + rightX * c.laneOffset;
+        const wy = pos.y + 0.65;
+        const wz = pos.z + rightZ * c.laneOffset;
+        const yaw = Math.atan2(dir.x, dir.z);
+
+        dummy.position.set(wx, wy, wz);
+        dummy.rotation.set(0, yaw, 0);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        cityLifeState.carBodyInst.setMatrixAt(i, dummy.matrix);
+
+        dummy.position.set(wx + dir.x * 2.05, wy - 0.10, wz + dir.z * 2.05);
+        dummy.updateMatrix();
+        cityLifeState.carHeadInst.setMatrixAt(i, dummy.matrix);
+
+        dummy.position.set(wx - dir.x * 2.05, wy - 0.08, wz - dir.z * 2.05);
+        dummy.updateMatrix();
+        cityLifeState.carTailInst.setMatrixAt(i, dummy.matrix);
+      }
+      cityLifeState.carBodyInst.instanceMatrix.needsUpdate = true;
+      cityLifeState.carHeadInst.instanceMatrix.needsUpdate = true;
+      cityLifeState.carTailInst.instanceMatrix.needsUpdate = true;
+
+      const boats = cityLifeState.boats;
+      for (let i = 0; i < boats.length; i++) {
+        const b = boats[i];
+        b.dist += b.speed * b.dirSign * dt;
+        samplePolyline(b.runner, b.dist, pos, dir);
+        if (b.dirSign < 0) dir.negate();
+        const yaw = Math.atan2(dir.x, dir.z);
+
+        dummy.position.set(pos.x, pos.y + 1.0, pos.z);
+        dummy.rotation.set(0, yaw, 0);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        cityLifeState.boatHullInst.setMatrixAt(i, dummy.matrix);
+
+        dummy.position.set(pos.x - dir.x * 16.0, pos.y + 0.10, pos.z - dir.z * 16.0);
+        dummy.rotation.set(-Math.PI * 0.5, 0, yaw);
+        dummy.updateMatrix();
+        cityLifeState.boatWakeInst.setMatrixAt(i, dummy.matrix);
+      }
+      cityLifeState.boatHullInst.instanceMatrix.needsUpdate = true;
+      cityLifeState.boatWakeInst.instanceMatrix.needsUpdate = true;
+    }
+
+    if (typeof fetch === 'function') {
+      fetch('./assets/gis/city_life_corridors.json')
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          if (!data || !Array.isArray(data.roads)) return;
+          const roadRunners = data.roads
+            .filter(r => r.pts && r.pts.length >= 2)
+            .map(r => buildPolylineRunner(r.pts))
+            .filter(r => r.total > 40);
+          const riverRunners = (data.river_lanes || [])
+            .filter(r => r.pts && r.pts.length >= 2)
+            .map(r => buildPolylineRunner(r.pts))
+            .filter(r => r.total > 120);
+
+          const carPalette = [
+            new THREE.Color(0xf8fafc),
+            new THREE.Color(0xcbd5e1),
+            new THREE.Color(0x334155),
+            new THREE.Color(0x1e3a8a),
+            new THREE.Color(0x16a34a),
+            new THREE.Color(0xf59e0b),
+            new THREE.Color(0x991b1b),
+          ];
+
+          roadRunners.forEach((runner, rIdx) => {
+            const countOnRoad = Math.max(4, Math.min(12, Math.floor(runner.total / 145)));
+            for (let k = 0; k < countOnRoad; k++) {
+              cityLifeState.cars.push({
+                runner,
+                dist: (k / countOnRoad) * runner.total + (rIdx * 19.3),
+                speed: 9.5 + ((rIdx + k) % 5) * 1.8,
+                dirSign: k % 2 === 0 ? 1 : -1,
+                laneOffset: 2.35 + (k % 3) * 0.45,
+                color: carPalette[(rIdx * 3 + k) % carPalette.length],
+              });
+            }
+          });
+
+          riverRunners.forEach((runner, lIdx) => {
+            const boatCount = 6;
+            for (let k = 0; k < boatCount; k++) {
+              cityLifeState.boats.push({
+                runner,
+                dist: (k / boatCount) * runner.total + lIdx * 180.0,
+                speed: 6.5 + (k % 3) * 1.4,
+                dirSign: (lIdx + k) % 2 === 0 ? 1 : -1,
+              });
+            }
+          });
+
+          const nCars = cityLifeState.cars.length;
+          if (nCars > 0) {
+            const bodyGeo = new THREE.BoxGeometry(1.9, 1.35, 4.1);
+            const bodyMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+            const headGeo = new THREE.BoxGeometry(1.45, 0.30, 0.24);
+            const headMat = new THREE.MeshBasicMaterial({ color: 0xfff3d1 });
+            const tailGeo = new THREE.BoxGeometry(1.45, 0.28, 0.22);
+            const tailMat = new THREE.MeshBasicMaterial({ color: 0xff2b38 });
+
+            cityLifeState.carBodyInst = new THREE.InstancedMesh(bodyGeo, bodyMat, nCars);
+            cityLifeState.carHeadInst = new THREE.InstancedMesh(headGeo, headMat, nCars);
+            cityLifeState.carTailInst = new THREE.InstancedMesh(tailGeo, tailMat, nCars);
+            cityLifeState.carHeadMat = headMat;
+            cityLifeState.carTailMat = tailMat;
+
+            for (let i = 0; i < nCars; i++) {
+              cityLifeState.carBodyInst.setColorAt(i, cityLifeState.cars[i].color);
+            }
+            if (cityLifeState.carBodyInst.instanceColor) cityLifeState.carBodyInst.instanceColor.needsUpdate = true;
+
+            [cityLifeState.carBodyInst, cityLifeState.carHeadInst, cityLifeState.carTailInst].forEach(inst => {
+              inst.frustumCulled = false;
+              inst.castShadow = false;
+              inst.receiveShadow = false;
+              cityLifeGroup.add(inst);
+            });
+          }
+
+          const nBoats = cityLifeState.boats.length;
+          if (nBoats > 0) {
+            const hullGeo = new THREE.BoxGeometry(4.8, 2.2, 18.0);
+            const hullMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.45, metalness: 0.25 });
+            const wakeGeo = new THREE.PlaneGeometry(7.8, 22.0);
+            const wakeMat = new THREE.MeshBasicMaterial({
+              color: 0xe2f1f8,
+              transparent: true,
+              opacity: 0.28,
+              depthWrite: false,
+              polygonOffset: true,
+              polygonOffsetFactor: -4,
+            });
+            cityLifeState.boatHullInst = new THREE.InstancedMesh(hullGeo, hullMat, nBoats);
+            cityLifeState.boatWakeInst = new THREE.InstancedMesh(wakeGeo, wakeMat, nBoats);
+            [cityLifeState.boatHullInst, cityLifeState.boatWakeInst].forEach(inst => {
+              inst.frustumCulled = false;
+              cityLifeGroup.add(inst);
+            });
+          }
+
+          cityLifeState.ready = true;
+          updateCityLifeMatrices(0.016);
+        })
+        .catch(() => {});
+    }
+
     const graphicsOptions = {
       waterShader: true,
       atmosphereSky: true,
@@ -1182,6 +1419,9 @@
         cloudDome.visible = !!val;
         contactAoUniform.value = val ? 1.0 : 0.0;
         updateNightFactor(lastNightSlider);
+      } else if (key === 'cityLife') {
+        windUniforms.uWindEnabled.value = val ? 1.0 : 0.0;
+        cityLifeGroup.visible = !!val;
       }
     }
 
@@ -1199,6 +1439,8 @@
         const baseA = Math.max(0, Math.min(1, (eff - 0.12) / 0.88)) * 0.82;
         beaconMats.cyan.opacity = baseA * pulse;
       }
+      windUniforms.uWindTime.value += dt;
+      updateCityLifeMatrices(dt);
       waterUniforms.uWaterTime.value += dt;
       waterNormalTex.offset.x = (waterNormalTex.offset.x + dt * 0.024) % 1.0;
       waterNormalTex.offset.y = (waterNormalTex.offset.y + dt * 0.015) % 1.0;

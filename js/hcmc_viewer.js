@@ -1785,6 +1785,15 @@
     });
   }
 
+  const cityLifeToggle = document.getElementById('toggle-city-life');
+  if (cityLifeToggle) {
+    cityLifeToggle.addEventListener('change', () => {
+      if (pbrStudio && pbrStudio.setGraphicsOption) {
+        pbrStudio.setGraphicsOption('cityLife', cityLifeToggle.checked);
+      }
+    });
+  }
+
   const qualityTierSelect = document.getElementById('quality-tier-select');
   if (qualityTierSelect) {
     qualityTierSelect.addEventListener('change', () => {
