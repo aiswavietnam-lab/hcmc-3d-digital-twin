@@ -1337,62 +1337,74 @@
   "assets/microblocks/M_E00_S00_C0_R0.glb": {
     "id": "1Yj1oIeonN7NAB3-qHe5ZxQ0LVAarTYz4",
     "modifiedTime": "2026-12-03T06:27:57.254Z",
-    "size": "7327848"
+    "size": "7327848",
+    "draco_optimized": true
   },
   "assets/microblocks/M_E00_S00_C1_R0.glb": {
     "id": "14j9vGnmq1MzmW6-pAePUWolA3szPg8qr",
     "modifiedTime": "2026-12-03T06:29:59.673Z",
-    "size": "7285772"
+    "size": "7285772",
+    "draco_optimized": true
   },
   "assets/microblocks/M_E00_S00_C1_R2.glb": {
     "id": "1gOJhe9CCzKdAJ5FGW8B5EWgBrFQq4OwN",
     "modifiedTime": "2026-12-03T04:19:00.213Z",
-    "size": "6998988"
+    "size": "6998988",
+    "draco_optimized": true
   },
   "assets/microblocks/M_E00_S00_C1_R3.glb": {
     "id": "1DJyfQfUAP4rq2UmwlKrTfOF7Bv0vtXpG",
     "modifiedTime": "2026-12-03T04:35:53.412Z",
-    "size": "7051160"
+    "size": "7051160",
+    "draco_optimized": true
   },
   "assets/microblocks/M_E00_S00_C2_R0.glb": {
     "id": "1t_Yn-XaFFMHhusa5-V27DardtXEsJetX",
     "modifiedTime": "2026-12-03T07:01:48.892Z",
-    "size": "7498872"
+    "size": "7498872",
+    "draco_optimized": true
   },
   "assets/microblocks/M_E00_S00_C2_R1.glb": {
     "id": "165NZq6nrbLoknUSDDAi2q3pGMyhGmaez",
     "modifiedTime": "2026-12-03T04:11:44.098Z",
-    "size": "7031336"
+    "size": "7031336",
+    "draco_optimized": true
   },
   "assets/microblocks/M_E00_S00_C2_R2.glb": {
     "id": "1oHVm1z9f8MMWUPzICbkpc66R1bDWdXk2",
     "modifiedTime": "2026-12-03T04:16:03.262Z",
-    "size": "6766100"
+    "size": "6766100",
+    "draco_optimized": true
   },
   "assets/microblocks/M_E00_S00_C2_R3.glb": {
     "id": "1ZBFxKpiW_87T3PN4II8p44VB4Q7EF7Bd",
     "modifiedTime": "2026-12-03T04:40:10.154Z",
-    "size": "6399348"
+    "size": "6399348",
+    "draco_optimized": true
   },
   "assets/microblocks/M_E00_S00_C3_R0.glb": {
     "id": "1PVeSYycCVbCw0pa52Sg-TwnkvPcnvz3f",
     "modifiedTime": "2026-12-03T07:10:20.211Z",
-    "size": "7136120"
+    "size": "7136120",
+    "draco_optimized": true
   },
   "assets/microblocks/M_E00_S00_C3_R1.glb": {
     "id": "1R_T-667sAHQ1M7_rG8Xys3apH5wkzVkY",
     "modifiedTime": "2026-12-03T04:19:11.516Z",
-    "size": "7249400"
+    "size": "7249400",
+    "draco_optimized": true
   },
   "assets/microblocks/M_E00_S00_C3_R2.glb": {
     "id": "1Dg_teePDRV8nzSwJrCTPHWnRGi9_jD33",
     "modifiedTime": "2026-12-03T04:35:39.931Z",
-    "size": "5934940"
+    "size": "5934940",
+    "draco_optimized": true
   },
   "assets/microblocks/M_E00_S00_C3_R3.glb": {
     "id": "17TjD-GOlN_7UOMvUXqVKZ0G30_h7qNq_",
     "modifiedTime": "2026-12-03T05:19:42.315Z",
-    "size": "5833588"
+    "size": "5833588",
+    "draco_optimized": true
   },
   "assets/tiles/T_E00_N01.glb": {
     "id": "1n4e8NAAGfswFD7A-gcxUMIH7FmyLfwFF",
@@ -3567,6 +3579,7 @@
   "assets/microblocks/M_E00_S00_C0_R1.glb": {
     "id": "1NzxaI3lCFMCLfZ_81ajLJn4FJvJiBmL6",
     "modifiedTime": "2026-12-03T07:32:44.335Z",
-    "size": "6225400"
+    "size": "6225400",
+    "draco_optimized": true
   }
 }

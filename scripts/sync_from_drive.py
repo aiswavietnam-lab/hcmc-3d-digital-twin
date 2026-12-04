@@ -278,9 +278,17 @@ class DriveClient:
                 st = p.stat()
                 dt_utc = datetime.datetime.fromtimestamp(st.st_mtime, tz=datetime.timezone.utc)
                 mod_iso = dt_utc.strftime("%Y-%m-%dT%H:%M:%S.") + f"{int(dt_utc.microsecond / 1000):03d}Z"
+                drive_id = str(p)
+                try:
+                    with open(f"{p}:user.drive.id", "r", encoding="utf-8", errors="ignore") as f_ads:
+                        raw_id = f_ads.read().strip()
+                        if raw_id:
+                            drive_id = raw_id
+                except OSError:
+                    pass
                 out.append(
                     {
-                        "id": str(p),
+                        "id": drive_id,
                         "local_path": str(p),
                         "name": p.name,
                         "mimeType": "application/vnd.google-apps.folder" if p.is_dir() else "application/octet-stream",
@@ -495,8 +503,15 @@ def _has_checkerboard_roof_or_terrain(raw: bytes, g: dict, bin_offset: int) -> t
         if "bufferView" not in img:
             continue
         nm = str(img.get("name", f"img_{idx}")).upper()
-        # Chỉ kiểm định map mái/địa hình (không kiểm tra mặt đứng cửa sổ hay map ORM/Normal)
-        if any(k in nm for k in ("WALL", "FACADE", "ATLAS", "WINDOW", "BLDG", "ORM", "NORMAL", "ROUGH", "EMISSIVE")):
+        # Chỉ kiểm định map mái/địa hình (không kiểm tra mặt đứng cửa sổ, mặt đường/nước hay map ORM/Normal)
+        if any(
+            k in nm
+            for k in (
+                "WALL", "FACADE", "ATLAS", "WINDOW", "BLDG", "ORM", "NORMAL", "ROUGH", "EMISSIVE",
+                "TUBE", "SHOPHOUSE", "VILLA", "COLONIAL", "APARTMENT", "APT_", "HERITAGE", "TOWER",
+                "SIGNAGE", "TRIM", "CURTAIN", "GLASS", "BALCONY", "WATER", "RIVER", "ROAD", "SIDEWALK", "ASPHALT",
+            )
+        ):
             continue
         bv = bvs[img["bufferView"]]
         s = bin_offset + bv.get("byteOffset", 0)
@@ -731,6 +746,8 @@ def sanitize_tile_glb(glb_path: pathlib.Path, expected_bounds: dict) -> dict[str
         if "TERRAIN" not in mn:
             continue
         for pr in m.get("primitives", []):
+            if "KHR_draco_mesh_compression" in (pr.get("extensions") or {}):
+                continue
             pi = pr.get("attributes", {}).get("POSITION")
             if pi is None:
                 continue
@@ -797,6 +814,8 @@ def sanitize_tile_glb(glb_path: pathlib.Path, expected_bounds: dict) -> dict[str
         if "ROAD" not in mn and "METRO" not in mn:
             continue
         for pr in m.get("primitives", []):
+            if "KHR_draco_mesh_compression" in (pr.get("extensions") or {}):
+                continue
             pi = pr.get("attributes", {}).get("POSITION")
             if pi is None:
                 continue
@@ -857,6 +876,8 @@ def sanitize_microblock_glb(glb_path: pathlib.Path) -> dict[str, int]:
     flipped_tris = 0
     for m in g.get("meshes", []):
         for pr in m.get("primitives", []):
+            if "KHR_draco_mesh_compression" in (pr.get("extensions") or {}):
+                continue
             attrs = pr.get("attributes", {})
             if "POSITION" not in attrs or "NORMAL" not in attrs or "indices" not in pr:
                 continue
@@ -1507,6 +1528,25 @@ def main() -> int:
             and int(sig["size"]) > 0
             and local_file.stat().st_size == int(sig["size"])
         )
+        # Khi chạy local_mount hoặc tài sản đã được nén Draco tối ưu tại chỗ (draco_optimized):
+        # giữ nguyên old_sig (Drive ID thật + modifiedTime) nếu Drive không có bản mới hơn hoặc khác size nguồn Drive.
+        preserve_existing = False
+        if client.mode == "local_mount" and old_sig is not None and local_file.exists():
+            old_sz = str(old_sig.get("size", ""))
+            old_mt = str(old_sig.get("modifiedTime", ""))[:19]
+            cur_mt = str(sig.get("modifiedTime", ""))[:19]
+            if old_sz == sig["size"] and cur_mt <= old_mt:
+                preserve_existing = True
+            elif old_sig.get("draco_optimized") and old_sz == sig["size"]:
+                preserve_existing = True
+        elif old_sig is not None and old_sig.get("draco_optimized") and local_file.exists():
+            if str(old_sig.get("size", "")) == sig["size"]:
+                preserve_existing = True
+
+        if preserve_existing:
+            new_state[rel_path] = old_sig
+            continue
+
         new_state[rel_path] = sig
         if args.init_baseline and local_file.exists():
             continue

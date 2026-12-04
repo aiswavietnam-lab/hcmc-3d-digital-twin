@@ -109,10 +109,10 @@ def run_static_checks() -> dict:
         if missing_urls:
             errors.append(f"{len(missing_urls)} missing asset URLs in api/world-index.json: {missing_urls[:5]}")
 
-    # 4. Publish size check (< 1,015 MB for GitHub Pages 1 GB limit)
+    # 4. Publish size check (< 995 MB hard limit for GitHub Pages 1 GB budget)
     size_mb = compute_publish_size_mb()
-    if size_mb > 1015.0:
-        errors.append(f"Publish size {size_mb:.1f} MB exceeds safe GitHub Pages threshold (1015 MB)")
+    if size_mb > 995.0:
+        errors.append(f"Publish size {size_mb:.1f} MB exceeds safe GitHub Pages threshold (995 MB)")
 
     return {
         "ok": len(errors) == 0,
@@ -125,6 +125,17 @@ def run_static_checks() -> dict:
 
 
 def find_chromium_executable() -> str | None:
+    if sys.platform == "win32":
+        win_cands = [
+            r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+            r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+            os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe"),
+            r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+            r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        ]
+        for cand in win_cands:
+            if cand and pathlib.Path(cand).exists():
+                return cand
     for cand in ("/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"):
         if shutil.which(cand) or pathlib.Path(cand).exists():
             return cand
@@ -150,18 +161,28 @@ def run_webgl_suite(mode: str, out_dir: pathlib.Path, live_url: str) -> dict:
     captures: list[dict] = []
 
     exe = find_chromium_executable()
-    launch_kwargs: dict = {
-        "headless": True,
-        "args": [
+    chrome_args = [
+        "--enable-webgl",
+        "--ignore-gpu-blocklist",
+        "--disable-dev-shm-usage",
+    ]
+    if sys.platform == "win32":
+        chrome_args.extend([
+            "--headless=new",
+            "--window-position=-32000,-32000",
+            "--disable-gpu-sandbox",
+        ])
+    else:
+        chrome_args.extend([
             "--use-gl=angle",
             "--use-angle=swiftshader",
             "--enable-unsafe-swiftshader",
-            "--enable-webgl",
-            "--ignore-gpu-blocklist",
             "--no-sandbox",
-            "--disable-dev-shm-usage",
             "--disable-gpu-sandbox",
-        ],
+        ])
+    launch_kwargs: dict = {
+        "headless": True,
+        "args": chrome_args,
     }
     if exe:
         launch_kwargs["executable_path"] = exe

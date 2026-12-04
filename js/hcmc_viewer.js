@@ -577,6 +577,12 @@
   let labelItems = [];
 
   const gltfLoader = new THREE.GLTFLoader();
+  if (THREE.DRACOLoader) {
+    const dracoLoader = new THREE.DRACOLoader();
+    dracoLoader.setDecoderPath('./js/vendor/draco/');
+    dracoLoader.preload();
+    gltfLoader.setDRACOLoader(dracoLoader);
+  }
   const texLoader = new THREE.TextureLoader();
   const pbrStudio = window.HcmcPbrStudio ? window.HcmcPbrStudio.create(renderer, scene, gltfLoader) : null;
 

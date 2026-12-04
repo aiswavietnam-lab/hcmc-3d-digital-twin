@@ -1,0 +1,48 @@
+{
+  "project": "HCMC_3D_DIGITAL_TWIN",
+  "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
+  "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
+  "size_budget_hard_limit_mb": 995.0,
+  "last_updated_utc": "2026-12-04T06:58:00Z",
+  "current_publish_size_mb": 895.89,
+  "in_progress": null,
+  "completed": [
+    {
+      "cycle_id": "0.1",
+      "phase": "PHASE_0_BUDGET_RELEASE",
+      "title": "Tích hợp DRACOLoader r128 offline, xây dựng optimize_glb_bundle.py và nén lô 13 microblocks",
+      "completed_at_utc": "2026-12-04T06:58:00Z",
+      "size_before_mb": 938.69,
+      "size_after_mb": 895.89,
+      "saved_mb": 42.80,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "microblocks_compressed": 13,
+        "webgl_tris_range": "10.7M-13.5M"
+      },
+      "files": [
+        "index.html",
+        "js/hcmc_viewer.js",
+        "js/vendor/DRACOLoader.js",
+        "js/vendor/draco/draco_decoder.js",
+        "js/vendor/draco/draco_decoder.wasm",
+        "js/vendor/draco/draco_wasm_wrapper.js",
+        "scripts/draco_compress_worker.mjs",
+        "scripts/optimize_glb_bundle.py",
+        "scripts/sync_from_drive.py",
+        "scripts/qa_visual_suite.py",
+        "scripts/drive_state.json",
+        "api/world-index.json",
+        "assets/microblocks/*.glb"
+      ],
+      "commit_hash": "2be764f",
+      "push_status": "committed_local_pending_github_auth"
+    }
+  ],
+  "skipped_with_reason": []
+}
