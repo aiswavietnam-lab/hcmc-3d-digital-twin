@@ -3,14 +3,14 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T09:31:00Z",
-  "current_publish_size_mb": 528.46,
+  "last_updated_utc": "2026-12-04T10:06:01Z",
+  "current_publish_size_mb": 767.84,
   "in_progress": null,
   "completed": [
     {
       "cycle_id": "0.1",
       "phase": "PHASE_0_BUDGET_RELEASE",
-      "title": "TÃ­ch há»£p DRACOLoader r128 offline, xÃ¢y dá»±ng optimize_glb_bundle.py vÃ  nÃ©n lÃ´ 13 microblocks",
+      "title": "Tích hợp DRACOLoader r128 offline, xây dựng optimize_glb_bundle.py và nén lô 13 microblocks",
       "completed_at_utc": "2026-12-04T06:58:00Z",
       "size_before_mb": 938.69,
       "size_after_mb": 895.89,
@@ -167,7 +167,7 @@
     {
       "cycle_id": "1.3",
       "phase": "PHASE_1_Q1_MICROBLOCKS_AND_HEROES",
-      "title": "NÃ¢ng cáº¥p 3 Hero Landmarks Thá»§ ThiÃªm & TSN lÃªn HERO_LOD3_PBR",
+      "title": "Nâng cấp 3 Hero Landmarks Thủ Thiêm & TSN lên HERO_LOD3_PBR",
       "completed_at_utc": "2026-12-04T07:28:00Z",
       "size_before_mb": 307.92,
       "size_after_mb": 313.33,
@@ -198,7 +198,7 @@
     {
       "cycle_id": "1.4",
       "phase": "PHASE_1_Q1_MICROBLOCKS_AND_HEROES",
-      "title": "HoÃ n táº¥t Top 10 Priority: crescent_mall_secc_pmh, nha_hat_hoa_binh, sc_vivocity_q7, lotter_mart_q7_nam_sai_gon lÃªn HERO_LOD3_PBR",
+      "title": "Hoàn tất Top 10 Priority: crescent_mall_secc_pmh, nha_hat_hoa_binh, sc_vivocity_q7, lotter_mart_q7_nam_sai_gon lên HERO_LOD3_PBR",
       "completed_at_utc": "2026-12-04T07:30:00Z",
       "size_before_mb": 313.33,
       "size_after_mb": 321.87,
@@ -231,7 +231,7 @@
     {
       "cycle_id": "1.5",
       "phase": "PHASE_1_Q1_MICROBLOCKS_AND_HEROES",
-      "title": "NÃ¢ng cáº¥p 10 Cáº§u vÆ°á»£t sÃ´ng & Háº¡ táº§ng Metro lÃªn HERO_LOD3_PBR",
+      "title": "Nâng cấp 10 Cầu vượt sông & Hạ tầng Metro lên HERO_LOD3_PBR",
       "completed_at_utc": "2026-12-04T07:31:00Z",
       "size_before_mb": 321.87,
       "size_after_mb": 341.67,
@@ -609,17 +609,89 @@
       ],
       "commit_hash": "32a8302",
       "push_status": "pushed_origin_main"
+    },
+    {
+      "cycle_id": "3.9",
+      "phase": "PHASE_3_CITYWIDE_LOD3_EXPANSION",
+      "title": "Điều phối khẩn cấp 10 nhóm subagent song song (G01-G10) dựng & nén Draco 80 tiểu ô LOD3 PBR mới (nâng 48 -> 128 microblocks = 32.0 km2) + tối ưu bộ nạp động maxActiveMicroblocks=40 trong hcmc_viewer.js",
+      "completed_at_utc": "2026-12-04T10:06:01Z",
+      "size_before_mb": 528.46,
+      "size_after_mb": 767.84,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "microblocks_total": 128,
+        "coverage_area_km2": 32.0,
+        "max_active_microblocks_desktop": 40,
+        "max_active_microblocks_mobile": 18,
+        "webgl_tris_range": "10.38M-15.94M"
+      },
+      "files": [
+        "js/hcmc_viewer.js",
+        "scripts/worker_group_pipeline.py",
+        "scripts/drive_state.json",
+        "assets/microblocks/*.glb",
+        "api/world-index.json",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "b4d2af5",
+      "push_status": "pushed_origin_main"
     }
   ],
-  "skipped_with_reason": [],
+  "skipped_with_reason": [
+    {
+      "block_id": "M_E01_S00_C1_R1",
+      "buildings_count": 3,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch hoặc lâm viên sinh thái (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km để đạt chuẩn bldg_verts >= 500."
+    },
+    {
+      "block_id": "M_E01_S00_C1_R3",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch hoặc lâm viên sinh thái (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km để đạt chuẩn bldg_verts >= 500."
+    },
+    {
+      "block_id": "M_E01_S00_C2_R0",
+      "buildings_count": 9,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch hoặc lâm viên sinh thái (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km để đạt chuẩn bldg_verts >= 500."
+    },
+    {
+      "block_id": "M_E01_S00_C2_R2",
+      "buildings_count": 8,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch hoặc lâm viên sinh thái (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km để đạt chuẩn bldg_verts >= 500."
+    },
+    {
+      "block_id": "M_E01_S00_C2_R3",
+      "buildings_count": 2,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch hoặc lâm viên sinh thái (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km để đạt chuẩn bldg_verts >= 500."
+    },
+    {
+      "block_id": "M_E01_S00_C3_R2",
+      "buildings_count": 10,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch hoặc lâm viên sinh thái (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km để đạt chuẩn bldg_verts >= 500."
+    },
+    {
+      "block_id": "M_E00_S03_C0_R3",
+      "buildings_count": 5,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch hoặc lâm viên sinh thái (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km để đạt chuẩn bldg_verts >= 500."
+    },
+    {
+      "block_id": "M_E00_S03_C1_R0",
+      "buildings_count": 13,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch hoặc lâm viên sinh thái (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km để đạt chuẩn bldg_verts >= 500."
+    }
+  ],
   "release_packaged": {
-    "packaged_at_utc": "2026-12-04T08:15:00Z",
-    "package_dir": "D:\\MAA\\HCMC_3D_DIGITAL_TWIN\\OUTPUT\\01_SAN_PHAM_TRUC_QUAN\\HCMC_3D_DIGITAL_TWIN_RELEASE_PACKAGE",
-    "total_cycles_completed": 18,
-    "microblocks_count": 32,
+    "packaged_at_utc": "2026-12-04T10:06:01Z",
+    "package_dir": "D:\\MAA\\HCMC_3D_DIGITAL_TWIN\\OUTPUT\\01_SAN_PHAM_TRUC_QUAN\\GOI_SAN_PHAM_HCMC_3D_DIGITAL_TWIN",
+    "total_cycles_completed": 23,
+    "microblocks_count": 128,
     "landmarks_count": 123,
     "tiles_count": 143,
-    "publish_size_mb": 479.42,
+    "publish_size_mb": 767.84,
     "qa_overall_ok": true
   }
 }
