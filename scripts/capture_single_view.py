@@ -29,7 +29,7 @@ def main() -> int:
 
     from playwright.sync_api import sync_playwright
     handler = functools.partial(qvs.QuietHandler, directory=str(ROOT))
-    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    server = qvs.HighBacklogHTTPServer(("127.0.0.1", 0), handler)
     port = server.server_address[1]
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{port}/index.html"

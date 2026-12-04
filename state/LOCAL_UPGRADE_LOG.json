@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T08:07:00Z",
-  "current_publish_size_mb": 466.77,
+  "last_updated_utc": "2026-12-04T08:12:00Z",
+  "current_publish_size_mb": 479.42,
   "in_progress": null,
   "completed": [
     {
@@ -480,6 +480,32 @@
         "state/LOCAL_UPGRADE_LOG.json"
       ],
       "commit_hash": "694a19d",
+      "push_status": "committed_local_pending_github_auth"
+    },
+    {
+      "cycle_id": "3.4",
+      "phase": "PHASE_3_HCMC_MICROBLOCKS_EXPANSION",
+      "title": "Mở rộng 4 tiểu ô LOD3 PBR tại Quận 4 / Bến Nhà Rồng (T_E00_S01: C2_R0, C3_R1, C3_R2, C3_R3) + nâng backlog HTTP server QA lên 128",
+      "completed_at_utc": "2026-12-04T08:12:00Z",
+      "size_before_mb": 466.77,
+      "size_after_mb": 479.42,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "microblocks_total": 32
+      },
+      "files": [
+        "scripts/qa_visual_suite.py",
+        "scripts/capture_single_view.py",
+        "assets/microblocks/M_E00_S01_*.glb",
+        "api/world-index.json",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "17090a4",
       "push_status": "committed_local_pending_github_auth"
     }
   ],

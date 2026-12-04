@@ -53,6 +53,10 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+class HighBacklogHTTPServer(ThreadingHTTPServer):
+    request_queue_size = 128
+
+
 def compute_publish_size_mb() -> float:
     total = 0
     for dirpath, dirnames, filenames in os.walk(ROOT):
@@ -150,7 +154,7 @@ def run_webgl_suite(mode: str, out_dir: pathlib.Path, live_url: str) -> dict:
     target_url = live_url
     if mode == "local":
         handler = functools.partial(QuietHandler, directory=str(ROOT))
-        server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        server = HighBacklogHTTPServer(("127.0.0.1", 0), handler)
         port = server.server_address[1]
         threading.Thread(target=server.serve_forever, daemon=True).start()
         target_url = f"http://127.0.0.1:{port}/index.html"
