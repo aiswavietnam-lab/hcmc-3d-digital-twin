@@ -618,6 +618,9 @@
     const zoomExpand = Math.min(2400, Math.max(0, (camState.goalDist - 3500) * 0.25));
     return {
       maxActiveTiles: mobile ? 16 : 30,
+      maxActiveMicroblocks: mobile ? 18 : 40,
+      mbStreamRadiusM: mobile ? 1800 : 2800,
+      mbUnloadRadiusM: mobile ? 2800 : 4200,
       streamRadiusM: (mobile ? 5600 : 7800) + zoomExpand * 0.5,
       unloadRadiusM: (mobile ? 7800 : 10800) + zoomExpand * 0.8,
       satRadiusM: (mobile ? 8500 : 12200) + zoomExpand,
@@ -780,7 +783,7 @@
 
     desired.forEach(({ t }) => enqueueTileLoad(t));
     pumpTileQueue();
-    queueNearbyMicroblocks(Math.min(5800, budget.streamRadiusM * 0.72));
+    queueNearbyMicroblocks(budget.mbStreamRadiusM);
     queueNearbyLandmarks(budget.lmRadiusM);
     updateMinimapHighlight();
   }
@@ -1113,17 +1116,71 @@
     const budget = getStreamBudget();
     const tx = camState.goalTarget.x;
     const tz = camState.goalTarget.z;
-    const unloadR = budget.unloadRadiusM + 500;
+    const streamR = radiusM || budget.mbStreamRadiusM;
+    const unloadR = budget.mbUnloadRadiusM;
+    const tilesNeedRefresh = new Set();
 
+    const toUnloadMb = [];
     loadedMicroblocks.forEach((entry, bid) => {
       const d = Math.hypot(entry.mb.center_x - tx, entry.mb.center_z - tz);
-      if (d > unloadR) disposeMicroblockFromVRAM(bid);
+      if (d > unloadR) toUnloadMb.push({ bid, pid: entry.mb.parent_tile_id });
+    });
+    toUnloadMb.forEach(({ bid, pid }) => {
+      disposeMicroblockFromVRAM(bid);
+      if (pid && loadedTiles.has(pid)) tilesNeedRefresh.add(pid);
     });
 
+    for (let i = microblockQueue.length - 1; i >= 0; i--) {
+      const qmb = microblockQueue[i];
+      if (Math.hypot(qmb.center_x - tx, qmb.center_z - tz) > unloadR) {
+        queuedMicroblocks.delete(qmb.block_id);
+        microblockQueue.splice(i, 1);
+      }
+    }
+
+    const candidates = [];
     worldData.microblocks.forEach(mb => {
-      if (!mb.glb_url || loadedMicroblocks.has(mb.block_id) || queuedMicroblocks.has(mb.block_id)) return;
+      if (!mb.glb_url) return;
       const d = Math.hypot(mb.center_x - tx, mb.center_z - tz);
-      if (d <= Math.max(radiusM, budget.streamRadiusM)) {
+      if (d <= streamR) candidates.push({ mb, d });
+    });
+    candidates.sort((a, b) => a.d - b.d);
+    const desired = candidates.slice(0, budget.maxActiveMicroblocks);
+
+    const neededNew = desired.filter(c => !loadedMicroblocks.has(c.mb.block_id)).length;
+    if (loadedMicroblocks.size + neededNew > budget.maxActiveMicroblocks) {
+      const rankedLoaded = Array.from(loadedMicroblocks.values())
+        .map(e => ({ bid: e.mb.block_id, pid: e.mb.parent_tile_id, d: Math.hypot(e.mb.center_x - tx, e.mb.center_z - tz) }))
+        .sort((a, b) => b.d - a.d);
+      const maxDesiredD = desired[desired.length - 1]?.d || 0;
+      while (loadedMicroblocks.size + neededNew > budget.maxActiveMicroblocks && rankedLoaded.length > 0) {
+        const far = rankedLoaded.shift();
+        if (far.d > maxDesiredD + 350) {
+          disposeMicroblockFromVRAM(far.bid);
+          if (far.pid && loadedTiles.has(far.pid)) tilesNeedRefresh.add(far.pid);
+        } else {
+          break;
+        }
+      }
+    }
+
+    let didEnqueueRefreshTile = false;
+    tilesNeedRefresh.forEach(pid => {
+      const parentEntry = loadedTiles.get(pid);
+      if (parentEntry && parentEntry.tile) {
+        const dParent = Math.hypot(parentEntry.tile.center_x - tx, parentEntry.tile.center_z - tz);
+        if (dParent <= budget.unloadRadiusM) {
+          const pTile = parentEntry.tile;
+          disposeTileFromVRAM(pid);
+          enqueueTileLoad(pTile);
+          didEnqueueRefreshTile = true;
+        }
+      }
+    });
+    if (didEnqueueRefreshTile) pumpTileQueue();
+
+    desired.forEach(({ mb }) => {
+      if (!loadedMicroblocks.has(mb.block_id) && !queuedMicroblocks.has(mb.block_id)) {
         queuedMicroblocks.add(mb.block_id);
         microblockQueue.push(mb);
       }
@@ -1132,7 +1189,8 @@
   }
 
   function pumpMicroblockQueue() {
-    while (activeMbLoads < MAX_CONCURRENT_MB_LOADS && microblockQueue.length > 0) {
+    const budget = getStreamBudget();
+    while (activeMbLoads < MAX_CONCURRENT_MB_LOADS && microblockQueue.length > 0 && loadedMicroblocks.size + activeMbLoads < budget.maxActiveMicroblocks) {
       const tx = camState.goalTarget.x;
       const tz = camState.goalTarget.z;
       microblockQueue.sort((a, b) =>
@@ -1146,6 +1204,21 @@
           requestAnimationFrame(() => {
             activeMbLoads--;
             queuedMicroblocks.delete(mb.block_id);
+            const curBudget = getStreamBudget();
+            const dNow = Math.hypot(mb.center_x - camState.goalTarget.x, mb.center_z - camState.goalTarget.z);
+            if (dNow > curBudget.mbUnloadRadiusM) {
+              gltf.scene.traverse(obj => {
+                if (obj.isMesh) {
+                  if (obj.geometry) obj.geometry.dispose();
+                  const mats = Array.isArray(obj.material) ? obj.material : (obj.material ? [obj.material] : []);
+                  mats.forEach(m => {
+                    if (m && !(m.userData && m.userData.isStudioShared)) m.dispose();
+                  });
+                }
+              });
+              pumpMicroblockQueue();
+              return;
+            }
             if (loadedMicroblocks.has(mb.block_id)) {
               pumpMicroblockQueue();
               return;

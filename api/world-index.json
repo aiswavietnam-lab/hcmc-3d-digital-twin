@@ -1,7 +1,7 @@
 {
   "project": "HCMC_3D_DIGITAL_TWIN",
   "viewer_engine_version": "5.0.0-pbr-lod3-verified",
-  "generated_at_utc": "2026-12-04T09:29:08.243250+00:00",
+  "generated_at_utc": "2026-12-04T09:50:57.384575+00:00",
   "origin": {
     "origin_name": "Tâm Quận 1 TP.HCM (Nhà thờ Đức Bà / Bưu điện Trung tâm)",
     "origin_wgs84": {
@@ -2380,6 +2380,246 @@
   ],
   "microblocks": [
     {
+      "block_id": "M_E00_N01_C0_R0",
+      "parent_tile_id": "T_E00_N01",
+      "district_focus": "M_E00_N01_C0_R0",
+      "bounds": {
+        "x_min": -1000.0,
+        "x_max": -500.0,
+        "z_min": -3000.0,
+        "z_max": -2500.0
+      },
+      "center_x": -750.0,
+      "center_z": -2750.0,
+      "glb_url": "./assets/microblocks/M_E00_N01_C0_R0.glb",
+      "glb_bytes": 3326328
+    },
+    {
+      "block_id": "M_E00_N01_C0_R1",
+      "parent_tile_id": "T_E00_N01",
+      "district_focus": "M_E00_N01_C0_R1",
+      "bounds": {
+        "x_min": -1000.0,
+        "x_max": -500.0,
+        "z_min": -2500.0,
+        "z_max": -2000.0
+      },
+      "center_x": -750.0,
+      "center_z": -2250.0,
+      "glb_url": "./assets/microblocks/M_E00_N01_C0_R1.glb",
+      "glb_bytes": 3510012
+    },
+    {
+      "block_id": "M_E00_N01_C0_R2",
+      "parent_tile_id": "T_E00_N01",
+      "district_focus": "M_E00_N01_C0_R2",
+      "bounds": {
+        "x_min": -1000.0,
+        "x_max": -500.0,
+        "z_min": -2000.0,
+        "z_max": -1500.0
+      },
+      "center_x": -750.0,
+      "center_z": -1750.0,
+      "glb_url": "./assets/microblocks/M_E00_N01_C0_R2.glb",
+      "glb_bytes": 3044276
+    },
+    {
+      "block_id": "M_E00_N01_C0_R3",
+      "parent_tile_id": "T_E00_N01",
+      "district_focus": "M_E00_N01_C0_R3",
+      "bounds": {
+        "x_min": -1000.0,
+        "x_max": -500.0,
+        "z_min": -1500.0,
+        "z_max": -1000.0
+      },
+      "center_x": -750.0,
+      "center_z": -1250.0,
+      "glb_url": "./assets/microblocks/M_E00_N01_C0_R3.glb",
+      "glb_bytes": 3366360
+    },
+    {
+      "block_id": "M_E00_N01_C1_R0",
+      "parent_tile_id": "T_E00_N01",
+      "district_focus": "M_E00_N01_C1_R0",
+      "bounds": {
+        "x_min": -500.0,
+        "x_max": 0.0,
+        "z_min": -3000.0,
+        "z_max": -2500.0
+      },
+      "center_x": -250.0,
+      "center_z": -2750.0,
+      "glb_url": "./assets/microblocks/M_E00_N01_C1_R0.glb",
+      "glb_bytes": 3240600
+    },
+    {
+      "block_id": "M_E00_N01_C1_R1",
+      "parent_tile_id": "T_E00_N01",
+      "district_focus": "M_E00_N01_C1_R1",
+      "bounds": {
+        "x_min": -500.0,
+        "x_max": 0.0,
+        "z_min": -2500.0,
+        "z_max": -2000.0
+      },
+      "center_x": -250.0,
+      "center_z": -2250.0,
+      "glb_url": "./assets/microblocks/M_E00_N01_C1_R1.glb",
+      "glb_bytes": 3150280
+    },
+    {
+      "block_id": "M_E00_N01_C1_R2",
+      "parent_tile_id": "T_E00_N01",
+      "district_focus": "M_E00_N01_C1_R2",
+      "bounds": {
+        "x_min": -500.0,
+        "x_max": 0.0,
+        "z_min": -2000.0,
+        "z_max": -1500.0
+      },
+      "center_x": -250.0,
+      "center_z": -1750.0,
+      "glb_url": "./assets/microblocks/M_E00_N01_C1_R2.glb",
+      "glb_bytes": 2882300
+    },
+    {
+      "block_id": "M_E00_N01_C1_R3",
+      "parent_tile_id": "T_E00_N01",
+      "district_focus": "M_E00_N01_C1_R3",
+      "bounds": {
+        "x_min": -500.0,
+        "x_max": 0.0,
+        "z_min": -1500.0,
+        "z_max": -1000.0
+      },
+      "center_x": -250.0,
+      "center_z": -1250.0,
+      "glb_url": "./assets/microblocks/M_E00_N01_C1_R3.glb",
+      "glb_bytes": 3119960
+    },
+    {
+      "block_id": "M_E00_N01_C2_R0",
+      "parent_tile_id": "T_E00_N01",
+      "district_focus": "M_E00_N01_C2_R0",
+      "bounds": {
+        "x_min": 0.0,
+        "x_max": 500.0,
+        "z_min": -3000.0,
+        "z_max": -2500.0
+      },
+      "center_x": 250.0,
+      "center_z": -2750.0,
+      "glb_url": "./assets/microblocks/M_E00_N01_C2_R0.glb",
+      "glb_bytes": 3346516
+    },
+    {
+      "block_id": "M_E00_N01_C2_R1",
+      "parent_tile_id": "T_E00_N01",
+      "district_focus": "M_E00_N01_C2_R1",
+      "bounds": {
+        "x_min": 0.0,
+        "x_max": 500.0,
+        "z_min": -2500.0,
+        "z_max": -2000.0
+      },
+      "center_x": 250.0,
+      "center_z": -2250.0,
+      "glb_url": "./assets/microblocks/M_E00_N01_C2_R1.glb",
+      "glb_bytes": 3594740
+    },
+    {
+      "block_id": "M_E00_N01_C2_R2",
+      "parent_tile_id": "T_E00_N01",
+      "district_focus": "M_E00_N01_C2_R2",
+      "bounds": {
+        "x_min": 0.0,
+        "x_max": 500.0,
+        "z_min": -2000.0,
+        "z_max": -1500.0
+      },
+      "center_x": 250.0,
+      "center_z": -1750.0,
+      "glb_url": "./assets/microblocks/M_E00_N01_C2_R2.glb",
+      "glb_bytes": 3178852
+    },
+    {
+      "block_id": "M_E00_N01_C2_R3",
+      "parent_tile_id": "T_E00_N01",
+      "district_focus": "M_E00_N01_C2_R3",
+      "bounds": {
+        "x_min": 0.0,
+        "x_max": 500.0,
+        "z_min": -1500.0,
+        "z_max": -1000.0
+      },
+      "center_x": 250.0,
+      "center_z": -1250.0,
+      "glb_url": "./assets/microblocks/M_E00_N01_C2_R3.glb",
+      "glb_bytes": 3589920
+    },
+    {
+      "block_id": "M_E00_N01_C3_R0",
+      "parent_tile_id": "T_E00_N01",
+      "district_focus": "M_E00_N01_C3_R0",
+      "bounds": {
+        "x_min": 500.0,
+        "x_max": 1000.0,
+        "z_min": -3000.0,
+        "z_max": -2500.0
+      },
+      "center_x": 750.0,
+      "center_z": -2750.0,
+      "glb_url": "./assets/microblocks/M_E00_N01_C3_R0.glb",
+      "glb_bytes": 3390944
+    },
+    {
+      "block_id": "M_E00_N01_C3_R1",
+      "parent_tile_id": "T_E00_N01",
+      "district_focus": "M_E00_N01_C3_R1",
+      "bounds": {
+        "x_min": 500.0,
+        "x_max": 1000.0,
+        "z_min": -2500.0,
+        "z_max": -2000.0
+      },
+      "center_x": 750.0,
+      "center_z": -2250.0,
+      "glb_url": "./assets/microblocks/M_E00_N01_C3_R1.glb",
+      "glb_bytes": 3579516
+    },
+    {
+      "block_id": "M_E00_N01_C3_R2",
+      "parent_tile_id": "T_E00_N01",
+      "district_focus": "M_E00_N01_C3_R2",
+      "bounds": {
+        "x_min": 500.0,
+        "x_max": 1000.0,
+        "z_min": -2000.0,
+        "z_max": -1500.0
+      },
+      "center_x": 750.0,
+      "center_z": -1750.0,
+      "glb_url": "./assets/microblocks/M_E00_N01_C3_R2.glb",
+      "glb_bytes": 3751552
+    },
+    {
+      "block_id": "M_E00_N01_C3_R3",
+      "parent_tile_id": "T_E00_N01",
+      "district_focus": "M_E00_N01_C3_R3",
+      "bounds": {
+        "x_min": 500.0,
+        "x_max": 1000.0,
+        "z_min": -1500.0,
+        "z_max": -1000.0
+      },
+      "center_x": 750.0,
+      "center_z": -1250.0,
+      "glb_url": "./assets/microblocks/M_E00_N01_C3_R3.glb",
+      "glb_bytes": 3297200
+    },
+    {
       "block_id": "M_E00_S00_C0_R0",
       "parent_tile_id": "T_E00_S00",
       "district_focus": "Tân Định – Hai Bà Trưng – Võ Thị Sáu",
@@ -2620,6 +2860,126 @@
       "glb_bytes": 2841700
     },
     {
+      "block_id": "M_E00_S01_C0_R0",
+      "parent_tile_id": "T_E00_S01",
+      "district_focus": "M_E00_S01_C0_R0",
+      "bounds": {
+        "x_min": -1000.0,
+        "x_max": -500.0,
+        "z_min": 1000.0,
+        "z_max": 1500.0
+      },
+      "center_x": -750.0,
+      "center_z": 1250.0,
+      "glb_url": "./assets/microblocks/M_E00_S01_C0_R0.glb",
+      "glb_bytes": 2972424
+    },
+    {
+      "block_id": "M_E00_S01_C0_R1",
+      "parent_tile_id": "T_E00_S01",
+      "district_focus": "M_E00_S01_C0_R1",
+      "bounds": {
+        "x_min": -1000.0,
+        "x_max": -500.0,
+        "z_min": 1500.0,
+        "z_max": 2000.0
+      },
+      "center_x": -750.0,
+      "center_z": 1750.0,
+      "glb_url": "./assets/microblocks/M_E00_S01_C0_R1.glb",
+      "glb_bytes": 2749356
+    },
+    {
+      "block_id": "M_E00_S01_C0_R2",
+      "parent_tile_id": "T_E00_S01",
+      "district_focus": "M_E00_S01_C0_R2",
+      "bounds": {
+        "x_min": -1000.0,
+        "x_max": -500.0,
+        "z_min": 2000.0,
+        "z_max": 2500.0
+      },
+      "center_x": -750.0,
+      "center_z": 2250.0,
+      "glb_url": "./assets/microblocks/M_E00_S01_C0_R2.glb",
+      "glb_bytes": 2677004
+    },
+    {
+      "block_id": "M_E00_S01_C0_R3",
+      "parent_tile_id": "T_E00_S01",
+      "district_focus": "M_E00_S01_C0_R3",
+      "bounds": {
+        "x_min": -1000.0,
+        "x_max": -500.0,
+        "z_min": 2500.0,
+        "z_max": 3000.0
+      },
+      "center_x": -750.0,
+      "center_z": 2750.0,
+      "glb_url": "./assets/microblocks/M_E00_S01_C0_R3.glb",
+      "glb_bytes": 2928368
+    },
+    {
+      "block_id": "M_E00_S01_C1_R0",
+      "parent_tile_id": "T_E00_S01",
+      "district_focus": "M_E00_S01_C1_R0",
+      "bounds": {
+        "x_min": -500.0,
+        "x_max": 0.0,
+        "z_min": 1000.0,
+        "z_max": 1500.0
+      },
+      "center_x": -250.0,
+      "center_z": 1250.0,
+      "glb_url": "./assets/microblocks/M_E00_S01_C1_R0.glb",
+      "glb_bytes": 2776576
+    },
+    {
+      "block_id": "M_E00_S01_C1_R1",
+      "parent_tile_id": "T_E00_S01",
+      "district_focus": "M_E00_S01_C1_R1",
+      "bounds": {
+        "x_min": -500.0,
+        "x_max": 0.0,
+        "z_min": 1500.0,
+        "z_max": 2000.0
+      },
+      "center_x": -250.0,
+      "center_z": 1750.0,
+      "glb_url": "./assets/microblocks/M_E00_S01_C1_R1.glb",
+      "glb_bytes": 3579840
+    },
+    {
+      "block_id": "M_E00_S01_C1_R2",
+      "parent_tile_id": "T_E00_S01",
+      "district_focus": "M_E00_S01_C1_R2",
+      "bounds": {
+        "x_min": -500.0,
+        "x_max": 0.0,
+        "z_min": 2000.0,
+        "z_max": 2500.0
+      },
+      "center_x": -250.0,
+      "center_z": 2250.0,
+      "glb_url": "./assets/microblocks/M_E00_S01_C1_R2.glb",
+      "glb_bytes": 2708356
+    },
+    {
+      "block_id": "M_E00_S01_C1_R3",
+      "parent_tile_id": "T_E00_S01",
+      "district_focus": "M_E00_S01_C1_R3",
+      "bounds": {
+        "x_min": -500.0,
+        "x_max": 0.0,
+        "z_min": 2500.0,
+        "z_max": 3000.0
+      },
+      "center_x": -250.0,
+      "center_z": 2750.0,
+      "glb_url": "./assets/microblocks/M_E00_S01_C1_R3.glb",
+      "glb_bytes": 3291952
+    },
+    {
       "block_id": "M_E00_S01_C2_R0",
       "parent_tile_id": "T_E00_S01",
       "district_focus": "M_E00_S01_C2_R0",
@@ -2648,6 +3008,36 @@
       "center_z": 1750.0,
       "glb_url": "./assets/microblocks/M_E00_S01_C2_R1.glb",
       "glb_bytes": 3036108
+    },
+    {
+      "block_id": "M_E00_S01_C2_R2",
+      "parent_tile_id": "T_E00_S01",
+      "district_focus": "M_E00_S01_C2_R2",
+      "bounds": {
+        "x_min": 0.0,
+        "x_max": 500.0,
+        "z_min": 2000.0,
+        "z_max": 2500.0
+      },
+      "center_x": 250.0,
+      "center_z": 2250.0,
+      "glb_url": "./assets/microblocks/M_E00_S01_C2_R2.glb",
+      "glb_bytes": 3557916
+    },
+    {
+      "block_id": "M_E00_S01_C2_R3",
+      "parent_tile_id": "T_E00_S01",
+      "district_focus": "M_E00_S01_C2_R3",
+      "bounds": {
+        "x_min": 0.0,
+        "x_max": 500.0,
+        "z_min": 2500.0,
+        "z_max": 3000.0
+      },
+      "center_x": 250.0,
+      "center_z": 2750.0,
+      "glb_url": "./assets/microblocks/M_E00_S01_C2_R3.glb",
+      "glb_bytes": 3703952
     },
     {
       "block_id": "M_E00_S01_C3_R0",
@@ -2710,6 +3100,186 @@
       "glb_bytes": 3694520
     },
     {
+      "block_id": "M_E00_S02_C0_R0",
+      "parent_tile_id": "T_E00_S02",
+      "district_focus": "M_E00_S02_C0_R0",
+      "bounds": {
+        "x_min": -1000.0,
+        "x_max": -500.0,
+        "z_min": 3000.0,
+        "z_max": 3500.0
+      },
+      "center_x": -750.0,
+      "center_z": 3250.0,
+      "glb_url": "./assets/microblocks/M_E00_S02_C0_R0.glb",
+      "glb_bytes": 2740652
+    },
+    {
+      "block_id": "M_E00_S02_C0_R1",
+      "parent_tile_id": "T_E00_S02",
+      "district_focus": "M_E00_S02_C0_R1",
+      "bounds": {
+        "x_min": -1000.0,
+        "x_max": -500.0,
+        "z_min": 3500.0,
+        "z_max": 4000.0
+      },
+      "center_x": -750.0,
+      "center_z": 3750.0,
+      "glb_url": "./assets/microblocks/M_E00_S02_C0_R1.glb",
+      "glb_bytes": 2880720
+    },
+    {
+      "block_id": "M_E00_S02_C0_R3",
+      "parent_tile_id": "T_E00_S02",
+      "district_focus": "M_E00_S02_C0_R3",
+      "bounds": {
+        "x_min": -1000.0,
+        "x_max": -500.0,
+        "z_min": 4500.0,
+        "z_max": 5000.0
+      },
+      "center_x": -750.0,
+      "center_z": 4750.0,
+      "glb_url": "./assets/microblocks/M_E00_S02_C0_R3.glb",
+      "glb_bytes": 2884756
+    },
+    {
+      "block_id": "M_E00_S02_C1_R0",
+      "parent_tile_id": "T_E00_S02",
+      "district_focus": "M_E00_S02_C1_R0",
+      "bounds": {
+        "x_min": -500.0,
+        "x_max": 0.0,
+        "z_min": 3000.0,
+        "z_max": 3500.0
+      },
+      "center_x": -250.0,
+      "center_z": 3250.0,
+      "glb_url": "./assets/microblocks/M_E00_S02_C1_R0.glb",
+      "glb_bytes": 3828092
+    },
+    {
+      "block_id": "M_E00_S02_C1_R1",
+      "parent_tile_id": "T_E00_S02",
+      "district_focus": "M_E00_S02_C1_R1",
+      "bounds": {
+        "x_min": -500.0,
+        "x_max": 0.0,
+        "z_min": 3500.0,
+        "z_max": 4000.0
+      },
+      "center_x": -250.0,
+      "center_z": 3750.0,
+      "glb_url": "./assets/microblocks/M_E00_S02_C1_R1.glb",
+      "glb_bytes": 3203036
+    },
+    {
+      "block_id": "M_E00_S02_C2_R0",
+      "parent_tile_id": "T_E00_S02",
+      "district_focus": "M_E00_S02_C2_R0",
+      "bounds": {
+        "x_min": 0.0,
+        "x_max": 500.0,
+        "z_min": 3000.0,
+        "z_max": 3500.0
+      },
+      "center_x": 250.0,
+      "center_z": 3250.0,
+      "glb_url": "./assets/microblocks/M_E00_S02_C2_R0.glb",
+      "glb_bytes": 3635088
+    },
+    {
+      "block_id": "M_E00_S02_C2_R1",
+      "parent_tile_id": "T_E00_S02",
+      "district_focus": "M_E00_S02_C2_R1",
+      "bounds": {
+        "x_min": 0.0,
+        "x_max": 500.0,
+        "z_min": 3500.0,
+        "z_max": 4000.0
+      },
+      "center_x": 250.0,
+      "center_z": 3750.0,
+      "glb_url": "./assets/microblocks/M_E00_S02_C2_R1.glb",
+      "glb_bytes": 3178640
+    },
+    {
+      "block_id": "M_E00_S02_C2_R2",
+      "parent_tile_id": "T_E00_S02",
+      "district_focus": "M_E00_S02_C2_R2",
+      "bounds": {
+        "x_min": 0.0,
+        "x_max": 500.0,
+        "z_min": 4000.0,
+        "z_max": 4500.0
+      },
+      "center_x": 250.0,
+      "center_z": 4250.0,
+      "glb_url": "./assets/microblocks/M_E00_S02_C2_R2.glb",
+      "glb_bytes": 3059832
+    },
+    {
+      "block_id": "M_E00_S03_C0_R0",
+      "parent_tile_id": "T_E00_S03",
+      "district_focus": "M_E00_S03_C0_R0",
+      "bounds": {
+        "x_min": -1000.0,
+        "x_max": -500.0,
+        "z_min": 5000.0,
+        "z_max": 5500.0
+      },
+      "center_x": -750.0,
+      "center_z": 5250.0,
+      "glb_url": "./assets/microblocks/M_E00_S03_C0_R0.glb",
+      "glb_bytes": 3379832
+    },
+    {
+      "block_id": "M_E00_S03_C0_R1",
+      "parent_tile_id": "T_E00_S03",
+      "district_focus": "M_E00_S03_C0_R1",
+      "bounds": {
+        "x_min": -1000.0,
+        "x_max": -500.0,
+        "z_min": 5500.0,
+        "z_max": 6000.0
+      },
+      "center_x": -750.0,
+      "center_z": 5750.0,
+      "glb_url": "./assets/microblocks/M_E00_S03_C0_R1.glb",
+      "glb_bytes": 3385160
+    },
+    {
+      "block_id": "M_E00_S03_C0_R2",
+      "parent_tile_id": "T_E00_S03",
+      "district_focus": "M_E00_S03_C0_R2",
+      "bounds": {
+        "x_min": -1000.0,
+        "x_max": -500.0,
+        "z_min": 6000.0,
+        "z_max": 6500.0
+      },
+      "center_x": -750.0,
+      "center_z": 6250.0,
+      "glb_url": "./assets/microblocks/M_E00_S03_C0_R2.glb",
+      "glb_bytes": 2486876
+    },
+    {
+      "block_id": "M_E00_S03_C1_R1",
+      "parent_tile_id": "T_E00_S03",
+      "district_focus": "M_E00_S03_C1_R1",
+      "bounds": {
+        "x_min": -500.0,
+        "x_max": 0.0,
+        "z_min": 5500.0,
+        "z_max": 6000.0
+      },
+      "center_x": -250.0,
+      "center_z": 5750.0,
+      "glb_url": "./assets/microblocks/M_E00_S03_C1_R1.glb",
+      "glb_bytes": 3413524
+    },
+    {
       "block_id": "M_E00_S03_C1_R2",
       "parent_tile_id": "T_E00_S03",
       "district_focus": "M_E00_S03_C1_R2",
@@ -2725,6 +3295,21 @@
       "glb_bytes": 2992312
     },
     {
+      "block_id": "M_E00_S03_C1_R3",
+      "parent_tile_id": "T_E00_S03",
+      "district_focus": "M_E00_S03_C1_R3",
+      "bounds": {
+        "x_min": -500.0,
+        "x_max": 0.0,
+        "z_min": 6500.0,
+        "z_max": 7000.0
+      },
+      "center_x": -250.0,
+      "center_z": 6750.0,
+      "glb_url": "./assets/microblocks/M_E00_S03_C1_R3.glb",
+      "glb_bytes": 2743968
+    },
+    {
       "block_id": "M_E00_S03_C2_R0",
       "parent_tile_id": "T_E00_S03",
       "district_focus": "M_E00_S03_C2_R0",
@@ -2738,6 +3323,51 @@
       "center_z": 5250.0,
       "glb_url": "./assets/microblocks/M_E00_S03_C2_R0.glb",
       "glb_bytes": 2910704
+    },
+    {
+      "block_id": "M_E00_S03_C2_R1",
+      "parent_tile_id": "T_E00_S03",
+      "district_focus": "M_E00_S03_C2_R1",
+      "bounds": {
+        "x_min": 0.0,
+        "x_max": 500.0,
+        "z_min": 5500.0,
+        "z_max": 6000.0
+      },
+      "center_x": 250.0,
+      "center_z": 5750.0,
+      "glb_url": "./assets/microblocks/M_E00_S03_C2_R1.glb",
+      "glb_bytes": 2718204
+    },
+    {
+      "block_id": "M_E00_S03_C2_R2",
+      "parent_tile_id": "T_E00_S03",
+      "district_focus": "M_E00_S03_C2_R2",
+      "bounds": {
+        "x_min": 0.0,
+        "x_max": 500.0,
+        "z_min": 6000.0,
+        "z_max": 6500.0
+      },
+      "center_x": 250.0,
+      "center_z": 6250.0,
+      "glb_url": "./assets/microblocks/M_E00_S03_C2_R2.glb",
+      "glb_bytes": 3376116
+    },
+    {
+      "block_id": "M_E00_S03_C2_R3",
+      "parent_tile_id": "T_E00_S03",
+      "district_focus": "M_E00_S03_C2_R3",
+      "bounds": {
+        "x_min": 0.0,
+        "x_max": 500.0,
+        "z_min": 6500.0,
+        "z_max": 7000.0
+      },
+      "center_x": 250.0,
+      "center_z": 6750.0,
+      "glb_url": "./assets/microblocks/M_E00_S03_C2_R3.glb",
+      "glb_bytes": 2761808
     },
     {
       "block_id": "M_E00_S03_C3_R0",
@@ -2768,6 +3398,36 @@
       "center_z": 5750.0,
       "glb_url": "./assets/microblocks/M_E00_S03_C3_R1.glb",
       "glb_bytes": 2948320
+    },
+    {
+      "block_id": "M_E00_S03_C3_R2",
+      "parent_tile_id": "T_E00_S03",
+      "district_focus": "M_E00_S03_C3_R2",
+      "bounds": {
+        "x_min": 500.0,
+        "x_max": 1000.0,
+        "z_min": 6000.0,
+        "z_max": 6500.0
+      },
+      "center_x": 750.0,
+      "center_z": 6250.0,
+      "glb_url": "./assets/microblocks/M_E00_S03_C3_R2.glb",
+      "glb_bytes": 3267932
+    },
+    {
+      "block_id": "M_E00_S03_C3_R3",
+      "parent_tile_id": "T_E00_S03",
+      "district_focus": "M_E00_S03_C3_R3",
+      "bounds": {
+        "x_min": 500.0,
+        "x_max": 1000.0,
+        "z_min": 6500.0,
+        "z_max": 7000.0
+      },
+      "center_x": 750.0,
+      "center_z": 6750.0,
+      "glb_url": "./assets/microblocks/M_E00_S03_C3_R3.glb",
+      "glb_bytes": 3391576
     },
     {
       "block_id": "M_E01_N01_C0_R0",
@@ -2845,6 +3505,36 @@
       "glb_bytes": 3389856
     },
     {
+      "block_id": "M_E01_N01_C1_R1",
+      "parent_tile_id": "T_E01_N01",
+      "district_focus": "M_E01_N01_C1_R1",
+      "bounds": {
+        "x_min": 1500.0,
+        "x_max": 2000.0,
+        "z_min": -2500.0,
+        "z_max": -2000.0
+      },
+      "center_x": 1750.0,
+      "center_z": -2250.0,
+      "glb_url": "./assets/microblocks/M_E01_N01_C1_R1.glb",
+      "glb_bytes": 2914032
+    },
+    {
+      "block_id": "M_E01_N01_C1_R2",
+      "parent_tile_id": "T_E01_N01",
+      "district_focus": "M_E01_N01_C1_R2",
+      "bounds": {
+        "x_min": 1500.0,
+        "x_max": 2000.0,
+        "z_min": -2000.0,
+        "z_max": -1500.0
+      },
+      "center_x": 1750.0,
+      "center_z": -1750.0,
+      "glb_url": "./assets/microblocks/M_E01_N01_C1_R2.glb",
+      "glb_bytes": 3551588
+    },
+    {
       "block_id": "M_E01_N01_C1_R3",
       "parent_tile_id": "T_E01_N01",
       "district_focus": "M_E01_N01_C1_R3",
@@ -2858,6 +3548,126 @@
       "center_z": -1250.0,
       "glb_url": "./assets/microblocks/M_E01_N01_C1_R3.glb",
       "glb_bytes": 3225924
+    },
+    {
+      "block_id": "M_E01_N01_C2_R0",
+      "parent_tile_id": "T_E01_N01",
+      "district_focus": "M_E01_N01_C2_R0",
+      "bounds": {
+        "x_min": 2000.0,
+        "x_max": 2500.0,
+        "z_min": -3000.0,
+        "z_max": -2500.0
+      },
+      "center_x": 2250.0,
+      "center_z": -2750.0,
+      "glb_url": "./assets/microblocks/M_E01_N01_C2_R0.glb",
+      "glb_bytes": 3791228
+    },
+    {
+      "block_id": "M_E01_N01_C2_R1",
+      "parent_tile_id": "T_E01_N01",
+      "district_focus": "M_E01_N01_C2_R1",
+      "bounds": {
+        "x_min": 2000.0,
+        "x_max": 2500.0,
+        "z_min": -2500.0,
+        "z_max": -2000.0
+      },
+      "center_x": 2250.0,
+      "center_z": -2250.0,
+      "glb_url": "./assets/microblocks/M_E01_N01_C2_R1.glb",
+      "glb_bytes": 3860668
+    },
+    {
+      "block_id": "M_E01_N01_C2_R2",
+      "parent_tile_id": "T_E01_N01",
+      "district_focus": "M_E01_N01_C2_R2",
+      "bounds": {
+        "x_min": 2000.0,
+        "x_max": 2500.0,
+        "z_min": -2000.0,
+        "z_max": -1500.0
+      },
+      "center_x": 2250.0,
+      "center_z": -1750.0,
+      "glb_url": "./assets/microblocks/M_E01_N01_C2_R2.glb",
+      "glb_bytes": 3490208
+    },
+    {
+      "block_id": "M_E01_N01_C2_R3",
+      "parent_tile_id": "T_E01_N01",
+      "district_focus": "M_E01_N01_C2_R3",
+      "bounds": {
+        "x_min": 2000.0,
+        "x_max": 2500.0,
+        "z_min": -1500.0,
+        "z_max": -1000.0
+      },
+      "center_x": 2250.0,
+      "center_z": -1250.0,
+      "glb_url": "./assets/microblocks/M_E01_N01_C2_R3.glb",
+      "glb_bytes": 3043704
+    },
+    {
+      "block_id": "M_E01_N01_C3_R0",
+      "parent_tile_id": "T_E01_N01",
+      "district_focus": "M_E01_N01_C3_R0",
+      "bounds": {
+        "x_min": 2500.0,
+        "x_max": 3000.0,
+        "z_min": -3000.0,
+        "z_max": -2500.0
+      },
+      "center_x": 2750.0,
+      "center_z": -2750.0,
+      "glb_url": "./assets/microblocks/M_E01_N01_C3_R0.glb",
+      "glb_bytes": 2612808
+    },
+    {
+      "block_id": "M_E01_N01_C3_R1",
+      "parent_tile_id": "T_E01_N01",
+      "district_focus": "M_E01_N01_C3_R1",
+      "bounds": {
+        "x_min": 2500.0,
+        "x_max": 3000.0,
+        "z_min": -2500.0,
+        "z_max": -2000.0
+      },
+      "center_x": 2750.0,
+      "center_z": -2250.0,
+      "glb_url": "./assets/microblocks/M_E01_N01_C3_R1.glb",
+      "glb_bytes": 2708236
+    },
+    {
+      "block_id": "M_E01_N01_C3_R2",
+      "parent_tile_id": "T_E01_N01",
+      "district_focus": "M_E01_N01_C3_R2",
+      "bounds": {
+        "x_min": 2500.0,
+        "x_max": 3000.0,
+        "z_min": -2000.0,
+        "z_max": -1500.0
+      },
+      "center_x": 2750.0,
+      "center_z": -1750.0,
+      "glb_url": "./assets/microblocks/M_E01_N01_C3_R2.glb",
+      "glb_bytes": 2564088
+    },
+    {
+      "block_id": "M_E01_N01_C3_R3",
+      "parent_tile_id": "T_E01_N01",
+      "district_focus": "M_E01_N01_C3_R3",
+      "bounds": {
+        "x_min": 2500.0,
+        "x_max": 3000.0,
+        "z_min": -1500.0,
+        "z_max": -1000.0
+      },
+      "center_x": 2750.0,
+      "center_z": -1250.0,
+      "glb_url": "./assets/microblocks/M_E01_N01_C3_R3.glb",
+      "glb_bytes": 3268004
     },
     {
       "block_id": "M_E01_S00_C0_R0",
@@ -2950,6 +3760,21 @@
       "glb_bytes": 3292524
     },
     {
+      "block_id": "M_E01_S00_C2_R1",
+      "parent_tile_id": "T_E01_S00",
+      "district_focus": "M_E01_S00_C2_R1",
+      "bounds": {
+        "x_min": 2000.0,
+        "x_max": 2500.0,
+        "z_min": -500.0,
+        "z_max": 0.0
+      },
+      "center_x": 2250.0,
+      "center_z": -250.0,
+      "glb_url": "./assets/microblocks/M_E01_S00_C2_R1.glb",
+      "glb_bytes": 3303808
+    },
+    {
       "block_id": "M_E01_S00_C3_R0",
       "parent_tile_id": "T_E01_S00",
       "district_focus": "M_E01_S00_C3_R0",
@@ -2980,6 +3805,156 @@
       "glb_bytes": 3349104
     },
     {
+      "block_id": "M_E01_S00_C3_R3",
+      "parent_tile_id": "T_E01_S00",
+      "district_focus": "M_E01_S00_C3_R3",
+      "bounds": {
+        "x_min": 2500.0,
+        "x_max": 3000.0,
+        "z_min": 500.0,
+        "z_max": 1000.0
+      },
+      "center_x": 2750.0,
+      "center_z": 750.0,
+      "glb_url": "./assets/microblocks/M_E01_S00_C3_R3.glb",
+      "glb_bytes": 3280844
+    },
+    {
+      "block_id": "M_W01_S00_C0_R0",
+      "parent_tile_id": "T_W01_S00",
+      "district_focus": "M_W01_S00_C0_R0",
+      "bounds": {
+        "x_min": -3000.0,
+        "x_max": -2500.0,
+        "z_min": -1000.0,
+        "z_max": -500.0
+      },
+      "center_x": -2750.0,
+      "center_z": -750.0,
+      "glb_url": "./assets/microblocks/M_W01_S00_C0_R0.glb",
+      "glb_bytes": 3409456
+    },
+    {
+      "block_id": "M_W01_S00_C0_R1",
+      "parent_tile_id": "T_W01_S00",
+      "district_focus": "M_W01_S00_C0_R1",
+      "bounds": {
+        "x_min": -3000.0,
+        "x_max": -2500.0,
+        "z_min": -500.0,
+        "z_max": 0.0
+      },
+      "center_x": -2750.0,
+      "center_z": -250.0,
+      "glb_url": "./assets/microblocks/M_W01_S00_C0_R1.glb",
+      "glb_bytes": 3604836
+    },
+    {
+      "block_id": "M_W01_S00_C0_R2",
+      "parent_tile_id": "T_W01_S00",
+      "district_focus": "M_W01_S00_C0_R2",
+      "bounds": {
+        "x_min": -3000.0,
+        "x_max": -2500.0,
+        "z_min": 0.0,
+        "z_max": 500.0
+      },
+      "center_x": -2750.0,
+      "center_z": 250.0,
+      "glb_url": "./assets/microblocks/M_W01_S00_C0_R2.glb",
+      "glb_bytes": 3047524
+    },
+    {
+      "block_id": "M_W01_S00_C0_R3",
+      "parent_tile_id": "T_W01_S00",
+      "district_focus": "M_W01_S00_C0_R3",
+      "bounds": {
+        "x_min": -3000.0,
+        "x_max": -2500.0,
+        "z_min": 500.0,
+        "z_max": 1000.0
+      },
+      "center_x": -2750.0,
+      "center_z": 750.0,
+      "glb_url": "./assets/microblocks/M_W01_S00_C0_R3.glb",
+      "glb_bytes": 2697104
+    },
+    {
+      "block_id": "M_W01_S00_C1_R0",
+      "parent_tile_id": "T_W01_S00",
+      "district_focus": "M_W01_S00_C1_R0",
+      "bounds": {
+        "x_min": -2500.0,
+        "x_max": -2000.0,
+        "z_min": -1000.0,
+        "z_max": -500.0
+      },
+      "center_x": -2250.0,
+      "center_z": -750.0,
+      "glb_url": "./assets/microblocks/M_W01_S00_C1_R0.glb",
+      "glb_bytes": 2996556
+    },
+    {
+      "block_id": "M_W01_S00_C1_R1",
+      "parent_tile_id": "T_W01_S00",
+      "district_focus": "M_W01_S00_C1_R1",
+      "bounds": {
+        "x_min": -2500.0,
+        "x_max": -2000.0,
+        "z_min": -500.0,
+        "z_max": 0.0
+      },
+      "center_x": -2250.0,
+      "center_z": -250.0,
+      "glb_url": "./assets/microblocks/M_W01_S00_C1_R1.glb",
+      "glb_bytes": 3281732
+    },
+    {
+      "block_id": "M_W01_S00_C1_R2",
+      "parent_tile_id": "T_W01_S00",
+      "district_focus": "M_W01_S00_C1_R2",
+      "bounds": {
+        "x_min": -2500.0,
+        "x_max": -2000.0,
+        "z_min": 0.0,
+        "z_max": 500.0
+      },
+      "center_x": -2250.0,
+      "center_z": 250.0,
+      "glb_url": "./assets/microblocks/M_W01_S00_C1_R2.glb",
+      "glb_bytes": 2744056
+    },
+    {
+      "block_id": "M_W01_S00_C1_R3",
+      "parent_tile_id": "T_W01_S00",
+      "district_focus": "M_W01_S00_C1_R3",
+      "bounds": {
+        "x_min": -2500.0,
+        "x_max": -2000.0,
+        "z_min": 500.0,
+        "z_max": 1000.0
+      },
+      "center_x": -2250.0,
+      "center_z": 750.0,
+      "glb_url": "./assets/microblocks/M_W01_S00_C1_R3.glb",
+      "glb_bytes": 2862876
+    },
+    {
+      "block_id": "M_W01_S00_C2_R0",
+      "parent_tile_id": "T_W01_S00",
+      "district_focus": "M_W01_S00_C2_R0",
+      "bounds": {
+        "x_min": -2000.0,
+        "x_max": -1500.0,
+        "z_min": -1000.0,
+        "z_max": -500.0
+      },
+      "center_x": -1750.0,
+      "center_z": -750.0,
+      "glb_url": "./assets/microblocks/M_W01_S00_C2_R0.glb",
+      "glb_bytes": 3044848
+    },
+    {
       "block_id": "M_W01_S00_C2_R1",
       "parent_tile_id": "T_W01_S00",
       "district_focus": "M_W01_S00_C2_R1",
@@ -2993,6 +3968,36 @@
       "center_z": -250.0,
       "glb_url": "./assets/microblocks/M_W01_S00_C2_R1.glb",
       "glb_bytes": 3187428
+    },
+    {
+      "block_id": "M_W01_S00_C2_R2",
+      "parent_tile_id": "T_W01_S00",
+      "district_focus": "M_W01_S00_C2_R2",
+      "bounds": {
+        "x_min": -2000.0,
+        "x_max": -1500.0,
+        "z_min": 0.0,
+        "z_max": 500.0
+      },
+      "center_x": -1750.0,
+      "center_z": 250.0,
+      "glb_url": "./assets/microblocks/M_W01_S00_C2_R2.glb",
+      "glb_bytes": 2925096
+    },
+    {
+      "block_id": "M_W01_S00_C2_R3",
+      "parent_tile_id": "T_W01_S00",
+      "district_focus": "M_W01_S00_C2_R3",
+      "bounds": {
+        "x_min": -2000.0,
+        "x_max": -1500.0,
+        "z_min": 500.0,
+        "z_max": 1000.0
+      },
+      "center_x": -1750.0,
+      "center_z": 750.0,
+      "glb_url": "./assets/microblocks/M_W01_S00_C2_R3.glb",
+      "glb_bytes": 2734900
     },
     {
       "block_id": "M_W01_S00_C3_R0",
@@ -3040,6 +4045,66 @@
       "glb_bytes": 3410052
     },
     {
+      "block_id": "M_W01_S00_C3_R3",
+      "parent_tile_id": "T_W01_S00",
+      "district_focus": "M_W01_S00_C3_R3",
+      "bounds": {
+        "x_min": -1500.0,
+        "x_max": -1000.0,
+        "z_min": 500.0,
+        "z_max": 1000.0
+      },
+      "center_x": -1250.0,
+      "center_z": 750.0,
+      "glb_url": "./assets/microblocks/M_W01_S00_C3_R3.glb",
+      "glb_bytes": 2967988
+    },
+    {
+      "block_id": "M_W01_S01_C0_R0",
+      "parent_tile_id": "T_W01_S01",
+      "district_focus": "M_W01_S01_C0_R0",
+      "bounds": {
+        "x_min": -3000.0,
+        "x_max": -2500.0,
+        "z_min": 1000.0,
+        "z_max": 1500.0
+      },
+      "center_x": -2750.0,
+      "center_z": 1250.0,
+      "glb_url": "./assets/microblocks/M_W01_S01_C0_R0.glb",
+      "glb_bytes": 2859908
+    },
+    {
+      "block_id": "M_W01_S01_C0_R1",
+      "parent_tile_id": "T_W01_S01",
+      "district_focus": "M_W01_S01_C0_R1",
+      "bounds": {
+        "x_min": -3000.0,
+        "x_max": -2500.0,
+        "z_min": 1500.0,
+        "z_max": 2000.0
+      },
+      "center_x": -2750.0,
+      "center_z": 1750.0,
+      "glb_url": "./assets/microblocks/M_W01_S01_C0_R1.glb",
+      "glb_bytes": 2974732
+    },
+    {
+      "block_id": "M_W01_S01_C0_R2",
+      "parent_tile_id": "T_W01_S01",
+      "district_focus": "M_W01_S01_C0_R2",
+      "bounds": {
+        "x_min": -3000.0,
+        "x_max": -2500.0,
+        "z_min": 2000.0,
+        "z_max": 2500.0
+      },
+      "center_x": -2750.0,
+      "center_z": 2250.0,
+      "glb_url": "./assets/microblocks/M_W01_S01_C0_R2.glb",
+      "glb_bytes": 2721016
+    },
+    {
       "block_id": "M_W01_S01_C0_R3",
       "parent_tile_id": "T_W01_S01",
       "district_focus": "M_W01_S01_C0_R3",
@@ -3053,6 +4118,51 @@
       "center_z": 2750.0,
       "glb_url": "./assets/microblocks/M_W01_S01_C0_R3.glb",
       "glb_bytes": 3237760
+    },
+    {
+      "block_id": "M_W01_S01_C1_R0",
+      "parent_tile_id": "T_W01_S01",
+      "district_focus": "M_W01_S01_C1_R0",
+      "bounds": {
+        "x_min": -2500.0,
+        "x_max": -2000.0,
+        "z_min": 1000.0,
+        "z_max": 1500.0
+      },
+      "center_x": -2250.0,
+      "center_z": 1250.0,
+      "glb_url": "./assets/microblocks/M_W01_S01_C1_R0.glb",
+      "glb_bytes": 3189352
+    },
+    {
+      "block_id": "M_W01_S01_C1_R1",
+      "parent_tile_id": "T_W01_S01",
+      "district_focus": "M_W01_S01_C1_R1",
+      "bounds": {
+        "x_min": -2500.0,
+        "x_max": -2000.0,
+        "z_min": 1500.0,
+        "z_max": 2000.0
+      },
+      "center_x": -2250.0,
+      "center_z": 1750.0,
+      "glb_url": "./assets/microblocks/M_W01_S01_C1_R1.glb",
+      "glb_bytes": 2791540
+    },
+    {
+      "block_id": "M_W01_S01_C1_R2",
+      "parent_tile_id": "T_W01_S01",
+      "district_focus": "M_W01_S01_C1_R2",
+      "bounds": {
+        "x_min": -2500.0,
+        "x_max": -2000.0,
+        "z_min": 2000.0,
+        "z_max": 2500.0
+      },
+      "center_x": -2250.0,
+      "center_z": 2250.0,
+      "glb_url": "./assets/microblocks/M_W01_S01_C1_R2.glb",
+      "glb_bytes": 2822620
     },
     {
       "block_id": "M_W01_S01_C1_R3",
@@ -3085,6 +4195,51 @@
       "glb_bytes": 3334820
     },
     {
+      "block_id": "M_W01_S01_C2_R1",
+      "parent_tile_id": "T_W01_S01",
+      "district_focus": "M_W01_S01_C2_R1",
+      "bounds": {
+        "x_min": -2000.0,
+        "x_max": -1500.0,
+        "z_min": 1500.0,
+        "z_max": 2000.0
+      },
+      "center_x": -1750.0,
+      "center_z": 1750.0,
+      "glb_url": "./assets/microblocks/M_W01_S01_C2_R1.glb",
+      "glb_bytes": 2686492
+    },
+    {
+      "block_id": "M_W01_S01_C2_R2",
+      "parent_tile_id": "T_W01_S01",
+      "district_focus": "M_W01_S01_C2_R2",
+      "bounds": {
+        "x_min": -2000.0,
+        "x_max": -1500.0,
+        "z_min": 2000.0,
+        "z_max": 2500.0
+      },
+      "center_x": -1750.0,
+      "center_z": 2250.0,
+      "glb_url": "./assets/microblocks/M_W01_S01_C2_R2.glb",
+      "glb_bytes": 2799888
+    },
+    {
+      "block_id": "M_W01_S01_C2_R3",
+      "parent_tile_id": "T_W01_S01",
+      "district_focus": "M_W01_S01_C2_R3",
+      "bounds": {
+        "x_min": -2000.0,
+        "x_max": -1500.0,
+        "z_min": 2500.0,
+        "z_max": 3000.0
+      },
+      "center_x": -1750.0,
+      "center_z": 2750.0,
+      "glb_url": "./assets/microblocks/M_W01_S01_C2_R3.glb",
+      "glb_bytes": 3660068
+    },
+    {
       "block_id": "M_W01_S01_C3_R0",
       "parent_tile_id": "T_W01_S01",
       "district_focus": "M_W01_S01_C3_R0",
@@ -3098,6 +4253,51 @@
       "center_z": 1250.0,
       "glb_url": "./assets/microblocks/M_W01_S01_C3_R0.glb",
       "glb_bytes": 3092732
+    },
+    {
+      "block_id": "M_W01_S01_C3_R1",
+      "parent_tile_id": "T_W01_S01",
+      "district_focus": "M_W01_S01_C3_R1",
+      "bounds": {
+        "x_min": -1500.0,
+        "x_max": -1000.0,
+        "z_min": 1500.0,
+        "z_max": 2000.0
+      },
+      "center_x": -1250.0,
+      "center_z": 1750.0,
+      "glb_url": "./assets/microblocks/M_W01_S01_C3_R1.glb",
+      "glb_bytes": 3619824
+    },
+    {
+      "block_id": "M_W01_S01_C3_R2",
+      "parent_tile_id": "T_W01_S01",
+      "district_focus": "M_W01_S01_C3_R2",
+      "bounds": {
+        "x_min": -1500.0,
+        "x_max": -1000.0,
+        "z_min": 2000.0,
+        "z_max": 2500.0
+      },
+      "center_x": -1250.0,
+      "center_z": 2250.0,
+      "glb_url": "./assets/microblocks/M_W01_S01_C3_R2.glb",
+      "glb_bytes": 2700028
+    },
+    {
+      "block_id": "M_W01_S01_C3_R3",
+      "parent_tile_id": "T_W01_S01",
+      "district_focus": "M_W01_S01_C3_R3",
+      "bounds": {
+        "x_min": -1500.0,
+        "x_max": -1000.0,
+        "z_min": 2500.0,
+        "z_max": 3000.0
+      },
+      "center_x": -1250.0,
+      "center_z": 2750.0,
+      "glb_url": "./assets/microblocks/M_W01_S01_C3_R3.glb",
+      "glb_bytes": 2753868
     }
   ],
   "tiles": [
@@ -14594,7 +15794,7 @@
     "locked_tiles": 0,
     "total_area_km2": 572.0,
     "landmarks_count": 123,
-    "microblocks_count": 48,
+    "microblocks_count": 128,
     "total_tasks": 67
   }
 }
