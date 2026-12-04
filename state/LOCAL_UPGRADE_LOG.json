@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T07:17:00Z",
-  "current_publish_size_mb": 302.12,
+  "last_updated_utc": "2026-12-04T07:26:00Z",
+  "current_publish_size_mb": 307.92,
   "in_progress": null,
   "completed": [
     {
@@ -130,6 +130,38 @@
         "state/LOCAL_UPGRADE_LOG.json"
       ],
       "commit_hash": "39794c6",
+      "push_status": "committed_local_pending_github_auth"
+    },
+    {
+      "cycle_id": "1.2",
+      "phase": "PHASE_1_Q1_MICROBLOCKS_AND_HEROES",
+      "title": "Nâng cấp 3 Hero Landmarks ưu tiên đầu tiên lên chuẩn HERO_LOD3_PBR: times_square_nguyen_hue, bao_tang_chung_tich, cau_khanh_hoi",
+      "completed_at_utc": "2026-12-04T07:26:00Z",
+      "size_before_mb": 302.12,
+      "size_after_mb": 307.92,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "landmarks_tris": {
+          "times_square_nguyen_hue": 48776,
+          "bao_tang_chung_tich": 23750,
+          "cau_khanh_hoi": 47414
+        },
+        "drive_synced_raw": true
+      },
+      "files": [
+        "scripts/build_hero_landmarks_pbr.py",
+        "assets/landmarks/times_square_nguyen_hue.glb",
+        "assets/landmarks/bao_tang_chung_tich.glb",
+        "assets/landmarks/cau_khanh_hoi.glb",
+        "api/world-index.json",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "eec8dd6",
       "push_status": "committed_local_pending_github_auth"
     }
   ],

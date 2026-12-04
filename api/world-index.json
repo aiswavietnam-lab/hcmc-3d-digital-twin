@@ -1,7 +1,7 @@
 {
   "project": "HCMC_3D_DIGITAL_TWIN",
   "viewer_engine_version": "5.0.0-pbr-lod3-verified",
-  "generated_at_utc": "2026-12-04T07:14:59.824576+00:00",
+  "generated_at_utc": "2026-12-04T07:24:43.870359+00:00",
   "origin": {
     "origin_name": "Tâm Quận 1 TP.HCM (Nhà thờ Đức Bà / Bưu điện Trung tâm)",
     "origin_wgs84": {
@@ -1770,7 +1770,7 @@
     {
       "name": "bao_tang_chung_tich.glb",
       "url": "./assets/landmarks/bao_tang_chung_tich.glb",
-      "size": 16284
+      "size": 2205632
     },
     {
       "name": "bao_tang_lich_su_tcv.glb",
@@ -1860,7 +1860,7 @@
     {
       "name": "cau_khanh_hoi.glb",
       "url": "./assets/landmarks/cau_khanh_hoi.glb",
-      "size": 31108
+      "size": 2059972
     },
     {
       "name": "cau_mong_heritage.glb",
@@ -2330,7 +2330,7 @@
     {
       "name": "times_square_nguyen_hue.glb",
       "url": "./assets/landmarks/times_square_nguyen_hue.glb",
-      "size": 18168
+      "size": 1805524
     },
     {
       "name": "ubnd_tphcm.glb",
