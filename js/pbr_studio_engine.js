@@ -13,9 +13,9 @@
     tube_house:     { key: 'facade_tube_house',     w: 16.0, h: 13.6, metal: 0.06, rough: 0.90, env: 0.72, emiMax: 0.92 },
     shophouse:      { key: 'facade_shophouse',      w: 20.0, h: 16.0, metal: 0.12, rough: 0.86, env: 0.84, emiMax: 1.00 },
     villa_colonial: { key: 'facade_villa_colonial', w: 18.0, h: 12.0, metal: 0.05, rough: 0.92, env: 0.68, emiMax: 0.82 },
-    apartment:      { key: 'facade_apartment',      w: 28.0, h: 24.0, metal: 0.16, rough: 0.82, env: 0.96, emiMax: 1.08 },
-    modern_tower:   { key: 'facade_modern_tower',   w: 28.0, h: 32.0, metal: 0.62, rough: 0.44, env: 1.65, emiMax: 1.35 },
-    industrial:     { key: 'facade_industrial',     w: 24.0, h: 12.0, metal: 0.34, rough: 0.78, env: 0.82, emiMax: 0.62 },
+    apartment:      { key: 'facade_apartment',      w: 28.0, h: 24.0, metal: 0.18, rough: 0.78, env: 1.02, emiMax: 1.08 },
+    modern_tower:   { key: 'facade_modern_tower',   w: 28.0, h: 32.0, metal: 0.68, rough: 0.34, env: 1.78, emiMax: 1.38 },
+    industrial:     { key: 'facade_industrial',     w: 24.0, h: 12.0, metal: 0.38, rough: 0.74, env: 0.86, emiMax: 0.62 },
   };
 
   function hash2D(x, z) {
@@ -682,13 +682,18 @@
       }
       vMap.clear();
 
-      // Accumulate exact world-space bounding box per building component
+      // Accumulate exact world-space bounding box & best flat-roof anchor per building component
       const cInit = new Uint8Array(triCount);
       const cMinX = new Float32Array(triCount);
       const cMaxX = new Float32Array(triCount);
       const cMinY = new Float32Array(triCount);
+      const cMaxY = new Float32Array(triCount);
       const cMinZ = new Float32Array(triCount);
       const cMaxZ = new Float32Array(triCount);
+      const cTopArea = new Float32Array(triCount);
+      const cTopX = new Float32Array(triCount);
+      const cTopY = new Float32Array(triCount);
+      const cTopZ = new Float32Array(triCount);
 
       for (let t = 0; t < triCount; t++) {
         const r = findRoot(t);
@@ -699,19 +704,37 @@
         const x1 = wVerts[i1], y1 = wVerts[i1 + 1], z1 = wVerts[i1 + 2];
         const x2 = wVerts[i2], y2 = wVerts[i2 + 1], z2 = wVerts[i2 + 2];
         const lxMin = Math.min(x0, x1, x2), lxMax = Math.max(x0, x1, x2);
-        const lyMin = Math.min(y0, y1, y2);
+        const lyMin = Math.min(y0, y1, y2), lyMax = Math.max(y0, y1, y2);
         const lzMin = Math.min(z0, z1, z2), lzMax = Math.max(z0, z1, z2);
         if (!cInit[r]) {
           cInit[r] = 1;
           cMinX[r] = lxMin; cMaxX[r] = lxMax;
-          cMinY[r] = lyMin;
+          cMinY[r] = lyMin; cMaxY[r] = lyMax;
           cMinZ[r] = lzMin; cMaxZ[r] = lzMax;
         } else {
           if (lxMin < cMinX[r]) cMinX[r] = lxMin;
           if (lxMax > cMaxX[r]) cMaxX[r] = lxMax;
           if (lyMin < cMinY[r]) cMinY[r] = lyMin;
+          if (lyMax > cMaxY[r]) cMaxY[r] = lyMax;
           if (lzMin < cMinZ[r]) cMinZ[r] = lzMin;
           if (lzMax > cMaxZ[r]) cMaxZ[r] = lzMax;
+        }
+        // Check if triangle is an upper flat roof surface (fny > 0.85)
+        const e1x = x1 - x0, e1y = y1 - y0, e1z = z1 - z0;
+        const e2x = x2 - x0, e2y = y2 - y0, e2z = z2 - z0;
+        const nxT = e1y * e2z - e1z * e2y;
+        const nyT = e1z * e2x - e1x * e2z;
+        const nzT = e1x * e2y - e1y * e2x;
+        const area2 = Math.hypot(nxT, nyT, nzT);
+        if (area2 > 1e-4 && (nyT / area2) > 0.85) {
+          const avgY = (y0 + y1 + y2) * 0.333333;
+          const triArea = area2 * 0.5;
+          if (avgY >= cTopY[r] - 0.5 && triArea > cTopArea[r]) {
+            cTopArea[r] = triArea;
+            cTopX[r] = (x0 + x1 + x2) * 0.333333;
+            cTopY[r] = avgY;
+            cTopZ[r] = (z0 + z1 + z2) * 0.333333;
+          }
         }
       }
 
@@ -848,6 +871,59 @@
         }
       }
 
+      // Rooftop mechanical penthouses & chillers/water tanks anchored strictly on real flat roof triangles
+      const techConc = { key: 'tech_concrete', mat: sharedRoofPool.concrete, pos: [], nrm: [], uv: [], col: [], cent: [] };
+      const techMetal = { key: 'tech_metal', mat: sharedRoofPool.metal, pos: [], nrm: [], uv: [], col: [], cent: [] };
+      function pushTechBox(bk, cx, y0, cz, hx, hy, hz, rCol, gCol, bCol, bx, bz) {
+        const y1 = y0 + hy;
+        const xA = cx - hx, xB = cx + hx, zA = cz - hz, zB = cz + hz;
+        const faces = [
+          // Top (+Y)
+          [[xA, y1, zB], [xB, y1, zB], [xB, y1, zA], [xA, y1, zA], [0, 1, 0]],
+          // +Z
+          [[xA, y0, zB], [xB, y0, zB], [xB, y1, zB], [xA, y1, zB], [0, 0, 1]],
+          // -Z
+          [[xB, y0, zA], [xA, y0, zA], [xA, y1, zA], [xB, y1, zA], [0, 0, -1]],
+          // +X
+          [[xB, y0, zB], [xB, y0, zA], [xB, y1, zA], [xB, y1, zB], [1, 0, 0]],
+          // -X
+          [[xA, y0, zA], [xA, y0, zB], [xA, y1, zB], [xA, y1, zA], [-1, 0, 0]],
+        ];
+        faces.forEach(([p0, p1, p2, p3, n]) => {
+          bk.pos.push(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], p2[0], p2[1], p2[2]);
+          bk.pos.push(p0[0], p0[1], p0[2], p2[0], p2[1], p2[2], p3[0], p3[1], p3[2]);
+          for (let k = 0; k < 6; k++) {
+            bk.nrm.push(n[0], n[1], n[2]);
+            bk.col.push(rCol, gCol, bCol);
+          }
+          bk.uv.push(0, 0, 0.25, 0, 0.25, 0.25, 0, 0, 0.25, 0.25, 0, 0.25);
+          bk.cent.push(bx, bz, bx, bz);
+        });
+      }
+
+      if (arch === 'apartment' || arch === 'modern_tower' || arch === 'shophouse') {
+        for (let r = 0; r < triCount; r++) {
+          if (!cInit[r] || cCulled[r]) continue;
+          const bH = cMaxY[r] - cMinY[r];
+          const spanMin = Math.min(cMaxX[r] - cMinX[r], cMaxZ[r] - cMinZ[r]);
+          if (bH < 12.0 || spanMin < 8.5 || cTopArea[r] < 24.0) continue;
+          if (Math.abs(cTopY[r] - cMaxY[r]) > 4.5) continue;
+          const bx = 0.5 * (cMinX[r] + cMaxX[r]);
+          const bz = 0.5 * (cMinZ[r] + cMaxZ[r]);
+          const hSeed = hash2D(Math.round(bx * 0.7), Math.round(bz * 0.7));
+          const halfW = Math.max(1.1, Math.min(3.1, Math.sqrt(cTopArea[r]) * 0.22));
+          const pentH = Math.min(3.2, Math.max(1.7, bH * 0.08));
+          // Concrete elevator core penthouse
+          pushTechBox(techConc, cTopX[r], cTopY[r] - 0.1, cTopZ[r], halfW, pentH, halfW * 0.85, 0.82, 0.83, 0.85, bx, bz);
+          // Metallic HVAC chiller / rooftop water tank unit adjacent to penthouse
+          if (spanMin >= 11.0 && cTopArea[r] >= 42.0) {
+            const offSign = hSeed > 0.5 ? 1 : -1;
+            const cOff = halfW + 0.9;
+            pushTechBox(techMetal, cTopX[r] + offSign * cOff * 0.45, cTopY[r] - 0.1, cTopZ[r] + offSign * 0.35, halfW * 0.48, pentH * 0.58, halfW * 0.48, 0.76, 0.80, 0.84, bx, bz);
+          }
+        }
+      }
+
       geo.dispose();
       if (origMesh.material) {
         const oms = Array.isArray(origMesh.material) ? origMesh.material : [origMesh.material];
@@ -889,6 +965,23 @@
         rm.receiveShadow = true;
         outMeshes.push(rm);
       }
+      [techConc, techMetal].forEach(bk => {
+        if (bk.pos.length === 0) return;
+        const tg = new THREE.BufferGeometry();
+        tg.setAttribute('position', new THREE.Float32BufferAttribute(bk.pos, 3));
+        tg.setAttribute('normal', new THREE.Float32BufferAttribute(bk.nrm, 3));
+        tg.setAttribute('uv', new THREE.Float32BufferAttribute(bk.uv, 2));
+        tg.setAttribute('color', new THREE.Float32BufferAttribute(bk.col, 3));
+        tg.computeBoundingSphere();
+        const tm = new THREE.Mesh(tg, bk.mat);
+        tm.name = origMesh.name + '_' + bk.key.toUpperCase();
+        tm.userData.triCenters = new Float32Array(bk.cent);
+        tm.userData.isRoofDetail = true;
+        tm.visible = !!graphicsOptions.roofDetails;
+        tm.castShadow = true;
+        tm.receiveShadow = true;
+        outMeshes.push(tm);
+      });
       return outMeshes;
     }
 
@@ -1422,6 +1515,12 @@
       } else if (key === 'cityLife') {
         windUniforms.uWindEnabled.value = val ? 1.0 : 0.0;
         cityLifeGroup.visible = !!val;
+      } else if (key === 'roofDetails') {
+        scene.traverse(obj => {
+          if (obj.isMesh && obj.userData && obj.userData.isRoofDetail) {
+            obj.visible = !!val;
+          }
+        });
       }
     }
 

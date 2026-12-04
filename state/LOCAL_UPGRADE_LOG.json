@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T07:51:00Z",
-  "current_publish_size_mb": 430.06,
+  "last_updated_utc": "2026-12-04T07:55:00Z",
+  "current_publish_size_mb": 430.07,
   "in_progress": null,
   "completed": [
     {
@@ -379,6 +379,31 @@
         "state/LOCAL_UPGRADE_LOG.json"
       ],
       "commit_hash": "5d94f36",
+      "push_status": "committed_local_pending_github_auth"
+    },
+    {
+      "cycle_id": "2.4",
+      "phase": "PHASE_2_WEBGL_AAA_ENGINE",
+      "title": "Nâng cấp chi tiết mái, khối kỹ thuật sân thượng (tum thang máy & chiller kim loại neo chuẩn mặt mái) và tinh chỉnh PBR kính Low-E 143 ô nền (0% map caro)",
+      "completed_at_utc": "2026-12-04T07:55:00Z",
+      "size_before_mb": 430.06,
+      "size_after_mb": 430.07,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "webgl_tris_range": "11.0M-15.0M"
+      },
+      "files": [
+        "js/pbr_studio_engine.js",
+        "js/hcmc_viewer.js",
+        "index.html",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "6600716",
       "push_status": "committed_local_pending_github_auth"
     }
   ],

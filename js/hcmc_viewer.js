@@ -1794,6 +1794,16 @@
     });
   }
 
+  const roofDetailsToggle = document.getElementById('toggle-roof-details');
+  if (roofDetailsToggle) {
+    roofDetailsToggle.addEventListener('change', () => {
+      if (pbrStudio && pbrStudio.setGraphicsOption) {
+        pbrStudio.setGraphicsOption('roofDetails', roofDetailsToggle.checked);
+        markShadowDirty();
+      }
+    });
+  }
+
   const qualityTierSelect = document.getElementById('quality-tier-select');
   if (qualityTierSelect) {
     qualityTierSelect.addEventListener('change', () => {
