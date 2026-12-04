@@ -1,7 +1,7 @@
 {
   "project": "HCMC_3D_DIGITAL_TWIN",
   "viewer_engine_version": "5.0.0-pbr-lod3-verified",
-  "generated_at_utc": "2026-12-04T07:27:53.626767+00:00",
+  "generated_at_utc": "2026-12-04T07:29:29.143585+00:00",
   "origin": {
     "origin_name": "Tâm Quận 1 TP.HCM (Nhà thờ Đức Bà / Bưu điện Trung tâm)",
     "origin_wgs84": {
@@ -1835,7 +1835,7 @@
     {
       "name": "cau_anh_sao.glb",
       "url": "./assets/landmarks/cau_anh_sao.glb",
-      "size": 34752
+      "size": 2048052
     },
     {
       "name": "cau_ba_son.glb",
@@ -1845,17 +1845,17 @@
     {
       "name": "cau_calmette.glb",
       "url": "./assets/landmarks/cau_calmette.glb",
-      "size": 47996
+      "size": 2036356
     },
     {
       "name": "cau_chu_y_q8.glb",
       "url": "./assets/landmarks/cau_chu_y_q8.glb",
-      "size": 46380
+      "size": 2026768
     },
     {
       "name": "cau_kenh_te.glb",
       "url": "./assets/landmarks/cau_kenh_te.glb",
-      "size": 183436
+      "size": 2043404
     },
     {
       "name": "cau_khanh_hoi.glb",
@@ -1865,7 +1865,7 @@
     {
       "name": "cau_mong_heritage.glb",
       "url": "./assets/landmarks/cau_mong_heritage.glb",
-      "size": 32168
+      "size": 2104292
     },
     {
       "name": "cau_nguyen_van_cu.glb",
@@ -1880,12 +1880,12 @@
     {
       "name": "cau_phu_my.glb",
       "url": "./assets/landmarks/cau_phu_my.glb",
-      "size": 57788
+      "size": 2187896
     },
     {
       "name": "cau_sai_gon_1_2.glb",
       "url": "./assets/landmarks/cau_sai_gon_1_2.glb",
-      "size": 57872
+      "size": 2037236
     },
     {
       "name": "cau_thu_thiem_1.glb",
@@ -2010,7 +2010,7 @@
     {
       "name": "ga_ben_thanh_skylight.glb",
       "url": "./assets/landmarks/ga_ben_thanh_skylight.glb",
-      "size": 24520
+      "size": 2387328
     },
     {
       "name": "ga_metro_ba_son_va_nha_hat.glb",
@@ -2040,7 +2040,7 @@
     {
       "name": "ham_thu_thiem_portal_q1_tt.glb",
       "url": "./assets/landmarks/ham_thu_thiem_portal_q1_tt.glb",
-      "size": 35676
+      "size": 2217100
     },
     {
       "name": "hiep_phuoc_port_iz.glb",
@@ -2125,7 +2125,7 @@
     {
       "name": "metro_line1_elevated_stations_viaduct.glb",
       "url": "./assets/landmarks/metro_line1_elevated_stations_viaduct.glb",
-      "size": 19976
+      "size": 2212616
     },
     {
       "name": "new_world_saigon_hotel.glb",
