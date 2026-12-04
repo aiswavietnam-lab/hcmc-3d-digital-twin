@@ -1,7 +1,7 @@
 {
   "project": "HCMC_3D_DIGITAL_TWIN",
   "viewer_engine_version": "5.0.0-pbr-lod3-verified",
-  "generated_at_utc": "2026-12-04T07:24:43.870359+00:00",
+  "generated_at_utc": "2026-12-04T07:26:17.637039+00:00",
   "origin": {
     "origin_name": "Tâm Quận 1 TP.HCM (Nhà thờ Đức Bà / Bưu điện Trung tâm)",
     "origin_wgs84": {
@@ -2145,7 +2145,7 @@
     {
       "name": "nha_hat_giao_huong_thuthiem.glb",
       "url": "./assets/landmarks/nha_hat_giao_huong_thuthiem.glb",
-      "size": 30052
+      "size": 1612116
     },
     {
       "name": "nha_hat_hoa_binh.glb",
@@ -2190,7 +2190,7 @@
     {
       "name": "quang_truong_trung_tam_thuthiem.glb",
       "url": "./assets/landmarks/quang_truong_trung_tam_thuthiem.glb",
-      "size": 22460
+      "size": 1843512
     },
     {
       "name": "rex_hotel_saigon.glb",
@@ -2275,7 +2275,7 @@
     {
       "name": "tan_son_nhat_terminals_t1_t2_t3.glb",
       "url": "./assets/landmarks/tan_son_nhat_terminals_t1_t2_t3.glb",
-      "size": 11936
+      "size": 2282684
     },
     {
       "name": "tansonnhhat_airfield_full.glb",

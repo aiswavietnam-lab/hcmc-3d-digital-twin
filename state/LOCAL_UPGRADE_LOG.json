@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T07:26:00Z",
-  "current_publish_size_mb": 307.92,
+  "last_updated_utc": "2026-12-04T07:28:00Z",
+  "current_publish_size_mb": 313.33,
   "in_progress": null,
   "completed": [
     {
@@ -162,6 +162,37 @@
         "state/LOCAL_UPGRADE_LOG.json"
       ],
       "commit_hash": "eec8dd6",
+      "push_status": "committed_local_pending_github_auth"
+    },
+    {
+      "cycle_id": "1.3",
+      "phase": "PHASE_1_Q1_MICROBLOCKS_AND_HEROES",
+      "title": "Nâng cấp 3 Hero Landmarks Thủ Thiêm & TSN lên HERO_LOD3_PBR",
+      "completed_at_utc": "2026-12-04T07:28:00Z",
+      "size_before_mb": 307.92,
+      "size_after_mb": 313.33,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "landmarks_tris": {
+          "quang_truong_trung_tam_thuthiem": 72776,
+          "nha_hat_giao_huong_thuthiem": 30206,
+          "tan_son_nhat_terminals_t1_t2_t3": 37518
+        },
+        "drive_synced_raw": true
+      },
+      "files": [
+        "assets/landmarks/quang_truong_trung_tam_thuthiem.glb",
+        "assets/landmarks/nha_hat_giao_huong_thuthiem.glb",
+        "assets/landmarks/tan_son_nhat_terminals_t1_t2_t3.glb",
+        "api/world-index.json",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "9f4287b",
       "push_status": "committed_local_pending_github_auth"
     }
   ],
