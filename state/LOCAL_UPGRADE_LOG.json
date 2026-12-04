@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T07:09:00Z",
-  "current_publish_size_mb": 293.56,
+  "last_updated_utc": "2026-12-04T07:17:00Z",
+  "current_publish_size_mb": 302.12,
   "in_progress": null,
   "completed": [
     {
@@ -97,6 +97,39 @@
         "state/LOCAL_UPGRADE_LOG.json"
       ],
       "commit_hash": "ed79766",
+      "push_status": "committed_local_pending_github_auth"
+    },
+    {
+      "cycle_id": "1.1",
+      "phase": "PHASE_1_Q1_MICROBLOCKS_AND_HEROES",
+      "title": "Dựng mới & tối ưu 3 microblocks cuối cùng (C1_R1, C0_R2, C0_R3) đạt 16/16 lõi CBD Quận 1",
+      "completed_at_utc": "2026-12-04T07:17:00Z",
+      "size_before_mb": 293.56,
+      "size_after_mb": 302.12,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "microblocks_total": 16,
+        "new_blocks_tris": {
+          "M_E00_S00_C1_R1": 45878,
+          "M_E00_S00_C0_R2": 43719,
+          "M_E00_S00_C0_R3": 27109
+        },
+        "drive_synced_raw": true
+      },
+      "files": [
+        "scripts/build_lod3_microblock.py",
+        "assets/microblocks/M_E00_S00_C1_R1.glb",
+        "assets/microblocks/M_E00_S00_C0_R2.glb",
+        "assets/microblocks/M_E00_S00_C0_R3.glb",
+        "api/world-index.json",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "39794c6",
       "push_status": "committed_local_pending_github_auth"
     }
   ],
