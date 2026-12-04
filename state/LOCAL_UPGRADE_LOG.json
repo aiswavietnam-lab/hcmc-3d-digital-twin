@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T06:58:00Z",
-  "current_publish_size_mb": 895.89,
+  "last_updated_utc": "2026-12-04T07:07:00Z",
+  "current_publish_size_mb": 445.37,
   "in_progress": null,
   "completed": [
     {
@@ -14,7 +14,7 @@
       "completed_at_utc": "2026-12-04T06:58:00Z",
       "size_before_mb": 938.69,
       "size_after_mb": 895.89,
-      "saved_mb": 42.80,
+      "saved_mb": 42.8,
       "qa_metrics": {
         "overall_ok": true,
         "page_errors": 0,
@@ -41,6 +41,33 @@
         "assets/microblocks/*.glb"
       ],
       "commit_hash": "2be764f",
+      "push_status": "committed_local_pending_github_auth"
+    },
+    {
+      "cycle_id": "0.2",
+      "phase": "PHASE_0_BUDGET_RELEASE",
+      "title": "Nén Draco + tối ưu texture cuốn chiếu 143/143 ô nền (assets/tiles/*.glb)",
+      "completed_at_utc": "2026-12-04T07:07:00Z",
+      "size_before_mb": 895.89,
+      "size_after_mb": 445.37,
+      "saved_mb": 450.52,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "tiles_compressed": 143,
+        "webgl_tris_range": "10.5M-13.5M"
+      },
+      "files": [
+        "assets/tiles/*.glb",
+        "scripts/drive_state.json",
+        "api/world-index.json",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "669e0c7",
       "push_status": "committed_local_pending_github_auth"
     }
   ],

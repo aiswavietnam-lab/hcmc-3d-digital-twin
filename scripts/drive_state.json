@@ -1409,7 +1409,8 @@
   "assets/tiles/T_E00_N01.glb": {
     "id": "1n4e8NAAGfswFD7A-gcxUMIH7FmyLfwFF",
     "modifiedTime": "2026-11-28T07:25:10.688Z",
-    "size": "6835588"
+    "size": "6835588",
+    "draco_optimized": true
   },
   "assets/tiles/T_E00_N01_qa_gate1.json": {
     "id": "1vpw-IdIpaWWgyKnnfL7NlU4Htd-igXAL",
@@ -1424,7 +1425,8 @@
   "assets/tiles/T_E00_N02.glb": {
     "id": "1pRSqHRwQR0r3RzA-NoovADeeMrq2YtZk",
     "modifiedTime": "2026-11-28T13:23:53.438Z",
-    "size": "5751824"
+    "size": "5751824",
+    "draco_optimized": true
   },
   "assets/tiles/T_E00_N02_qa_gate1.json": {
     "id": "1IGWYFu7AQH0ki9nhVL6K90nzzabTM8QK",
@@ -1439,7 +1441,8 @@
   "assets/tiles/T_E00_N03.glb": {
     "id": "1a7spVKFndRRJDMMLCUuc73HVRYkcF1fF",
     "modifiedTime": "2026-11-28T13:23:53.205Z",
-    "size": "4035284"
+    "size": "4035284",
+    "draco_optimized": true
   },
   "assets/tiles/T_E00_N03_qa_gate1.json": {
     "id": "1M3GEQ_1rri9Uxl8PVrBOMTJxSiKkfO_6",
@@ -1454,7 +1457,8 @@
   "assets/tiles/T_E00_N04.glb": {
     "id": "1rkFdJRkSkfwBd0PATwQk2jb2ZUMuH5Tu",
     "modifiedTime": "2026-11-28T13:23:53.443Z",
-    "size": "2622880"
+    "size": "2622880",
+    "draco_optimized": true
   },
   "assets/tiles/T_E00_N04_qa_gate1.json": {
     "id": "1JebbELf2X0Y4P-iDwTtKgIEPJ9WMsct1",
@@ -1469,7 +1473,8 @@
   "assets/tiles/T_E00_N05.glb": {
     "id": "1r_TwBqOkUxRqOuo7NucERC3rNo0DkvG3",
     "modifiedTime": "2026-11-28T13:23:54.197Z",
-    "size": "4918984"
+    "size": "4918984",
+    "draco_optimized": true
   },
   "assets/tiles/T_E00_N05_qa_gate1.json": {
     "id": "1u4PBkLeat02u2uUM__yhaawwEN3PLDoG",
@@ -1484,7 +1489,8 @@
   "assets/tiles/T_E00_S00.glb": {
     "id": "1QieK9-7T2JubSD7sxHoqW3D-E8zua5xp",
     "modifiedTime": "2026-11-27T11:15:19.137Z",
-    "size": "4100376"
+    "size": "4100376",
+    "draco_optimized": true
   },
   "assets/tiles/T_E00_S00_qa_gate1.json": {
     "id": "1a4ZEoaYVjOqR_uYaX3hVFl1N30zyoDgm",
@@ -1499,7 +1505,8 @@
   "assets/tiles/T_E00_S01.glb": {
     "id": "1OK0Uwuu68YXPmQQWp_4oPQY7D6X5I7lo",
     "modifiedTime": "2026-11-27T11:25:05.120Z",
-    "size": "6280444"
+    "size": "6280444",
+    "draco_optimized": true
   },
   "assets/tiles/T_E00_S01_qa_gate1.json": {
     "id": "1_HDgdrJwYAlXMeGgzthhaICapNH3g1zd",
@@ -1514,7 +1521,8 @@
   "assets/tiles/T_E00_S02.glb": {
     "id": "1YmUEWFtQIe5SSOU2RK6RcB3-_W99aUW3",
     "modifiedTime": "2026-11-28T09:32:36.503Z",
-    "size": "5504440"
+    "size": "5504440",
+    "draco_optimized": true
   },
   "assets/tiles/T_E00_S02_qa_gate1.json": {
     "id": "1wQ_9TgW_BFExPDgX1PzCixDQvop_VR4b",
@@ -1529,7 +1537,8 @@
   "assets/tiles/T_E00_S03.glb": {
     "id": "1iEkS_Q8Kd6Rp64hFu6EO9-wg2r-MCsG9",
     "modifiedTime": "2026-11-27T15:36:06.594Z",
-    "size": "2669456"
+    "size": "2669456",
+    "draco_optimized": true
   },
   "assets/tiles/T_E00_S03_qa_gate1.json": {
     "id": "1niWrUHet66b2eBMU2IDkykExz1v4fW4I",
@@ -1544,7 +1553,8 @@
   "assets/tiles/T_E00_S04.glb": {
     "id": "1b8YVBn8t8pZ77bfRwEZWr9J-zBWBOpQG",
     "modifiedTime": "2026-11-28T13:23:54.357Z",
-    "size": "4127852"
+    "size": "4127852",
+    "draco_optimized": true
   },
   "assets/tiles/T_E00_S04_qa_gate1.json": {
     "id": "1nImZ1HB4-Ejmigk4zqFzaeoiUyO6sD_F",
@@ -1559,7 +1569,8 @@
   "assets/tiles/T_E00_S05.glb": {
     "id": "1dxBjevZqrjaDlR7pxCNSqz127IbdvoZ2",
     "modifiedTime": "2026-11-28T13:23:54.371Z",
-    "size": "5239340"
+    "size": "5239340",
+    "draco_optimized": true
   },
   "assets/tiles/T_E00_S05_qa_gate1.json": {
     "id": "1MbdfpbytTlLKU6f7HgIoCa_3T8qszoBI",
@@ -1574,7 +1585,8 @@
   "assets/tiles/T_E01_N01.glb": {
     "id": "15O3XdcR8HM4L4mvawmcha-xfNzqkOyr8",
     "modifiedTime": "2026-11-27T09:36:10.687Z",
-    "size": "6187616"
+    "size": "6187616",
+    "draco_optimized": true
   },
   "assets/tiles/T_E01_N01_qa_gate1.json": {
     "id": "1NzPOlfzmyDjyuhTzCxXwRXSzlKKXSNm7",
@@ -1589,7 +1601,8 @@
   "assets/tiles/T_E01_N02.glb": {
     "id": "10umO2fuwGNzprNV75jpPOpWcBYk5M1fL",
     "modifiedTime": "2026-11-28T13:23:55.155Z",
-    "size": "5134660"
+    "size": "5134660",
+    "draco_optimized": true
   },
   "assets/tiles/T_E01_N02_qa_gate1.json": {
     "id": "1yqnfyCgs-aJYz_-J6sqJ7kni2NoY2glP",
@@ -1604,7 +1617,8 @@
   "assets/tiles/T_E01_N03.glb": {
     "id": "1_h7yLcUInJmjUBA25i-Vewn0rXrh37KV",
     "modifiedTime": "2026-11-28T13:23:55.244Z",
-    "size": "4667676"
+    "size": "4667676",
+    "draco_optimized": true
   },
   "assets/tiles/T_E01_N03_qa_gate1.json": {
     "id": "1smlizmZEFKB5DtMDHJnyHyfBwnXpsNBY",
@@ -1619,7 +1633,8 @@
   "assets/tiles/T_E01_N04.glb": {
     "id": "1Kk1HYOTUXavmub_OfddANjlOtKMKYO_8",
     "modifiedTime": "2026-11-28T13:23:55.453Z",
-    "size": "6422044"
+    "size": "6422044",
+    "draco_optimized": true
   },
   "assets/tiles/T_E01_N04_qa_gate1.json": {
     "id": "19moD5IzjwRdh0_PznYI9ZbsAj00pEMPB",
@@ -1634,7 +1649,8 @@
   "assets/tiles/T_E01_N05.glb": {
     "id": "1pc7QY8KK0wj_RndJd979s6lfDUeqoO-X",
     "modifiedTime": "2026-11-28T13:23:55.991Z",
-    "size": "5880104"
+    "size": "5880104",
+    "draco_optimized": true
   },
   "assets/tiles/T_E01_N05_qa_gate1.json": {
     "id": "1PUbhQZUYaM6KrngvpI53GZ4rOP5UIYFz",
@@ -1649,7 +1665,8 @@
   "assets/tiles/T_E01_S00.glb": {
     "id": "1eDj6DClqtOJQLMBhxO_OMwrSzjVSCwA_",
     "modifiedTime": "2026-11-28T11:13:31.042Z",
-    "size": "1464040"
+    "size": "1464040",
+    "draco_optimized": true
   },
   "assets/tiles/T_E01_S00_qa_gate1.json": {
     "id": "1M4IIDsyXOqQHNZVl4pOS9aMa6NtK7SA-",
@@ -1664,7 +1681,8 @@
   "assets/tiles/T_E01_S01.glb": {
     "id": "1X6bcrSxw0TBEP2QNJmmQnnGKMOdZCYK7",
     "modifiedTime": "2026-11-28T02:56:52.248Z",
-    "size": "4275172"
+    "size": "4275172",
+    "draco_optimized": true
   },
   "assets/tiles/T_E01_S01_qa_gate1.json": {
     "id": "16fDQ1OC9rWtxpftXZT_F7Twut7D9mGO_",
@@ -1679,7 +1697,8 @@
   "assets/tiles/T_E01_S02.glb": {
     "id": "14LOO-4VcF2riUVGan8V4Em0fOcVDPHQV",
     "modifiedTime": "2026-11-28T13:07:38.508Z",
-    "size": "6707552"
+    "size": "6707552",
+    "draco_optimized": true
   },
   "assets/tiles/T_E01_S02_qa_gate1.json": {
     "id": "1NcGDS1BwXQvOBXxDWbKaTvwk0gj_VhX1",
@@ -1694,7 +1713,8 @@
   "assets/tiles/T_E01_S03.glb": {
     "id": "1xDQ-2WYV-fdutUztXKYMqHG5j3aizATf",
     "modifiedTime": "2026-11-27T12:03:56.406Z",
-    "size": "3761036"
+    "size": "3761036",
+    "draco_optimized": true
   },
   "assets/tiles/T_E01_S03_qa_gate1.json": {
     "id": "1twrKyornPILSC9hUQ9L5jrRTUjFigQM2",
@@ -1709,7 +1729,8 @@
   "assets/tiles/T_E01_S04.glb": {
     "id": "1FkDXSlAxDtjabtvkv9aU6e38pPHUXbGl",
     "modifiedTime": "2026-11-28T13:23:56.101Z",
-    "size": "1623960"
+    "size": "1623960",
+    "draco_optimized": true
   },
   "assets/tiles/T_E01_S04_qa_gate1.json": {
     "id": "1VL7RMUvIlQif1Jc9r3ev3PRaZUftv7Hc",
@@ -1724,7 +1745,8 @@
   "assets/tiles/T_E01_S05.glb": {
     "id": "1Vs-iu1KOu_hBZF9yzlpC1VekAztm17k2",
     "modifiedTime": "2026-11-28T13:23:56.206Z",
-    "size": "1657228"
+    "size": "1657228",
+    "draco_optimized": true
   },
   "assets/tiles/T_E01_S05_qa_gate1.json": {
     "id": "1YkDTURn5eqJEepiRhO9SeBXfHRUhm9zr",
@@ -1739,7 +1761,8 @@
   "assets/tiles/T_E02_N01.glb": {
     "id": "1QDffymomH6HVvKGIbsNNJc1mrQSeQixD",
     "modifiedTime": "2026-11-27T09:47:36.941Z",
-    "size": "6251468"
+    "size": "6251468",
+    "draco_optimized": true
   },
   "assets/tiles/T_E02_N01_qa_gate1.json": {
     "id": "1eqkOP2nrWQejKjK72DTqimYjliQpquJ_",
@@ -1754,7 +1777,8 @@
   "assets/tiles/T_E02_N02.glb": {
     "id": "1b5K6eO-p_b56gpcE-6h63Q_WyAaKybir",
     "modifiedTime": "2026-11-28T13:23:56.947Z",
-    "size": "3877488"
+    "size": "3877488",
+    "draco_optimized": true
   },
   "assets/tiles/T_E02_N02_qa_gate1.json": {
     "id": "1fmxBWEIFIJKBDm8wfUpD7CUVK9dlXWEl",
@@ -1769,7 +1793,8 @@
   "assets/tiles/T_E02_N03.glb": {
     "id": "1OCD4MC6BA7PQVMaTnqYxEE9CkblvinCP",
     "modifiedTime": "2026-11-28T13:23:57.275Z",
-    "size": "6014056"
+    "size": "6014056",
+    "draco_optimized": true
   },
   "assets/tiles/T_E02_N03_qa_gate1.json": {
     "id": "1ieC3fjKyYeVkJ2wdj-ke9017P603jYd-",
@@ -1784,7 +1809,8 @@
   "assets/tiles/T_E02_N04.glb": {
     "id": "1k7T5ug5PXq7s6AZbrYjj3B_FqW19PkyC",
     "modifiedTime": "2026-11-28T13:23:57.405Z",
-    "size": "6787828"
+    "size": "6787828",
+    "draco_optimized": true
   },
   "assets/tiles/T_E02_N04_qa_gate1.json": {
     "id": "1gbQiHuvJJ737S4ZD95uPIGLlanzcLvWX",
@@ -1799,7 +1825,8 @@
   "assets/tiles/T_E02_N05.glb": {
     "id": "1hGpc_XuljuasAWto0dhYG-L545Ytt2_a",
     "modifiedTime": "2026-11-28T13:23:57.612Z",
-    "size": "6323924"
+    "size": "6323924",
+    "draco_optimized": true
   },
   "assets/tiles/T_E02_N05_qa_gate1.json": {
     "id": "1i_ROfAqI4D-TUzzzDkgYninDb39WUHjK",
@@ -1814,7 +1841,8 @@
   "assets/tiles/T_E02_S00.glb": {
     "id": "1mS8d7ke0CE02UkZusBHJwMM_p8QTvK1e",
     "modifiedTime": "2026-11-28T15:28:18.362Z",
-    "size": "1682224"
+    "size": "1682224",
+    "draco_optimized": true
   },
   "assets/tiles/T_E02_S00_qa_gate1.json": {
     "id": "1t9shpSH_scTY0jMZmxbL6iW3-YPkIF1O",
@@ -1829,7 +1857,8 @@
   "assets/tiles/T_E02_S01.glb": {
     "id": "1YU-4PyJXH7L5GjjVW_mA4bzsZKWVpDLh",
     "modifiedTime": "2026-11-28T02:23:01.235Z",
-    "size": "1984460"
+    "size": "1984460",
+    "draco_optimized": true
   },
   "assets/tiles/T_E02_S01_qa_gate1.json": {
     "id": "13hZo2IBLqzoMM3Wu6KSDCOmIEUbuaJOK",
@@ -1844,7 +1873,8 @@
   "assets/tiles/T_E02_S02.glb": {
     "id": "1myemUZN1q05kgGwUbiIUPZHcuuQQT30c",
     "modifiedTime": "2026-11-28T17:17:45.341Z",
-    "size": "5905564"
+    "size": "5905564",
+    "draco_optimized": true
   },
   "assets/tiles/T_E02_S02_qa_gate1.json": {
     "id": "1ZvZEad4QQjQ3XxDRiuxlTgt_ZpZh8hxY",
@@ -1859,7 +1889,8 @@
   "assets/tiles/T_E02_S03.glb": {
     "id": "10wa1QuVRZMy2kTjOL4Kcez31MxjQm7Cr",
     "modifiedTime": "2026-11-28T17:29:36.573Z",
-    "size": "5922036"
+    "size": "5922036",
+    "draco_optimized": true
   },
   "assets/tiles/T_E02_S03_qa_gate1.json": {
     "id": "10v5XP8J8tTwBo_BgFdOGK0jWM_QoK_b5",
@@ -1874,7 +1905,8 @@
   "assets/tiles/T_E02_S04.glb": {
     "id": "16RcPTs610unhcKdsbuAdRlsyt0HUO-5V",
     "modifiedTime": "2026-11-28T13:23:57.988Z",
-    "size": "6990184"
+    "size": "6990184",
+    "draco_optimized": true
   },
   "assets/tiles/T_E02_S04_qa_gate1.json": {
     "id": "1Kj-4X-wS2kBoVnEHmSMIsBGD8HaM7wiV",
@@ -1889,7 +1921,8 @@
   "assets/tiles/T_E02_S05.glb": {
     "id": "1e8Q1jiciZDITuxsJcq1Sbk9BdE61oSbZ",
     "modifiedTime": "2026-11-28T13:23:58.277Z",
-    "size": "5274384"
+    "size": "5274384",
+    "draco_optimized": true
   },
   "assets/tiles/T_E02_S05_qa_gate1.json": {
     "id": "152AN6AA8WkGCCTwMqTricD8wjJujUaCh",
@@ -1904,7 +1937,8 @@
   "assets/tiles/T_E03_N01.glb": {
     "id": "15zlJklGUbmU65zlQnIkFYlz03EMoMbCd",
     "modifiedTime": "2026-11-28T17:58:57.724Z",
-    "size": "2705796"
+    "size": "2705796",
+    "draco_optimized": true
   },
   "assets/tiles/T_E03_N01_qa_gate1.json": {
     "id": "1n_lamA9Do9ynXBJtMCNjeOnjumtHB2cg",
@@ -1919,7 +1953,8 @@
   "assets/tiles/T_E03_N02.glb": {
     "id": "1tpqgkNcGXwDHsIJeKFg5TQRdrq8Qy2-7",
     "modifiedTime": "2026-11-28T13:23:58.469Z",
-    "size": "4135648"
+    "size": "4135648",
+    "draco_optimized": true
   },
   "assets/tiles/T_E03_N02_qa_gate1.json": {
     "id": "1QxC1k7Ruj_lTBnbCUhxpqvVFzlBUf-82",
@@ -1934,7 +1969,8 @@
   "assets/tiles/T_E03_N03.glb": {
     "id": "1QQdXb4DDgOmhTM1t2dFBT_pGejeUA0TO",
     "modifiedTime": "2026-11-28T13:23:59.093Z",
-    "size": "4158952"
+    "size": "4158952",
+    "draco_optimized": true
   },
   "assets/tiles/T_E03_N03_qa_gate1.json": {
     "id": "1_PQGEKpjTo7CLbTTInjXAil_OzC7TDCT",
@@ -1949,7 +1985,8 @@
   "assets/tiles/T_E03_N04.glb": {
     "id": "1W8hXBk8yriVSHwaT1PjPfPkveHwMF57o",
     "modifiedTime": "2026-11-28T13:23:59.286Z",
-    "size": "6452452"
+    "size": "6452452",
+    "draco_optimized": true
   },
   "assets/tiles/T_E03_N04_qa_gate1.json": {
     "id": "1MKd2wI9oHRFiUp2jAfUScNHqCSaUOXat",
@@ -1964,7 +2001,8 @@
   "assets/tiles/T_E03_N05.glb": {
     "id": "1Ll3j9bF4e0GFBsr2q_K1Zq_GUm_4QAX1",
     "modifiedTime": "2026-11-28T13:23:59.583Z",
-    "size": "6067328"
+    "size": "6067328",
+    "draco_optimized": true
   },
   "assets/tiles/T_E03_N05_qa_gate1.json": {
     "id": "1H-CudxDg_mdk4mO5-iz-4mYg3tXcJEHV",
@@ -1979,7 +2017,8 @@
   "assets/tiles/T_E03_S00.glb": {
     "id": "1lfoghO9tGCIQUqMQ6pxLSJkx8meVTC8U",
     "modifiedTime": "2026-11-27T18:28:05.080Z",
-    "size": "6312152"
+    "size": "6312152",
+    "draco_optimized": true
   },
   "assets/tiles/T_E03_S00_qa_gate1.json": {
     "id": "1BqUOUy5l8gJ1NsMisnVFy1qx0jQVgRTn",
@@ -1994,7 +2033,8 @@
   "assets/tiles/T_E03_S01.glb": {
     "id": "1P_EywOoDajlA-7cp0TsWIMO9iQfcYkTb",
     "modifiedTime": "2026-11-28T20:05:40.409Z",
-    "size": "1245764"
+    "size": "1245764",
+    "draco_optimized": true
   },
   "assets/tiles/T_E03_S01_qa_gate1.json": {
     "id": "1GK83MxVNnOc-1bii2F-O7l4S4EdMUhxy",
@@ -2009,7 +2049,8 @@
   "assets/tiles/T_E03_S02.glb": {
     "id": "1_8I87y6uvVU-lSHdPKt-FdUUpMHLzsKb",
     "modifiedTime": "2026-11-28T20:29:44.544Z",
-    "size": "747188"
+    "size": "747188",
+    "draco_optimized": true
   },
   "assets/tiles/T_E03_S02_qa_gate1.json": {
     "id": "1zjlo3wbnnTyD0ui5fmbAv28YqV5UztJb",
@@ -2024,7 +2065,8 @@
   "assets/tiles/T_E03_S03.glb": {
     "id": "1BW0zkK0wvILAfwinqAGD4B_Tc8IeR2JO",
     "modifiedTime": "2026-11-28T21:20:40.102Z",
-    "size": "858124"
+    "size": "858124",
+    "draco_optimized": true
   },
   "assets/tiles/T_E03_S03_qa_gate1.json": {
     "id": "1N31GCrJxH0kTZou03St-7KWw9V_ortC4",
@@ -2039,7 +2081,8 @@
   "assets/tiles/T_E03_S04.glb": {
     "id": "17ZVFhE-YkGCnNebyBno9ZeMJwHoKi1aj",
     "modifiedTime": "2026-11-28T13:23:59.911Z",
-    "size": "6100564"
+    "size": "6100564",
+    "draco_optimized": true
   },
   "assets/tiles/T_E03_S04_qa_gate1.json": {
     "id": "1UOLVesIdTd2yNspRMYLTgKxkSbOaHd_t",
@@ -2054,7 +2097,8 @@
   "assets/tiles/T_E03_S05.glb": {
     "id": "19rYq1RLgRc1jRciwk2oO4bfw0isNwGcw",
     "modifiedTime": "2026-11-28T13:24:00.232Z",
-    "size": "3807448"
+    "size": "3807448",
+    "draco_optimized": true
   },
   "assets/tiles/T_E03_S05_qa_gate1.json": {
     "id": "1v1PB9uGr3aDQUZtRjJ3ZstSKfmIaTbRb",
@@ -2069,7 +2113,8 @@
   "assets/tiles/T_E04_N01.glb": {
     "id": "1Mtml4v1siis5tqbq-kfwpn0BgclHiYZo",
     "modifiedTime": "2026-11-28T13:24:00.447Z",
-    "size": "2779488"
+    "size": "2779488",
+    "draco_optimized": true
   },
   "assets/tiles/T_E04_N01_qa_gate1.json": {
     "id": "14e3RtlB0Yan6-V1UOQfEM87Vx1vrvZrt",
@@ -2084,7 +2129,8 @@
   "assets/tiles/T_E04_N02.glb": {
     "id": "1b_w7ysiz-AOyfZ8-0E5Y-ESIFQoFFJYD",
     "modifiedTime": "2026-11-28T13:24:00.638Z",
-    "size": "7001284"
+    "size": "7001284",
+    "draco_optimized": true
   },
   "assets/tiles/T_E04_N02_qa_gate1.json": {
     "id": "103EDdsueLH9MyrLnuOC-25j1wlz2H40_",
@@ -2099,7 +2145,8 @@
   "assets/tiles/T_E04_N03.glb": {
     "id": "1yQMO9VFl-xPAO1KZ4Ik2BKmltT2RqXy0",
     "modifiedTime": "2026-11-28T13:24:01.088Z",
-    "size": "6788704"
+    "size": "6788704",
+    "draco_optimized": true
   },
   "assets/tiles/T_E04_N03_qa_gate1.json": {
     "id": "1zTT44n99aOen-8g6T9rB8p-xJ5272Mm9",
@@ -2114,7 +2161,8 @@
   "assets/tiles/T_E04_N04.glb": {
     "id": "1-rtgqiE9EzwTEyS5EPOfR6YSpn9Qz_fy",
     "modifiedTime": "2026-11-28T13:24:01.362Z",
-    "size": "6306904"
+    "size": "6306904",
+    "draco_optimized": true
   },
   "assets/tiles/T_E04_N04_qa_gate1.json": {
     "id": "1QhUXq62nWThuFa2J0xIIUHVx660nupRH",
@@ -2129,7 +2177,8 @@
   "assets/tiles/T_E04_N05.glb": {
     "id": "1pxXuJJkMJT7oURn7hIJyFihl0aubwHXZ",
     "modifiedTime": "2026-11-28T13:24:01.615Z",
-    "size": "5460916"
+    "size": "5460916",
+    "draco_optimized": true
   },
   "assets/tiles/T_E04_N05_qa_gate1.json": {
     "id": "1dSoSzS3bezBRTS7AWFoN85S7TeRg6eMX",
@@ -2144,7 +2193,8 @@
   "assets/tiles/T_E04_S00.glb": {
     "id": "1txJA-_dgwulPxt_0JDDAtsTK2X6YIzML",
     "modifiedTime": "2026-11-28T13:24:01.912Z",
-    "size": "6809528"
+    "size": "6809528",
+    "draco_optimized": true
   },
   "assets/tiles/T_E04_S00_qa_gate1.json": {
     "id": "1uQpnHa6pNeVaMXruGu-uYCHB2D5whIcG",
@@ -2159,7 +2209,8 @@
   "assets/tiles/T_E04_S01.glb": {
     "id": "1aRfrICkt0aOKco3ILzoI381XUmHp2FPc",
     "modifiedTime": "2026-11-28T13:24:02.160Z",
-    "size": "1781368"
+    "size": "1781368",
+    "draco_optimized": true
   },
   "assets/tiles/T_E04_S01_qa_gate1.json": {
     "id": "1IZRgKDDqQ-u-UcIWnFYPwkM-Thl3rp4B",
@@ -2174,7 +2225,8 @@
   "assets/tiles/T_E04_S02.glb": {
     "id": "1kaPGRdkW9MdfTAknzUuzmGyaJuECkHqa",
     "modifiedTime": "2026-11-28T13:24:02.257Z",
-    "size": "638564"
+    "size": "638564",
+    "draco_optimized": true
   },
   "assets/tiles/T_E04_S02_qa_gate1.json": {
     "id": "1FvNVnJRJTGcsUmYVclOoqgg_v3s_ptXz",
@@ -2189,7 +2241,8 @@
   "assets/tiles/T_E04_S03.glb": {
     "id": "1qvLmqtfsQjJnR7MXBJrRV7FxL6mQSgwk",
     "modifiedTime": "2026-11-28T13:24:02.519Z",
-    "size": "1066648"
+    "size": "1066648",
+    "draco_optimized": true
   },
   "assets/tiles/T_E04_S03_qa_gate1.json": {
     "id": "1pM_M7gV6I95W6jZTPSpYouYOgmaB_9SO",
@@ -2204,7 +2257,8 @@
   "assets/tiles/T_E04_S04.glb": {
     "id": "1BWjBmcpLWpbudPue0H3jaATU4qods461",
     "modifiedTime": "2026-11-28T13:24:02.900Z",
-    "size": "707216"
+    "size": "707216",
+    "draco_optimized": true
   },
   "assets/tiles/T_E04_S04_qa_gate1.json": {
     "id": "1tlc9oYIAsftyv_8Stk8S1Rpg-SAhdNCw",
@@ -2219,7 +2273,8 @@
   "assets/tiles/T_E04_S05.glb": {
     "id": "1hgjEn6JHsfy7X3F8_AvevGMwjMFaxD4R",
     "modifiedTime": "2026-11-28T13:24:03.047Z",
-    "size": "1098872"
+    "size": "1098872",
+    "draco_optimized": true
   },
   "assets/tiles/T_E04_S05_qa_gate1.json": {
     "id": "1odlMhzYhk1IulUrpIkuWqFwy3GYASjO5",
@@ -2234,7 +2289,8 @@
   "assets/tiles/T_E05_N01.glb": {
     "id": "1YMi-ygddJ6-Tt3DRgpWbtCjIGbZacoWV",
     "modifiedTime": "2026-11-28T13:24:03.503Z",
-    "size": "3736664"
+    "size": "3736664",
+    "draco_optimized": true
   },
   "assets/tiles/T_E05_N01_qa_gate1.json": {
     "id": "1mV7nSzQeKxdGbyF0o1kKL2cxIDnNGERT",
@@ -2249,7 +2305,8 @@
   "assets/tiles/T_E05_N02.glb": {
     "id": "1BiBb2z7j9kAgOaSXsdOFQFVQXGtChNI7",
     "modifiedTime": "2026-11-28T13:24:03.726Z",
-    "size": "2916084"
+    "size": "2916084",
+    "draco_optimized": true
   },
   "assets/tiles/T_E05_N02_qa_gate1.json": {
     "id": "1abDnW5Q6dGEJh1ulW3rBGP_kJcA3PZn5",
@@ -2264,7 +2321,8 @@
   "assets/tiles/T_E05_N03.glb": {
     "id": "1grNEZ3uOmMPaQzgvo6qQePx5PJYrDrkv",
     "modifiedTime": "2026-11-28T13:24:04.094Z",
-    "size": "4745892"
+    "size": "4745892",
+    "draco_optimized": true
   },
   "assets/tiles/T_E05_N03_qa_gate1.json": {
     "id": "1dUR82tsnBEkLeDzTd-E9XMSLybnT1GYx",
@@ -2279,7 +2337,8 @@
   "assets/tiles/T_E05_N04.glb": {
     "id": "1IwIukcOk5xqAtJjZjBdfqEGAtYIUsgYu",
     "modifiedTime": "2026-11-28T13:24:04.315Z",
-    "size": "4755848"
+    "size": "4755848",
+    "draco_optimized": true
   },
   "assets/tiles/T_E05_N04_qa_gate1.json": {
     "id": "1m30faGugi2gVHFtpLlOKyNKFY0WmVgbm",
@@ -2294,7 +2353,8 @@
   "assets/tiles/T_E05_N05.glb": {
     "id": "1c8MAM_54PiyItDN4UHrnXD-s67fw1cJP",
     "modifiedTime": "2026-11-28T13:24:04.474Z",
-    "size": "3327180"
+    "size": "3327180",
+    "draco_optimized": true
   },
   "assets/tiles/T_E05_N05_qa_gate1.json": {
     "id": "16EEgTOxgSwlyupZX5OFImuQwE7iPh3Fv",
@@ -2309,7 +2369,8 @@
   "assets/tiles/T_E05_S00.glb": {
     "id": "1hEF00MLd7zAL9ruxgw6hif8XQbH5BDu_",
     "modifiedTime": "2026-11-28T13:24:04.771Z",
-    "size": "1647816"
+    "size": "1647816",
+    "draco_optimized": true
   },
   "assets/tiles/T_E05_S00_qa_gate1.json": {
     "id": "18I8PL7dqeVfWyqAfBzbW49YP-7wSpKOc",
@@ -2324,7 +2385,8 @@
   "assets/tiles/T_E05_S01.glb": {
     "id": "1e47QWL9ZazSudUDa7JjTkC1b47VqFUKK",
     "modifiedTime": "2026-11-28T13:24:05.040Z",
-    "size": "1821592"
+    "size": "1821592",
+    "draco_optimized": true
   },
   "assets/tiles/T_E05_S01_qa_gate1.json": {
     "id": "1rVAET0Wbtp4sUruCsHaWazShVJKHwu9L",
@@ -2339,7 +2401,8 @@
   "assets/tiles/T_E05_S02.glb": {
     "id": "1uMp9ny0Ok8CgOiHlZ6NwshgfzBbW0Hhy",
     "modifiedTime": "2026-11-28T13:24:05.413Z",
-    "size": "2856992"
+    "size": "2856992",
+    "draco_optimized": true
   },
   "assets/tiles/T_E05_S02_qa_gate1.json": {
     "id": "1IOS2iEbmW524rt7wejgHmW44yJ3Sf1wm",
@@ -2354,7 +2417,8 @@
   "assets/tiles/T_E05_S03.glb": {
     "id": "1J7ICV3grFVvaDwL8gvcq7WHcnfLtkRFx",
     "modifiedTime": "2026-11-28T13:24:05.397Z",
-    "size": "812636"
+    "size": "812636",
+    "draco_optimized": true
   },
   "assets/tiles/T_E05_S03_qa_gate1.json": {
     "id": "1ytnuCvIBtbFm4gZvg1ZJeNHgwVq7SE3d",
@@ -2369,7 +2433,8 @@
   "assets/tiles/T_E05_S04.glb": {
     "id": "1nWZ0_c7pIHWk4pqVN10ujLpuRinySTfz",
     "modifiedTime": "2026-11-28T13:24:05.641Z",
-    "size": "400000"
+    "size": "400000",
+    "draco_optimized": true
   },
   "assets/tiles/T_E05_S04_qa_gate1.json": {
     "id": "188E9EqIxnAyw4c71TkhD1zEg5AAFMHqD",
@@ -2384,7 +2449,8 @@
   "assets/tiles/T_E05_S05.glb": {
     "id": "1Mlc8dp_keMzI8-iIUYXsKcrj1ehh7e3P",
     "modifiedTime": "2026-11-28T13:24:06.118Z",
-    "size": "1358356"
+    "size": "1358356",
+    "draco_optimized": true
   },
   "assets/tiles/T_E05_S05_qa_gate1.json": {
     "id": "1rVmYSysqvSyOiBDZUq9rEiiGt1uSNTxX",
@@ -2399,7 +2465,8 @@
   "assets/tiles/T_E06_N01.glb": {
     "id": "1munQ4fSbzKJmrD0mCqCinLXl7Aj57hyn",
     "modifiedTime": "2026-11-28T13:24:06.391Z",
-    "size": "3974448"
+    "size": "3974448",
+    "draco_optimized": true
   },
   "assets/tiles/T_E06_N01_qa_gate1.json": {
     "id": "1mykwNIPPpQk6K-NJSqJqbTa5NiU6kXJS",
@@ -2414,7 +2481,8 @@
   "assets/tiles/T_E06_N02.glb": {
     "id": "19ysAeq24uTS9nHynUUiRPq89v--sX4Et",
     "modifiedTime": "2026-11-28T13:24:06.597Z",
-    "size": "5026260"
+    "size": "5026260",
+    "draco_optimized": true
   },
   "assets/tiles/T_E06_N02_qa_gate1.json": {
     "id": "1oTxo9YS4aaRDQPsJtbwKO1pduo_dHfRQ",
@@ -2429,7 +2497,8 @@
   "assets/tiles/T_E06_N03.glb": {
     "id": "1A6FxtsMiTLYSHEVI8xuZ_f7ukU0uqL61",
     "modifiedTime": "2026-11-28T13:24:06.827Z",
-    "size": "2376632"
+    "size": "2376632",
+    "draco_optimized": true
   },
   "assets/tiles/T_E06_N03_qa_gate1.json": {
     "id": "1KLtdhjZz_qHpOzu3BTqz7ww5dGlSH_3-",
@@ -2444,7 +2513,8 @@
   "assets/tiles/T_E06_N04.glb": {
     "id": "1-r2sspDlkTZMvOd9PV13IFew9695t2nX",
     "modifiedTime": "2026-11-28T13:24:07.209Z",
-    "size": "4160460"
+    "size": "4160460",
+    "draco_optimized": true
   },
   "assets/tiles/T_E06_N04_qa_gate1.json": {
     "id": "15m7rzvkhr6OTBVFgVj4g3vUslJDeCaLK",
@@ -2459,7 +2529,8 @@
   "assets/tiles/T_E06_N05.glb": {
     "id": "1in9WCdEOj-DnxKKFwbaatYj_E2_uTknK",
     "modifiedTime": "2026-11-28T13:24:07.374Z",
-    "size": "4327664"
+    "size": "4327664",
+    "draco_optimized": true
   },
   "assets/tiles/T_E06_N05_qa_gate1.json": {
     "id": "15Yakfa7DaPUxo3ffFA8WlV1-16Uf51F5",
@@ -2474,7 +2545,8 @@
   "assets/tiles/T_E06_S00.glb": {
     "id": "1A2saghmVoaGU7dezMNes6LrPuYX56xiS",
     "modifiedTime": "2026-11-28T13:24:07.479Z",
-    "size": "1351168"
+    "size": "1351168",
+    "draco_optimized": true
   },
   "assets/tiles/T_E06_S00_qa_gate1.json": {
     "id": "1SGAiQ2yJLZGTfYjR3-_OOam7w0aPStci",
@@ -2489,7 +2561,8 @@
   "assets/tiles/T_E06_S01.glb": {
     "id": "18OyUNgA9FwZESjk8UXGzEvYkkBEhYiGQ",
     "modifiedTime": "2026-11-28T13:24:08.011Z",
-    "size": "645684"
+    "size": "645684",
+    "draco_optimized": true
   },
   "assets/tiles/T_E06_S01_qa_gate1.json": {
     "id": "1KZyz5LGKMHWab91p9mBTLUO7T_HZNoIa",
@@ -2504,7 +2577,8 @@
   "assets/tiles/T_E06_S02.glb": {
     "id": "1ioH4J_VBx47z5-9PDr1pj7qPWr3alj5A",
     "modifiedTime": "2026-11-28T13:24:08.366Z",
-    "size": "2726368"
+    "size": "2726368",
+    "draco_optimized": true
   },
   "assets/tiles/T_E06_S02_qa_gate1.json": {
     "id": "1qmkJ77yFSUwEUsRgnMusboASgg4WM2_d",
@@ -2519,7 +2593,8 @@
   "assets/tiles/T_E06_S03.glb": {
     "id": "1ZBvb8k_TxPxSTYoN-agwka63hA_ZccSx",
     "modifiedTime": "2026-11-28T13:24:08.284Z",
-    "size": "1329896"
+    "size": "1329896",
+    "draco_optimized": true
   },
   "assets/tiles/T_E06_S03_qa_gate1.json": {
     "id": "1vyBYfmQkqcQjPrPr4G4tjcpMCU8Gfqsf",
@@ -2534,7 +2609,8 @@
   "assets/tiles/T_E06_S04.glb": {
     "id": "1K8mU8uQ8oYlxSTmDTDC9qtmBfGI6If2U",
     "modifiedTime": "2026-11-28T13:24:08.566Z",
-    "size": "1637008"
+    "size": "1637008",
+    "draco_optimized": true
   },
   "assets/tiles/T_E06_S04_qa_gate1.json": {
     "id": "1tJP87PuZlHZGkLEQ42_9pBJdwDOvmR4W",
@@ -2549,7 +2625,8 @@
   "assets/tiles/T_E06_S05.glb": {
     "id": "1Y-yD5sdOg2BiwNAGzOdLiXBUQ92-5ZVt",
     "modifiedTime": "2026-11-28T13:24:08.930Z",
-    "size": "764872"
+    "size": "764872",
+    "draco_optimized": true
   },
   "assets/tiles/T_E06_S05_qa_gate1.json": {
     "id": "1eBMwDtOpfANghBvIuxTVXzS-e2sMGcY9",
@@ -2564,7 +2641,8 @@
   "assets/tiles/T_E07_N01.glb": {
     "id": "1rAWQT9ng7VQI4s6uz1eDsczEQKgiHehR",
     "modifiedTime": "2026-11-28T13:24:09.274Z",
-    "size": "1820524"
+    "size": "1820524",
+    "draco_optimized": true
   },
   "assets/tiles/T_E07_N01_qa_gate1.json": {
     "id": "1j6Uj1mGYN9k1oEa3bV9V95iE3XX1syO9",
@@ -2579,7 +2657,8 @@
   "assets/tiles/T_E07_N02.glb": {
     "id": "1O9iQMZatg31IAMUAFSym-0kcKAsT5t8Q",
     "modifiedTime": "2026-11-28T13:24:09.532Z",
-    "size": "3574164"
+    "size": "3574164",
+    "draco_optimized": true
   },
   "assets/tiles/T_E07_N02_qa_gate1.json": {
     "id": "1qORhRJcAt1RaEIlPdfYf_pDrBP4KI2JK",
@@ -2594,7 +2673,8 @@
   "assets/tiles/T_E07_N03.glb": {
     "id": "1eySXf3fd9gLH6YPnABxE-GVRqOAB-dzs",
     "modifiedTime": "2026-11-28T13:24:09.864Z",
-    "size": "3069532"
+    "size": "3069532",
+    "draco_optimized": true
   },
   "assets/tiles/T_E07_N03_qa_gate1.json": {
     "id": "1U4Zke_3y_zo2OS9bREQVzjuOLpziDNwP",
@@ -2609,7 +2689,8 @@
   "assets/tiles/T_E07_N04.glb": {
     "id": "13Tm4nYed7eU83qbs3lAzuXo5T6YVl7qa",
     "modifiedTime": "2026-11-28T13:24:10.247Z",
-    "size": "3509476"
+    "size": "3509476",
+    "draco_optimized": true
   },
   "assets/tiles/T_E07_N04_qa_gate1.json": {
     "id": "1cn09K7dF16nVePXw_BWmJawQw0y5mKrg",
@@ -2624,7 +2705,8 @@
   "assets/tiles/T_E07_N05.glb": {
     "id": "139X64trguzkwiH2StdMvrmZ9j22J0Jtz",
     "modifiedTime": "2026-11-28T13:24:10.289Z",
-    "size": "1409560"
+    "size": "1409560",
+    "draco_optimized": true
   },
   "assets/tiles/T_E07_N05_qa_gate1.json": {
     "id": "1iZvrjaP9uDvVfZ6XP34uaTU-SH_0wTZa",
@@ -2639,7 +2721,8 @@
   "assets/tiles/T_E07_S00.glb": {
     "id": "1zE5eU2_hqRfB8YeeNK_burlbI4AGvVtu",
     "modifiedTime": "2026-11-28T13:24:10.403Z",
-    "size": "573060"
+    "size": "573060",
+    "draco_optimized": true
   },
   "assets/tiles/T_E07_S00_qa_gate1.json": {
     "id": "142lbbAsWXNzn4y-aZVZXkJwHw8pf1LKJ",
@@ -2654,7 +2737,8 @@
   "assets/tiles/T_E07_S01.glb": {
     "id": "1t_KZkABejEFKNl4BqQAqp7dncBsggZNg",
     "modifiedTime": "2026-11-28T13:24:10.845Z",
-    "size": "417616"
+    "size": "417616",
+    "draco_optimized": true
   },
   "assets/tiles/T_E07_S01_qa_gate1.json": {
     "id": "18ILYsQpql3WnBV0Jwbhv5d9Y7U23dEkJ",
@@ -2669,7 +2753,8 @@
   "assets/tiles/T_E07_S02.glb": {
     "id": "1b_ubMv3gyHT4rNrtFwji0t-TPHnzWp1w",
     "modifiedTime": "2026-11-28T13:24:11.146Z",
-    "size": "1106016"
+    "size": "1106016",
+    "draco_optimized": true
   },
   "assets/tiles/T_E07_S02_qa_gate1.json": {
     "id": "13mAAJob8vWDQbioUFoG3r38Z7u05-0pU",
@@ -2684,7 +2769,8 @@
   "assets/tiles/T_E07_S03.glb": {
     "id": "1NDLnXOZY5GrqkKr9bD3PhEXhwq_zsbJF",
     "modifiedTime": "2026-11-28T13:24:11.297Z",
-    "size": "5102904"
+    "size": "5102904",
+    "draco_optimized": true
   },
   "assets/tiles/T_E07_S03_qa_gate1.json": {
     "id": "1JH8P1pM7fisHO-GJq6ZnQFm6qimepncn",
@@ -2699,7 +2785,8 @@
   "assets/tiles/T_E07_S04.glb": {
     "id": "1gGNLOzSlsOFqzyWaE0D2UkpSUtcY5xcw",
     "modifiedTime": "2026-11-28T13:24:11.599Z",
-    "size": "2394412"
+    "size": "2394412",
+    "draco_optimized": true
   },
   "assets/tiles/T_E07_S04_qa_gate1.json": {
     "id": "1tmHPjlUVjA7UNRUz9Ot4-6JxE3dMRz_G",
@@ -2714,7 +2801,8 @@
   "assets/tiles/T_E07_S05.glb": {
     "id": "1gCZR1Fx6qA4lRLkNwQN_VhQtpQZ4GnwZ",
     "modifiedTime": "2026-11-28T13:24:12.047Z",
-    "size": "1914480"
+    "size": "1914480",
+    "draco_optimized": true
   },
   "assets/tiles/T_E07_S05_qa_gate1.json": {
     "id": "1GGYUbidax-CHTQG17jbSPrffXusWved3",
@@ -2729,7 +2817,8 @@
   "assets/tiles/T_W01_N01.glb": {
     "id": "1nfevgkcbgLVTcmZqxTYdPkTXM55r4u4L",
     "modifiedTime": "2026-11-27T12:08:38.377Z",
-    "size": "6097008"
+    "size": "6097008",
+    "draco_optimized": true
   },
   "assets/tiles/T_W01_N01_qa_gate1.json": {
     "id": "1g9UOxR29_CPyzFRUzIqy1vDh5EbZnS1b",
@@ -2744,7 +2833,8 @@
   "assets/tiles/T_W01_N02.glb": {
     "id": "1ITjBlZAb3fuFSi1CHQU6-WmPixGTWYOW",
     "modifiedTime": "2026-11-28T13:24:12.380Z",
-    "size": "6379816"
+    "size": "6379816",
+    "draco_optimized": true
   },
   "assets/tiles/T_W01_N02_qa_gate1.json": {
     "id": "19r25YhCysmOVgcYP0rD1xgkFBhiDLrAI",
@@ -2759,7 +2849,8 @@
   "assets/tiles/T_W01_N03.glb": {
     "id": "1nhp5XVf5EQsFtE77sTY8Hz2MH2Sv3a55",
     "modifiedTime": "2026-11-28T13:24:12.626Z",
-    "size": "5829280"
+    "size": "5829280",
+    "draco_optimized": true
   },
   "assets/tiles/T_W01_N03_qa_gate1.json": {
     "id": "14BDnPPxH3O7ipfbuJm-2912VrQXAZI8J",
@@ -2774,7 +2865,8 @@
   "assets/tiles/T_W01_N04.glb": {
     "id": "1yoYr3D03Eo_G2lQ2VHkjd-Gwfdu_QrF_",
     "modifiedTime": "2026-11-28T13:24:12.861Z",
-    "size": "4776036"
+    "size": "4776036",
+    "draco_optimized": true
   },
   "assets/tiles/T_W01_N04_qa_gate1.json": {
     "id": "1fi3jUuua6XFahnnai_3foXNv1VLOnkMK",
@@ -2789,7 +2881,8 @@
   "assets/tiles/T_W01_N05.glb": {
     "id": "1hHG9InDw_Ren5cNv3mO00zDZB1hM0L4Q",
     "modifiedTime": "2026-11-28T13:24:13.150Z",
-    "size": "6437632"
+    "size": "6437632",
+    "draco_optimized": true
   },
   "assets/tiles/T_W01_N05_qa_gate1.json": {
     "id": "1RqPZebgPU6___4_UYtn0ZugW1Se9NDun",
@@ -2804,7 +2897,8 @@
   "assets/tiles/T_W01_S00.glb": {
     "id": "1VtWpZNA3MGssTIG2GgXM-LHdpe1HSN2u",
     "modifiedTime": "2026-11-28T23:17:55.681Z",
-    "size": "4392088"
+    "size": "4392088",
+    "draco_optimized": true
   },
   "assets/tiles/T_W01_S00_qa_gate1.json": {
     "id": "1aElzVl042tm6zYPox24Nns73LtFWXjPR",
@@ -2819,7 +2913,8 @@
   "assets/tiles/T_W01_S01.glb": {
     "id": "1qTjsaNjXy0Mf5Ph-9LrKTUzAjkX_6Wq7",
     "modifiedTime": "2026-11-28T23:24:01.167Z",
-    "size": "5632060"
+    "size": "5632060",
+    "draco_optimized": true
   },
   "assets/tiles/T_W01_S01_qa_gate1.json": {
     "id": "1meHwY9sXbR0aimkZ4r1Hj4BK8PrS0KOP",
@@ -2834,7 +2929,8 @@
   "assets/tiles/T_W01_S02.glb": {
     "id": "1-SIXecQ3P8x0pQzP6w6_uU8cZXTab8j9",
     "modifiedTime": "2026-11-27T14:40:14.071Z",
-    "size": "4939196"
+    "size": "4939196",
+    "draco_optimized": true
   },
   "assets/tiles/T_W01_S02_qa_gate1.json": {
     "id": "1V1e8wBoCFwWlRoYhu0DnVRw0Ihl1lbxd",
@@ -2849,7 +2945,8 @@
   "assets/tiles/T_W01_S03.glb": {
     "id": "1wz5DHCUJ1N2NgS98-QQICt5wlXZqAa8h",
     "modifiedTime": "2026-11-27T15:34:15.741Z",
-    "size": "3864840"
+    "size": "3864840",
+    "draco_optimized": true
   },
   "assets/tiles/T_W01_S03_qa_gate1.json": {
     "id": "1rMc0BIcMe92cU7JZt2ErElJJhUmtzBDm",
@@ -2864,7 +2961,8 @@
   "assets/tiles/T_W01_S04.glb": {
     "id": "1EzC7z9ZAb8JVSaDqDrd_ZKK9CA3Jk_r5",
     "modifiedTime": "2026-11-28T13:24:13.537Z",
-    "size": "2720496"
+    "size": "2720496",
+    "draco_optimized": true
   },
   "assets/tiles/T_W01_S04_qa_gate1.json": {
     "id": "1r9sMm0JpGBWWpDz8XsUxnMOsK8P9WiWU",
@@ -2879,7 +2977,8 @@
   "assets/tiles/T_W01_S05.glb": {
     "id": "10J6EeNSj4dMW3XmESLMzPaD8VjuP2gNh",
     "modifiedTime": "2026-11-28T13:24:13.591Z",
-    "size": "1366464"
+    "size": "1366464",
+    "draco_optimized": true
   },
   "assets/tiles/T_W01_S05_qa_gate1.json": {
     "id": "1EmlHCibPSScpL1zqyCMn7LpXvl8rgvQA",
@@ -2894,7 +2993,8 @@
   "assets/tiles/T_W02_N01.glb": {
     "id": "1A1QSGyI7RzWI2VFR5qVNpLkG7LVj0ULu",
     "modifiedTime": "2026-11-28T13:24:14.079Z",
-    "size": "5232684"
+    "size": "5232684",
+    "draco_optimized": true
   },
   "assets/tiles/T_W02_N01_qa_gate1.json": {
     "id": "1voSPQm4zw-1YU-IWKv-lCiB1HJznt9YB",
@@ -2909,7 +3009,8 @@
   "assets/tiles/T_W02_N02.glb": {
     "id": "1XCPf2_ZnWFC9iOdOTiCrMianWEwCmSk_",
     "modifiedTime": "2026-11-28T13:24:14.166Z",
-    "size": "1906324"
+    "size": "1906324",
+    "draco_optimized": true
   },
   "assets/tiles/T_W02_N02_qa_gate1.json": {
     "id": "1reEUoANY594Wb2LzAcmPkLAPGWyPTR0L",
@@ -2924,7 +3025,8 @@
   "assets/tiles/T_W02_N03.glb": {
     "id": "1SEpANbe1SLHL_QForLuxlYxWKDHpsmNU",
     "modifiedTime": "2026-11-28T13:24:14.664Z",
-    "size": "5709456"
+    "size": "5709456",
+    "draco_optimized": true
   },
   "assets/tiles/T_W02_N03_qa_gate1.json": {
     "id": "13It69KegVUGdyjsjJNt5QR0zpJAOFt_j",
@@ -2939,7 +3041,8 @@
   "assets/tiles/T_W02_N04.glb": {
     "id": "1NGFJ6UWzcG-W8LqPhbfpcBkveWHORFo5",
     "modifiedTime": "2026-11-28T13:24:14.975Z",
-    "size": "5918996"
+    "size": "5918996",
+    "draco_optimized": true
   },
   "assets/tiles/T_W02_N04_qa_gate1.json": {
     "id": "1W1Eu3mbuKccLleFCTHPo6qrl6JASrKDL",
@@ -2954,7 +3057,8 @@
   "assets/tiles/T_W02_N05.glb": {
     "id": "1lAXq0NGHSNrwn6jMBOKP0aOrtfwS-op1",
     "modifiedTime": "2026-11-28T13:24:15.164Z",
-    "size": "4401444"
+    "size": "4401444",
+    "draco_optimized": true
   },
   "assets/tiles/T_W02_N05_qa_gate1.json": {
     "id": "1DNanbMkNF2cdSTY-aVX-Q8QMCKPF_UQp",
@@ -2969,7 +3073,8 @@
   "assets/tiles/T_W02_S00.glb": {
     "id": "1-rV5LekQfRu6YOCs1bSxiHhgaxpACa5O",
     "modifiedTime": "2026-11-28T13:24:15.438Z",
-    "size": "6033292"
+    "size": "6033292",
+    "draco_optimized": true
   },
   "assets/tiles/T_W02_S00_qa_gate1.json": {
     "id": "1w4FsK19NROI6cODxhagcBlNEZFlsXUvQ",
@@ -2984,7 +3089,8 @@
   "assets/tiles/T_W02_S01.glb": {
     "id": "1-Axlp0oQQ2zkGOa3j3oFIYNvqrMTo6AU",
     "modifiedTime": "2026-11-28T13:24:15.732Z",
-    "size": "3344184"
+    "size": "3344184",
+    "draco_optimized": true
   },
   "assets/tiles/T_W02_S01_qa_gate1.json": {
     "id": "1fNwxqLfvh_9Kh13amUpyscwoekqhmhht",
@@ -2999,7 +3105,8 @@
   "assets/tiles/T_W02_S02.glb": {
     "id": "1Omwtnakc8CzSe9TL_chSJGQUIuwaRjrM",
     "modifiedTime": "2026-11-28T13:24:16.065Z",
-    "size": "4635112"
+    "size": "4635112",
+    "draco_optimized": true
   },
   "assets/tiles/T_W02_S02_qa_gate1.json": {
     "id": "1VA0C6FLs0Q8ZJ5mIxoBeHOyjOBFbggem",
@@ -3014,7 +3121,8 @@
   "assets/tiles/T_W02_S03.glb": {
     "id": "1toyRsc7n5J4piTuh6VrLEkX82A5mcJtI",
     "modifiedTime": "2026-11-28T13:24:16.348Z",
-    "size": "5221684"
+    "size": "5221684",
+    "draco_optimized": true
   },
   "assets/tiles/T_W02_S03_qa_gate1.json": {
     "id": "1kqeQrOhPuN8EPGUr1kJqLTXnnURpbCpO",
@@ -3029,7 +3137,8 @@
   "assets/tiles/T_W02_S04.glb": {
     "id": "1VsJliOYUmdBmJs47SYTeBCTod48g-NJc",
     "modifiedTime": "2026-11-28T13:24:16.595Z",
-    "size": "6128840"
+    "size": "6128840",
+    "draco_optimized": true
   },
   "assets/tiles/T_W02_S04_qa_gate1.json": {
     "id": "1l-IGsVqH8JRS9_Dy41ja7HD57WPA43zD",
@@ -3044,7 +3153,8 @@
   "assets/tiles/T_W02_S05.glb": {
     "id": "1axiePPPorHAxwco7cSUTzMcvaku1r5G-",
     "modifiedTime": "2026-11-28T13:24:16.798Z",
-    "size": "2787060"
+    "size": "2787060",
+    "draco_optimized": true
   },
   "assets/tiles/T_W02_S05_qa_gate1.json": {
     "id": "1iKUgzphlIcbHkBFWoMgURU5w0Qv9Zgad",
@@ -3059,7 +3169,8 @@
   "assets/tiles/T_W03_N01.glb": {
     "id": "1z_EwQ8qAMPIdFrQ1AJC1rgm7WgnLvT2G",
     "modifiedTime": "2026-11-28T13:24:17.229Z",
-    "size": "4347820"
+    "size": "4347820",
+    "draco_optimized": true
   },
   "assets/tiles/T_W03_N01_qa_gate1.json": {
     "id": "1a-SjD84huWWhiHW6QbYHTEb_85nFAOhU",
@@ -3074,7 +3185,8 @@
   "assets/tiles/T_W03_N02.glb": {
     "id": "1YKJMY68cZid2qCCi2IWo-wNZFpqefBC-",
     "modifiedTime": "2026-11-28T13:24:17.406Z",
-    "size": "3534588"
+    "size": "3534588",
+    "draco_optimized": true
   },
   "assets/tiles/T_W03_N02_qa_gate1.json": {
     "id": "184EPyAcFu-uFXD0BdWo_LMXlhPeLvaz8",
@@ -3089,7 +3201,8 @@
   "assets/tiles/T_W03_N03.glb": {
     "id": "1Ehbikm3Xmm31yLYmAtpSHP4fYmReU1SJ",
     "modifiedTime": "2026-11-28T13:24:17.727Z",
-    "size": "6683412"
+    "size": "6683412",
+    "draco_optimized": true
   },
   "assets/tiles/T_W03_N03_qa_gate1.json": {
     "id": "1m6QOmWEhapeMSJ_jDlcXavPh8gJoNH9K",
@@ -3104,7 +3217,8 @@
   "assets/tiles/T_W03_N04.glb": {
     "id": "1S5vUSaMsEuk3TJJftS1ZCzltl9h-6o3W",
     "modifiedTime": "2026-11-28T13:24:18.132Z",
-    "size": "6304984"
+    "size": "6304984",
+    "draco_optimized": true
   },
   "assets/tiles/T_W03_N04_qa_gate1.json": {
     "id": "1iZvu2-A3cjKwBYD9p2UzsIPbDKJQf-Ji",
@@ -3119,7 +3233,8 @@
   "assets/tiles/T_W03_N05.glb": {
     "id": "1iyoPmMnCy_kilnjdAyv5hSJ5gJkJqhG7",
     "modifiedTime": "2026-11-28T13:24:18.415Z",
-    "size": "6339908"
+    "size": "6339908",
+    "draco_optimized": true
   },
   "assets/tiles/T_W03_N05_qa_gate1.json": {
     "id": "1WO765uDjc1LqGY4xgz0YHWX3BJpHO_SI",
@@ -3134,7 +3249,8 @@
   "assets/tiles/T_W03_S00.glb": {
     "id": "1RuaUi_jvg7fD2Nqrw3vceY-7Yk0R-iWF",
     "modifiedTime": "2026-11-28T13:24:18.607Z",
-    "size": "4816928"
+    "size": "4816928",
+    "draco_optimized": true
   },
   "assets/tiles/T_W03_S00_qa_gate1.json": {
     "id": "1F3nGdwVXXNAd5MWDFPcWWxrAA0ux4H1S",
@@ -3149,7 +3265,8 @@
   "assets/tiles/T_W03_S01.glb": {
     "id": "17tY1bPAZlh3kZZ9Pt98FlxWzIVxHvPQF",
     "modifiedTime": "2026-11-28T13:24:18.827Z",
-    "size": "6733452"
+    "size": "6733452",
+    "draco_optimized": true
   },
   "assets/tiles/T_W03_S01_qa_gate1.json": {
     "id": "190lBWhafj52NOY0H3fXK1tCGsQD_EUQr",
@@ -3164,7 +3281,8 @@
   "assets/tiles/T_W03_S02.glb": {
     "id": "19pIVDegCiTtIKAai_KsU2o-lXxC0MjVi",
     "modifiedTime": "2026-11-28T13:24:19.129Z",
-    "size": "5820824"
+    "size": "5820824",
+    "draco_optimized": true
   },
   "assets/tiles/T_W03_S02_qa_gate1.json": {
     "id": "11IuQjQRClLHRDLWiq-9pQuj8SlN6k3is",
@@ -3179,7 +3297,8 @@
   "assets/tiles/T_W03_S03.glb": {
     "id": "1WZBmSf-15gNStDt3lCwfau60Ao77IDaE",
     "modifiedTime": "2026-11-28T13:24:19.530Z",
-    "size": "6997764"
+    "size": "6997764",
+    "draco_optimized": true
   },
   "assets/tiles/T_W03_S03_qa_gate1.json": {
     "id": "1y1fC1C_l8QN4-i0Zn8-CtxuJcGF4sJZC",
@@ -3194,7 +3313,8 @@
   "assets/tiles/T_W03_S04.glb": {
     "id": "1I3_G3-9HpNdumfnjyYT-7gHtCY_dZpLk",
     "modifiedTime": "2026-11-28T13:24:19.597Z",
-    "size": "2151268"
+    "size": "2151268",
+    "draco_optimized": true
   },
   "assets/tiles/T_W03_S04_qa_gate1.json": {
     "id": "1zu2th7zytRjK0ORZqj9f-6G0l2rhxkKT",
@@ -3209,7 +3329,8 @@
   "assets/tiles/T_W03_S05.glb": {
     "id": "1LN8VOp66yrpLzQFtSt_SGAIRDeQsrQ51",
     "modifiedTime": "2026-11-28T13:24:20.206Z",
-    "size": "4138496"
+    "size": "4138496",
+    "draco_optimized": true
   },
   "assets/tiles/T_W03_S05_qa_gate1.json": {
     "id": "1Z3bca_rX4WUn7-5Ty240KJExE2YIxt74",
@@ -3224,7 +3345,8 @@
   "assets/tiles/T_W04_N01.glb": {
     "id": "1LgftJIWjVhIdztAxqGD25KGBjI3i3JcW",
     "modifiedTime": "2026-11-28T13:24:20.340Z",
-    "size": "6594368"
+    "size": "6594368",
+    "draco_optimized": true
   },
   "assets/tiles/T_W04_N01_qa_gate1.json": {
     "id": "1hyLM1AarWDoN64L71tyrK7NK63HPVN17",
@@ -3239,7 +3361,8 @@
   "assets/tiles/T_W04_N02.glb": {
     "id": "1OTRjiT4Z2B-mOaItpM8x294oVFWazHB8",
     "modifiedTime": "2026-11-28T13:24:20.610Z",
-    "size": "6463164"
+    "size": "6463164",
+    "draco_optimized": true
   },
   "assets/tiles/T_W04_N02_qa_gate1.json": {
     "id": "17HA8NP53CDJ-BNvJvE9jNn2ZRZj8w_mH",
@@ -3254,7 +3377,8 @@
   "assets/tiles/T_W04_N03.glb": {
     "id": "1f9HRPU-kWgREaB29U_8JzOBlYqdKeMMW",
     "modifiedTime": "2026-11-28T13:24:20.758Z",
-    "size": "6117364"
+    "size": "6117364",
+    "draco_optimized": true
   },
   "assets/tiles/T_W04_N03_qa_gate1.json": {
     "id": "1wwAhOeviFIkvCEf7RyCPoJLcUCrCkTXN",
@@ -3269,7 +3393,8 @@
   "assets/tiles/T_W04_N04.glb": {
     "id": "1xkBVCcBRWTrhKz4MXwcoSfFSD-MoLyIP",
     "modifiedTime": "2026-11-28T13:24:21.221Z",
-    "size": "6106084"
+    "size": "6106084",
+    "draco_optimized": true
   },
   "assets/tiles/T_W04_N04_qa_gate1.json": {
     "id": "1oj4mbFeTM0LobnnnzdYY-dYwZTPqsrsD",
@@ -3284,7 +3409,8 @@
   "assets/tiles/T_W04_N05.glb": {
     "id": "19wGb-mPlJjyRf__FbjJviQbwkCecDqDe",
     "modifiedTime": "2026-11-28T13:24:21.919Z",
-    "size": "6202476"
+    "size": "6202476",
+    "draco_optimized": true
   },
   "assets/tiles/T_W04_N05_qa_gate1.json": {
     "id": "1qECYnFjeFSIYwC9addn35fE1DL7XFr76",
@@ -3299,7 +3425,8 @@
   "assets/tiles/T_W04_S00.glb": {
     "id": "1hPhFBWKtClaSQjv2-1CXIUFYOJAswpRY",
     "modifiedTime": "2026-11-28T13:24:21.731Z",
-    "size": "3945732"
+    "size": "3945732",
+    "draco_optimized": true
   },
   "assets/tiles/T_W04_S00_qa_gate1.json": {
     "id": "1L0HJ5yzUrDeh8M1KnuHDHQq-q3j5xlQr",
@@ -3314,7 +3441,8 @@
   "assets/tiles/T_W04_S01.glb": {
     "id": "1VJyh3wH_i_LjZWa7iBqc_lrt4QcV_agD",
     "modifiedTime": "2026-11-28T13:24:22.044Z",
-    "size": "6403508"
+    "size": "6403508",
+    "draco_optimized": true
   },
   "assets/tiles/T_W04_S01_qa_gate1.json": {
     "id": "1N36cvASLqmW9M4ZRwxy5ulIFQIc-umel",
@@ -3329,7 +3457,8 @@
   "assets/tiles/T_W04_S02.glb": {
     "id": "1-y1MIHfibLTuMB7kbcoeuhmDhz8HCF8I",
     "modifiedTime": "2026-11-28T13:24:22.337Z",
-    "size": "6277664"
+    "size": "6277664",
+    "draco_optimized": true
   },
   "assets/tiles/T_W04_S02_qa_gate1.json": {
     "id": "1LmAo38SRbmZh56j2LHm2Z71O_rk91an6",
@@ -3344,7 +3473,8 @@
   "assets/tiles/T_W04_S03.glb": {
     "id": "1gU8jg34Zep2ok9f7fKdq_WbpR6j_XrQU",
     "modifiedTime": "2026-11-28T13:24:22.651Z",
-    "size": "6415696"
+    "size": "6415696",
+    "draco_optimized": true
   },
   "assets/tiles/T_W04_S03_qa_gate1.json": {
     "id": "1ZcOgJBi0wydVPm-TV-WJr_nkUgbiC5pi",
@@ -3359,7 +3489,8 @@
   "assets/tiles/T_W04_S04.glb": {
     "id": "1di_dgq3dAzDmkhDrVxxglZpC_gbAL_dL",
     "modifiedTime": "2026-11-28T13:24:22.980Z",
-    "size": "5754788"
+    "size": "5754788",
+    "draco_optimized": true
   },
   "assets/tiles/T_W04_S04_qa_gate1.json": {
     "id": "1McuhC3jfQvEQMn4Pn0ZYZswoNv_NwwMf",
@@ -3374,7 +3505,8 @@
   "assets/tiles/T_W04_S05.glb": {
     "id": "1ZSNJ8F-UbcMflQqzZ2LZ0HABbxDhtRX5",
     "modifiedTime": "2026-11-28T13:24:23.015Z",
-    "size": "1383780"
+    "size": "1383780",
+    "draco_optimized": true
   },
   "assets/tiles/T_W04_S05_qa_gate1.json": {
     "id": "1caAMNvumWv4JRitY1C9lwaebnC2WHQpg",
@@ -3389,7 +3521,8 @@
   "assets/tiles/T_W05_N01.glb": {
     "id": "1pJ3xg4pCIl7FCBN0J3gjDgNbZPSygU4-",
     "modifiedTime": "2026-11-28T13:24:23.430Z",
-    "size": "5298096"
+    "size": "5298096",
+    "draco_optimized": true
   },
   "assets/tiles/T_W05_N01_qa_gate1.json": {
     "id": "1fWlnBzvfwbJ4rK17UGXCRoCRCp76ocOO",
@@ -3404,7 +3537,8 @@
   "assets/tiles/T_W05_N02.glb": {
     "id": "1S_YIkz2_h079XOupRIuAn-tqgQXinxCT",
     "modifiedTime": "2026-11-28T13:24:23.736Z",
-    "size": "5439240"
+    "size": "5439240",
+    "draco_optimized": true
   },
   "assets/tiles/T_W05_N02_qa_gate1.json": {
     "id": "1erI5UCSUVQ9FQVZw9MBZ8HUimBpeTku5",
@@ -3419,7 +3553,8 @@
   "assets/tiles/T_W05_N03.glb": {
     "id": "1Je8bJejo4Sa5wsRh7R6xODDlx_OP2foN",
     "modifiedTime": "2026-11-28T13:24:24.108Z",
-    "size": "6446744"
+    "size": "6446744",
+    "draco_optimized": true
   },
   "assets/tiles/T_W05_N03_qa_gate1.json": {
     "id": "1fCJmnTMYVszNEVj065Y_bGq0W3k7dG6F",
@@ -3434,7 +3569,8 @@
   "assets/tiles/T_W05_N04.glb": {
     "id": "1hb9GRY7eOkV6cVHSDuCDfG09o9ae0Em0",
     "modifiedTime": "2026-11-28T13:24:24.259Z",
-    "size": "7070052"
+    "size": "7070052",
+    "draco_optimized": true
   },
   "assets/tiles/T_W05_N04_qa_gate1.json": {
     "id": "1bGk1BVjHQ2QsPkn3cAiUk5nBPNFiP6V8",
@@ -3449,7 +3585,8 @@
   "assets/tiles/T_W05_N05.glb": {
     "id": "1uFvpdXC5h7r88iFsvx8rFFGHGAeLh3aA",
     "modifiedTime": "2026-11-28T13:24:24.687Z",
-    "size": "6561672"
+    "size": "6561672",
+    "draco_optimized": true
   },
   "assets/tiles/T_W05_N05_qa_gate1.json": {
     "id": "1qCOhfsDnFwzPy7iJzZXy3MLNFWE6qYux",
@@ -3464,7 +3601,8 @@
   "assets/tiles/T_W05_S00.glb": {
     "id": "1D5AkoHZkJJkCdrg_yIbPU0m2vKWlDTJ2",
     "modifiedTime": "2026-11-28T13:24:24.820Z",
-    "size": "6775792"
+    "size": "6775792",
+    "draco_optimized": true
   },
   "assets/tiles/T_W05_S00_qa_gate1.json": {
     "id": "1AD9tcLqHoOnHc4lC3QetErsX9v81ZHV8",
@@ -3479,7 +3617,8 @@
   "assets/tiles/T_W05_S01.glb": {
     "id": "1k5BeLEZXYt-Ms_G2Ik6l-xxmPIwCTDcx",
     "modifiedTime": "2026-11-28T13:24:25.199Z",
-    "size": "6885428"
+    "size": "6885428",
+    "draco_optimized": true
   },
   "assets/tiles/T_W05_S01_qa_gate1.json": {
     "id": "1YrNMEJ2KVvNkpz72Ep_2mtwkpfL6z0wn",
@@ -3494,7 +3633,8 @@
   "assets/tiles/T_W05_S02.glb": {
     "id": "11YBHsbxS0Os6dlKTTFyE2P_l0M__JQuc",
     "modifiedTime": "2026-11-28T13:24:25.249Z",
-    "size": "3690948"
+    "size": "3690948",
+    "draco_optimized": true
   },
   "assets/tiles/T_W05_S02_qa_gate1.json": {
     "id": "1OC84rRgW3sZPxclHdiYvBjyKreLi_VAQ",
@@ -3509,7 +3649,8 @@
   "assets/tiles/T_W05_S03.glb": {
     "id": "17kfpnkTShjnfH0hxuTppqAsI-8wMWrUS",
     "modifiedTime": "2026-11-28T13:24:25.830Z",
-    "size": "6278144"
+    "size": "6278144",
+    "draco_optimized": true
   },
   "assets/tiles/T_W05_S03_qa_gate1.json": {
     "id": "11_LyzRotWJ491amvnp1sWnqVc09SOhgc",
@@ -3524,7 +3665,8 @@
   "assets/tiles/T_W05_S04.glb": {
     "id": "1EicFrOihj8xAywfo1TdYGFtvUv_YEh3v",
     "modifiedTime": "2026-11-28T13:24:25.986Z",
-    "size": "2519468"
+    "size": "2519468",
+    "draco_optimized": true
   },
   "assets/tiles/T_W05_S04_qa_gate1.json": {
     "id": "1BPow4ye-cBFVc5eC3papk_LFnyD4A4w2",
@@ -3539,7 +3681,8 @@
   "assets/tiles/T_W05_S05.glb": {
     "id": "150jA-IQxOqAys3qzIWSbj8zCoxg9ok4d",
     "modifiedTime": "2026-11-28T13:24:26.255Z",
-    "size": "3380388"
+    "size": "3380388",
+    "draco_optimized": true
   },
   "assets/tiles/T_W05_S05_qa_gate1.json": {
     "id": "1DGl1LPqrVmSKf16BClr2EioULRP88ys9",

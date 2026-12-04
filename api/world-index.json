@@ -1,7 +1,7 @@
 {
   "project": "HCMC_3D_DIGITAL_TWIN",
   "viewer_engine_version": "5.0.0-pbr-lod3-verified",
-  "generated_at_utc": "2026-12-04T06:56:10.909801+00:00",
+  "generated_at_utc": "2026-12-04T07:05:30.192759+00:00",
   "origin": {
     "origin_name": "Tâm Quận 1 TP.HCM (Nhà thờ Đức Bà / Bưu điện Trung tâm)",
     "origin_wgs84": {
@@ -2595,7 +2595,7 @@
       "water_polys": 1,
       "median_y": 6.0,
       "glb_url": "./assets/tiles/T_E00_N01.glb",
-      "glb_bytes": 6835592,
+      "glb_bytes": 1352536,
       "scatter_url": "./assets/tiles/T_E00_N01_scatter_trees.bin",
       "scatter_bytes": 86416,
       "qa_gate1": {
@@ -2649,7 +2649,7 @@
       "water_polys": 0,
       "median_y": 7.9,
       "glb_url": "./assets/tiles/T_E00_N02.glb",
-      "glb_bytes": 5751824,
+      "glb_bytes": 1174380,
       "scatter_url": "./assets/tiles/T_E00_N02_scatter_trees.bin",
       "scatter_bytes": 72472,
       "qa_gate1": {
@@ -2719,7 +2719,7 @@
       "water_polys": 0,
       "median_y": 5.15,
       "glb_url": "./assets/tiles/T_E00_N03.glb",
-      "glb_bytes": 4035284,
+      "glb_bytes": 919756,
       "scatter_url": "./assets/tiles/T_E00_N03_scatter_trees.bin",
       "scatter_bytes": 42880,
       "qa_gate1": {
@@ -2789,7 +2789,7 @@
       "water_polys": 0,
       "median_y": 1.74,
       "glb_url": "./assets/tiles/T_E00_N04.glb",
-      "glb_bytes": 2622880,
+      "glb_bytes": 791828,
       "scatter_url": "./assets/tiles/T_E00_N04_scatter_trees.bin",
       "scatter_bytes": 106648,
       "qa_gate1": {
@@ -2859,7 +2859,7 @@
       "water_polys": 0,
       "median_y": 2.0,
       "glb_url": "./assets/tiles/T_E00_N05.glb",
-      "glb_bytes": 4918984,
+      "glb_bytes": 901824,
       "scatter_url": "./assets/tiles/T_E00_N05_scatter_trees.bin",
       "scatter_bytes": 81616,
       "qa_gate1": {
@@ -2929,7 +2929,7 @@
       "water_polys": 18,
       "median_y": 6.0,
       "glb_url": "./assets/tiles/T_E00_S00.glb",
-      "glb_bytes": 4100376,
+      "glb_bytes": 1697272,
       "scatter_url": "./assets/tiles/T_E00_S00_scatter_trees.bin",
       "scatter_bytes": 115216,
       "qa_gate1": {
@@ -3065,7 +3065,7 @@
       "water_polys": 4,
       "median_y": 6.0,
       "glb_url": "./assets/tiles/T_E00_S01.glb",
-      "glb_bytes": 6280432,
+      "glb_bytes": 1168392,
       "scatter_url": "./assets/tiles/T_E00_S01_scatter_trees.bin",
       "scatter_bytes": 75688,
       "qa_gate1": {
@@ -3200,7 +3200,7 @@
       "water_polys": 8,
       "median_y": 3.55,
       "glb_url": "./assets/tiles/T_E00_S02.glb",
-      "glb_bytes": 5504444,
+      "glb_bytes": 1162464,
       "scatter_url": "./assets/tiles/T_E00_S02_scatter_trees.bin",
       "scatter_bytes": 86416,
       "qa_gate1": {
@@ -3254,7 +3254,7 @@
       "water_polys": 4,
       "median_y": 4.16,
       "glb_url": "./assets/tiles/T_E00_S03.glb",
-      "glb_bytes": 2669452,
+      "glb_bytes": 816260,
       "scatter_url": "./assets/tiles/T_E00_S03_scatter_trees.bin",
       "scatter_bytes": 62080,
       "qa_gate1": {
@@ -3355,7 +3355,7 @@
       "water_polys": 0,
       "median_y": 2.14,
       "glb_url": "./assets/tiles/T_E00_S04.glb",
-      "glb_bytes": 4127852,
+      "glb_bytes": 784808,
       "scatter_url": "./assets/tiles/T_E00_S04_scatter_trees.bin",
       "scatter_bytes": 107560,
       "qa_gate1": {
@@ -3427,7 +3427,7 @@
       "water_polys": 0,
       "median_y": 2.06,
       "glb_url": "./assets/tiles/T_E00_S05.glb",
-      "glb_bytes": 5239340,
+      "glb_bytes": 794212,
       "scatter_url": "./assets/tiles/T_E00_S05_scatter_trees.bin",
       "scatter_bytes": 81616,
       "qa_gate1": {
@@ -3497,7 +3497,7 @@
       "water_polys": 9,
       "median_y": 3.91,
       "glb_url": "./assets/tiles/T_E01_N01.glb",
-      "glb_bytes": 6187620,
+      "glb_bytes": 1215524,
       "scatter_url": "./assets/tiles/T_E01_N01_scatter_trees.bin",
       "scatter_bytes": 85984,
       "qa_gate1": {
@@ -3625,7 +3625,7 @@
       "water_polys": 0,
       "median_y": 3.72,
       "glb_url": "./assets/tiles/T_E01_N02.glb",
-      "glb_bytes": 5134660,
+      "glb_bytes": 1052920,
       "scatter_url": "./assets/tiles/T_E01_N02_scatter_trees.bin",
       "scatter_bytes": 66616,
       "qa_gate1": {
@@ -3695,7 +3695,7 @@
       "water_polys": 0,
       "median_y": 2.54,
       "glb_url": "./assets/tiles/T_E01_N03.glb",
-      "glb_bytes": 4667676,
+      "glb_bytes": 943728,
       "scatter_url": "./assets/tiles/T_E01_N03_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -3767,7 +3767,7 @@
       "water_polys": 0,
       "median_y": 2.0,
       "glb_url": "./assets/tiles/T_E01_N04.glb",
-      "glb_bytes": 6422044,
+      "glb_bytes": 989604,
       "scatter_url": "./assets/tiles/T_E01_N04_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -3837,7 +3837,7 @@
       "water_polys": 0,
       "median_y": 2.06,
       "glb_url": "./assets/tiles/T_E01_N05.glb",
-      "glb_bytes": 5880100,
+      "glb_bytes": 942404,
       "scatter_url": "./assets/tiles/T_E01_N05_scatter_trees.bin",
       "scatter_bytes": 81616,
       "qa_gate1": {
@@ -3907,7 +3907,7 @@
       "water_polys": 10,
       "median_y": 2.42,
       "glb_url": "./assets/tiles/T_E01_S00.glb",
-      "glb_bytes": 1464044,
+      "glb_bytes": 676520,
       "scatter_url": "./assets/tiles/T_E01_S00_scatter_trees.bin",
       "scatter_bytes": 100816,
       "qa_gate1": {
@@ -4035,7 +4035,7 @@
       "water_polys": 5,
       "median_y": 3.76,
       "glb_url": "./assets/tiles/T_E01_S01.glb",
-      "glb_bytes": 4275172,
+      "glb_bytes": 907056,
       "scatter_url": "./assets/tiles/T_E01_S01_scatter_trees.bin",
       "scatter_bytes": 105616,
       "qa_gate1": {
@@ -4185,7 +4185,7 @@
       "water_polys": 7,
       "median_y": 3.36,
       "glb_url": "./assets/tiles/T_E01_S02.glb",
-      "glb_bytes": 6707556,
+      "glb_bytes": 1209004,
       "scatter_url": "./assets/tiles/T_E01_S02_scatter_trees.bin",
       "scatter_bytes": 86416,
       "qa_gate1": {
@@ -4239,7 +4239,7 @@
       "water_polys": 12,
       "median_y": 4.16,
       "glb_url": "./assets/tiles/T_E01_S03.glb",
-      "glb_bytes": 3761036,
+      "glb_bytes": 1239960,
       "scatter_url": "./assets/tiles/T_E01_S03_scatter_trees.bin",
       "scatter_bytes": 62224,
       "qa_gate1": {
@@ -4332,7 +4332,7 @@
       "water_polys": 0,
       "median_y": 2.12,
       "glb_url": "./assets/tiles/T_E01_S04.glb",
-      "glb_bytes": 1623956,
+      "glb_bytes": 661060,
       "scatter_url": "./assets/tiles/T_E01_S04_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -4402,7 +4402,7 @@
       "water_polys": 0,
       "median_y": 2.05,
       "glb_url": "./assets/tiles/T_E01_S05.glb",
-      "glb_bytes": 1657228,
+      "glb_bytes": 573508,
       "scatter_url": "./assets/tiles/T_E01_S05_scatter_trees.bin",
       "scatter_bytes": 81616,
       "qa_gate1": {
@@ -4472,7 +4472,7 @@
       "water_polys": 8,
       "median_y": 3.13,
       "glb_url": "./assets/tiles/T_E02_N01.glb",
-      "glb_bytes": 6251468,
+      "glb_bytes": 1155216,
       "scatter_url": "./assets/tiles/T_E02_N01_scatter_trees.bin",
       "scatter_bytes": 94648,
       "qa_gate1": {
@@ -4607,7 +4607,7 @@
       "water_polys": 0,
       "median_y": 3.35,
       "glb_url": "./assets/tiles/T_E02_N02.glb",
-      "glb_bytes": 3877488,
+      "glb_bytes": 812936,
       "scatter_url": "./assets/tiles/T_E02_N02_scatter_trees.bin",
       "scatter_bytes": 86416,
       "qa_gate1": {
@@ -4677,7 +4677,7 @@
       "water_polys": 0,
       "median_y": 2.41,
       "glb_url": "./assets/tiles/T_E02_N03.glb",
-      "glb_bytes": 6014060,
+      "glb_bytes": 1014252,
       "scatter_url": "./assets/tiles/T_E02_N03_scatter_trees.bin",
       "scatter_bytes": 44848,
       "qa_gate1": {
@@ -4747,7 +4747,7 @@
       "water_polys": 0,
       "median_y": 4.11,
       "glb_url": "./assets/tiles/T_E02_N04.glb",
-      "glb_bytes": 6787828,
+      "glb_bytes": 1093588,
       "scatter_url": "./assets/tiles/T_E02_N04_scatter_trees.bin",
       "scatter_bytes": 50272,
       "qa_gate1": {
@@ -4817,7 +4817,7 @@
       "water_polys": 0,
       "median_y": 13.45,
       "glb_url": "./assets/tiles/T_E02_N05.glb",
-      "glb_bytes": 6323924,
+      "glb_bytes": 1120212,
       "scatter_url": "./assets/tiles/T_E02_N05_scatter_trees.bin",
       "scatter_bytes": 46192,
       "qa_gate1": {
@@ -4887,7 +4887,7 @@
       "water_polys": 5,
       "median_y": 2.45,
       "glb_url": "./assets/tiles/T_E02_S00.glb",
-      "glb_bytes": 1682228,
+      "glb_bytes": 708308,
       "scatter_url": "./assets/tiles/T_E02_S00_scatter_trees.bin",
       "scatter_bytes": 100816,
       "qa_gate1": {
@@ -5015,7 +5015,7 @@
       "water_polys": 6,
       "median_y": 2.64,
       "glb_url": "./assets/tiles/T_E02_S01.glb",
-      "glb_bytes": 1984460,
+      "glb_bytes": 1040856,
       "scatter_url": "./assets/tiles/T_E02_S01_scatter_trees.bin",
       "scatter_bytes": 83776,
       "qa_gate1": {
@@ -5151,7 +5151,7 @@
       "water_polys": 5,
       "median_y": 2.96,
       "glb_url": "./assets/tiles/T_E02_S02.glb",
-      "glb_bytes": 5905560,
+      "glb_bytes": 2126824,
       "scatter_url": "./assets/tiles/T_E02_S02_scatter_trees.bin",
       "scatter_bytes": 61888,
       "qa_gate1": {
@@ -5205,7 +5205,7 @@
       "water_polys": 9,
       "median_y": 2.7,
       "glb_url": "./assets/tiles/T_E02_S03.glb",
-      "glb_bytes": 5922036,
+      "glb_bytes": 1231152,
       "scatter_url": "./assets/tiles/T_E02_S03_scatter_trees.bin",
       "scatter_bytes": 86416,
       "qa_gate1": {
@@ -5303,7 +5303,7 @@
       "water_polys": 0,
       "median_y": 2.7,
       "glb_url": "./assets/tiles/T_E02_S04.glb",
-      "glb_bytes": 6990184,
+      "glb_bytes": 1060128,
       "scatter_url": "./assets/tiles/T_E02_S04_scatter_trees.bin",
       "scatter_bytes": 65512,
       "qa_gate1": {
@@ -5373,7 +5373,7 @@
       "water_polys": 0,
       "median_y": 2.6,
       "glb_url": "./assets/tiles/T_E02_S05.glb",
-      "glb_bytes": 5274384,
+      "glb_bytes": 900640,
       "scatter_url": "./assets/tiles/T_E02_S05_scatter_trees.bin",
       "scatter_bytes": 100816,
       "qa_gate1": {
@@ -5443,7 +5443,7 @@
       "water_polys": 3,
       "median_y": 3.28,
       "glb_url": "./assets/tiles/T_E03_N01.glb",
-      "glb_bytes": 2705792,
+      "glb_bytes": 792448,
       "scatter_url": "./assets/tiles/T_E03_N01_scatter_trees.bin",
       "scatter_bytes": 122536,
       "qa_gate1": {
@@ -5579,7 +5579,7 @@
       "water_polys": 0,
       "median_y": 3.95,
       "glb_url": "./assets/tiles/T_E03_N02.glb",
-      "glb_bytes": 4135648,
+      "glb_bytes": 828984,
       "scatter_url": "./assets/tiles/T_E03_N02_scatter_trees.bin",
       "scatter_bytes": 59800,
       "qa_gate1": {
@@ -5649,7 +5649,7 @@
       "water_polys": 0,
       "median_y": 5.71,
       "glb_url": "./assets/tiles/T_E03_N03.glb",
-      "glb_bytes": 4158952,
+      "glb_bytes": 880788,
       "scatter_url": "./assets/tiles/T_E03_N03_scatter_trees.bin",
       "scatter_bytes": 56656,
       "qa_gate1": {
@@ -5721,7 +5721,7 @@
       "water_polys": 0,
       "median_y": 16.28,
       "glb_url": "./assets/tiles/T_E03_N04.glb",
-      "glb_bytes": 6452452,
+      "glb_bytes": 1086304,
       "scatter_url": "./assets/tiles/T_E03_N04_scatter_trees.bin",
       "scatter_bytes": 86416,
       "qa_gate1": {
@@ -5791,7 +5791,7 @@
       "water_polys": 0,
       "median_y": 20.93,
       "glb_url": "./assets/tiles/T_E03_N05.glb",
-      "glb_bytes": 6067324,
+      "glb_bytes": 1104936,
       "scatter_url": "./assets/tiles/T_E03_N05_scatter_trees.bin",
       "scatter_bytes": 45832,
       "qa_gate1": {
@@ -5861,7 +5861,7 @@
       "water_polys": 2,
       "median_y": 3.71,
       "glb_url": "./assets/tiles/T_E03_S00.glb",
-      "glb_bytes": 6312184,
+      "glb_bytes": 2016424,
       "scatter_url": "./assets/tiles/T_E03_S00_scatter_trees.bin",
       "scatter_bytes": 36400,
       "qa_gate1": {
@@ -5997,7 +5997,7 @@
       "water_polys": 3,
       "median_y": 2.03,
       "glb_url": "./assets/tiles/T_E03_S01.glb",
-      "glb_bytes": 1245764,
+      "glb_bytes": 606368,
       "scatter_url": "./assets/tiles/T_E03_S01_scatter_trees.bin",
       "scatter_bytes": 123472,
       "qa_gate1": {
@@ -6133,7 +6133,7 @@
       "water_polys": 2,
       "median_y": 2.05,
       "glb_url": "./assets/tiles/T_E03_S02.glb",
-      "glb_bytes": 747188,
+      "glb_bytes": 610296,
       "scatter_url": "./assets/tiles/T_E03_S02_scatter_trees.bin",
       "scatter_bytes": 59128,
       "qa_gate1": {
@@ -6234,7 +6234,7 @@
       "water_polys": 1,
       "median_y": 1.82,
       "glb_url": "./assets/tiles/T_E03_S03.glb",
-      "glb_bytes": 858128,
+      "glb_bytes": 587020,
       "scatter_url": "./assets/tiles/T_E03_S03_scatter_trees.bin",
       "scatter_bytes": 61336,
       "qa_gate1": {
@@ -6370,7 +6370,7 @@
       "water_polys": 0,
       "median_y": 1.52,
       "glb_url": "./assets/tiles/T_E03_S04.glb",
-      "glb_bytes": 6100564,
+      "glb_bytes": 771092,
       "scatter_url": "./assets/tiles/T_E03_S04_scatter_trees.bin",
       "scatter_bytes": 53752,
       "qa_gate1": {
@@ -6442,7 +6442,7 @@
       "water_polys": 0,
       "median_y": 2.2,
       "glb_url": "./assets/tiles/T_E03_S05.glb",
-      "glb_bytes": 3807448,
+      "glb_bytes": 784072,
       "scatter_url": "./assets/tiles/T_E03_S05_scatter_trees.bin",
       "scatter_bytes": 33616,
       "qa_gate1": {
@@ -6514,7 +6514,7 @@
       "water_polys": 0,
       "median_y": 3.17,
       "glb_url": "./assets/tiles/T_E04_N01.glb",
-      "glb_bytes": 2779488,
+      "glb_bytes": 758460,
       "scatter_url": "./assets/tiles/T_E04_N01_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -6586,7 +6586,7 @@
       "water_polys": 0,
       "median_y": 5.91,
       "glb_url": "./assets/tiles/T_E04_N02.glb",
-      "glb_bytes": 7001284,
+      "glb_bytes": 1061668,
       "scatter_url": "./assets/tiles/T_E04_N02_scatter_trees.bin",
       "scatter_bytes": 86416,
       "qa_gate1": {
@@ -6656,7 +6656,7 @@
       "water_polys": 0,
       "median_y": 12.01,
       "glb_url": "./assets/tiles/T_E04_N03.glb",
-      "glb_bytes": 6788704,
+      "glb_bytes": 1420024,
       "scatter_url": "./assets/tiles/T_E04_N03_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -6728,7 +6728,7 @@
       "water_polys": 0,
       "median_y": 16.89,
       "glb_url": "./assets/tiles/T_E04_N04.glb",
-      "glb_bytes": 6306904,
+      "glb_bytes": 1052740,
       "scatter_url": "./assets/tiles/T_E04_N04_scatter_trees.bin",
       "scatter_bytes": 86416,
       "qa_gate1": {
@@ -6798,7 +6798,7 @@
       "water_polys": 0,
       "median_y": 16.94,
       "glb_url": "./assets/tiles/T_E04_N05.glb",
-      "glb_bytes": 5460916,
+      "glb_bytes": 919244,
       "scatter_url": "./assets/tiles/T_E04_N05_scatter_trees.bin",
       "scatter_bytes": 86416,
       "qa_gate1": {
@@ -6868,7 +6868,7 @@
       "water_polys": 0,
       "median_y": 4.0,
       "glb_url": "./assets/tiles/T_E04_S00.glb",
-      "glb_bytes": 6809528,
+      "glb_bytes": 1086204,
       "scatter_url": "./assets/tiles/T_E04_S00_scatter_trees.bin",
       "scatter_bytes": 77152,
       "qa_gate1": {
@@ -6938,7 +6938,7 @@
       "water_polys": 0,
       "median_y": 2.73,
       "glb_url": "./assets/tiles/T_E04_S01.glb",
-      "glb_bytes": 1781368,
+      "glb_bytes": 637092,
       "scatter_url": "./assets/tiles/T_E04_S01_scatter_trees.bin",
       "scatter_bytes": 61816,
       "qa_gate1": {
@@ -7008,7 +7008,7 @@
       "water_polys": 0,
       "median_y": 1.29,
       "glb_url": "./assets/tiles/T_E04_S02.glb",
-      "glb_bytes": 638564,
+      "glb_bytes": 467072,
       "scatter_url": "./assets/tiles/T_E04_S02_scatter_trees.bin",
       "scatter_bytes": 18976,
       "qa_gate1": {
@@ -7078,7 +7078,7 @@
       "water_polys": 0,
       "median_y": 1.45,
       "glb_url": "./assets/tiles/T_E04_S03.glb",
-      "glb_bytes": 1066648,
+      "glb_bytes": 535952,
       "scatter_url": "./assets/tiles/T_E04_S03_scatter_trees.bin",
       "scatter_bytes": 81616,
       "qa_gate1": {
@@ -7148,7 +7148,7 @@
       "water_polys": 0,
       "median_y": 1.77,
       "glb_url": "./assets/tiles/T_E04_S04.glb",
-      "glb_bytes": 707216,
+      "glb_bytes": 512464,
       "scatter_url": "./assets/tiles/T_E04_S04_scatter_trees.bin",
       "scatter_bytes": 64816,
       "qa_gate1": {
@@ -7218,7 +7218,7 @@
       "water_polys": 0,
       "median_y": 1.64,
       "glb_url": "./assets/tiles/T_E04_S05.glb",
-      "glb_bytes": 1098872,
+      "glb_bytes": 519312,
       "scatter_url": "./assets/tiles/T_E04_S05_scatter_trees.bin",
       "scatter_bytes": 78376,
       "qa_gate1": {
@@ -7288,7 +7288,7 @@
       "water_polys": 0,
       "median_y": 2.43,
       "glb_url": "./assets/tiles/T_E05_N01.glb",
-      "glb_bytes": 3736664,
+      "glb_bytes": 804476,
       "scatter_url": "./assets/tiles/T_E05_N01_scatter_trees.bin",
       "scatter_bytes": 81616,
       "qa_gate1": {
@@ -7358,7 +7358,7 @@
       "water_polys": 0,
       "median_y": 2.06,
       "glb_url": "./assets/tiles/T_E05_N02.glb",
-      "glb_bytes": 2916084,
+      "glb_bytes": 747028,
       "scatter_url": "./assets/tiles/T_E05_N02_scatter_trees.bin",
       "scatter_bytes": 81616,
       "qa_gate1": {
@@ -7428,7 +7428,7 @@
       "water_polys": 0,
       "median_y": 11.35,
       "glb_url": "./assets/tiles/T_E05_N03.glb",
-      "glb_bytes": 4745892,
+      "glb_bytes": 928304,
       "scatter_url": "./assets/tiles/T_E05_N03_scatter_trees.bin",
       "scatter_bytes": 73336,
       "qa_gate1": {
@@ -7498,7 +7498,7 @@
       "water_polys": 0,
       "median_y": 13.92,
       "glb_url": "./assets/tiles/T_E05_N04.glb",
-      "glb_bytes": 4755848,
+      "glb_bytes": 889020,
       "scatter_url": "./assets/tiles/T_E05_N04_scatter_trees.bin",
       "scatter_bytes": 52888,
       "qa_gate1": {
@@ -7606,7 +7606,7 @@
       "water_polys": 0,
       "median_y": 17.0,
       "glb_url": "./assets/tiles/T_E05_N05.glb",
-      "glb_bytes": 3327180,
+      "glb_bytes": 786988,
       "scatter_url": "./assets/tiles/T_E05_N05_scatter_trees.bin",
       "scatter_bytes": 69808,
       "qa_gate1": {
@@ -7714,7 +7714,7 @@
       "water_polys": 0,
       "median_y": 1.88,
       "glb_url": "./assets/tiles/T_E05_S00.glb",
-      "glb_bytes": 1647816,
+      "glb_bytes": 624220,
       "scatter_url": "./assets/tiles/T_E05_S00_scatter_trees.bin",
       "scatter_bytes": 74920,
       "qa_gate1": {
@@ -7784,7 +7784,7 @@
       "water_polys": 0,
       "median_y": 2.35,
       "glb_url": "./assets/tiles/T_E05_S01.glb",
-      "glb_bytes": 1821588,
+      "glb_bytes": 573504,
       "scatter_url": "./assets/tiles/T_E05_S01_scatter_trees.bin",
       "scatter_bytes": 100816,
       "qa_gate1": {
@@ -7854,7 +7854,7 @@
       "water_polys": 0,
       "median_y": 1.82,
       "glb_url": "./assets/tiles/T_E05_S02.glb",
-      "glb_bytes": 2856992,
+      "glb_bytes": 636852,
       "scatter_url": "./assets/tiles/T_E05_S02_scatter_trees.bin",
       "scatter_bytes": 100816,
       "qa_gate1": {
@@ -7924,7 +7924,7 @@
       "water_polys": 0,
       "median_y": 1.69,
       "glb_url": "./assets/tiles/T_E05_S03.glb",
-      "glb_bytes": 812636,
+      "glb_bytes": 448596,
       "scatter_url": "./assets/tiles/T_E05_S03_scatter_trees.bin",
       "scatter_bytes": 82336,
       "qa_gate1": {
@@ -8032,7 +8032,7 @@
       "water_polys": 0,
       "median_y": 1.14,
       "glb_url": "./assets/tiles/T_E05_S04.glb",
-      "glb_bytes": 400000,
+      "glb_bytes": 373060,
       "scatter_url": "./assets/tiles/T_E05_S04_scatter_trees.bin",
       "scatter_bytes": 85072,
       "qa_gate1": {
@@ -8140,7 +8140,7 @@
       "water_polys": 0,
       "median_y": 1.8,
       "glb_url": "./assets/tiles/T_E05_S05.glb",
-      "glb_bytes": 1358356,
+      "glb_bytes": 516896,
       "scatter_url": "./assets/tiles/T_E05_S05_scatter_trees.bin",
       "scatter_bytes": 83128,
       "qa_gate1": {
@@ -8248,7 +8248,7 @@
       "water_polys": 0,
       "median_y": 2.66,
       "glb_url": "./assets/tiles/T_E06_N01.glb",
-      "glb_bytes": 3974452,
+      "glb_bytes": 840748,
       "scatter_url": "./assets/tiles/T_E06_N01_scatter_trees.bin",
       "scatter_bytes": 65056,
       "qa_gate1": {
@@ -8356,7 +8356,7 @@
       "water_polys": 0,
       "median_y": 2.83,
       "glb_url": "./assets/tiles/T_E06_N02.glb",
-      "glb_bytes": 5026260,
+      "glb_bytes": 869776,
       "scatter_url": "./assets/tiles/T_E06_N02_scatter_trees.bin",
       "scatter_bytes": 81616,
       "qa_gate1": {
@@ -8426,7 +8426,7 @@
       "water_polys": 0,
       "median_y": 3.14,
       "glb_url": "./assets/tiles/T_E06_N03.glb",
-      "glb_bytes": 2376632,
+      "glb_bytes": 658168,
       "scatter_url": "./assets/tiles/T_E06_N03_scatter_trees.bin",
       "scatter_bytes": 73744,
       "qa_gate1": {
@@ -8496,7 +8496,7 @@
       "water_polys": 0,
       "median_y": 14.02,
       "glb_url": "./assets/tiles/T_E06_N04.glb",
-      "glb_bytes": 4160460,
+      "glb_bytes": 857440,
       "scatter_url": "./assets/tiles/T_E06_N04_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -8568,7 +8568,7 @@
       "water_polys": 0,
       "median_y": 17.0,
       "glb_url": "./assets/tiles/T_E06_N05.glb",
-      "glb_bytes": 4327664,
+      "glb_bytes": 861564,
       "scatter_url": "./assets/tiles/T_E06_N05_scatter_trees.bin",
       "scatter_bytes": 70720,
       "qa_gate1": {
@@ -8638,7 +8638,7 @@
       "water_polys": 0,
       "median_y": 1.76,
       "glb_url": "./assets/tiles/T_E06_S00.glb",
-      "glb_bytes": 1351164,
+      "glb_bytes": 559544,
       "scatter_url": "./assets/tiles/T_E06_S00_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -8710,7 +8710,7 @@
       "water_polys": 0,
       "median_y": 1.66,
       "glb_url": "./assets/tiles/T_E06_S01.glb",
-      "glb_bytes": 645680,
+      "glb_bytes": 396352,
       "scatter_url": "./assets/tiles/T_E06_S01_scatter_trees.bin",
       "scatter_bytes": 83584,
       "qa_gate1": {
@@ -8780,7 +8780,7 @@
       "water_polys": 0,
       "median_y": 1.73,
       "glb_url": "./assets/tiles/T_E06_S02.glb",
-      "glb_bytes": 2726364,
+      "glb_bytes": 670516,
       "scatter_url": "./assets/tiles/T_E06_S02_scatter_trees.bin",
       "scatter_bytes": 100816,
       "qa_gate1": {
@@ -8850,7 +8850,7 @@
       "water_polys": 0,
       "median_y": 1.73,
       "glb_url": "./assets/tiles/T_E06_S03.glb",
-      "glb_bytes": 1329896,
+      "glb_bytes": 502632,
       "scatter_url": "./assets/tiles/T_E06_S03_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -8922,7 +8922,7 @@
       "water_polys": 0,
       "median_y": 1.91,
       "glb_url": "./assets/tiles/T_E06_S04.glb",
-      "glb_bytes": 1637008,
+      "glb_bytes": 656756,
       "scatter_url": "./assets/tiles/T_E06_S04_scatter_trees.bin",
       "scatter_bytes": 76816,
       "qa_gate1": {
@@ -8992,7 +8992,7 @@
       "water_polys": 0,
       "median_y": 1.75,
       "glb_url": "./assets/tiles/T_E06_S05.glb",
-      "glb_bytes": 764872,
+      "glb_bytes": 436196,
       "scatter_url": "./assets/tiles/T_E06_S05_scatter_trees.bin",
       "scatter_bytes": 100816,
       "qa_gate1": {
@@ -9062,7 +9062,7 @@
       "water_polys": 0,
       "median_y": 2.02,
       "glb_url": "./assets/tiles/T_E07_N01.glb",
-      "glb_bytes": 1820524,
+      "glb_bytes": 645084,
       "scatter_url": "./assets/tiles/T_E07_N01_scatter_trees.bin",
       "scatter_bytes": 81616,
       "qa_gate1": {
@@ -9132,7 +9132,7 @@
       "water_polys": 0,
       "median_y": 2.02,
       "glb_url": "./assets/tiles/T_E07_N02.glb",
-      "glb_bytes": 3574164,
+      "glb_bytes": 950268,
       "scatter_url": "./assets/tiles/T_E07_N02_scatter_trees.bin",
       "scatter_bytes": 70408,
       "qa_gate1": {
@@ -9202,7 +9202,7 @@
       "water_polys": 0,
       "median_y": 5.15,
       "glb_url": "./assets/tiles/T_E07_N03.glb",
-      "glb_bytes": 3069532,
+      "glb_bytes": 692884,
       "scatter_url": "./assets/tiles/T_E07_N03_scatter_trees.bin",
       "scatter_bytes": 51160,
       "qa_gate1": {
@@ -9274,7 +9274,7 @@
       "water_polys": 0,
       "median_y": 17.0,
       "glb_url": "./assets/tiles/T_E07_N04.glb",
-      "glb_bytes": 3509476,
+      "glb_bytes": 738388,
       "scatter_url": "./assets/tiles/T_E07_N04_scatter_trees.bin",
       "scatter_bytes": 79720,
       "qa_gate1": {
@@ -9346,7 +9346,7 @@
       "water_polys": 0,
       "median_y": 17.0,
       "glb_url": "./assets/tiles/T_E07_N05.glb",
-      "glb_bytes": 1409560,
+      "glb_bytes": 534956,
       "scatter_url": "./assets/tiles/T_E07_N05_scatter_trees.bin",
       "scatter_bytes": 84016,
       "qa_gate1": {
@@ -9416,7 +9416,7 @@
       "water_polys": 0,
       "median_y": 2.86,
       "glb_url": "./assets/tiles/T_E07_S00.glb",
-      "glb_bytes": 573064,
+      "glb_bytes": 471512,
       "scatter_url": "./assets/tiles/T_E07_S00_scatter_trees.bin",
       "scatter_bytes": 81616,
       "qa_gate1": {
@@ -9486,7 +9486,7 @@
       "water_polys": 0,
       "median_y": 1.82,
       "glb_url": "./assets/tiles/T_E07_S01.glb",
-      "glb_bytes": 417616,
+      "glb_bytes": 394248,
       "scatter_url": "./assets/tiles/T_E07_S01_scatter_trees.bin",
       "scatter_bytes": 34792,
       "qa_gate1": {
@@ -9556,7 +9556,7 @@
       "water_polys": 0,
       "median_y": 5.57,
       "glb_url": "./assets/tiles/T_E07_S02.glb",
-      "glb_bytes": 1106016,
+      "glb_bytes": 523880,
       "scatter_url": "./assets/tiles/T_E07_S02_scatter_trees.bin",
       "scatter_bytes": 40336,
       "qa_gate1": {
@@ -9626,7 +9626,7 @@
       "water_polys": 0,
       "median_y": 11.15,
       "glb_url": "./assets/tiles/T_E07_S03.glb",
-      "glb_bytes": 5102904,
+      "glb_bytes": 826608,
       "scatter_url": "./assets/tiles/T_E07_S03_scatter_trees.bin",
       "scatter_bytes": 57544,
       "qa_gate1": {
@@ -9698,7 +9698,7 @@
       "water_polys": 0,
       "median_y": 11.93,
       "glb_url": "./assets/tiles/T_E07_S04.glb",
-      "glb_bytes": 2394408,
+      "glb_bytes": 686968,
       "scatter_url": "./assets/tiles/T_E07_S04_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -9768,7 +9768,7 @@
       "water_polys": 0,
       "median_y": 5.93,
       "glb_url": "./assets/tiles/T_E07_S05.glb",
-      "glb_bytes": 1914480,
+      "glb_bytes": 608180,
       "scatter_url": "./assets/tiles/T_E07_S05_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -9838,7 +9838,7 @@
       "water_polys": 1,
       "median_y": 6.0,
       "glb_url": "./assets/tiles/T_W01_N01.glb",
-      "glb_bytes": 6097008,
+      "glb_bytes": 1143536,
       "scatter_url": "./assets/tiles/T_W01_N01_scatter_trees.bin",
       "scatter_bytes": 61408,
       "qa_gate1": {
@@ -9936,7 +9936,7 @@
       "water_polys": 0,
       "median_y": 8.09,
       "glb_url": "./assets/tiles/T_W01_N02.glb",
-      "glb_bytes": 6379816,
+      "glb_bytes": 1152512,
       "scatter_url": "./assets/tiles/T_W01_N02_scatter_trees.bin",
       "scatter_bytes": 50224,
       "qa_gate1": {
@@ -10044,7 +10044,7 @@
       "water_polys": 0,
       "median_y": 8.09,
       "glb_url": "./assets/tiles/T_W01_N03.glb",
-      "glb_bytes": 5829280,
+      "glb_bytes": 1077788,
       "scatter_url": "./assets/tiles/T_W01_N03_scatter_trees.bin",
       "scatter_bytes": 94648,
       "qa_gate1": {
@@ -10116,7 +10116,7 @@
       "water_polys": 0,
       "median_y": 6.48,
       "glb_url": "./assets/tiles/T_W01_N04.glb",
-      "glb_bytes": 4776036,
+      "glb_bytes": 1009244,
       "scatter_url": "./assets/tiles/T_W01_N04_scatter_trees.bin",
       "scatter_bytes": 23272,
       "qa_gate1": {
@@ -10186,7 +10186,7 @@
       "water_polys": 0,
       "median_y": 1.93,
       "glb_url": "./assets/tiles/T_W01_N05.glb",
-      "glb_bytes": 6437632,
+      "glb_bytes": 1067500,
       "scatter_url": "./assets/tiles/T_W01_N05_scatter_trees.bin",
       "scatter_bytes": 86416,
       "qa_gate1": {
@@ -10256,7 +10256,7 @@
       "water_polys": 2,
       "median_y": 6.0,
       "glb_url": "./assets/tiles/T_W01_S00.glb",
-      "glb_bytes": 4392088,
+      "glb_bytes": 1801852,
       "scatter_url": "./assets/tiles/T_W01_S00_scatter_trees.bin",
       "scatter_bytes": 105880,
       "qa_gate1": {
@@ -10354,7 +10354,7 @@
       "water_polys": 4,
       "median_y": 6.0,
       "glb_url": "./assets/tiles/T_W01_S01.glb",
-      "glb_bytes": 5632064,
+      "glb_bytes": 1248308,
       "scatter_url": "./assets/tiles/T_W01_S01_scatter_trees.bin",
       "scatter_bytes": 86416,
       "qa_gate1": {
@@ -10490,7 +10490,7 @@
       "water_polys": 2,
       "median_y": 4.87,
       "glb_url": "./assets/tiles/T_W01_S02.glb",
-      "glb_bytes": 4939196,
+      "glb_bytes": 1927528,
       "scatter_url": "./assets/tiles/T_W01_S02_scatter_trees.bin",
       "scatter_bytes": 68224,
       "qa_gate1": {
@@ -10626,7 +10626,7 @@
       "water_polys": 2,
       "median_y": 2.74,
       "glb_url": "./assets/tiles/T_W01_S03.glb",
-      "glb_bytes": 3864840,
+      "glb_bytes": 859716,
       "scatter_url": "./assets/tiles/T_W01_S03_scatter_trees.bin",
       "scatter_bytes": 100816,
       "qa_gate1": {
@@ -10761,7 +10761,7 @@
       "water_polys": 0,
       "median_y": 1.76,
       "glb_url": "./assets/tiles/T_W01_S04.glb",
-      "glb_bytes": 2720496,
+      "glb_bytes": 649832,
       "scatter_url": "./assets/tiles/T_W01_S04_scatter_trees.bin",
       "scatter_bytes": 61648,
       "qa_gate1": {
@@ -10831,7 +10831,7 @@
       "water_polys": 0,
       "median_y": 1.57,
       "glb_url": "./assets/tiles/T_W01_S05.glb",
-      "glb_bytes": 1366464,
+      "glb_bytes": 544108,
       "scatter_url": "./assets/tiles/T_W01_S05_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -10903,7 +10903,7 @@
       "water_polys": 0,
       "median_y": 6.84,
       "glb_url": "./assets/tiles/T_W02_N01.glb",
-      "glb_bytes": 5232680,
+      "glb_bytes": 974128,
       "scatter_url": "./assets/tiles/T_W02_N01_scatter_trees.bin",
       "scatter_bytes": 86416,
       "qa_gate1": {
@@ -10973,7 +10973,7 @@
       "water_polys": 0,
       "median_y": 7.16,
       "glb_url": "./assets/tiles/T_W02_N02.glb",
-      "glb_bytes": 1906324,
+      "glb_bytes": 650560,
       "scatter_url": "./assets/tiles/T_W02_N02_scatter_trees.bin",
       "scatter_bytes": 86416,
       "qa_gate1": {
@@ -11043,7 +11043,7 @@
       "water_polys": 0,
       "median_y": 7.89,
       "glb_url": "./assets/tiles/T_W02_N03.glb",
-      "glb_bytes": 5709460,
+      "glb_bytes": 937860,
       "scatter_url": "./assets/tiles/T_W02_N03_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -11115,7 +11115,7 @@
       "water_polys": 0,
       "median_y": 7.11,
       "glb_url": "./assets/tiles/T_W02_N04.glb",
-      "glb_bytes": 5918996,
+      "glb_bytes": 1149452,
       "scatter_url": "./assets/tiles/T_W02_N04_scatter_trees.bin",
       "scatter_bytes": 37888,
       "qa_gate1": {
@@ -11185,7 +11185,7 @@
       "water_polys": 0,
       "median_y": 3.77,
       "glb_url": "./assets/tiles/T_W02_N05.glb",
-      "glb_bytes": 4401444,
+      "glb_bytes": 933920,
       "scatter_url": "./assets/tiles/T_W02_N05_scatter_trees.bin",
       "scatter_bytes": 43072,
       "qa_gate1": {
@@ -11255,7 +11255,7 @@
       "water_polys": 0,
       "median_y": 6.24,
       "glb_url": "./assets/tiles/T_W02_S00.glb",
-      "glb_bytes": 6033292,
+      "glb_bytes": 1034384,
       "scatter_url": "./assets/tiles/T_W02_S00_scatter_trees.bin",
       "scatter_bytes": 86416,
       "qa_gate1": {
@@ -11325,7 +11325,7 @@
       "water_polys": 0,
       "median_y": 6.75,
       "glb_url": "./assets/tiles/T_W02_S01.glb",
-      "glb_bytes": 3344184,
+      "glb_bytes": 952612,
       "scatter_url": "./assets/tiles/T_W02_S01_scatter_trees.bin",
       "scatter_bytes": 89920,
       "qa_gate1": {
@@ -11395,7 +11395,7 @@
       "water_polys": 0,
       "median_y": 5.05,
       "glb_url": "./assets/tiles/T_W02_S02.glb",
-      "glb_bytes": 4635112,
+      "glb_bytes": 990620,
       "scatter_url": "./assets/tiles/T_W02_S02_scatter_trees.bin",
       "scatter_bytes": 55624,
       "qa_gate1": {
@@ -11465,7 +11465,7 @@
       "water_polys": 0,
       "median_y": 3.17,
       "glb_url": "./assets/tiles/T_W02_S03.glb",
-      "glb_bytes": 5221684,
+      "glb_bytes": 981340,
       "scatter_url": "./assets/tiles/T_W02_S03_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -11535,7 +11535,7 @@
       "water_polys": 0,
       "median_y": 1.95,
       "glb_url": "./assets/tiles/T_W02_S04.glb",
-      "glb_bytes": 6128840,
+      "glb_bytes": 801436,
       "scatter_url": "./assets/tiles/T_W02_S04_scatter_trees.bin",
       "scatter_bytes": 81616,
       "qa_gate1": {
@@ -11605,7 +11605,7 @@
       "water_polys": 0,
       "median_y": 2.14,
       "glb_url": "./assets/tiles/T_W02_S05.glb",
-      "glb_bytes": 2787060,
+      "glb_bytes": 650588,
       "scatter_url": "./assets/tiles/T_W02_S05_scatter_trees.bin",
       "scatter_bytes": 76072,
       "qa_gate1": {
@@ -11675,7 +11675,7 @@
       "water_polys": 0,
       "median_y": 7.23,
       "glb_url": "./assets/tiles/T_W03_N01.glb",
-      "glb_bytes": 4347820,
+      "glb_bytes": 971256,
       "scatter_url": "./assets/tiles/T_W03_N01_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -11747,7 +11747,7 @@
       "water_polys": 0,
       "median_y": 6.56,
       "glb_url": "./assets/tiles/T_W03_N02.glb",
-      "glb_bytes": 3534588,
+      "glb_bytes": 711392,
       "scatter_url": "./assets/tiles/T_W03_N02_scatter_trees.bin",
       "scatter_bytes": 84016,
       "qa_gate1": {
@@ -11817,7 +11817,7 @@
       "water_polys": 0,
       "median_y": 6.16,
       "glb_url": "./assets/tiles/T_W03_N03.glb",
-      "glb_bytes": 6683412,
+      "glb_bytes": 1109384,
       "scatter_url": "./assets/tiles/T_W03_N03_scatter_trees.bin",
       "scatter_bytes": 100816,
       "qa_gate1": {
@@ -11887,7 +11887,7 @@
       "water_polys": 0,
       "median_y": 5.38,
       "glb_url": "./assets/tiles/T_W03_N04.glb",
-      "glb_bytes": 6304980,
+      "glb_bytes": 1005360,
       "scatter_url": "./assets/tiles/T_W03_N04_scatter_trees.bin",
       "scatter_bytes": 86416,
       "qa_gate1": {
@@ -11957,7 +11957,7 @@
       "water_polys": 0,
       "median_y": 6.44,
       "glb_url": "./assets/tiles/T_W03_N05.glb",
-      "glb_bytes": 6339908,
+      "glb_bytes": 933496,
       "scatter_url": "./assets/tiles/T_W03_N05_scatter_trees.bin",
       "scatter_bytes": 81616,
       "qa_gate1": {
@@ -12027,7 +12027,7 @@
       "water_polys": 0,
       "median_y": 6.7,
       "glb_url": "./assets/tiles/T_W03_S00.glb",
-      "glb_bytes": 4816928,
+      "glb_bytes": 1014700,
       "scatter_url": "./assets/tiles/T_W03_S00_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -12099,7 +12099,7 @@
       "water_polys": 0,
       "median_y": 5.29,
       "glb_url": "./assets/tiles/T_W03_S01.glb",
-      "glb_bytes": 6733452,
+      "glb_bytes": 1189996,
       "scatter_url": "./assets/tiles/T_W03_S01_scatter_trees.bin",
       "scatter_bytes": 45808,
       "qa_gate1": {
@@ -12169,7 +12169,7 @@
       "water_polys": 0,
       "median_y": 4.58,
       "glb_url": "./assets/tiles/T_W03_S02.glb",
-      "glb_bytes": 5820824,
+      "glb_bytes": 1122192,
       "scatter_url": "./assets/tiles/T_W03_S02_scatter_trees.bin",
       "scatter_bytes": 68296,
       "qa_gate1": {
@@ -12241,7 +12241,7 @@
       "water_polys": 0,
       "median_y": 3.19,
       "glb_url": "./assets/tiles/T_W03_S03.glb",
-      "glb_bytes": 6997764,
+      "glb_bytes": 1358588,
       "scatter_url": "./assets/tiles/T_W03_S03_scatter_trees.bin",
       "scatter_bytes": 54376,
       "qa_gate1": {
@@ -12311,7 +12311,7 @@
       "water_polys": 0,
       "median_y": 1.84,
       "glb_url": "./assets/tiles/T_W03_S04.glb",
-      "glb_bytes": 2151268,
+      "glb_bytes": 850260,
       "scatter_url": "./assets/tiles/T_W03_S04_scatter_trees.bin",
       "scatter_bytes": 71032,
       "qa_gate1": {
@@ -12381,7 +12381,7 @@
       "water_polys": 0,
       "median_y": 2.07,
       "glb_url": "./assets/tiles/T_W03_S05.glb",
-      "glb_bytes": 4138496,
+      "glb_bytes": 1053040,
       "scatter_url": "./assets/tiles/T_W03_S05_scatter_trees.bin",
       "scatter_bytes": 76816,
       "qa_gate1": {
@@ -12451,7 +12451,7 @@
       "water_polys": 0,
       "median_y": 5.49,
       "glb_url": "./assets/tiles/T_W04_N01.glb",
-      "glb_bytes": 6594368,
+      "glb_bytes": 1096844,
       "scatter_url": "./assets/tiles/T_W04_N01_scatter_trees.bin",
       "scatter_bytes": 79552,
       "qa_gate1": {
@@ -12521,7 +12521,7 @@
       "water_polys": 0,
       "median_y": 4.65,
       "glb_url": "./assets/tiles/T_W04_N02.glb",
-      "glb_bytes": 6463164,
+      "glb_bytes": 1077024,
       "scatter_url": "./assets/tiles/T_W04_N02_scatter_trees.bin",
       "scatter_bytes": 81616,
       "qa_gate1": {
@@ -12591,7 +12591,7 @@
       "water_polys": 0,
       "median_y": 4.8,
       "glb_url": "./assets/tiles/T_W04_N03.glb",
-      "glb_bytes": 6117364,
+      "glb_bytes": 1080728,
       "scatter_url": "./assets/tiles/T_W04_N03_scatter_trees.bin",
       "scatter_bytes": 81616,
       "qa_gate1": {
@@ -12661,7 +12661,7 @@
       "water_polys": 0,
       "median_y": 5.58,
       "glb_url": "./assets/tiles/T_W04_N04.glb",
-      "glb_bytes": 6106084,
+      "glb_bytes": 1113944,
       "scatter_url": "./assets/tiles/T_W04_N04_scatter_trees.bin",
       "scatter_bytes": 59992,
       "qa_gate1": {
@@ -12769,7 +12769,7 @@
       "water_polys": 0,
       "median_y": 5.67,
       "glb_url": "./assets/tiles/T_W04_N05.glb",
-      "glb_bytes": 6202476,
+      "glb_bytes": 1083332,
       "scatter_url": "./assets/tiles/T_W04_N05_scatter_trees.bin",
       "scatter_bytes": 81616,
       "qa_gate1": {
@@ -12839,7 +12839,7 @@
       "water_polys": 0,
       "median_y": 5.08,
       "glb_url": "./assets/tiles/T_W04_S00.glb",
-      "glb_bytes": 3945732,
+      "glb_bytes": 1010424,
       "scatter_url": "./assets/tiles/T_W04_S00_scatter_trees.bin",
       "scatter_bytes": 52312,
       "qa_gate1": {
@@ -12947,7 +12947,7 @@
       "water_polys": 0,
       "median_y": 4.5,
       "glb_url": "./assets/tiles/T_W04_S01.glb",
-      "glb_bytes": 6403508,
+      "glb_bytes": 1413128,
       "scatter_url": "./assets/tiles/T_W04_S01_scatter_trees.bin",
       "scatter_bytes": 46096,
       "qa_gate1": {
@@ -13017,7 +13017,7 @@
       "water_polys": 0,
       "median_y": 3.97,
       "glb_url": "./assets/tiles/T_W04_S02.glb",
-      "glb_bytes": 6277668,
+      "glb_bytes": 1389460,
       "scatter_url": "./assets/tiles/T_W04_S02_scatter_trees.bin",
       "scatter_bytes": 33496,
       "qa_gate1": {
@@ -13087,7 +13087,7 @@
       "water_polys": 0,
       "median_y": 2.6,
       "glb_url": "./assets/tiles/T_W04_S03.glb",
-      "glb_bytes": 6415696,
+      "glb_bytes": 1380192,
       "scatter_url": "./assets/tiles/T_W04_S03_scatter_trees.bin",
       "scatter_bytes": 36832,
       "qa_gate1": {
@@ -13157,7 +13157,7 @@
       "water_polys": 0,
       "median_y": 2.07,
       "glb_url": "./assets/tiles/T_W04_S04.glb",
-      "glb_bytes": 5754788,
+      "glb_bytes": 1010808,
       "scatter_url": "./assets/tiles/T_W04_S04_scatter_trees.bin",
       "scatter_bytes": 49432,
       "qa_gate1": {
@@ -13227,7 +13227,7 @@
       "water_polys": 0,
       "median_y": 1.75,
       "glb_url": "./assets/tiles/T_W04_S05.glb",
-      "glb_bytes": 1383780,
+      "glb_bytes": 620872,
       "scatter_url": "./assets/tiles/T_W04_S05_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -13299,7 +13299,7 @@
       "water_polys": 0,
       "median_y": 5.63,
       "glb_url": "./assets/tiles/T_W05_N01.glb",
-      "glb_bytes": 5298096,
+      "glb_bytes": 1080400,
       "scatter_url": "./assets/tiles/T_W05_N01_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -13371,7 +13371,7 @@
       "water_polys": 0,
       "median_y": 3.69,
       "glb_url": "./assets/tiles/T_W05_N02.glb",
-      "glb_bytes": 5439240,
+      "glb_bytes": 1093908,
       "scatter_url": "./assets/tiles/T_W05_N02_scatter_trees.bin",
       "scatter_bytes": 108016,
       "qa_gate1": {
@@ -13443,7 +13443,7 @@
       "water_polys": 0,
       "median_y": 5.56,
       "glb_url": "./assets/tiles/T_W05_N03.glb",
-      "glb_bytes": 6446744,
+      "glb_bytes": 1185948,
       "scatter_url": "./assets/tiles/T_W05_N03_scatter_trees.bin",
       "scatter_bytes": 59872,
       "qa_gate1": {
@@ -13513,7 +13513,7 @@
       "water_polys": 0,
       "median_y": 10.85,
       "glb_url": "./assets/tiles/T_W05_N04.glb",
-      "glb_bytes": 7070052,
+      "glb_bytes": 1166764,
       "scatter_url": "./assets/tiles/T_W05_N04_scatter_trees.bin",
       "scatter_bytes": 62992,
       "qa_gate1": {
@@ -13583,7 +13583,7 @@
       "water_polys": 0,
       "median_y": 9.15,
       "glb_url": "./assets/tiles/T_W05_N05.glb",
-      "glb_bytes": 6561672,
+      "glb_bytes": 1207836,
       "scatter_url": "./assets/tiles/T_W05_N05_scatter_trees.bin",
       "scatter_bytes": 63616,
       "qa_gate1": {
@@ -13653,7 +13653,7 @@
       "water_polys": 0,
       "median_y": 4.1,
       "glb_url": "./assets/tiles/T_W05_S00.glb",
-      "glb_bytes": 6775792,
+      "glb_bytes": 1117428,
       "scatter_url": "./assets/tiles/T_W05_S00_scatter_trees.bin",
       "scatter_bytes": 52720,
       "qa_gate1": {
@@ -13723,7 +13723,7 @@
       "water_polys": 0,
       "median_y": 5.73,
       "glb_url": "./assets/tiles/T_W05_S01.glb",
-      "glb_bytes": 6885428,
+      "glb_bytes": 1129616,
       "scatter_url": "./assets/tiles/T_W05_S01_scatter_trees.bin",
       "scatter_bytes": 62920,
       "qa_gate1": {
@@ -13793,7 +13793,7 @@
       "water_polys": 0,
       "median_y": 3.84,
       "glb_url": "./assets/tiles/T_W05_S02.glb",
-      "glb_bytes": 3690948,
+      "glb_bytes": 920344,
       "scatter_url": "./assets/tiles/T_W05_S02_scatter_trees.bin",
       "scatter_bytes": 51208,
       "qa_gate1": {
@@ -13865,7 +13865,7 @@
       "water_polys": 0,
       "median_y": 2.27,
       "glb_url": "./assets/tiles/T_W05_S03.glb",
-      "glb_bytes": 6278144,
+      "glb_bytes": 1162700,
       "scatter_url": "./assets/tiles/T_W05_S03_scatter_trees.bin",
       "scatter_bytes": 40312,
       "qa_gate1": {
@@ -13935,7 +13935,7 @@
       "water_polys": 0,
       "median_y": 1.88,
       "glb_url": "./assets/tiles/T_W05_S04.glb",
-      "glb_bytes": 2519468,
+      "glb_bytes": 747752,
       "scatter_url": "./assets/tiles/T_W05_S04_scatter_trees.bin",
       "scatter_bytes": 49384,
       "qa_gate1": {
@@ -14005,7 +14005,7 @@
       "water_polys": 0,
       "median_y": 1.93,
       "glb_url": "./assets/tiles/T_W05_S05.glb",
-      "glb_bytes": 3380388,
+      "glb_bytes": 787712,
       "scatter_url": "./assets/tiles/T_W05_S05_scatter_trees.bin",
       "scatter_bytes": 81616,
       "qa_gate1": {
