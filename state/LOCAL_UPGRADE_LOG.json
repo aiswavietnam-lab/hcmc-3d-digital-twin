@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T07:33:00Z",
-  "current_publish_size_mb": 371.66,
+  "last_updated_utc": "2026-12-04T07:36:00Z",
+  "current_publish_size_mb": 430.01,
   "in_progress": null,
   "completed": [
     {
@@ -277,6 +277,31 @@
         "state/LOCAL_UPGRADE_LOG.json"
       ],
       "commit_hash": "efdcafe",
+      "push_status": "committed_local_pending_github_auth"
+    },
+    {
+      "cycle_id": "1.7",
+      "phase": "PHASE_1_Q1_MICROBLOCKS_AND_HEROES",
+      "title": "Hoàn tất 66/66 Hero Landmarks < 1MB lên chuẩn HERO_LOD3_PBR (32 tháp cao tầng, cụm đô thị & 3 đại cụm ngoại vi)",
+      "completed_at_utc": "2026-12-04T07:36:00Z",
+      "size_before_mb": 371.66,
+      "size_after_mb": 430.01,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "upgraded_count": 32,
+        "total_hero_lod3_upgraded": 66
+      },
+      "files": [
+        "assets/landmarks/*.glb",
+        "api/world-index.json",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "7bf0843",
       "push_status": "committed_local_pending_github_auth"
     }
   ],
