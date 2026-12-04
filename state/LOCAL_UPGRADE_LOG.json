@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T13:12:51Z",
-  "current_publish_size_mb": 767.84,
+  "last_updated_utc": "2026-12-04T13:36:01Z",
+  "current_publish_size_mb": 966.91,
   "in_progress": null,
   "completed": [
     {
@@ -668,58 +668,348 @@
       ],
       "commit_hash": "c4e67a9",
       "push_status": "pushed_origin_main"
+    },
+    {
+      "cycle_id": "3.11",
+      "phase": "PHASE_3_CITYWIDE_LOD3_EXPANSION",
+      "title": "Điều phối gấp đôi 20 nhóm subagent song song (G01–G20) dựng & nén Draco trọn vẹn 213 tiểu ô mới (nâng 128 -> 341 tiểu ô LOD3 PBR, phủ kín 100% 25/25 ô Vành đai 1 = 85.25 km²); thu gọn lưới TERRAIN dùng chung đỉnh & texture phụ 128px; nâng cấp giao diện ?v=20261204c với 15 khu bay nhanh",
+      "completed_at_utc": "2026-12-04T13:36:01Z",
+      "size_before_mb": 767.85,
+      "size_after_mb": 966.91,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "microblocks_total": 341,
+        "coverage_area_km2": 85.25,
+        "ring1_tiles_lod3_covered": "25/25 (100%)",
+        "new_microblocks_added": 213,
+        "new_triangles_added": 7943640,
+        "webgl_qa_elapsed_s": 33.0
+      },
+      "files": [
+        "index.html",
+        "js/hcmc_viewer.js",
+        "scripts/build_lod3_microblock.py",
+        "scripts/worker_group_pipeline.py",
+        "scripts/compact_existing_microblocks.py",
+        "scripts/drive_state.json",
+        "assets/microblocks/*.glb",
+        "api/world-index.json",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "237320a",
+      "push_status": "pushed_origin_main"
     }
   ],
   "skipped_with_reason": [
     {
-      "block_id": "M_E01_S00_C1_R1",
-      "buildings_count": 3,
-      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch hoặc lâm viên sinh thái (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km để đạt chuẩn bldg_verts >= 500."
-    },
-    {
-      "block_id": "M_E01_S00_C1_R3",
-      "buildings_count": 0,
-      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch hoặc lâm viên sinh thái (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km để đạt chuẩn bldg_verts >= 500."
-    },
-    {
-      "block_id": "M_E01_S00_C2_R0",
-      "buildings_count": 9,
-      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch hoặc lâm viên sinh thái (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km để đạt chuẩn bldg_verts >= 500."
-    },
-    {
-      "block_id": "M_E01_S00_C2_R2",
-      "buildings_count": 8,
-      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch hoặc lâm viên sinh thái (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km để đạt chuẩn bldg_verts >= 500."
-    },
-    {
-      "block_id": "M_E01_S00_C2_R3",
-      "buildings_count": 2,
-      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch hoặc lâm viên sinh thái (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km để đạt chuẩn bldg_verts >= 500."
-    },
-    {
-      "block_id": "M_E01_S00_C3_R2",
-      "buildings_count": 10,
-      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch hoặc lâm viên sinh thái (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km để đạt chuẩn bldg_verts >= 500."
-    },
-    {
       "block_id": "M_E00_S03_C0_R3",
       "buildings_count": 5,
-      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch hoặc lâm viên sinh thái (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km để đạt chuẩn bldg_verts >= 500."
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
     },
     {
       "block_id": "M_E00_S03_C1_R0",
       "buildings_count": 13,
-      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch hoặc lâm viên sinh thái (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km để đạt chuẩn bldg_verts >= 500."
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E01_S00_C1_R1",
+      "buildings_count": 3,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E01_S00_C1_R3",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E01_S00_C2_R0",
+      "buildings_count": 9,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E01_S00_C2_R2",
+      "buildings_count": 8,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E01_S00_C2_R3",
+      "buildings_count": 2,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E01_S00_C3_R2",
+      "buildings_count": 10,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E01_S01_C0_R0",
+      "buildings_count": 11,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E01_S01_C1_R1",
+      "buildings_count": 1,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E01_S01_C2_R1",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E01_S01_C3_R1",
+      "buildings_count": 7,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E01_S03_C1_R3",
+      "buildings_count": 1,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E01_S03_C2_R3",
+      "buildings_count": 1,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E01_S03_C3_R3",
+      "buildings_count": 17,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E02_S00_C0_R2",
+      "buildings_count": 17,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E02_S00_C1_R2",
+      "buildings_count": 15,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E02_S00_C1_R3",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E02_S00_C2_R2",
+      "buildings_count": 2,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E02_S00_C3_R2",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E02_S01_C0_R0",
+      "buildings_count": 8,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E02_S01_C0_R1",
+      "buildings_count": 9,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E02_S01_C1_R0",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E02_S01_C1_R1",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E02_S02_C3_R3",
+      "buildings_count": 9,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S00_C0_R3",
+      "buildings_count": 2,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S01_C0_R3",
+      "buildings_count": 3,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S01_C1_R0",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S01_C1_R1",
+      "buildings_count": 4,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S01_C3_R2",
+      "buildings_count": 1,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S01_C3_R3",
+      "buildings_count": 9,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S02_C0_R0",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S02_C0_R1",
+      "buildings_count": 8,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S02_C0_R2",
+      "buildings_count": 2,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S02_C0_R3",
+      "buildings_count": 7,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S02_C1_R0",
+      "buildings_count": 10,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S02_C1_R2",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S02_C1_R3",
+      "buildings_count": 1,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S02_C2_R0",
+      "buildings_count": 5,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S02_C2_R1",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S02_C2_R2",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S02_C2_R3",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S02_C3_R0",
+      "buildings_count": 8,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S02_C3_R1",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S02_C3_R2",
+      "buildings_count": 1,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S02_C3_R3",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S03_C0_R3",
+      "buildings_count": 9,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S03_C1_R0",
+      "buildings_count": 3,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S03_C1_R1",
+      "buildings_count": 1,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S03_C1_R2",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S03_C1_R3",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S03_C2_R0",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S03_C2_R1",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S03_C2_R2",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S03_C2_R3",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S03_C3_R0",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S03_C3_R1",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_E03_S03_C3_R2",
+      "buildings_count": 0,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
+    },
+    {
+      "block_id": "M_W01_S03_C0_R3",
+      "buildings_count": 1,
+      "reason": "Tiểu ô thuần mặt nước sông Sài Gòn / kênh rạch / cảng nước hoặc lâm viên (< 18 công trình), giữ nguyên mặt nước liên tục và cảnh quan tự nhiên từ ô cha 2x2 km."
     }
   ],
   "release_packaged": {
-    "packaged_at_utc": "2026-12-04T13:12:51Z",
+    "packaged_at_utc": "2026-12-04T13:36:01Z",
     "package_dir": "D:\\MAA\\HCMC_3D_DIGITAL_TWIN\\OUTPUT\\01_SAN_PHAM_TRUC_QUAN\\GOI_SAN_PHAM_HCMC_3D_DIGITAL_TWIN",
-    "total_cycles_completed": 24,
-    "microblocks_count": 128,
+    "total_cycles_completed": 25,
+    "microblocks_count": 341,
     "landmarks_count": 123,
     "tiles_count": 143,
-    "publish_size_mb": 767.84,
+    "publish_size_mb": 966.91,
     "qa_overall_ok": true
   }
 }
