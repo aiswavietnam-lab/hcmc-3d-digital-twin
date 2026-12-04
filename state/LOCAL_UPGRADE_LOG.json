@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T09:16:00Z",
-  "current_publish_size_mb": 491.91,
+  "last_updated_utc": "2026-12-04T09:19:30Z",
+  "current_publish_size_mb": 503.3,
   "in_progress": null,
   "completed": [
     {
@@ -532,6 +532,31 @@
         "state/LOCAL_UPGRADE_LOG.json"
       ],
       "commit_hash": "198555f",
+      "push_status": "pushed_origin_main"
+    },
+    {
+      "cycle_id": "3.6",
+      "phase": "PHASE_3_HCMC_MICROBLOCKS_EXPANSION",
+      "title": "Mở rộng 4 tiểu ô LOD3 PBR tại Phú Mỹ Hưng Q7 (T_E00_S03: C3_R0, C3_R1, C2_R0, C1_R2) đạt mốc 40 microblocks",
+      "completed_at_utc": "2026-12-04T09:19:30Z",
+      "size_before_mb": 491.91,
+      "size_after_mb": 503.3,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "microblocks_total": 40
+      },
+      "files": [
+        "scripts/drive_state.json",
+        "assets/microblocks/M_E00_S03_*.glb",
+        "api/world-index.json",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "49168bc",
       "push_status": "pushed_origin_main"
     }
   ],

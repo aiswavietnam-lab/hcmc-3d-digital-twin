@@ -3985,5 +3985,29 @@
     "modifiedTime": "2026-12-04T09:14:22.958Z",
     "size": "8995180",
     "draco_optimized": true
+  },
+  "assets/microblocks/M_E00_S03_C1_R2.glb": {
+    "id": "local-1562683",
+    "modifiedTime": "2026-12-04T09:17:04.977Z",
+    "size": "8502036",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E00_S03_C2_R0.glb": {
+    "id": "local-1562681",
+    "modifiedTime": "2026-12-04T09:17:03.319Z",
+    "size": "7725368",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E00_S03_C3_R0.glb": {
+    "id": "local-1562677",
+    "modifiedTime": "2026-12-04T09:17:00.071Z",
+    "size": "9329500",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E00_S03_C3_R1.glb": {
+    "id": "local-1562679",
+    "modifiedTime": "2026-12-04T09:17:01.711Z",
+    "size": "8250492",
+    "draco_optimized": true
   }
 }
