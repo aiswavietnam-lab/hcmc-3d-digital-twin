@@ -113,6 +113,7 @@
   sunLight.shadow.camera.near = 100;
   sunLight.shadow.camera.far = 9200;
   sunLight.shadow.bias = -0.00035;
+  sunLight.shadow.normalBias = 0.02;
   const shadowHalfExtent = 3200;
   sunLight.shadow.camera.left = -shadowHalfExtent;
   sunLight.shadow.camera.right = shadowHalfExtent;
@@ -124,20 +125,35 @@
   let sunDirOffset = new THREE.Vector3(1800, 1800, 1100);
   let lastShadowSnapX = Infinity;
   let lastShadowSnapZ = Infinity;
+  const _shadowForward = new THREE.Vector3();
+  const _shadowRight = new THREE.Vector3();
+  const _shadowUp = new THREE.Vector3();
+  const _shadowWorldUp = new THREE.Vector3(0, 1, 0);
 
   function markShadowDirty() {
     renderer.shadowMap.needsUpdate = true;
   }
 
   function updateSmartSunShadow(force) {
-    // Snap shadow frustum to 32m world texel grid -> eliminates shadow edge shimmering & redundant shadow passes!
-    const snapX = Math.round(camState.target.x / 32) * 32;
-    const snapZ = Math.round(camState.target.z / 32) * 32;
-    if (force || snapX !== lastShadowSnapX || snapZ !== lastShadowSnapZ) {
+    // True Light-Space Texel Snapping: projects camera target into sun basis and snaps to shadow texel grid!
+    const mapRes = Math.max(512, sunLight.shadow.mapSize.width || 2048);
+    const texelSize = (shadowHalfExtent * 2) / mapRes;
+    _shadowForward.copy(sunDirOffset).normalize();
+    _shadowRight.crossVectors(_shadowWorldUp, _shadowForward).normalize();
+    if (_shadowRight.lengthSq() < 0.001) _shadowRight.set(1, 0, 0);
+    _shadowUp.crossVectors(_shadowForward, _shadowRight).normalize();
+
+    const projR = Math.round(camState.target.dot(_shadowRight) / texelSize) * texelSize;
+    const projU = Math.round(camState.target.dot(_shadowUp) / texelSize) * texelSize;
+    const snapX = _shadowRight.x * projR + _shadowUp.x * projU;
+    const snapY = _shadowRight.y * projR + _shadowUp.y * projU;
+    const snapZ = _shadowRight.z * projR + _shadowUp.z * projU;
+
+    if (force || Math.abs(snapX - lastShadowSnapX) > 0.1 || Math.abs(snapZ - lastShadowSnapZ) > 0.1) {
       lastShadowSnapX = snapX;
       lastShadowSnapZ = snapZ;
-      sunLight.target.position.set(snapX, 0, snapZ);
-      sunLight.position.set(snapX + sunDirOffset.x, sunDirOffset.y, snapZ + sunDirOffset.z);
+      sunLight.target.position.set(snapX, snapY, snapZ);
+      sunLight.position.set(snapX + sunDirOffset.x, snapY + sunDirOffset.y, snapZ + sunDirOffset.z);
       sunLight.target.updateMatrixWorld();
       renderer.shadowMap.needsUpdate = true;
     }
@@ -1584,9 +1600,14 @@
     const m = minutes % 60;
     document.getElementById('time-value').textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
     const frac = minutes / 1440;
-    const sunAngle = (frac - 0.25) * Math.PI * 2;
-    const sunElev = Math.sin(sunAngle);
-    const sunAzim = Math.cos(sunAngle);
+    // Solar path calibrated for Ho Chi Minh City tropical latitude 10.77°N (declination ~14°N)
+    const latRad = 10.77 * Math.PI / 180;
+    const declRad = 14.0 * Math.PI / 180;
+    const hourAngle = (frac - 0.5) * Math.PI * 2;
+    const sinElev = Math.sin(latRad) * Math.sin(declRad) + Math.cos(latRad) * Math.cos(declRad) * Math.cos(hourAngle);
+    const sunElev = Math.max(-1.0, Math.min(1.0, sinElev));
+    const sunAzim = -Math.sin(hourAngle);
+    const sunSouth = Math.cos(latRad) * Math.sin(declRad) - Math.sin(latRad) * Math.cos(declRad) * Math.cos(hourAngle);
     const dayFactor = Math.max(0, Math.min(1, sunElev * 1.4 + 0.15));
 
     const nightColor = new THREE.Color(0x091326);
@@ -1601,9 +1622,9 @@
     sunLight.color.setHSL(0.08 + dayFactor * 0.04, 0.65 - dayFactor * 0.50, 0.68 + dayFactor * 0.28);
 
     sunDirOffset.set(
-      sunAzim * 2100,
-      Math.max(420, Math.abs(sunElev) * 2400 + 380),
-      1050
+      sunAzim * 2250,
+      Math.max(420, Math.abs(sunElev) * 2450 + 380),
+      Math.max(480, sunSouth * 1400 + 820)
     );
     if (pbrStudio) {
       pbrStudio.updateEnvironment(minutes, dayFactor, sunElev, sunAzim, currentNightFactor);
@@ -1754,6 +1775,16 @@
     });
   }
 
+  const atmosphereToggle = document.getElementById('toggle-atmosphere-sky');
+  if (atmosphereToggle) {
+    atmosphereToggle.addEventListener('change', () => {
+      if (pbrStudio && pbrStudio.setGraphicsOption) {
+        pbrStudio.setGraphicsOption('atmosphereSky', atmosphereToggle.checked);
+        applyTimeOfDay(Number(timeSlider.value));
+      }
+    });
+  }
+
   const qualityTierSelect = document.getElementById('quality-tier-select');
   if (qualityTierSelect) {
     qualityTierSelect.addEventListener('change', () => {
@@ -1763,12 +1794,19 @@
       }
       if (tier === 'mobile') {
         renderer.setPixelRatio(1);
+        sunLight.shadow.mapSize.set(1024, 1024);
       } else if (tier === 'balanced') {
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        sunLight.shadow.mapSize.set(2048, 2048);
       } else {
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        sunLight.shadow.mapSize.set(2048, 2048);
       }
-      markShadowDirty();
+      if (sunLight.shadow.map) {
+        sunLight.shadow.map.dispose();
+        sunLight.shadow.map = null;
+      }
+      updateSmartSunShadow(true);
     });
   }
 

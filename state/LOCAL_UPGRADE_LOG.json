@@ -1,10 +1,10 @@
-﻿{
+{
   "project": "HCMC_3D_DIGITAL_TWIN",
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T07:38:00Z",
-  "current_publish_size_mb": 430.02,
+  "last_updated_utc": "2026-12-04T07:47:00Z",
+  "current_publish_size_mb": 430.03,
   "in_progress": null,
   "completed": [
     {
@@ -307,7 +307,7 @@
     {
       "cycle_id": "2.1",
       "phase": "PHASE_2_WEBGL_AAA_ENGINE",
-      "title": "Máº·t nÆ°á»›c sÃ´ng SÃ i GÃ²n & kÃªnh ráº¡ch siÃªu thá»±c (Custom GLSL onBeforeCompile sÃ³ng Ä‘a táº§ng + Fresnel + Ä‘á»™ sÃ¢u phÃ¹ sa + pháº£n chiáº¿u Ä‘Ãªm) & cÃ´ng táº¯c UI + Quality Tier",
+      "title": "Mặt nước sông Sài Gòn & kênh rạch siêu thực (Custom GLSL onBeforeCompile sóng đa tầng + Fresnel + độ sâu phù sa + phản chiếu đêm) & công tắc UI + Quality Tier",
       "completed_at_utc": "2026-12-04T07:38:00Z",
       "size_before_mb": 430.01,
       "size_after_mb": 430.02,
@@ -326,7 +326,32 @@
         "index.html",
         "state/LOCAL_UPGRADE_LOG.json"
       ],
-      "commit_hash": "32a941e",
+      "commit_hash": "c23062d",
+      "push_status": "committed_local_pending_github_auth"
+    },
+    {
+      "cycle_id": "2.2",
+      "phase": "PHASE_2_WEBGL_AAA_ENGINE",
+      "title": "Khí quyển Rayleigh/Mie 10.77°N, mây tầng trôi chậm, Contact AO chân công trình, Light-Space Texel Snapping bóng đổ & đèn đêm biểu tượng",
+      "completed_at_utc": "2026-12-04T07:47:00Z",
+      "size_before_mb": 430.02,
+      "size_after_mb": 430.03,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "webgl_tris_range": "10.8M-14.3M"
+      },
+      "files": [
+        "js/pbr_studio_engine.js",
+        "js/hcmc_viewer.js",
+        "index.html",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "b3dac1b",
       "push_status": "committed_local_pending_github_auth"
     }
   ],
