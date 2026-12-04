@@ -4537,5 +4537,1283 @@
     "modifiedTime": "2026-12-04T09:43:18.218Z",
     "size": "6483528",
     "draco_optimized": true
+  },
+  "assets/microblocks/M_E00_S02_C2_R3.glb": {
+    "id": "1CzIQ4nJg9sMyycJ-J4dkid2yRDaFW9BX",
+    "modifiedTime": "2026-12-04T13:30:46.737Z",
+    "size": "4845176",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E00_S02_C3_R3.glb": {
+    "id": "1ldawOYbnrScA28wFJMRV19tnlyg1QTwE",
+    "modifiedTime": "2026-12-04T13:30:37.901Z",
+    "size": "10742572",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S01_C0_R2.glb": {
+    "id": "1PczZxLrPx-7uscZx_-TSk7UgzNZIW_d1",
+    "modifiedTime": "2026-12-04T13:30:42.545Z",
+    "size": "14226744",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S01_C1_R3.glb": {
+    "id": "1nvPzr8W8X6PGWgj0eqROdip2ypbPh3Ce",
+    "modifiedTime": "2026-12-04T13:30:51.553Z",
+    "size": "11219912",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S01_C2_R2.glb": {
+    "id": "1DCmq8pSaP07Wc3aO7JYwP92uF0sLsKFf",
+    "modifiedTime": "2026-12-04T13:30:53.150Z",
+    "size": "2181228",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S01_C3_R0.glb": {
+    "id": "1Ol2bAwNz3g5RZWszWYfUpGI09HaQH1kN",
+    "modifiedTime": "2026-12-04T13:30:34.924Z",
+    "size": "6696168",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S02_C0_R3.glb": {
+    "id": "1oRcwuaUw5bpZJMwOyvwVY_td6f0sIHdE",
+    "modifiedTime": "2026-12-04T13:30:51.325Z",
+    "size": "5714508",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E00_S02_C0_R2.glb": {
+    "id": "19skptuDcbLEcPMNCAserRFxk4UkhAW82",
+    "modifiedTime": "2026-12-04T13:30:43.005Z",
+    "size": "3175892",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E00_S02_C1_R2.glb": {
+    "id": "1AFfBhrJ-A4CWwdXRh5kjegSJCGYGo53F",
+    "modifiedTime": "2026-12-04T13:30:44.720Z",
+    "size": "6022336",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E00_S02_C1_R3.glb": {
+    "id": "1bMLAgvzcCPEKq-w1ZHXjylMGl5k6ucB9",
+    "modifiedTime": "2026-12-04T13:30:45.305Z",
+    "size": "1846004",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E00_S02_C3_R0.glb": {
+    "id": "1FBahxDehfr8gTmYfPu5UZUdYBWmAFC5g",
+    "modifiedTime": "2026-12-04T13:30:49.796Z",
+    "size": "10264960",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E00_S02_C3_R1.glb": {
+    "id": "1qGxcyyHZHlJo_tou9lXvTI_bu71WnI1N",
+    "modifiedTime": "2026-12-04T13:30:52.887Z",
+    "size": "10677076",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E00_S02_C3_R2.glb": {
+    "id": "1-ZiFLYelCu3WTQ2b9m0ZMIhv_oVb6mLw",
+    "modifiedTime": "2026-12-04T13:30:34.487Z",
+    "size": "9828724",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S01_C0_R1.glb": {
+    "id": "1Gpc1I11SPDd9ZcQKIGH8WaCmThVuukCL",
+    "modifiedTime": "2026-12-04T13:30:38.904Z",
+    "size": "3278880",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S01_C0_R3.glb": {
+    "id": "1f0HDsUB9C4kMsLco5G994_nxXIYTALML",
+    "modifiedTime": "2026-12-04T13:30:45.745Z",
+    "size": "10086148",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S01_C1_R0.glb": {
+    "id": "16KtwBY-70W8IjV5UJY_QnMVqVn8cu1zS",
+    "modifiedTime": "2026-12-04T13:30:46.582Z",
+    "size": "2155328",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S01_C1_R2.glb": {
+    "id": "1GWQAEHKAKtwHd-jaAtsLVhogJkiK6grm",
+    "modifiedTime": "2026-12-04T13:30:48.077Z",
+    "size": "5193464",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S01_C2_R0.glb": {
+    "id": "1e97mfvT0ShU6WlGFm1OX0iq6cmUlOFsJ",
+    "modifiedTime": "2026-12-04T13:30:52.597Z",
+    "size": "3212108",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S01_C2_R3.glb": {
+    "id": "1ilUCodKzAQGbs-VLd4UZ-0PBdzWSml5h",
+    "modifiedTime": "2026-12-04T13:30:54.445Z",
+    "size": "6778112",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S01_C3_R2.glb": {
+    "id": "1_DFSy0pwydgf282en31psEsrhGkdZU6l",
+    "modifiedTime": "2026-12-04T13:30:35.971Z",
+    "size": "1791028",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S01_C3_R3.glb": {
+    "id": "1ApZqNzK6zVZfs1JydfgaBanEC9Gb4yuk",
+    "modifiedTime": "2026-12-04T13:30:39.288Z",
+    "size": "10882392",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S02_C0_R0.glb": {
+    "id": "1BndQJ_5GvlkVlzZm7LPoWFevIiVu4ypd",
+    "modifiedTime": "2026-12-04T13:30:43.090Z",
+    "size": "12637240",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S02_C0_R1.glb": {
+    "id": "13Tr9LSMIqsfLuK5RRLUyjfs2RJ7REGlP",
+    "modifiedTime": "2026-12-04T13:30:46.524Z",
+    "size": "10625900",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S02_C0_R2.glb": {
+    "id": "1sEfCbpQAIKG1Ub1qNGdOhEnMSiEV312Q",
+    "modifiedTime": "2026-12-04T13:30:49.494Z",
+    "size": "9293524",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S02_C1_R0.glb": {
+    "id": "1IeISfoXo_o26GlWFntH93UmEPEd8wB06",
+    "modifiedTime": "2026-12-04T13:30:54.016Z",
+    "size": "11102088",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S02_C1_R1.glb": {
+    "id": "1zK1pznrphFjiMsUjXGRr1ZPIxwYRSVnk",
+    "modifiedTime": "2026-12-04T13:30:56.563Z",
+    "size": "10156416",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S02_C1_R2.glb": {
+    "id": "1M_y-pxDI99AS3MCC2syCh8dJIKV0xyu2",
+    "modifiedTime": "2026-12-04T13:30:59.665Z",
+    "size": "11318052",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S02_C1_R3.glb": {
+    "id": "1jFtcb_3o4LnlluDRejUE2mOgAd7f545B",
+    "modifiedTime": "2026-12-04T13:31:01.617Z",
+    "size": "7230200",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S02_C2_R0.glb": {
+    "id": "1HSo20PX6qzmwu1H7GGhodOUpxkalSMUn",
+    "modifiedTime": "2026-12-04T13:30:34.404Z",
+    "size": "9655752",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S02_C2_R1.glb": {
+    "id": "1ISHZeq7YtBgydcACbHJNqJIoXAwdFXP8",
+    "modifiedTime": "2026-12-04T13:30:38.113Z",
+    "size": "11995656",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S02_C2_R2.glb": {
+    "id": "12A0AT7aj4FMeHSBkG3BUdqA7KM2qGPRH",
+    "modifiedTime": "2026-12-04T13:30:41.262Z",
+    "size": "10470788",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S02_C2_R3.glb": {
+    "id": "12CiIEHd7injk6Sek5wq_AUL-QDlGMwHe",
+    "modifiedTime": "2026-12-04T13:30:44.223Z",
+    "size": "8930800",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S02_C3_R0.glb": {
+    "id": "13_ky0b1CvQEe_VVR0ySS1t_cV32GIvm5",
+    "modifiedTime": "2026-12-04T13:30:46.510Z",
+    "size": "7744428",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S02_C3_R1.glb": {
+    "id": "1RN2GoAPG4yeMEXVFZrFSFIBflr2Oi5-j",
+    "modifiedTime": "2026-12-04T13:30:47.735Z",
+    "size": "3501828",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S02_C3_R2.glb": {
+    "id": "1Ze9TRJONVPqpmIgtxg6d03aTGSFTbJKO",
+    "modifiedTime": "2026-12-04T13:30:50.142Z",
+    "size": "7823612",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S02_C3_R3.glb": {
+    "id": "1Rmd2rXDVA_yhwkVZ2oitSbDIiuJWsA-P",
+    "modifiedTime": "2026-12-04T13:30:53.091Z",
+    "size": "9589172",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S03_C0_R0.glb": {
+    "id": "1dOlSTJVK5F_ZCAKlV-vIZPgqYRhCgQaP",
+    "modifiedTime": "2026-12-04T13:30:55.045Z",
+    "size": "8208412",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S03_C0_R1.glb": {
+    "id": "1J6qJBURJ_9Kja1dh8jbDytZ72oG_FyPW",
+    "modifiedTime": "2026-12-04T13:30:56.362Z",
+    "size": "6271196",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S03_C0_R2.glb": {
+    "id": "1Zf5wtBWcnmlnG9kZzW0pKLTXjUARZRCc",
+    "modifiedTime": "2026-12-04T13:30:57.594Z",
+    "size": "4265644",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S03_C0_R3.glb": {
+    "id": "10CLOWT4l7hhQ13IQoWdQG5OMeFbCBjZH",
+    "modifiedTime": "2026-12-04T13:30:32.499Z",
+    "size": "1628320",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S03_C1_R0.glb": {
+    "id": "1_M6smLtyHA5_30YFiDgOz0dW5QH-JxSs",
+    "modifiedTime": "2026-12-04T13:30:33.007Z",
+    "size": "2348592",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S03_C1_R1.glb": {
+    "id": "1_cG4pxuaBziQUCzfRk52PTbb8vDYOyjk",
+    "modifiedTime": "2026-12-04T13:30:33.829Z",
+    "size": "3177716",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S03_C1_R2.glb": {
+    "id": "1omAfTQ-WqLggT_hO29e8_iMdDhb7LqD2",
+    "modifiedTime": "2026-12-04T13:30:35.237Z",
+    "size": "4953900",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S03_C2_R0.glb": {
+    "id": "1vpAbgAKMjiaUfW0AckzJm6LBUi6A2Ybz",
+    "modifiedTime": "2026-12-04T13:30:36.459Z",
+    "size": "3173000",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S03_C2_R1.glb": {
+    "id": "1nRvi0WbRAOGvJRyCwZ5kNOuQgLZRIfET",
+    "modifiedTime": "2026-12-04T13:30:37.168Z",
+    "size": "1969884",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S03_C2_R2.glb": {
+    "id": "1uWikfonKrfPFtmkdGsVthlS4wDb1QIxb",
+    "modifiedTime": "2026-12-04T13:30:38.119Z",
+    "size": "2490908",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S03_C3_R0.glb": {
+    "id": "1P59OhjEKowQkAjbK4xlmjsJQEsJAERhg",
+    "modifiedTime": "2026-12-04T13:30:39.202Z",
+    "size": "2879724",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S03_C3_R1.glb": {
+    "id": "1AG5i26UJzsIOUPtCeyoVvJ2xspQTiZzo",
+    "modifiedTime": "2026-12-04T13:30:39.734Z",
+    "size": "2098644",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E01_S03_C3_R2.glb": {
+    "id": "18-CwvoBp3EAI5zkV9Q-UpHMCDx5TpDTB",
+    "modifiedTime": "2026-12-04T13:30:40.659Z",
+    "size": "2654300",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_N01_C0_R0.glb": {
+    "id": "1LLLOSZWntvNuob2UUixyOk2QdTubWUBD",
+    "modifiedTime": "2026-12-04T13:30:48.030Z",
+    "size": "11029204",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_N01_C0_R1.glb": {
+    "id": "1dSHHSFJ4S_N0qb4yvzqequ-poJ6ZLxfv",
+    "modifiedTime": "2026-12-04T13:30:49.259Z",
+    "size": "3286144",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_N01_C0_R2.glb": {
+    "id": "1t6_ItTKDCofgRqNtnuHUDzCLayUNxvF9",
+    "modifiedTime": "2026-12-04T13:30:51.488Z",
+    "size": "8485592",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_N01_C0_R3.glb": {
+    "id": "1_o1c6SVcRZi350-xYl7TgdRc93GZVdEc",
+    "modifiedTime": "2026-12-04T13:30:38.099Z",
+    "size": "11210948",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_N01_C1_R0.glb": {
+    "id": "1WZ2bRgksjLSGof3Z6LSKLRNA-xbcGpap",
+    "modifiedTime": "2026-12-04T13:30:41.112Z",
+    "size": "10306092",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_N01_C1_R1.glb": {
+    "id": "1N6IaRsmXWfHLiGq1ZwTfhhOF-C12aMfI",
+    "modifiedTime": "2026-12-04T13:30:43.495Z",
+    "size": "6183004",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_N01_C1_R2.glb": {
+    "id": "1qJiq4p8IGxDqK7ZBAzqFS9rM9d9sXuPE",
+    "modifiedTime": "2026-12-04T13:30:46.569Z",
+    "size": "9686600",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_N01_C1_R3.glb": {
+    "id": "17bAqMcWyPiExzsuVG7-l6ce_T-Xv-QTN",
+    "modifiedTime": "2026-12-04T13:30:49.380Z",
+    "size": "9651832",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_N01_C2_R0.glb": {
+    "id": "1qxo-kYtFBhuPe_F_miiYU_Cjjfp7_GPl",
+    "modifiedTime": "2026-12-04T13:30:52.273Z",
+    "size": "9927876",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_N01_C2_R1.glb": {
+    "id": "1lxvoA7Vj_-ULFvUGFDEh_UDR3Fb88A6n",
+    "modifiedTime": "2026-12-04T13:30:54.018Z",
+    "size": "7013604",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_N01_C2_R2.glb": {
+    "id": "1HIOmwrJ0yMAt7eeIE7kHGW3SmmDLg-nv",
+    "modifiedTime": "2026-12-04T13:30:56.099Z",
+    "size": "7740728",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_N01_C2_R3.glb": {
+    "id": "1x090gj4MljN2fFtmo4wik3kXrDs57RTG",
+    "modifiedTime": "2026-12-04T13:30:57.252Z",
+    "size": "4253984",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_N01_C3_R0.glb": {
+    "id": "1_lZ4RzMj0Rypg3aKzLOvJzCHuKZyMsw7",
+    "modifiedTime": "2026-12-04T13:30:59.093Z",
+    "size": "6478140",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_N01_C3_R1.glb": {
+    "id": "1cNVoSrDLJuOWwKJOUyLXu-iLd9OrD0kD",
+    "modifiedTime": "2026-12-04T13:31:00.372Z",
+    "size": "4708752",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_N01_C3_R2.glb": {
+    "id": "17eiag6WlTIBs4e-4YFkIx5AnyK6kSHtV",
+    "modifiedTime": "2026-12-04T13:30:37.146Z",
+    "size": "9434972",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_N01_C3_R3.glb": {
+    "id": "1B2FUALQ2oLxaVw3UiXSJAlZDj0m0aKa-",
+    "modifiedTime": "2026-12-04T13:30:39.381Z",
+    "size": "6814028",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S00_C0_R0.glb": {
+    "id": "1x63rsPffnb-MKirJPg7J9T6A2TRk6l2d",
+    "modifiedTime": "2026-12-04T13:30:41.306Z",
+    "size": "7604412",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S00_C0_R1.glb": {
+    "id": "1sJiNX0KIG5tRCX6uy8xjnbm2ga9OIK10",
+    "modifiedTime": "2026-12-04T13:30:42.499Z",
+    "size": "3267260",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S00_C0_R3.glb": {
+    "id": "18KDxA_WA1HRWn9V-hMRFaTaBUMM_wWvE",
+    "modifiedTime": "2026-12-04T13:30:43.567Z",
+    "size": "3121240",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S00_C1_R0.glb": {
+    "id": "1o-wVhD48a-79AgMuqo4gu_81kwrKvufZ",
+    "modifiedTime": "2026-12-04T13:30:45.716Z",
+    "size": "7195976",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S00_C1_R1.glb": {
+    "id": "1fzRP65YzlNxqef-y7AGbLVvooq8XtXjd",
+    "modifiedTime": "2026-12-04T13:30:46.377Z",
+    "size": "2099276",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S00_C2_R0.glb": {
+    "id": "1rwOx4KrkiZI95oxuUbWk1e_M9eYW2r5G",
+    "modifiedTime": "2026-12-04T13:30:47.342Z",
+    "size": "3575424",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S00_C2_R1.glb": {
+    "id": "1VPSTqwmcZvAdo5O-4NFTun3E8HplOcTM",
+    "modifiedTime": "2026-12-04T13:30:48.071Z",
+    "size": "2410024",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S00_C2_R3.glb": {
+    "id": "1H16V8Qh5t1JqYpaCosPwdpa0SbmDmtgu",
+    "modifiedTime": "2026-12-04T13:30:48.487Z",
+    "size": "1743612",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S00_C3_R0.glb": {
+    "id": "13QOi_h8pnKovVSG5N1_dx-ta0qOMOaf3",
+    "modifiedTime": "2026-12-04T13:30:49.264Z",
+    "size": "3031660",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S00_C3_R1.glb": {
+    "id": "1mpy0_5toiT81khIp69b0OilEJUprGmXY",
+    "modifiedTime": "2026-12-04T13:30:32.784Z",
+    "size": "2203192",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S00_C3_R3.glb": {
+    "id": "138OCJ6ObfrbKzq2oCWY5rZ_nZbjihkIX",
+    "modifiedTime": "2026-12-04T13:30:33.351Z",
+    "size": "2306648",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S01_C0_R2.glb": {
+    "id": "1PAAe0bnlWKoyJ9BENl2pRYS4kRDJ7BW6",
+    "modifiedTime": "2026-12-04T13:30:33.675Z",
+    "size": "1600016",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S01_C0_R3.glb": {
+    "id": "1ow9cNRTpZIdb03wGaGNaASwVXg3rvsl7",
+    "modifiedTime": "2026-12-04T13:30:36.842Z",
+    "size": "11345040",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S01_C1_R2.glb": {
+    "id": "178IprdwYxB61aZoe0AZuqwQ--fKaILrn",
+    "modifiedTime": "2026-12-04T13:30:37.955Z",
+    "size": "3179568",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S01_C1_R3.glb": {
+    "id": "1KOzhohrZV5jLyaUL_PBSKg5eZM6MeX2W",
+    "modifiedTime": "2026-12-04T13:30:38.777Z",
+    "size": "3059584",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S01_C2_R0.glb": {
+    "id": "1fowQvv6EI1CA1vznVkMAl5PRoYw6QzgC",
+    "modifiedTime": "2026-12-04T13:30:39.394Z",
+    "size": "1894784",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S01_C2_R1.glb": {
+    "id": "135wui8tifDdMFsDxPlSnnfkQZv0YgtFB",
+    "modifiedTime": "2026-12-04T13:30:39.914Z",
+    "size": "1977532",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S01_C2_R2.glb": {
+    "id": "1kWst-8ROVehzFELm5DoV7cW0hO7hDxgE",
+    "modifiedTime": "2026-12-04T13:30:41.430Z",
+    "size": "4448680",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S01_C2_R3.glb": {
+    "id": "1jYglJZD127gBe5PcXocHgZaVMlUX3DxM",
+    "modifiedTime": "2026-12-04T13:30:42.706Z",
+    "size": "4152896",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S01_C3_R0.glb": {
+    "id": "1e4trlEjeq0FtaXr7pos8DH1cQFBoihjn",
+    "modifiedTime": "2026-12-04T13:30:43.793Z",
+    "size": "3445252",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S01_C3_R1.glb": {
+    "id": "1yhVRYCkwHrZx5Gq5kpxGR_F8SjVFsdRq",
+    "modifiedTime": "2026-12-04T13:30:33.685Z",
+    "size": "2762244",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S01_C3_R2.glb": {
+    "id": "1tIdAEluQFbNft_c5jD-Ok1s8gZhIBKMa",
+    "modifiedTime": "2026-12-04T13:30:34.580Z",
+    "size": "2957784",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S01_C3_R3.glb": {
+    "id": "1Douu_Qc-R_fJ2XTe1K4fup-PSbHecyqX",
+    "modifiedTime": "2026-12-04T13:30:35.519Z",
+    "size": "3311240",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S02_C0_R0.glb": {
+    "id": "1m9KUBGGUEYgflU3O3hmXkSDxnx_t_v3V",
+    "modifiedTime": "2026-12-04T13:30:38.916Z",
+    "size": "10536572",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S02_C0_R1.glb": {
+    "id": "1PazooXiFAMNPnWyTHt27B8tZNhoV5joL",
+    "modifiedTime": "2026-12-04T13:30:42.344Z",
+    "size": "10681512",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S02_C0_R2.glb": {
+    "id": "1sJfLk3nqqee8YlYBQJ8CTIQ1gPaU3fon",
+    "modifiedTime": "2026-12-04T13:30:45.570Z",
+    "size": "9635680",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S02_C0_R3.glb": {
+    "id": "1px5Y_pbyc6oKd1RbpbQGxqTq0--oA3m_",
+    "modifiedTime": "2026-12-04T13:30:48.680Z",
+    "size": "11278116",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S02_C1_R0.glb": {
+    "id": "1w7TeLbtRgSNACJ3KvnyWiqTf2J3Ohucd",
+    "modifiedTime": "2026-12-04T13:30:51.607Z",
+    "size": "11047272",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S02_C1_R1.glb": {
+    "id": "14ok0loc59HMJec2pZ1JS2clOBk0Cgo1B",
+    "modifiedTime": "2026-12-04T13:30:54.317Z",
+    "size": "10211532",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S02_C1_R2.glb": {
+    "id": "1TFA3Joal3qMlzDgF0mELDAg2d0oSmKGx",
+    "modifiedTime": "2026-12-04T13:30:57.151Z",
+    "size": "11085504",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S02_C1_R3.glb": {
+    "id": "1sMbaLsJcM_Zz4GA2EwgvVZ_FS_wnSQA2",
+    "modifiedTime": "2026-12-04T13:30:59.909Z",
+    "size": "9183124",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S02_C2_R0.glb": {
+    "id": "1qymovE149w-fo0S4sdOX7MPkhTVj4zrE",
+    "modifiedTime": "2026-12-04T13:30:36.786Z",
+    "size": "4169692",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S02_C2_R1.glb": {
+    "id": "1Nz5TurZiNg-n6guxKKPxzs1V9pnGFS9I",
+    "modifiedTime": "2026-12-04T13:30:38.633Z",
+    "size": "5142344",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S02_C2_R2.glb": {
+    "id": "1riOdyr5OT6rQK_NGqgX89oOZlKZa5w6x",
+    "modifiedTime": "2026-12-04T13:30:41.415Z",
+    "size": "10191460",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S02_C2_R3.glb": {
+    "id": "1EtUgyi4Da0jF_YWvLe4kLqyAjul7-9Oi",
+    "modifiedTime": "2026-12-04T13:30:44.547Z",
+    "size": "10858800",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S02_C3_R0.glb": {
+    "id": "199nRwQNLetJsjd1qOw33c7uz3dPXooar",
+    "modifiedTime": "2026-12-04T13:30:45.337Z",
+    "size": "2330040",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S02_C3_R1.glb": {
+    "id": "1rcYc7JkMUwZ2TzJpbeFbz7lvMbihDCGq",
+    "modifiedTime": "2026-12-04T13:30:45.978Z",
+    "size": "2060216",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S02_C3_R2.glb": {
+    "id": "15H5I0_0ZXvLMOJvAvXslkqCfu7tZd14L",
+    "modifiedTime": "2026-12-04T13:30:46.912Z",
+    "size": "3325084",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S03_C0_R0.glb": {
+    "id": "14e3qFIKG56ivUVM4-7k3uilCs69IXrNV",
+    "modifiedTime": "2026-12-04T13:30:48.865Z",
+    "size": "6873140",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S03_C0_R1.glb": {
+    "id": "1rjU3v7xMfVfYyuK9EXzqs4Rh4127LL1S",
+    "modifiedTime": "2026-12-04T13:30:49.831Z",
+    "size": "2794072",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S03_C0_R2.glb": {
+    "id": "1gk9C02lbkp9zmH_6zRr1-W23K2asS11c",
+    "modifiedTime": "2026-12-04T13:30:51.257Z",
+    "size": "4309688",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S03_C0_R3.glb": {
+    "id": "1f5u3Unq2E5mDyOL4kqgoRSHENRl9EwgH",
+    "modifiedTime": "2026-12-04T13:30:36.134Z",
+    "size": "3813480",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S03_C1_R0.glb": {
+    "id": "1u8AXe1a-1hkbnUr8khSz7c1ZzEKzhbP3",
+    "modifiedTime": "2026-12-04T13:30:39.438Z",
+    "size": "10551940",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S03_C1_R1.glb": {
+    "id": "1foXILbLTQ2onRKvVE96cy83gW6bsByJa",
+    "modifiedTime": "2026-12-04T13:30:42.345Z",
+    "size": "9329796",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S03_C1_R2.glb": {
+    "id": "1VXd4XlbObrddHlcxDoy9MhV4fNPI1_8q",
+    "modifiedTime": "2026-12-04T13:30:45.151Z",
+    "size": "9397264",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S03_C1_R3.glb": {
+    "id": "1uLKMNlZcyjkXQosR1Kp1HzlIRMksO7J_",
+    "modifiedTime": "2026-12-04T13:30:47.765Z",
+    "size": "8189480",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S03_C2_R0.glb": {
+    "id": "1SCbXjST6Qj0ZAdeawFyjgCp7Kc9d_3Ly",
+    "modifiedTime": "2026-12-04T13:30:50.376Z",
+    "size": "8315056",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S03_C2_R1.glb": {
+    "id": "1PAURshGSsnPB1o3cUHWqHqvt5pi4VyEO",
+    "modifiedTime": "2026-12-04T13:30:53.121Z",
+    "size": "9588968",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S03_C2_R2.glb": {
+    "id": "1-V7_wXEt_5qGnYXmRMzW2Y9CF8QG09Jv",
+    "modifiedTime": "2026-12-04T13:30:55.378Z",
+    "size": "8376288",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S03_C2_R3.glb": {
+    "id": "1fN0u0g3xHxcxfK65Kr_gj46wnoCASiS0",
+    "modifiedTime": "2026-12-04T13:30:57.998Z",
+    "size": "8827264",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S03_C3_R0.glb": {
+    "id": "1lmD8z-2YHClGxQr-uHUWvwJycvwlM2GR",
+    "modifiedTime": "2026-12-04T13:30:58.897Z",
+    "size": "3109084",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S03_C3_R1.glb": {
+    "id": "1hxNq5AmQ0aeGLpbieU1PCnmw4hoPsjeN",
+    "modifiedTime": "2026-12-04T13:30:35.996Z",
+    "size": "5354176",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S03_C3_R2.glb": {
+    "id": "1gu99tS3aPXMfGymTRoHBMm9NvbF1q0Rt",
+    "modifiedTime": "2026-12-04T13:30:37.350Z",
+    "size": "3120828",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E02_S03_C3_R3.glb": {
+    "id": "1fwGAKzjbO5HPNEU3uDvGTHgSgq2hiun1",
+    "modifiedTime": "2026-12-04T13:30:38.489Z",
+    "size": "3236180",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_N01_C0_R0.glb": {
+    "id": "1Ok8G_fmLvlnodvG8szQcUi4WlAfHUQCv",
+    "modifiedTime": "2026-12-04T13:30:39.993Z",
+    "size": "5213040",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_N01_C0_R1.glb": {
+    "id": "1Jf3O3uS_HUkGVnztIV1tqW9YR4Wfd4gi",
+    "modifiedTime": "2026-12-04T13:30:41.588Z",
+    "size": "4678512",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_N01_C0_R2.glb": {
+    "id": "1vrnMXaFVrI-QbFVDUE_NhFxaXu3KMwzj",
+    "modifiedTime": "2026-12-04T13:30:42.636Z",
+    "size": "3335256",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_N01_C0_R3.glb": {
+    "id": "1CSpHGZhEe-8jb18ogWMFlkk0_K39Zmjv",
+    "modifiedTime": "2026-12-04T13:30:45.393Z",
+    "size": "9218988",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_N01_C1_R0.glb": {
+    "id": "1K52iU0O4uX-6MpoYMq8S8Wd0io3xIP9g",
+    "modifiedTime": "2026-12-04T13:30:46.563Z",
+    "size": "3865120",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_N01_C1_R1.glb": {
+    "id": "1JUpF4J_DDsCZb52jy7ih6tpkZuWgSTHZ",
+    "modifiedTime": "2026-12-04T13:30:47.442Z",
+    "size": "3172216",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_N01_C1_R2.glb": {
+    "id": "1qx_9cV95xglJ1-J69fnjZy6EazIMqxiS",
+    "modifiedTime": "2026-12-04T13:30:48.797Z",
+    "size": "5097356",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_N01_C1_R3.glb": {
+    "id": "1wYhhQMh0V4mS49u5mUOEbc6PQf_HPT5K",
+    "modifiedTime": "2026-12-04T13:30:39.087Z",
+    "size": "3641512",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_N01_C2_R0.glb": {
+    "id": "1-LZGtUhjh-kOugf5baIBawhSnGzZH5Dj",
+    "modifiedTime": "2026-12-04T13:30:40.783Z",
+    "size": "5861228",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_N01_C2_R1.glb": {
+    "id": "17NvJHIjJ27puNVuhToW3-rvD9FvMngYi",
+    "modifiedTime": "2026-12-04T13:30:41.619Z",
+    "size": "2359420",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_N01_C2_R2.glb": {
+    "id": "1Sbosm1C5vCnb8SB7cQS2lKiS5X7ybWR6",
+    "modifiedTime": "2026-12-04T13:30:42.457Z",
+    "size": "1979912",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_N01_C2_R3.glb": {
+    "id": "1o-A191aMUf-YMAgpjOEu2Va9pzoHYurq",
+    "modifiedTime": "2026-12-04T13:30:44.368Z",
+    "size": "6478264",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_N01_C3_R0.glb": {
+    "id": "1yiarxlqggx_rhctSF1PPs_pW9SwKw_Vi",
+    "modifiedTime": "2026-12-04T13:30:45.035Z",
+    "size": "2168680",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_N01_C3_R1.glb": {
+    "id": "1d7Ibq5Zk-9-P5YcNBbWiamMTLeTrQ_im",
+    "modifiedTime": "2026-12-04T13:30:45.639Z",
+    "size": "1791028",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_N01_C3_R2.glb": {
+    "id": "1lnF47GR2fprJU6DlgnYZqxQVbcDaKsbP",
+    "modifiedTime": "2026-12-04T13:30:46.035Z",
+    "size": "1753320",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_N01_C3_R3.glb": {
+    "id": "1Mgp5O6avkek67KRgGK_sMU_hoefT7MqP",
+    "modifiedTime": "2026-12-04T13:30:47.833Z",
+    "size": "6912060",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S00_C0_R0.glb": {
+    "id": "1NIPGuVnB9tTfOi_mRARN4V3CsCxWF4UH",
+    "modifiedTime": "2026-12-04T13:30:48.955Z",
+    "size": "3611652",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S00_C0_R1.glb": {
+    "id": "18x-DvAymBWp25WEv1KMjTGaTdEelmvOB",
+    "modifiedTime": "2026-12-04T13:30:33.280Z",
+    "size": "2909480",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S00_C0_R2.glb": {
+    "id": "1Sb5zyhs9-VpCTD5nocLT2uYo33BRTIud",
+    "modifiedTime": "2026-12-04T13:30:33.805Z",
+    "size": "2110872",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S00_C1_R0.glb": {
+    "id": "1g6abJEbn7DyRvR3-xnqQtO8C33zpnigz",
+    "modifiedTime": "2026-12-04T13:30:35.170Z",
+    "size": "4966220",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S00_C1_R1.glb": {
+    "id": "1XEj8oWdSgZwZSAed8t6YaOeaLeLYFtZH",
+    "modifiedTime": "2026-12-04T13:30:36.368Z",
+    "size": "4345080",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S00_C1_R2.glb": {
+    "id": "1wcxuhv3YGKIXDpaoKcqBOb4-bn4TMWec",
+    "modifiedTime": "2026-12-04T13:30:38.249Z",
+    "size": "6016312",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S00_C1_R3.glb": {
+    "id": "1RaHEvLyEvPD4Gl8xBdZ9Oclz3edHU7R6",
+    "modifiedTime": "2026-12-04T13:30:39.157Z",
+    "size": "2418560",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S00_C2_R0.glb": {
+    "id": "1PzDAV7wRtVTqmwHivcpTknQjVYaN-lGo",
+    "modifiedTime": "2026-12-04T13:30:41.770Z",
+    "size": "9673160",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S00_C2_R1.glb": {
+    "id": "14y0VbeKfieKeXcgqQZ1-xt1uT5hdJSan",
+    "modifiedTime": "2026-12-04T13:30:45.367Z",
+    "size": "11805704",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S00_C2_R2.glb": {
+    "id": "1OAQWsO22_u0lXHoqPi2vPZxxM3fGqb5G",
+    "modifiedTime": "2026-12-04T13:30:46.937Z",
+    "size": "4578096",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S00_C2_R3.glb": {
+    "id": "1XV-eGEA0q9iKusfJjNr0I1ONzVOrecwV",
+    "modifiedTime": "2026-12-04T13:30:47.864Z",
+    "size": "3124212",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S00_C3_R0.glb": {
+    "id": "1C1d1Q5nc6YJp-wPxEShM_R0NgV7bqaOS",
+    "modifiedTime": "2026-12-04T13:30:37.881Z",
+    "size": "10866100",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S00_C3_R1.glb": {
+    "id": "1fBaH5lYyULFd8LCvxvoLrs4Oar3ob6w0",
+    "modifiedTime": "2026-12-04T13:30:41.456Z",
+    "size": "11599248",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S00_C3_R2.glb": {
+    "id": "1rZCfzVtIMOeZNtTffuduACi0R6rayTBi",
+    "modifiedTime": "2026-12-04T13:30:45.183Z",
+    "size": "11013780",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S00_C3_R3.glb": {
+    "id": "1Ck5carGSqPuqKGhg9IXHUZ7st5e29PlO",
+    "modifiedTime": "2026-12-04T13:30:46.901Z",
+    "size": "4582708",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S01_C0_R0.glb": {
+    "id": "1GjoT2gEoweVOSwhpacbJgh6RdLxbtaCp",
+    "modifiedTime": "2026-12-04T13:30:47.515Z",
+    "size": "1928960",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S01_C0_R1.glb": {
+    "id": "1J2tDw-HH_7og_n_EeIt2Ib5tSaUwsFw2",
+    "modifiedTime": "2026-12-04T13:30:48.224Z",
+    "size": "2739016",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S01_C0_R2.glb": {
+    "id": "1JFtNNqLSyu2WXhsfZFXRldRcn1eVN3z1",
+    "modifiedTime": "2026-12-04T13:30:48.680Z",
+    "size": "1736864",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S01_C1_R2.glb": {
+    "id": "13IZVnIJ5g39XT4cFOYRo_nYoxIpY-vHh",
+    "modifiedTime": "2026-12-04T13:30:49.109Z",
+    "size": "1903236",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S01_C1_R3.glb": {
+    "id": "1ec9GLYFDG02zS-_ruiGww616cX-hczIQ",
+    "modifiedTime": "2026-12-04T13:30:50.350Z",
+    "size": "4490056",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S01_C2_R0.glb": {
+    "id": "1dNKFCgyuUJMlrz1V4TF-JNWHY_sM8qAP",
+    "modifiedTime": "2026-12-04T13:30:50.948Z",
+    "size": "2884140",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S01_C2_R1.glb": {
+    "id": "16EdoTUB16MkvorEglKK2WEZsXcR0O4G_",
+    "modifiedTime": "2026-12-04T13:30:35.393Z",
+    "size": "2947268",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S01_C2_R2.glb": {
+    "id": "1Sf_oo-m8oiR-WF-FV61y73_Jeo0Qlvp1",
+    "modifiedTime": "2026-12-04T13:30:36.468Z",
+    "size": "2505668",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S01_C2_R3.glb": {
+    "id": "1WRR-Yb1o53YMWUxR2Hhba29ZHTy4yiv2",
+    "modifiedTime": "2026-12-04T13:30:37.915Z",
+    "size": "4831336",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S01_C3_R0.glb": {
+    "id": "1nDjPFycJn6fN_eYo-XgIM2b4IRr2-ric",
+    "modifiedTime": "2026-12-04T13:30:38.844Z",
+    "size": "3470628",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S01_C3_R1.glb": {
+    "id": "1mmZnB5XxZSJucp0QPod_u8gOxNg9z6K8",
+    "modifiedTime": "2026-12-04T13:30:39.490Z",
+    "size": "2405008",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S02_C1_R1.glb": {
+    "id": "1zfS98d81Oz9RG-vjD6CiOMrYhViRCVXH",
+    "modifiedTime": "2026-12-04T13:30:39.944Z",
+    "size": "1650348",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S03_C0_R0.glb": {
+    "id": "1MSwsSpLNaRcX_XAVOaIFZ3RPyqe69sa1",
+    "modifiedTime": "2026-12-04T13:30:40.657Z",
+    "size": "2259592",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S03_C0_R1.glb": {
+    "id": "1i-yxroklj7cysYDOF_kDLyfsfGtT7IWC",
+    "modifiedTime": "2026-12-04T13:30:41.712Z",
+    "size": "3074608",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S03_C0_R2.glb": {
+    "id": "1s3uHMAQXL0Vz9iYcQwdaKPlC6dGcAZY0",
+    "modifiedTime": "2026-12-04T13:30:42.386Z",
+    "size": "1905564",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_E03_S03_C3_R3.glb": {
+    "id": "11eFeFo5zUcaez4IWpaviW8NJfUq9T-WU",
+    "modifiedTime": "2026-12-04T13:30:42.887Z",
+    "size": "2064368",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_N01_C0_R0.glb": {
+    "id": "1Qdg-rrHYCIp7daOjt3BQSMVBOAQci8G0",
+    "modifiedTime": "2026-12-04T13:30:31.437Z",
+    "size": "4476756",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_N01_C0_R1.glb": {
+    "id": "1t97GLSKTDNwbWOGqzPi7fosbJNyJtDEk",
+    "modifiedTime": "2026-12-04T13:30:32.762Z",
+    "size": "5395972",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_N01_C0_R2.glb": {
+    "id": "1D_7vkpWjQoe3Ms0vJPiP2uzU_AJn5IQZ",
+    "modifiedTime": "2026-12-04T13:30:34.612Z",
+    "size": "6855296",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_N01_C0_R3.glb": {
+    "id": "1D6GoDThE3E3VR5WSCjyu41Ji7ITYblWe",
+    "modifiedTime": "2026-12-04T13:30:36.565Z",
+    "size": "6762040",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_N01_C1_R0.glb": {
+    "id": "1Gt4R3xqEj4IIiUIOtBpnREToIgh4OeeF",
+    "modifiedTime": "2026-12-04T13:30:39.787Z",
+    "size": "12402252",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_N01_C1_R1.glb": {
+    "id": "1v24oWjRD98sOfG6vUH0M7lNjAyozDf7U",
+    "modifiedTime": "2026-12-04T13:30:43.520Z",
+    "size": "11708596",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_N01_C1_R2.glb": {
+    "id": "1evJ5mDLmW9w1UG-Le76oL4tSb3r-LU7S",
+    "modifiedTime": "2026-12-04T13:30:46.303Z",
+    "size": "9817288",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_N01_C1_R3.glb": {
+    "id": "1O2-xgnQN1bs24Rwur08QLVaMXkD_hV4g",
+    "modifiedTime": "2026-12-04T13:30:48.600Z",
+    "size": "7820768",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_N01_C2_R0.glb": {
+    "id": "11kzHYGkSxlZuwSvBaZ7ZgCnh5ysCx77x",
+    "modifiedTime": "2026-12-04T13:30:52.020Z",
+    "size": "10435160",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_N01_C2_R1.glb": {
+    "id": "1wl39AZFyR1hYjX6VGB7lj_q8mT4FIolN",
+    "modifiedTime": "2026-12-04T13:30:55.369Z",
+    "size": "13815176",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_N01_C2_R2.glb": {
+    "id": "1LJmXVEaMH1hy2ztNTubxRkXCe0IV8ZZj",
+    "modifiedTime": "2026-12-04T13:30:57.402Z",
+    "size": "8001060",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_N01_C2_R3.glb": {
+    "id": "1kJL4WHObezwTXsuxSRGA3k7CXZIKWugD",
+    "modifiedTime": "2026-12-04T13:30:31.032Z",
+    "size": "7124648",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_N01_C3_R0.glb": {
+    "id": "1IFbETm16fKHxwbFFiCCFTIrb1RE0IuEF",
+    "modifiedTime": "2026-12-04T13:30:34.182Z",
+    "size": "13079768",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_N01_C3_R1.glb": {
+    "id": "15dy2j5oWvwBHS9Mqv9fXgVzvI18C_Mmq",
+    "modifiedTime": "2026-12-04T13:30:37.737Z",
+    "size": "12950020",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_N01_C3_R2.glb": {
+    "id": "1EWSxYK48g1g1osZm1N-kc4-whlx3brP8",
+    "modifiedTime": "2026-12-04T13:30:39.504Z",
+    "size": "6367176",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_N01_C3_R3.glb": {
+    "id": "1K7wY-iTzVX2adsHfwWSJdT6GWcqzp6Mk",
+    "modifiedTime": "2026-12-04T13:30:41.772Z",
+    "size": "7255424",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S02_C0_R0.glb": {
+    "id": "1nOeP1mxyl0_qUtnS03yOVfi_l_vJb5LO",
+    "modifiedTime": "2026-12-04T13:30:42.217Z",
+    "size": "4431288",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S02_C0_R1.glb": {
+    "id": "1Uhq2PxnG2FMdAtDMnlHjJu_99V-Hxy5E",
+    "modifiedTime": "2026-12-04T13:30:32.437Z",
+    "size": "5074700",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S02_C0_R2.glb": {
+    "id": "1m6gKcrhzHurL4ZjbBhLwbZkyI6DkjZEm",
+    "modifiedTime": "2026-12-04T13:30:34.486Z",
+    "size": "7316336",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S02_C0_R3.glb": {
+    "id": "1UALR05db5gvgA8QoKazp1EeCY1roKZr9",
+    "modifiedTime": "2026-12-04T13:30:36.915Z",
+    "size": "8189508",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S02_C1_R0.glb": {
+    "id": "1RooramQ_4UPR2mzcPlzoovenTQwQ8ijd",
+    "modifiedTime": "2026-12-04T13:30:39.191Z",
+    "size": "7296224",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S02_C1_R1.glb": {
+    "id": "1s0iqzlpgO8qcTfE5VnxEE9R2gLPFOPmA",
+    "modifiedTime": "2026-12-04T13:30:39.938Z",
+    "size": "2425648",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S02_C1_R2.glb": {
+    "id": "1uzdXjkbJR9dZfWWPhjXpLfgUNM_YiLAC",
+    "modifiedTime": "2026-12-04T13:30:41.394Z",
+    "size": "4413420",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S02_C1_R3.glb": {
+    "id": "1CrtYQ0xSoDd1w62XHNxhhOT9lVd5lpXk",
+    "modifiedTime": "2026-12-04T13:30:43.500Z",
+    "size": "7210928",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S02_C2_R0.glb": {
+    "id": "1qtQyRs9mtMUkA9GjVvQB5EpHYMKJhkSZ",
+    "modifiedTime": "2026-12-04T13:30:45.548Z",
+    "size": "5659152",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S02_C2_R1.glb": {
+    "id": "15BzOEdKoW3Qooq0H_BD8OOSLfAY8K1eO",
+    "modifiedTime": "2026-12-04T13:30:49.498Z",
+    "size": "14439576",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S02_C2_R2.glb": {
+    "id": "1AEzLYiYUA_b--dbAGFtlldrM5q8G0EwO",
+    "modifiedTime": "2026-12-04T13:30:51.147Z",
+    "size": "5856460",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S02_C2_R3.glb": {
+    "id": "1NKsFOVHK4PaEygOS3pmWFrefOJhuf7b1",
+    "modifiedTime": "2026-12-04T13:30:53.079Z",
+    "size": "6821436",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S02_C3_R0.glb": {
+    "id": "11bZnhjPwHDNJULHNmT9CxSIR4E1Ez_Mt",
+    "modifiedTime": "2026-12-04T13:30:33.230Z",
+    "size": "7294228",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S02_C3_R1.glb": {
+    "id": "1M-nGYqcACNkYV7Vky_XvV7Zzq1gYBQMJ",
+    "modifiedTime": "2026-12-04T13:30:37.080Z",
+    "size": "14026740",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S02_C3_R2.glb": {
+    "id": "1mNa9UZgxb6se-wFTXXwcVT877EK7nGuM",
+    "modifiedTime": "2026-12-04T13:30:39.762Z",
+    "size": "8688388",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S02_C3_R3.glb": {
+    "id": "117NN46rB7vUP0SLE-16uRjQOpYe2eecr",
+    "modifiedTime": "2026-12-04T13:30:41.597Z",
+    "size": "5775764",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S03_C0_R0.glb": {
+    "id": "1UkNWdGd-j0neZTA8-CX44FktnA-TyOcF",
+    "modifiedTime": "2026-12-04T13:30:45.447Z",
+    "size": "13792424",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S03_C0_R1.glb": {
+    "id": "1u3kev3mB6KQas1daYS0AI0eTC-4Ym7LR",
+    "modifiedTime": "2026-12-04T13:30:47.817Z",
+    "size": "8115660",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S03_C0_R2.glb": {
+    "id": "1vPOJfgMBjgNdDNdsrhGi0jbxGGwr2hip",
+    "modifiedTime": "2026-12-04T13:30:48.457Z",
+    "size": "2217728",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S03_C1_R0.glb": {
+    "id": "1Z4yzk2xEwrtBMB2iIn987Om8BU53RlVm",
+    "modifiedTime": "2026-12-04T13:30:52.460Z",
+    "size": "14360172",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S03_C1_R1.glb": {
+    "id": "1v3BE2z3JUiT0g_xo_jHIzPId2U3Eacjy",
+    "modifiedTime": "2026-12-04T13:30:54.781Z",
+    "size": "10093480",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S03_C1_R2.glb": {
+    "id": "1gTtiW_moRA9B_6yHqtwGwOq6LAsr3hIZ",
+    "modifiedTime": "2026-12-04T13:30:55.572Z",
+    "size": "3242172",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S03_C1_R3.glb": {
+    "id": "1hhIYpPpVHYu6YfqXHgCPmci5_TCpCRj-",
+    "modifiedTime": "2026-12-04T13:30:55.953Z",
+    "size": "1881580",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S03_C2_R0.glb": {
+    "id": "1Fb17dC79I_xCAD_CBgmBZZrPBPq0lhr5",
+    "modifiedTime": "2026-12-04T13:30:32.092Z",
+    "size": "4392944",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S03_C2_R1.glb": {
+    "id": "1gfNDk6yTpY1HA4GhLqiSOgRP6GMByh6I",
+    "modifiedTime": "2026-12-04T13:30:34.214Z",
+    "size": "8301748",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S03_C2_R2.glb": {
+    "id": "1VcJEJ6omHRYwtOuexSId3MWM3xKyX0oh",
+    "modifiedTime": "2026-12-04T13:30:36.003Z",
+    "size": "6191288",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S03_C2_R3.glb": {
+    "id": "1EV8S1HuluPNrfKE5mmzNpBHg4PmrLdqP",
+    "modifiedTime": "2026-12-04T13:30:38.200Z",
+    "size": "7326128",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S03_C3_R0.glb": {
+    "id": "1newF-DvRcH4HwAhmCEG2M4Y5qUhXh5-I",
+    "modifiedTime": "2026-12-04T13:30:39.751Z",
+    "size": "4985108",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S03_C3_R1.glb": {
+    "id": "1RlhDEqKBHFA97vybnUXhtw4FQW0slbfH",
+    "modifiedTime": "2026-12-04T13:30:41.968Z",
+    "size": "6873652",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S03_C3_R2.glb": {
+    "id": "1UIg7rO7iI2S7C6-wFFHEroUcXWZ7PjPJ",
+    "modifiedTime": "2026-12-04T13:30:43.156Z",
+    "size": "3540120",
+    "draco_optimized": true
+  },
+  "assets/microblocks/M_W01_S03_C3_R3.glb": {
+    "id": "13MjuTVK8nUzdt6fGy0_epDvDZBt6d5g3",
+    "modifiedTime": "2026-12-04T13:30:44.967Z",
+    "size": "6284752",
+    "draco_optimized": true
   }
 }

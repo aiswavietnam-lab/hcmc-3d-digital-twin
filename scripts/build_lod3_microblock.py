@@ -32,7 +32,9 @@ ASSETS_GIS_DIR = ROOT / "assets" / "gis"
 ASSETS_PBR_DIR = ROOT / "assets" / "pbr"
 ASSETS_MB_DIR = ROOT / "assets" / "microblocks"
 REG_PATH = ROOT / "state" / "contracts" / "LANDMARKS_MASTER_REGISTRY.json"
+GIS_CACHE_DIR = pathlib.Path(r"D:\MAA\HCMC_3D_DIGITAL_TWIN\OUTPUT\02_NHAT_KY_HE_THONG_AI\gis_cache")
 DRIVE_DEFAULT = pathlib.Path(r"I:\My Drive\02 JOB\02 WORKING\VIBE CODE\HCMC_3D_DIGITAL_TWIN")
+_SHARED_PBR_CACHE: dict[str, Any] = {}
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_from_drive as sfd  # noqa: E402
@@ -255,7 +257,9 @@ def _make_roughness_to_orm_png(rough_jpg_path: pathlib.Path, size: int = 512, me
 
 
 def _make_clean_road_textures() -> tuple[bytes, bytes, bytes]:
-    """Sinh texture mặt đường nhựa + vỉa hè + vạch kẻ sạch 0% caro (512x512)."""
+    """Sinh texture mặt đường nhựa + vỉa hè + vạch kẻ sạch 0% caro (512px Albedo, 128px aux)."""
+    if "road" in _SHARED_PBR_CACHE:
+        return _SHARED_PBR_CACHE["road"]
     rng = np.random.default_rng(20261204)
     sz = 512
     noise = rng.normal(0.0, 5.5, (sz, sz, 1))
@@ -267,31 +271,34 @@ def _make_clean_road_textures() -> tuple[bytes, bytes, bytes]:
     base[:, -28:, :] = np.array([156.0, 152.0, 144.0]) + noise[:, -28:, :] * 0.7
     arr = np.clip(base, 0, 255).astype(np.uint8)
     buf_a = io.BytesIO()
-    Image.fromarray(arr).save(buf_a, format="JPEG", quality=88, subsampling=0)
+    Image.fromarray(arr).save(buf_a, format="JPEG", quality=86, subsampling=0)
 
-    # Normal phẳng có hạt mịn
-    n_arr = np.full((sz, sz, 3), [128, 128, 255], dtype=np.uint8)
-    n_arr[:, :, 0] = np.clip(128 + rng.normal(0, 4, (sz, sz)), 110, 146).astype(np.uint8)
-    n_arr[:, :, 1] = np.clip(128 + rng.normal(0, 4, (sz, sz)), 110, 146).astype(np.uint8)
+    # Normal phẳng có hạt mịn (128x128)
+    sz_aux = 128
+    n_arr = np.full((sz_aux, sz_aux, 3), [128, 128, 255], dtype=np.uint8)
+    n_arr[:, :, 0] = np.clip(128 + rng.normal(0, 4, (sz_aux, sz_aux)), 110, 146).astype(np.uint8)
+    n_arr[:, :, 1] = np.clip(128 + rng.normal(0, 4, (sz_aux, sz_aux)), 110, 146).astype(np.uint8)
     buf_n = io.BytesIO()
     Image.fromarray(n_arr).save(buf_n, format="PNG", optimize=True)
 
-    # ORM (roughness ~ 0.88)
+    # ORM (roughness ~ 0.88, 128x128)
     orm = Image.merge(
         "RGB",
         (
-            Image.new("L", (sz, sz), 255),
-            Image.new("L", (sz, sz), 224),
-            Image.new("L", (sz, sz), 0),
+            Image.new("L", (sz_aux, sz_aux), 255),
+            Image.new("L", (sz_aux, sz_aux), 224),
+            Image.new("L", (sz_aux, sz_aux), 0),
         ),
     )
     buf_o = io.BytesIO()
     orm.save(buf_o, format="PNG", optimize=True)
-    return buf_a.getvalue(), buf_n.getvalue(), buf_o.getvalue()
+    res = (buf_a.getvalue(), buf_n.getvalue(), buf_o.getvalue())
+    _SHARED_PBR_CACHE["road"] = res
+    return res
 
 
 def _crop_satellite_terrain_tex(
-    sat_path: pathlib.Path, parent_bounds: dict, mb_bounds: dict, parks: list[dict], out_size: int = 1024
+    sat_path: pathlib.Path, parent_bounds: dict, mb_bounds: dict, parks: list[dict], out_size: int = 768
 ) -> bytes:
     im = Image.open(sat_path).convert("RGB")
     w, h = im.size
@@ -321,7 +328,7 @@ def _crop_satellite_terrain_tex(
         draw.polygon(pts, fill=(44, 98, 48, 52))
     merged = Image.alpha_composite(crop.convert("RGBA"), overlay).convert("RGB")
     buf = io.BytesIO()
-    merged.save(buf, format="JPEG", quality=90, subsampling=0)
+    merged.save(buf, format="JPEG", quality=86, subsampling=0)
     return buf.getvalue()
 
 
@@ -368,7 +375,9 @@ def _export_glb(
         nrm_arr = np.array(mb.nrm, dtype="<f4")
         uv_arr = np.array(mb.uv, dtype="<f4")
         col_arr = np.array(mb.col, dtype="<f4")
-        idx_arr = np.array(mb.idx, dtype="<u4")
+        idx_dtype = "<u2" if len(mb.pos) < 65535 else "<u4"
+        idx_comp_type = 5123 if len(mb.pos) < 65535 else 5125
+        idx_arr = np.array(mb.idx, dtype=idx_dtype)
 
         bv_p = add_bv(pos_arr.tobytes(), 34962)
         bv_n = add_bv(nrm_arr.tobytes(), 34962)
@@ -389,7 +398,7 @@ def _export_glb(
         acc_c = len(accessors)
         accessors.append({"bufferView": bv_c, "componentType": 5126, "count": len(mb.col), "type": "VEC4"})
         acc_i = len(accessors)
-        accessors.append({"bufferView": bv_i, "componentType": 5125, "count": len(mb.idx), "type": "SCALAR"})
+        accessors.append({"bufferView": bv_i, "componentType": idx_comp_type, "count": len(mb.idx), "type": "SCALAR"})
 
         m_idx = len(meshes)
         meshes.append({
@@ -438,7 +447,7 @@ def build_microblock(block_id: str, out_raw_path: pathlib.Path, drive_root: path
     parent_tid = "T_" + m.group(1)
     col, row = int(m.group(2)), int(m.group(3))
 
-    gis_candidates = []
+    gis_candidates = [GIS_CACHE_DIR / f"{parent_tid}_gis.json"]
     if drive_root:
         gis_candidates.append(drive_root / "01_DATA_REFS" / "gis_tiles" / f"{parent_tid}_gis.json")
     gis_path = next((p for p in gis_candidates if p.exists()), None)
@@ -522,15 +531,23 @@ def build_microblock(block_id: str, out_raw_path: pathlib.Path, drive_root: path
                 if vy >= water_y - 0.15 and safe_river_bed.contains(_PtW(vx, vz)):
                     vy = water_y - 0.85
             verts_t[iz, ix] = (vx, vy, vz)
+    # Lưới địa hình dùng chung đỉnh có chỉ số (33x33 = 1,089 đỉnh hoặc 65x65 = 4,225 đỉnh), CCW hướng +Y, khóa biên 0.000m
+    for iz in range(t_res):
+        v_t = iz / (t_res - 1)
+        for ix in range(t_res):
+            u_t = ix / (t_res - 1)
+            px_t, py_t, pz_t = verts_t[iz, ix]
+            b_terrain.pos.append((float(px_t), float(py_t), float(pz_t)))
+            b_terrain.nrm.append((0.0, 1.0, 0.0))
+            b_terrain.uv.append((u_t, v_t))
+            b_terrain.col.append((1.0, 1.0, 1.0, 1.0))
     for iz in range(t_res - 1):
+        row0 = iz * t_res
+        row1 = (iz + 1) * t_res
         for ix in range(t_res - 1):
-            p00 = tuple(verts_t[iz, ix])
-            p10 = tuple(verts_t[iz, ix + 1])
-            p11 = tuple(verts_t[iz + 1, ix + 1])
-            p01 = tuple(verts_t[iz + 1, ix])
-            u0, u1 = ix / (t_res - 1), (ix + 1) / (t_res - 1)
-            v0, v1 = iz / (t_res - 1), (iz + 1) / (t_res - 1)
-            b_terrain.add_quad(p00, p01, p11, p10, (u0, v0), (u0, v1), (u1, v1), (u1, v0), (0.0, 1.0, 0.0))
+            i00, i10 = row0 + ix, row0 + ix + 1
+            i01, i11 = row1 + ix, row1 + ix + 1
+            b_terrain.idx.extend([i00, i01, i11, i00, i11, i10])
 
     # 2. ROADS & SIDEWALKS
     b_road = MeshBuilder()
@@ -796,8 +813,8 @@ def build_microblock(block_id: str, out_raw_path: pathlib.Path, drive_root: path
         materials_def.append(m_def)
         return mat_idx
 
-    # Terrain material (only Albedo crop + high roughness)
-    sat_bytes = _crop_satellite_terrain_tex(sat_path, p_bounds, mb_bounds, gis.get("parks", []), 1024)
+    # Terrain material (768px Albedo crop + high roughness)
+    sat_bytes = _crop_satellite_terrain_tex(sat_path, p_bounds, mb_bounds, gis.get("parks", []), 768)
     idx_sat = len(images_data)
     images_data.append((f"{block_id}_TERRAIN_ALBEDO", "image/jpeg", sat_bytes))
     mat_terrain = len(materials_def)
@@ -810,19 +827,23 @@ def build_microblock(block_id: str, out_raw_path: pathlib.Path, drive_root: path
     rd_a, rd_n, rd_o = _make_clean_road_textures()
     mat_road = add_pbr_material("MAT_ROAD_SIDEWALK", rd_a, "image/jpeg", rd_n, rd_o, rough_factor=0.88)
 
-    # Facade materials from verified assets/pbr/ (optimized 512px/256px aux maps to stay ~2-4MB)
+    # Facade & Roof materials cached in memory per process
     def load_facade_mat(mat_name: str, prefix: str, metal_f: float, rough_f: float) -> int:
-        alb_im = Image.open(ASSETS_PBR_DIR / f"{prefix}_albedo.jpg").convert("RGB").resize((512, 512), Image.Resampling.LANCZOS)
-        ab = io.BytesIO()
-        alb_im.save(ab, format="JPEG", quality=88, subsampling=0)
-        nrm_im = Image.open(ASSETS_PBR_DIR / f"{prefix}_normal.jpg").convert("RGB").resize((256, 256), Image.Resampling.BILINEAR)
-        nb = io.BytesIO()
-        nrm_im.save(nb, format="PNG", optimize=True)
-        orm = _make_roughness_to_orm_png(ASSETS_PBR_DIR / f"{prefix}_rough.jpg", 256, int(metal_f * 255))
-        emi_im = Image.open(ASSETS_PBR_DIR / f"{prefix}_emissive.jpg").convert("RGB").resize((512, 512), Image.Resampling.LANCZOS)
-        eb = io.BytesIO()
-        emi_im.save(eb, format="JPEG", quality=85, subsampling=0)
-        return add_pbr_material(mat_name, ab.getvalue(), "image/jpeg", nb.getvalue(), orm, emissive_bytes=eb.getvalue(), rough_factor=rough_f, metal_factor=metal_f)
+        ckey = f"fac:{prefix}:{metal_f}"
+        if ckey not in _SHARED_PBR_CACHE:
+            alb_im = Image.open(ASSETS_PBR_DIR / f"{prefix}_albedo.jpg").convert("RGB").resize((512, 512), Image.Resampling.LANCZOS)
+            ab = io.BytesIO()
+            alb_im.save(ab, format="JPEG", quality=86, subsampling=0)
+            nrm_im = Image.open(ASSETS_PBR_DIR / f"{prefix}_normal.jpg").convert("RGB").resize((128, 128), Image.Resampling.BILINEAR)
+            nb = io.BytesIO()
+            nrm_im.save(nb, format="PNG", optimize=True)
+            orm = _make_roughness_to_orm_png(ASSETS_PBR_DIR / f"{prefix}_rough.jpg", 128, int(metal_f * 255))
+            emi_im = Image.open(ASSETS_PBR_DIR / f"{prefix}_emissive.jpg").convert("RGB").resize((512, 512), Image.Resampling.LANCZOS)
+            eb = io.BytesIO()
+            emi_im.save(eb, format="JPEG", quality=82, subsampling=0)
+            _SHARED_PBR_CACHE[ckey] = (ab.getvalue(), nb.getvalue(), orm, eb.getvalue())
+        ab_b, nb_b, orm_b, eb_b = _SHARED_PBR_CACHE[ckey]
+        return add_pbr_material(mat_name, ab_b, "image/jpeg", nb_b, orm_b, emissive_bytes=eb_b, rough_factor=rough_f, metal_factor=metal_f)
 
     mat_tube = load_facade_mat("MAT_WALL_TUBE_HOUSE", "facade_tube_house", 0.05, 0.78)
     mat_shop = load_facade_mat("MAT_WALL_SHOPHOUSE", "facade_shophouse", 0.08, 0.72)
@@ -831,14 +852,18 @@ def build_microblock(block_id: str, out_raw_path: pathlib.Path, drive_root: path
     mat_tower = load_facade_mat("MAT_WALL_MODERN_TOWER", "facade_modern_tower", 0.65, 0.25)
 
     def load_roof_mat(mat_name: str, prefix: str, metal_f: float, rough_f: float) -> int:
-        alb_im = Image.open(ASSETS_PBR_DIR / f"{prefix}_albedo.jpg").convert("RGB").resize((512, 512), Image.Resampling.LANCZOS)
-        ab = io.BytesIO()
-        alb_im.save(ab, format="JPEG", quality=88, subsampling=0)
-        nrm_im = Image.open(ASSETS_PBR_DIR / f"{prefix}_normal.jpg").convert("RGB").resize((256, 256), Image.Resampling.BILINEAR)
-        nb = io.BytesIO()
-        nrm_im.save(nb, format="PNG", optimize=True)
-        orm = _make_roughness_to_orm_png(ASSETS_PBR_DIR / f"{prefix}_rough.jpg", 256, int(metal_f * 255))
-        return add_pbr_material(mat_name, ab.getvalue(), "image/jpeg", nb.getvalue(), orm, rough_factor=rough_f, metal_factor=metal_f)
+        ckey = f"roof:{prefix}:{metal_f}"
+        if ckey not in _SHARED_PBR_CACHE:
+            alb_im = Image.open(ASSETS_PBR_DIR / f"{prefix}_albedo.jpg").convert("RGB").resize((512, 512), Image.Resampling.LANCZOS)
+            ab = io.BytesIO()
+            alb_im.save(ab, format="JPEG", quality=86, subsampling=0)
+            nrm_im = Image.open(ASSETS_PBR_DIR / f"{prefix}_normal.jpg").convert("RGB").resize((128, 128), Image.Resampling.BILINEAR)
+            nb = io.BytesIO()
+            nrm_im.save(nb, format="PNG", optimize=True)
+            orm = _make_roughness_to_orm_png(ASSETS_PBR_DIR / f"{prefix}_rough.jpg", 128, int(metal_f * 255))
+            _SHARED_PBR_CACHE[ckey] = (ab.getvalue(), nb.getvalue(), orm)
+        ab_b, nb_b, orm_b = _SHARED_PBR_CACHE[ckey]
+        return add_pbr_material(mat_name, ab_b, "image/jpeg", nb_b, orm_b, rough_factor=rough_f, metal_factor=metal_f)
 
     mat_roof_terra = load_roof_mat("MAT_ROOF_TERRACOTTA", "roof_terracotta", 0.02, 0.80)
     mat_roof_metal = load_roof_mat("MAT_ROOF_METAL", "roof_metal", 0.55, 0.45)

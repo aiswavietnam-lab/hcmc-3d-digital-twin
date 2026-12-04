@@ -592,7 +592,7 @@
   let totalTreesCount = 0;
   let labelItems = [];
 
-  const ASSET_CACHE_VER = '20261204b';
+  const ASSET_CACHE_VER = '20261204c';
   function withAssetVer(url) {
     if (!url) return url;
     return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + ASSET_CACHE_VER;
@@ -1610,7 +1610,13 @@
         { title: 'Quận 4 — Bến Nhà Rồng', tid: 'T_E00_S01', x: 100, z: 1650, dist: 680 },
         { title: 'Quận 5 — Chợ Lớn', tid: 'T_W01_S01', x: -1850, z: 1850, dist: 720 },
         { title: 'Bắc Quận 1 — Tân Định & Thị Nghè', tid: 'T_E00_N01', x: 200, z: -1800, dist: 680 },
+        { title: 'Phú Nhuận — Kênh Nhiêu Lộc', tid: 'T_W01_N01', x: -1850, z: -1850, dist: 720 },
+        { title: 'Thảo Điền — Cầu Sài Gòn', tid: 'T_E02_N01', x: 3800, z: -1800, dist: 750 },
+        { title: 'Thạnh Mỹ Lợi — Đảo Kim Cương', tid: 'T_E02_S01', x: 4100, z: 1900, dist: 780 },
+        { title: 'Quận 8 — Kênh Đôi', tid: 'T_W01_S02', x: -1950, z: 3800, dist: 750 },
         { title: 'Kênh Tẻ — Him Lam Bắc Q7', tid: 'T_E00_S02', x: 100, z: 3600, dist: 720 },
+        { title: 'Tân Thuận — Cầu Phú Mỹ', tid: 'T_E02_S02', x: 3900, z: 3800, dist: 780 },
+        { title: 'Rạch Chiếc — Nút giao An Phú', tid: 'T_E03_S00', x: 5900, z: 100, dist: 780 },
         { title: 'Phú Mỹ Hưng — Nam Sài Gòn', tid: 'T_E00_S03', x: 200, z: 5800, dist: 780 },
       ];
       lod3Zones.forEach(z => {
@@ -1680,7 +1686,7 @@
     document.getElementById('stat-tiles').textContent = `${loadedTiles.size} / ${readyCount || 143}`;
     const mbStatEl = document.getElementById('stat-microblocks');
     if (mbStatEl) {
-      const totalMb = (worldData && worldData.microblocks) ? worldData.microblocks.length : 128;
+      const totalMb = (worldData && worldData.microblocks) ? worldData.microblocks.length : 341;
       mbStatEl.textContent = `${loadedMicroblocks.size} / ${totalMb}`;
     }
     const lmStatEl = document.getElementById('stat-landmarks');

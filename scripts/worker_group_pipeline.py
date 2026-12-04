@@ -31,7 +31,32 @@ STAGE_RAW_DIR = pathlib.Path(
 )
 WORKER_TMP_ROOT = pathlib.Path(r"D:\MAA\HCMC_3D_DIGITAL_TWIN\OUTPUT\02_NHAT_KY_HE_THONG_AI\worker_tmp")
 WORKER_REPORT_ROOT = pathlib.Path(r"D:\MAA\HCMC_3D_DIGITAL_TWIN\OUTPUT\02_NHAT_KY_HE_THONG_AI\worker_reports")
+DRACO_LOCK_DIR = pathlib.Path(r"D:\MAA\HCMC_3D_DIGITAL_TWIN\OUTPUT\02_NHAT_KY_HE_THONG_AI\draco_locks")
+SHARED_TMP_D = pathlib.Path(r"D:\MAA\HCMC_3D_DIGITAL_TWIN\OUTPUT\02_NHAT_KY_HE_THONG_AI\tmp")
 TOOLS_NODE_MODULES = r"D:\MAA\HCMC_3D_DIGITAL_TWIN\tools_env\node_modules"
+
+
+def _acquire_draco_slot(group_id: str, max_slots: int = 6) -> pathlib.Path:
+    DRACO_LOCK_DIR.mkdir(parents=True, exist_ok=True)
+    while True:
+        now = time.time()
+        for i in range(max_slots):
+            lp = DRACO_LOCK_DIR / f"slot_{i}.lock"
+            try:
+                if lp.exists() and (now - lp.stat().st_mtime) > 150.0:
+                    lp.unlink(missing_ok=True)
+            except OSError:
+                pass
+            try:
+                fd = os.open(str(lp), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                with os.fdopen(fd, "w", encoding="utf-8") as f:
+                    f.write(f"{group_id}:{os.getpid()}:{now:.2f}\n")
+                return lp
+            except FileExistsError:
+                continue
+            except OSError:
+                continue
+        time.sleep(0.4)
 
 sys.path.insert(0, str(SCRIPTS_DIR))
 import build_lod3_microblock as blm  # noqa: E402
@@ -93,12 +118,17 @@ def main() -> int:
         action="store_true",
         help="Dùng thẳng bản raw trong thư mục stage trên ổ D (bỏ qua đọc/ghi ổ Google Drive I:)",
     )
+    parser.add_argument(
+        "--skip-drive-copy",
+        action="store_true",
+        help="Không sao chép sang ổ I: khi chạy song song 20 nhóm (dùng gis_cache trên ổ D)",
+    )
     args = parser.parse_args()
 
     group_id = args.group_id.strip()
     t0 = time.time()
 
-    drive_root = None if args.from_stage else (DRIVE_DEFAULT if DRIVE_DEFAULT.exists() else None)
+    drive_root = None if (args.from_stage or args.skip_drive_copy) else (DRIVE_DEFAULT if DRIVE_DEFAULT.exists() else None)
     STAGE_RAW_DIR.mkdir(parents=True, exist_ok=True)
     ASSETS_MB_DIR.mkdir(parents=True, exist_ok=True)
     WORKER_REPORT_ROOT.mkdir(parents=True, exist_ok=True)
@@ -167,24 +197,50 @@ def main() -> int:
         jobs_manifest = tmp_dir / "jobs.json"
         jobs_manifest.write_text(json.dumps(jobs, ensure_ascii=False, indent=2), encoding="utf-8")
 
+        SHARED_TMP_D.mkdir(parents=True, exist_ok=True)
         env = dict(os.environ)
-        env.setdefault("HCMC_TOOLS_NODE_MODULES", TOOLS_NODE_MODULES)
-        env.setdefault("VIPS_CONCURRENCY", "1")
-        env.setdefault("UV_THREADPOOL_SIZE", "2")
-        proc = subprocess.run(
-            ["node", str(WORKER_JS), str(jobs_manifest)],
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            env=env,
-        )
-        if proc.returncode != 0:
-            raise RuntimeError(
-                f"[{group_id}] draco_compress_worker.mjs lỗi mã {proc.returncode}:\n{proc.stdout}\n{proc.stderr}"
-            )
+        env["HCMC_TOOLS_NODE_MODULES"] = TOOLS_NODE_MODULES
+        env["NODE_OPTIONS"] = "--max-old-space-size=512"
+        env["VIPS_CONCURRENCY"] = "1"
+        env["UV_THREADPOOL_SIZE"] = "1"
+        env["TEMP"] = str(SHARED_TMP_D)
+        env["TMP"] = str(SHARED_TMP_D)
+        env["TMPDIR"] = str(SHARED_TMP_D)
 
-        lines = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
-        draco_results = json.loads(lines[-1])
+        draco_results = None
+        last_err = ""
+        for attempt in range(1, 4):
+            lock_p = _acquire_draco_slot(group_id, max_slots=6)
+            try:
+                proc = subprocess.run(
+                    ["node", str(WORKER_JS), str(jobs_manifest)],
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    env=env,
+                )
+            finally:
+                try:
+                    lock_p.unlink(missing_ok=True)
+                except OSError:
+                    pass
+
+            if proc.returncode == 0:
+                lines = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
+                parsed_res = json.loads(lines[-1])
+                if all(r.get("ok") for r in parsed_res):
+                    draco_results = parsed_res
+                    break
+                last_err = "; ".join(str(r.get("error")) for r in parsed_res if not r.get("ok"))
+            else:
+                last_err = f"exit={proc.returncode} stdout={proc.stdout[-300:]} stderr={proc.stderr[-300:]}"
+
+            print(f"[{group_id}] Draco attempt {attempt}/3 retry: {last_err[:180]}", flush=True)
+            time.sleep(1.5)
+
+        if draco_results is None:
+            raise RuntimeError(f"[{group_id}] draco_compress_worker.mjs thất bại sau 3 lần thử: {last_err}")
+
         draco_by_path = {pathlib.Path(r["filePath"]).name: r for r in draco_results}
 
         block_reports: list[dict[str, Any]] = []
