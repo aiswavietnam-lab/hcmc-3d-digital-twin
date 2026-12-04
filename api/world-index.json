@@ -1,7 +1,7 @@
 {
   "project": "HCMC_3D_DIGITAL_TWIN",
   "viewer_engine_version": "5.0.0-pbr-lod3-verified",
-  "generated_at_utc": "2026-12-04T07:29:29.143585+00:00",
+  "generated_at_utc": "2026-12-04T07:31:37.967813+00:00",
   "origin": {
     "origin_name": "Tâm Quận 1 TP.HCM (Nhà thờ Đức Bà / Bưu điện Trung tâm)",
     "origin_wgs84": {
@@ -1775,12 +1775,12 @@
     {
       "name": "bao_tang_lich_su_tcv.glb",
       "url": "./assets/landmarks/bao_tang_lich_su_tcv.glb",
-      "size": 25196
+      "size": 2204564
     },
     {
       "name": "bao_tang_my_thuat.glb",
       "url": "./assets/landmarks/bao_tang_my_thuat.glb",
-      "size": 42436
+      "size": 2204544
     },
     {
       "name": "bao_tang_tphcm_gia_long.glb",
@@ -1790,12 +1790,12 @@
     {
       "name": "ben_nha_rong.glb",
       "url": "./assets/landmarks/ben_nha_rong.glb",
-      "size": 40864
+      "size": 2329716
     },
     {
       "name": "benh_vien_fv_tam_duc.glb",
       "url": "./assets/landmarks/benh_vien_fv_tam_duc.glb",
-      "size": 58732
+      "size": 2218372
     },
     {
       "name": "benh_vien_nhi_dong_2.glb",
@@ -1960,7 +1960,7 @@
     {
       "name": "damsen_aeon_west.glb",
       "url": "./assets/landmarks/damsen_aeon_west.glb",
-      "size": 194224
+      "size": 2267744
     },
     {
       "name": "deutsches_haus_hcmc.glb",
@@ -1970,22 +1970,22 @@
     {
       "name": "dh_khoa_hoc_tu_nhien_q5.glb",
       "url": "./assets/landmarks/dh_khoa_hoc_tu_nhien_q5.glb",
-      "size": 60872
+      "size": 2184816
     },
     {
       "name": "dh_kien_truc_tphcm.glb",
       "url": "./assets/landmarks/dh_kien_truc_tphcm.glb",
-      "size": 47956
+      "size": 2443784
     },
     {
       "name": "dh_rmit_nam_sai_gon.glb",
       "url": "./assets/landmarks/dh_rmit_nam_sai_gon.glb",
-      "size": 79580
+      "size": 2231032
     },
     {
       "name": "dh_su_pham_tphcm.glb",
       "url": "./assets/landmarks/dh_su_pham_tphcm.glb",
-      "size": 46820
+      "size": 2485296
     },
     {
       "name": "diamond_plaza.glb",
@@ -2035,7 +2035,7 @@
     {
       "name": "hai_quan_tphcm_1887.glb",
       "url": "./assets/landmarks/hai_quan_tphcm_1887.glb",
-      "size": 30312
+      "size": 2196944
     },
     {
       "name": "ham_thu_thiem_portal_q1_tt.glb",
@@ -2070,12 +2070,12 @@
     {
       "name": "hotel_majestic_saigon.glb",
       "url": "./assets/landmarks/hotel_majestic_saigon.glb",
-      "size": 45448
+      "size": 2458004
     },
     {
       "name": "kcx_tan_thuan_hub.glb",
       "url": "./assets/landmarks/kcx_tan_thuan_hub.glb",
-      "size": 88212
+      "size": 2221408
     },
     {
       "name": "landmark_81.glb",
@@ -2140,7 +2140,7 @@
     {
       "name": "ngan_hang_nha_nuoc_tphcm.glb",
       "url": "./assets/landmarks/ngan_hang_nha_nuoc_tphcm.glb",
-      "size": 32804
+      "size": 2531728
     },
     {
       "name": "nha_hat_giao_huong_thuthiem.glb",
@@ -2170,7 +2170,7 @@
     {
       "name": "nha_tho_tan_dinh.glb",
       "url": "./assets/landmarks/nha_tho_tan_dinh.glb",
-      "size": 29216
+      "size": 2298444
     },
     {
       "name": "nowzone_royal_tower_q5.glb",
