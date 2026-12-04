@@ -3,7 +3,7 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T08:12:00Z",
+  "last_updated_utc": "2026-12-04T08:15:00Z",
   "current_publish_size_mb": 479.42,
   "in_progress": null,
   "completed": [
@@ -509,5 +509,15 @@
       "push_status": "committed_local_pending_github_auth"
     }
   ],
-  "skipped_with_reason": []
+  "skipped_with_reason": [],
+  "release_packaged": {
+    "packaged_at_utc": "2026-12-04T08:15:00Z",
+    "package_dir": "D:\\MAA\\HCMC_3D_DIGITAL_TWIN\\OUTPUT\\01_SAN_PHAM_TRUC_QUAN\\HCMC_3D_DIGITAL_TWIN_RELEASE_PACKAGE",
+    "total_cycles_completed": 18,
+    "microblocks_count": 32,
+    "landmarks_count": 123,
+    "tiles_count": 143,
+    "publish_size_mb": 479.42,
+    "qa_overall_ok": true
+  }
 }
