@@ -1,7 +1,7 @@
 {
   "project": "HCMC_3D_DIGITAL_TWIN",
   "viewer_engine_version": "5.0.0-pbr-lod3-verified",
-  "generated_at_utc": "2026-12-04T13:35:59.964390+00:00",
+  "generated_at_utc": "2026-12-07T03:21:32.810427+00:00",
   "origin": {
     "origin_name": "Tâm Quận 1 TP.HCM (Nhà thờ Đức Bà / Bưu điện Trung tâm)",
     "origin_wgs84": {
@@ -7547,6 +7547,8 @@
         "max_y_m": 76.2
       },
       "satellite_url": "./assets/gis/T_E00_N01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E00_N01.glb",
+      "traffic_bytes": 121844,
       "status": "ready",
       "worker_id": null
     },
@@ -7617,6 +7619,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E00_N02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E00_N02.glb",
+      "traffic_bytes": 121192,
       "status": "ready",
       "worker_id": null
     },
@@ -7687,6 +7691,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E00_N03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E00_N03.glb",
+      "traffic_bytes": 42032,
       "status": "ready",
       "worker_id": null
     },
@@ -7757,6 +7763,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E00_N04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E00_N04.glb",
+      "traffic_bytes": 92224,
       "status": "ready",
       "worker_id": null
     },
@@ -7827,6 +7835,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E00_N05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E00_N05.glb",
+      "traffic_bytes": 50984,
       "status": "ready",
       "worker_id": null
     },
@@ -7963,6 +7973,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E00_S00_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E00_S00.glb",
+      "traffic_bytes": 129720,
       "status": "ready",
       "worker_id": null
     },
@@ -8098,6 +8110,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E00_S01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E00_S01.glb",
+      "traffic_bytes": 131636,
       "status": "ready",
       "worker_id": null
     },
@@ -8152,6 +8166,8 @@
         "max_y_m": 75.7
       },
       "satellite_url": "./assets/gis/T_E00_S02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E00_S02.glb",
+      "traffic_bytes": 108260,
       "status": "ready",
       "worker_id": null
     },
@@ -8253,6 +8269,8 @@
         "elapsed_sec": 2.78
       },
       "satellite_url": "./assets/gis/T_E00_S03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E00_S03.glb",
+      "traffic_bytes": 135120,
       "status": "ready",
       "worker_id": null
     },
@@ -8325,6 +8343,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E00_S04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E00_S04.glb",
+      "traffic_bytes": 44744,
       "status": "ready",
       "worker_id": null
     },
@@ -8395,6 +8415,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E00_S05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E00_S05.glb",
+      "traffic_bytes": 40388,
       "status": "ready",
       "worker_id": null
     },
@@ -8523,6 +8545,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E01_N01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E01_N01.glb",
+      "traffic_bytes": 136900,
       "status": "ready",
       "worker_id": null
     },
@@ -8593,6 +8617,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E01_N02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E01_N02.glb",
+      "traffic_bytes": 108500,
       "status": "ready",
       "worker_id": null
     },
@@ -8665,6 +8691,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E01_N03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E01_N03.glb",
+      "traffic_bytes": 112412,
       "status": "ready",
       "worker_id": null
     },
@@ -8735,6 +8763,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E01_N04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E01_N04.glb",
+      "traffic_bytes": 101940,
       "status": "ready",
       "worker_id": null
     },
@@ -8805,6 +8835,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E01_N05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E01_N05.glb",
+      "traffic_bytes": 110724,
       "status": "ready",
       "worker_id": null
     },
@@ -8933,6 +8965,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E01_S00_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E01_S00.glb",
+      "traffic_bytes": 128184,
       "status": "ready",
       "worker_id": null
     },
@@ -9083,6 +9117,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E01_S01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E01_S01.glb",
+      "traffic_bytes": 116500,
       "status": "ready",
       "worker_id": null
     },
@@ -9137,6 +9173,8 @@
         "max_y_m": 59.54
       },
       "satellite_url": "./assets/gis/T_E01_S02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E01_S02.glb",
+      "traffic_bytes": 107312,
       "status": "ready",
       "worker_id": null
     },
@@ -9230,6 +9268,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E01_S03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E01_S03.glb",
+      "traffic_bytes": 127200,
       "status": "ready",
       "worker_id": null
     },
@@ -9300,6 +9340,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E01_S04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E01_S04.glb",
+      "traffic_bytes": 60196,
       "status": "ready",
       "worker_id": null
     },
@@ -9370,6 +9412,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E01_S05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E01_S05.glb",
+      "traffic_bytes": 85292,
       "status": "ready",
       "worker_id": null
     },
@@ -9505,6 +9549,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E02_N01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E02_N01.glb",
+      "traffic_bytes": 119136,
       "status": "ready",
       "worker_id": null
     },
@@ -9575,6 +9621,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E02_N02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E02_N02.glb",
+      "traffic_bytes": 27768,
       "status": "ready",
       "worker_id": null
     },
@@ -9645,6 +9693,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E02_N03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E02_N03.glb",
+      "traffic_bytes": 108192,
       "status": "ready",
       "worker_id": null
     },
@@ -9715,6 +9765,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E02_N04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E02_N04.glb",
+      "traffic_bytes": 28976,
       "status": "ready",
       "worker_id": null
     },
@@ -9785,6 +9837,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E02_N05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E02_N05.glb",
+      "traffic_bytes": 118044,
       "status": "ready",
       "worker_id": null
     },
@@ -9913,6 +9967,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E02_S00_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E02_S00.glb",
+      "traffic_bytes": 114580,
       "status": "ready",
       "worker_id": null
     },
@@ -10049,6 +10105,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E02_S01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E02_S01.glb",
+      "traffic_bytes": 55468,
       "status": "ready",
       "worker_id": null
     },
@@ -10103,6 +10161,8 @@
         "max_y_m": 73.64
       },
       "satellite_url": "./assets/gis/T_E02_S02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E02_S02.glb",
+      "traffic_bytes": 115568,
       "status": "ready",
       "worker_id": null
     },
@@ -10201,6 +10261,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E02_S03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E02_S03.glb",
+      "traffic_bytes": 105964,
       "status": "ready",
       "worker_id": null
     },
@@ -10271,6 +10333,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E02_S04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E02_S04.glb",
+      "traffic_bytes": 102820,
       "status": "ready",
       "worker_id": null
     },
@@ -10341,6 +10405,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E02_S05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E02_S05.glb",
+      "traffic_bytes": 40192,
       "status": "ready",
       "worker_id": null
     },
@@ -10477,6 +10543,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E03_N01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E03_N01.glb",
+      "traffic_bytes": 129500,
       "status": "ready",
       "worker_id": null
     },
@@ -10547,6 +10615,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E03_N02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E03_N02.glb",
+      "traffic_bytes": 129104,
       "status": "ready",
       "worker_id": null
     },
@@ -10619,6 +10689,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E03_N03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E03_N03.glb",
+      "traffic_bytes": 94164,
       "status": "ready",
       "worker_id": null
     },
@@ -10689,6 +10761,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E03_N04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E03_N04.glb",
+      "traffic_bytes": 114284,
       "status": "ready",
       "worker_id": null
     },
@@ -10759,6 +10833,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E03_N05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E03_N05.glb",
+      "traffic_bytes": 122688,
       "status": "ready",
       "worker_id": null
     },
@@ -10895,6 +10971,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E03_S00_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E03_S00.glb",
+      "traffic_bytes": 109600,
       "status": "ready",
       "worker_id": null
     },
@@ -11031,6 +11109,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E03_S01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E03_S01.glb",
+      "traffic_bytes": 73600,
       "status": "ready",
       "worker_id": null
     },
@@ -11132,6 +11212,8 @@
         "elapsed_sec": 0.43
       },
       "satellite_url": "./assets/gis/T_E03_S02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E03_S02.glb",
+      "traffic_bytes": 93416,
       "status": "ready",
       "worker_id": null
     },
@@ -11268,6 +11350,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E03_S03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E03_S03.glb",
+      "traffic_bytes": 4576,
       "status": "ready",
       "worker_id": null
     },
@@ -11340,6 +11424,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E03_S04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E03_S04.glb",
+      "traffic_bytes": 7688,
       "status": "ready",
       "worker_id": null
     },
@@ -11412,6 +11498,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E03_S05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E03_S05.glb",
+      "traffic_bytes": 27044,
       "status": "ready",
       "worker_id": null
     },
@@ -11484,6 +11572,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E04_N01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E04_N01.glb",
+      "traffic_bytes": 97632,
       "status": "ready",
       "worker_id": null
     },
@@ -11554,6 +11644,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E04_N02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E04_N02.glb",
+      "traffic_bytes": 33628,
       "status": "ready",
       "worker_id": null
     },
@@ -11626,6 +11718,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E04_N03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E04_N03.glb",
+      "traffic_bytes": 115840,
       "status": "ready",
       "worker_id": null
     },
@@ -11696,6 +11790,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E04_N04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E04_N04.glb",
+      "traffic_bytes": 136152,
       "status": "ready",
       "worker_id": null
     },
@@ -11766,6 +11862,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E04_N05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E04_N05.glb",
+      "traffic_bytes": 113148,
       "status": "ready",
       "worker_id": null
     },
@@ -11836,6 +11934,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E04_S00_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E04_S00.glb",
+      "traffic_bytes": 111504,
       "status": "ready",
       "worker_id": null
     },
@@ -11906,6 +12006,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E04_S01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E04_S01.glb",
+      "traffic_bytes": 102352,
       "status": "ready",
       "worker_id": null
     },
@@ -11976,6 +12078,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E04_S02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E04_S02.glb",
+      "traffic_bytes": 7644,
       "status": "ready",
       "worker_id": null
     },
@@ -12046,6 +12150,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E04_S03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E04_S03.glb",
+      "traffic_bytes": 5548,
       "status": "ready",
       "worker_id": null
     },
@@ -12116,6 +12222,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E04_S04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E04_S04.glb",
+      "traffic_bytes": 8792,
       "status": "ready",
       "worker_id": null
     },
@@ -12186,6 +12294,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E04_S05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E04_S05.glb",
+      "traffic_bytes": 8288,
       "status": "ready",
       "worker_id": null
     },
@@ -12256,6 +12366,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E05_N01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E05_N01.glb",
+      "traffic_bytes": 114188,
       "status": "ready",
       "worker_id": null
     },
@@ -12326,6 +12438,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E05_N02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E05_N02.glb",
+      "traffic_bytes": 99500,
       "status": "ready",
       "worker_id": null
     },
@@ -12396,6 +12510,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E05_N03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E05_N03.glb",
+      "traffic_bytes": 38248,
       "status": "ready",
       "worker_id": null
     },
@@ -12504,6 +12620,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E05_N04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E05_N04.glb",
+      "traffic_bytes": 119736,
       "status": "ready",
       "worker_id": null
     },
@@ -12612,6 +12730,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E05_N05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E05_N05.glb",
+      "traffic_bytes": 123944,
       "status": "ready",
       "worker_id": null
     },
@@ -12682,6 +12802,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E05_S00_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E05_S00.glb",
+      "traffic_bytes": 101144,
       "status": "ready",
       "worker_id": null
     },
@@ -12752,6 +12874,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E05_S01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E05_S01.glb",
+      "traffic_bytes": 62536,
       "status": "ready",
       "worker_id": null
     },
@@ -12822,6 +12946,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E05_S02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E05_S02.glb",
+      "traffic_bytes": 31408,
       "status": "ready",
       "worker_id": null
     },
@@ -12930,6 +13056,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E05_S03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E05_S03.glb",
+      "traffic_bytes": 4572,
       "status": "ready",
       "worker_id": null
     },
@@ -13038,6 +13166,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E05_S04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E05_S04.glb",
+      "traffic_bytes": 4568,
       "status": "ready",
       "worker_id": null
     },
@@ -13146,6 +13276,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E05_S05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E05_S05.glb",
+      "traffic_bytes": 6328,
       "status": "ready",
       "worker_id": null
     },
@@ -13254,6 +13386,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E06_N01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E06_N01.glb",
+      "traffic_bytes": 76632,
       "status": "ready",
       "worker_id": null
     },
@@ -13324,6 +13458,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E06_N02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E06_N02.glb",
+      "traffic_bytes": 18560,
       "status": "ready",
       "worker_id": null
     },
@@ -13394,6 +13530,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E06_N03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E06_N03.glb",
+      "traffic_bytes": 110552,
       "status": "ready",
       "worker_id": null
     },
@@ -13466,6 +13604,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E06_N04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E06_N04.glb",
+      "traffic_bytes": 71968,
       "status": "ready",
       "worker_id": null
     },
@@ -13536,6 +13676,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E06_N05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E06_N05.glb",
+      "traffic_bytes": 134308,
       "status": "ready",
       "worker_id": null
     },
@@ -13608,6 +13750,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E06_S00_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E06_S00.glb",
+      "traffic_bytes": 6396,
       "status": "ready",
       "worker_id": null
     },
@@ -13678,6 +13822,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E06_S01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E06_S01.glb",
+      "traffic_bytes": 4592,
       "status": "ready",
       "worker_id": null
     },
@@ -13748,6 +13894,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E06_S02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E06_S02.glb",
+      "traffic_bytes": 33888,
       "status": "ready",
       "worker_id": null
     },
@@ -13820,6 +13968,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E06_S03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E06_S03.glb",
+      "traffic_bytes": 4576,
       "status": "ready",
       "worker_id": null
     },
@@ -13890,6 +14040,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E06_S04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E06_S04.glb",
+      "traffic_bytes": 11580,
       "status": "ready",
       "worker_id": null
     },
@@ -13960,6 +14112,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E06_S05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E06_S05.glb",
+      "traffic_bytes": 10196,
       "status": "ready",
       "worker_id": null
     },
@@ -14030,6 +14184,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E07_N01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E07_N01.glb",
+      "traffic_bytes": 107520,
       "status": "ready",
       "worker_id": null
     },
@@ -14100,6 +14256,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E07_N02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E07_N02.glb",
+      "traffic_bytes": 86252,
       "status": "ready",
       "worker_id": null
     },
@@ -14172,6 +14330,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E07_N03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E07_N03.glb",
+      "traffic_bytes": 65460,
       "status": "ready",
       "worker_id": null
     },
@@ -14244,6 +14404,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E07_N04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E07_N04.glb",
+      "traffic_bytes": 22332,
       "status": "ready",
       "worker_id": null
     },
@@ -14314,6 +14476,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E07_N05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E07_N05.glb",
+      "traffic_bytes": 50404,
       "status": "ready",
       "worker_id": null
     },
@@ -14384,6 +14548,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E07_S00_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E07_S00.glb",
+      "traffic_bytes": 68788,
       "status": "ready",
       "worker_id": null
     },
@@ -14454,6 +14620,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E07_S01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E07_S01.glb",
+      "traffic_bytes": 4580,
       "status": "ready",
       "worker_id": null
     },
@@ -14524,6 +14692,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E07_S02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E07_S02.glb",
+      "traffic_bytes": 7704,
       "status": "ready",
       "worker_id": null
     },
@@ -14596,6 +14766,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E07_S03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E07_S03.glb",
+      "traffic_bytes": 44044,
       "status": "ready",
       "worker_id": null
     },
@@ -14666,6 +14838,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E07_S04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E07_S04.glb",
+      "traffic_bytes": 42892,
       "status": "ready",
       "worker_id": null
     },
@@ -14736,6 +14910,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_E07_S05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_E07_S05.glb",
+      "traffic_bytes": 17188,
       "status": "ready",
       "worker_id": null
     },
@@ -14834,6 +15010,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W01_N01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W01_N01.glb",
+      "traffic_bytes": 118068,
       "status": "ready",
       "worker_id": null
     },
@@ -14942,6 +15120,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W01_N02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W01_N02.glb",
+      "traffic_bytes": 119968,
       "status": "ready",
       "worker_id": null
     },
@@ -15014,6 +15194,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W01_N03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W01_N03.glb",
+      "traffic_bytes": 109644,
       "status": "ready",
       "worker_id": null
     },
@@ -15084,6 +15266,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W01_N04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W01_N04.glb",
+      "traffic_bytes": 104440,
       "status": "ready",
       "worker_id": null
     },
@@ -15154,6 +15338,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W01_N05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W01_N05.glb",
+      "traffic_bytes": 99668,
       "status": "ready",
       "worker_id": null
     },
@@ -15252,6 +15438,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W01_S00_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W01_S00.glb",
+      "traffic_bytes": 131568,
       "status": "ready",
       "worker_id": null
     },
@@ -15388,6 +15576,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W01_S01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W01_S01.glb",
+      "traffic_bytes": 125564,
       "status": "ready",
       "worker_id": null
     },
@@ -15524,6 +15714,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W01_S02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W01_S02.glb",
+      "traffic_bytes": 122412,
       "status": "ready",
       "worker_id": null
     },
@@ -15659,6 +15851,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W01_S03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W01_S03.glb",
+      "traffic_bytes": 102488,
       "status": "ready",
       "worker_id": null
     },
@@ -15729,6 +15923,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W01_S04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W01_S04.glb",
+      "traffic_bytes": 32932,
       "status": "ready",
       "worker_id": null
     },
@@ -15801,6 +15997,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W01_S05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W01_S05.glb",
+      "traffic_bytes": 23432,
       "status": "ready",
       "worker_id": null
     },
@@ -15871,6 +16069,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W02_N01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W02_N01.glb",
+      "traffic_bytes": 118028,
       "status": "ready",
       "worker_id": null
     },
@@ -15941,6 +16141,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W02_N02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W02_N02.glb",
+      "traffic_bytes": 77172,
       "status": "ready",
       "worker_id": null
     },
@@ -16013,6 +16215,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W02_N03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W02_N03.glb",
+      "traffic_bytes": 91512,
       "status": "ready",
       "worker_id": null
     },
@@ -16083,6 +16287,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W02_N04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W02_N04.glb",
+      "traffic_bytes": 58920,
       "status": "ready",
       "worker_id": null
     },
@@ -16153,6 +16359,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W02_N05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W02_N05.glb",
+      "traffic_bytes": 100996,
       "status": "ready",
       "worker_id": null
     },
@@ -16223,6 +16431,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W02_S00_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W02_S00.glb",
+      "traffic_bytes": 121504,
       "status": "ready",
       "worker_id": null
     },
@@ -16293,6 +16503,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W02_S01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W02_S01.glb",
+      "traffic_bytes": 119448,
       "status": "ready",
       "worker_id": null
     },
@@ -16363,6 +16575,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W02_S02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W02_S02.glb",
+      "traffic_bytes": 120804,
       "status": "ready",
       "worker_id": null
     },
@@ -16433,6 +16647,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W02_S03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W02_S03.glb",
+      "traffic_bytes": 110076,
       "status": "ready",
       "worker_id": null
     },
@@ -16503,6 +16719,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W02_S04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W02_S04.glb",
+      "traffic_bytes": 34648,
       "status": "ready",
       "worker_id": null
     },
@@ -16573,6 +16791,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W02_S05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W02_S05.glb",
+      "traffic_bytes": 19892,
       "status": "ready",
       "worker_id": null
     },
@@ -16645,6 +16865,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W03_N01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W03_N01.glb",
+      "traffic_bytes": 112048,
       "status": "ready",
       "worker_id": null
     },
@@ -16715,6 +16937,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W03_N02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W03_N02.glb",
+      "traffic_bytes": 56472,
       "status": "ready",
       "worker_id": null
     },
@@ -16785,6 +17009,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W03_N03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W03_N03.glb",
+      "traffic_bytes": 55224,
       "status": "ready",
       "worker_id": null
     },
@@ -16855,6 +17081,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W03_N04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W03_N04.glb",
+      "traffic_bytes": 105612,
       "status": "ready",
       "worker_id": null
     },
@@ -16925,6 +17153,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W03_N05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W03_N05.glb",
+      "traffic_bytes": 77380,
       "status": "ready",
       "worker_id": null
     },
@@ -16997,6 +17227,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W03_S00_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W03_S00.glb",
+      "traffic_bytes": 90044,
       "status": "ready",
       "worker_id": null
     },
@@ -17067,6 +17299,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W03_S01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W03_S01.glb",
+      "traffic_bytes": 119900,
       "status": "ready",
       "worker_id": null
     },
@@ -17139,6 +17373,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W03_S02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W03_S02.glb",
+      "traffic_bytes": 108080,
       "status": "ready",
       "worker_id": null
     },
@@ -17209,6 +17445,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W03_S03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W03_S03.glb",
+      "traffic_bytes": 31988,
       "status": "ready",
       "worker_id": null
     },
@@ -17279,6 +17517,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W03_S04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W03_S04.glb",
+      "traffic_bytes": 106948,
       "status": "ready",
       "worker_id": null
     },
@@ -17349,6 +17589,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W03_S05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W03_S05.glb",
+      "traffic_bytes": 46596,
       "status": "ready",
       "worker_id": null
     },
@@ -17419,6 +17661,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W04_N01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W04_N01.glb",
+      "traffic_bytes": 59112,
       "status": "ready",
       "worker_id": null
     },
@@ -17489,6 +17733,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W04_N02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W04_N02.glb",
+      "traffic_bytes": 105692,
       "status": "ready",
       "worker_id": null
     },
@@ -17559,6 +17805,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W04_N03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W04_N03.glb",
+      "traffic_bytes": 105776,
       "status": "ready",
       "worker_id": null
     },
@@ -17667,6 +17915,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W04_N04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W04_N04.glb",
+      "traffic_bytes": 114032,
       "status": "ready",
       "worker_id": null
     },
@@ -17737,6 +17987,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W04_N05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W04_N05.glb",
+      "traffic_bytes": 29968,
       "status": "ready",
       "worker_id": null
     },
@@ -17845,6 +18097,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W04_S00_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W04_S00.glb",
+      "traffic_bytes": 85216,
       "status": "ready",
       "worker_id": null
     },
@@ -17915,6 +18169,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W04_S01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W04_S01.glb",
+      "traffic_bytes": 106108,
       "status": "ready",
       "worker_id": null
     },
@@ -17985,6 +18241,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W04_S02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W04_S02.glb",
+      "traffic_bytes": 114956,
       "status": "ready",
       "worker_id": null
     },
@@ -18055,6 +18313,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W04_S03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W04_S03.glb",
+      "traffic_bytes": 108944,
       "status": "ready",
       "worker_id": null
     },
@@ -18125,6 +18385,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W04_S04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W04_S04.glb",
+      "traffic_bytes": 93364,
       "status": "ready",
       "worker_id": null
     },
@@ -18197,6 +18459,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W04_S05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W04_S05.glb",
+      "traffic_bytes": 70044,
       "status": "ready",
       "worker_id": null
     },
@@ -18269,6 +18533,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W05_N01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W05_N01.glb",
+      "traffic_bytes": 56192,
       "status": "ready",
       "worker_id": null
     },
@@ -18341,6 +18607,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W05_N02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W05_N02.glb",
+      "traffic_bytes": 111664,
       "status": "ready",
       "worker_id": null
     },
@@ -18411,6 +18679,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W05_N03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W05_N03.glb",
+      "traffic_bytes": 116620,
       "status": "ready",
       "worker_id": null
     },
@@ -18481,6 +18751,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W05_N04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W05_N04.glb",
+      "traffic_bytes": 107104,
       "status": "ready",
       "worker_id": null
     },
@@ -18551,6 +18823,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W05_N05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W05_N05.glb",
+      "traffic_bytes": 102936,
       "status": "ready",
       "worker_id": null
     },
@@ -18621,6 +18895,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W05_S00_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W05_S00.glb",
+      "traffic_bytes": 48872,
       "status": "ready",
       "worker_id": null
     },
@@ -18691,6 +18967,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W05_S01_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W05_S01.glb",
+      "traffic_bytes": 84640,
       "status": "ready",
       "worker_id": null
     },
@@ -18763,6 +19041,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W05_S02_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W05_S02.glb",
+      "traffic_bytes": 104876,
       "status": "ready",
       "worker_id": null
     },
@@ -18833,6 +19113,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W05_S03_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W05_S03.glb",
+      "traffic_bytes": 118944,
       "status": "ready",
       "worker_id": null
     },
@@ -18903,6 +19185,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W05_S04_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W05_S04.glb",
+      "traffic_bytes": 58668,
       "status": "ready",
       "worker_id": null
     },
@@ -18973,6 +19257,8 @@
         }
       },
       "satellite_url": "./assets/gis/T_W05_S05_satellite.jpg",
+      "traffic_url": "./assets/traffic/TF_T_W05_S05.glb",
+      "traffic_bytes": 100044,
       "status": "ready",
       "worker_id": null
     }
@@ -18990,6 +19276,7 @@
     "total_area_km2": 572.0,
     "landmarks_count": 123,
     "microblocks_count": 341,
+    "traffic_tiles_count": 143,
     "total_tasks": 67
   }
 }

@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-04T13:36:01Z",
-  "current_publish_size_mb": 966.91,
+  "last_updated_utc": "2026-12-07T03:25:00Z",
+  "current_publish_size_mb": 978.93,
   "in_progress": null,
   "completed": [
     {
@@ -702,6 +702,54 @@
         "state/LOCAL_UPGRADE_LOG.json"
       ],
       "commit_hash": "237320a",
+      "push_status": "pushed_origin_main"
+    },
+    {
+      "cycle_id": "3.12",
+      "phase": "PHASE_4_CITYWIDE_MULTIMODAL_TRAFFIC",
+      "title": "Điều phối 20 nhóm subagent song song (G01–G20) dựng chi tiết giao thông đa phương thức toàn TP.HCM (143/143 ô = 572 km²) và hợp nhất sạch lên nền Studio v7.0 (12bae04): vạch kẻ, ngựa vằn, dải phân cách, cầu vượt, cầu cạn Metro Số 1 dài 16.55 km, 11.134 cột đèn đường, 2.513 trụ đèn tín hiệu 3 màu, 195 hành lang đại lộ & 18 mẫu phương tiện 3D thật (xe máy, VinBus, 2 tầng, taxi, Metro 3 toa, tàu sông, Airbus A321) + nhựa đường PBR + ?v=20261207a",
+      "completed_at_utc": "2026-12-07T03:25:00Z",
+      "size_before_mb": 966.91,
+      "size_after_mb": 978.93,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "traffic_tiles_total": 143,
+        "streetlights_total": 11134,
+        "traffic_signals_total": 2513,
+        "corridors_roads": 195,
+        "metro_viaduct_length_m": 16553.2,
+        "river_lanes": 10,
+        "airport_lanes": 2,
+        "traffic_glbs_size_mb": 10.95,
+        "webgl_qa_elapsed_s": 29.0,
+        "studio_base_commit": "12bae04",
+        "cache_ver": "20261207a"
+      },
+      "files": [
+        "index.html",
+        "js/pbr_studio_engine.js",
+        "js/hcmc_viewer.js",
+        "api/world-index.json",
+        "assets/archetypes/saigon_traffic_prototypes.glb",
+        "assets/pbr/road_asphalt_*.jpg",
+        "assets/gis/city_life_corridors.json",
+        "assets/traffic/TF_*.glb",
+        "assets/traffic/traffic_props_instances.bin",
+        "scripts/build_traffic_kit_and_pbr.py",
+        "scripts/build_tile_traffic_detail.py",
+        "scripts/worker_traffic_pipeline.py",
+        "scripts/merge_traffic_network.py",
+        "scripts/draco_compress_worker.mjs",
+        "scripts/sync_from_drive.py",
+        "scripts/qa_visual_suite.py",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "cycle-3.12-studio-v7-traffic-all143",
       "push_status": "pushed_origin_main"
     }
   ],

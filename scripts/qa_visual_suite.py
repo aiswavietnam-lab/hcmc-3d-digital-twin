@@ -98,7 +98,7 @@ def run_static_checks() -> dict:
         wi = json.loads(wi_path.read_text(encoding="utf-8"))
         stats = wi.get("stats", {})
         for group_key, url_fields in (
-            ("tiles", ("glb_url", "scatter_url", "satellite_url")),
+            ("tiles", ("glb_url", "scatter_url", "satellite_url", "traffic_url")),
             ("landmarks", ("glb_url",)),
             ("microblocks", ("glb_url",)),
         ):

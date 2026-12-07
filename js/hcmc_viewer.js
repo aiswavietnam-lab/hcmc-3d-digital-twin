@@ -216,6 +216,7 @@
     terrain: new THREE.Group(),
     water: new THREE.Group(),
     roads: new THREE.Group(),
+    trafficDetail: new THREE.Group(),
     buildings: new THREE.Group(),
     trees: new THREE.Group(),
     satFloor: new THREE.Group(),
@@ -227,6 +228,7 @@
     terrain: true,
     water: true,
     roads: true,
+    trafficDetail: true,
     buildings: true,
     trees: true,
     satFloor: true,
@@ -850,7 +852,7 @@
   let totalTreesCount = 0;
   let labelItems = [];
 
-  const ASSET_CACHE_VER = '20261206a';
+  const ASSET_CACHE_VER = '20261207a';
   function withAssetVer(url) {
     if (!url) return url;
     return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + ASSET_CACHE_VER;
@@ -904,8 +906,11 @@
       return {
         maxActiveTiles: 16,
         maxActiveMicroblocks: 14,
+        maxActiveTrafficTiles: 8,
         mbStreamRadiusM: 1650,
         mbUnloadRadiusM: 2550,
+        trfStreamRadiusM: 2400,
+        trfUnloadRadiusM: 3600,
         streamRadiusM: 5400 + zoomExpand * 0.45,
         unloadRadiusM: 7600 + zoomExpand * 0.75,
         satRadiusM: 9400 + zoomExpand,
@@ -916,8 +921,11 @@
       return {
         maxActiveTiles: 28,
         maxActiveMicroblocks: 34,
+        maxActiveTrafficTiles: 22,
         mbStreamRadiusM: 2550,
         mbUnloadRadiusM: 3750,
+        trfStreamRadiusM: 3900,
+        trfUnloadRadiusM: 5400,
         streamRadiusM: 7600 + zoomExpand * 0.5,
         unloadRadiusM: 10400 + zoomExpand * 0.8,
         satRadiusM: 13200 + zoomExpand,
@@ -927,8 +935,11 @@
     return {
       maxActiveTiles: 24,
       maxActiveMicroblocks: farOverview ? 16 : 24,
+      maxActiveTrafficTiles: farOverview ? 12 : 18,
       mbStreamRadiusM: farOverview ? 1850 : 2300,
       mbUnloadRadiusM: 3350,
+      trfStreamRadiusM: farOverview ? 2600 : 3600,
+      trfUnloadRadiusM: 5000,
       streamRadiusM: 6900 + zoomExpand * 0.5,
       unloadRadiusM: 9600 + zoomExpand * 0.8,
       satRadiusM: 12800 + zoomExpand,
@@ -1121,6 +1132,7 @@
     desired.forEach(({ t }) => enqueueTileLoad(t));
     pumpTileQueue();
     queueNearbyMicroblocks(budget.mbStreamRadiusM);
+    queueNearbyTrafficTiles(budget.trfStreamRadiusM);
     queueNearbyLandmarks(budget.lmRadiusM);
     updateMinimapHighlight();
   }
@@ -1697,6 +1709,126 @@
     updateStreamBanner();
   }
 
+  // ==================== 5C-2. 3D TRAFFIC DETAIL TILES STREAMER ====================
+  const MAX_CONCURRENT_TRF_LOADS = 3;
+  const loadedTrafficTiles = new Map();
+  const queuedTrafficTiles = new Set();
+  const trafficTileQueue = [];
+  let activeTrfLoads = 0;
+
+  function disposeTrafficTileFromVRAM(tileId) {
+    const entry = loadedTrafficTiles.get(tileId);
+    if (!entry) return;
+    entry.meshes.forEach(mesh => {
+      if (mesh.parent) mesh.parent.remove(mesh);
+      if (mesh.geometry) mesh.geometry.dispose();
+    });
+    loadedTrafficTiles.delete(tileId);
+  }
+
+  function queueNearbyTrafficTiles(radiusM) {
+    if (!worldData || !worldData.tiles || !worldData.tiles.length) return;
+    const budget = getStreamBudget();
+    const tx = camState.goalTarget.x;
+    const tz = camState.goalTarget.z;
+    const streamR = radiusM || budget.trfStreamRadiusM;
+    const unloadR = budget.trfUnloadRadiusM;
+
+    const toUnload = [];
+    loadedTrafficTiles.forEach((entry, tid) => {
+      const d = Math.hypot(entry.tile.center_x - tx, entry.tile.center_z - tz);
+      if (d > unloadR) toUnload.push(tid);
+    });
+    toUnload.forEach(disposeTrafficTileFromVRAM);
+
+    for (let i = trafficTileQueue.length - 1; i >= 0; i--) {
+      const qt = trafficTileQueue[i];
+      if (Math.hypot(qt.center_x - tx, qt.center_z - tz) > unloadR) {
+        queuedTrafficTiles.delete(qt.tile_id);
+        trafficTileQueue.splice(i, 1);
+      }
+    }
+
+    const candidates = [];
+    worldData.tiles.forEach(t => {
+      if (!t.traffic_url) return;
+      const d = Math.hypot(t.center_x - tx, t.center_z - tz);
+      if (d <= streamR) candidates.push({ t, d });
+    });
+    candidates.sort((a, b) => a.d - b.d);
+    const desired = candidates.slice(0, budget.maxActiveTrafficTiles);
+
+    const neededNew = desired.filter(c => !loadedTrafficTiles.has(c.t.tile_id)).length;
+    if (loadedTrafficTiles.size + neededNew > budget.maxActiveTrafficTiles) {
+      const rankedLoaded = Array.from(loadedTrafficTiles.values())
+        .map(e => ({ tid: e.tile.tile_id, d: Math.hypot(e.tile.center_x - tx, e.tile.center_z - tz) }))
+        .sort((a, b) => b.d - a.d);
+      const maxDesiredD = desired.length ? desired[desired.length - 1].d : 0;
+      while (loadedTrafficTiles.size + neededNew > budget.maxActiveTrafficTiles && rankedLoaded.length > 0) {
+        const far = rankedLoaded.shift();
+        if (far.d > maxDesiredD + 400) disposeTrafficTileFromVRAM(far.tid);
+        else break;
+      }
+    }
+
+    desired.forEach(({ t }) => {
+      if (!loadedTrafficTiles.has(t.tile_id) && !queuedTrafficTiles.has(t.tile_id)) {
+        queuedTrafficTiles.add(t.tile_id);
+        trafficTileQueue.push(t);
+      }
+    });
+    pumpTrafficTileQueue();
+  }
+
+  function pumpTrafficTileQueue() {
+    const budget = getStreamBudget();
+    while (activeTrfLoads < MAX_CONCURRENT_TRF_LOADS && trafficTileQueue.length > 0 && loadedTrafficTiles.size + activeTrfLoads < budget.maxActiveTrafficTiles) {
+      const tx = camState.goalTarget.x;
+      const tz = camState.goalTarget.z;
+      trafficTileQueue.sort((a, b) => Math.hypot(a.center_x - tx, a.center_z - tz) - Math.hypot(b.center_x - tx, b.center_z - tz));
+      const tile = trafficTileQueue.shift();
+      activeTrfLoads++;
+      gltfLoader.load(
+        withAssetVer(tile.traffic_url),
+        gltf => {
+          requestAnimationFrame(() => {
+            activeTrfLoads--;
+            queuedTrafficTiles.delete(tile.tile_id);
+            const curB = getStreamBudget();
+            const dNow = Math.hypot(tile.center_x - camState.goalTarget.x, tile.center_z - camState.goalTarget.z);
+            if (dNow > curB.trfUnloadRadiusM || loadedTrafficTiles.has(tile.tile_id)) {
+              gltf.scene.traverse(obj => {
+                if (obj.isMesh && obj.geometry) obj.geometry.dispose();
+              });
+              pumpTrafficTileQueue();
+              return;
+            }
+            const entry = { tile, meshes: [] };
+            const rawMeshes = [];
+            gltf.scene.traverse(obj => {
+              if (obj.isMesh) rawMeshes.push(obj);
+            });
+            rawMeshes.forEach(obj => {
+              obj.updateWorldMatrix(true, false);
+              if (pbrStudio && pbrStudio.enhanceTrafficTileMesh) pbrStudio.enhanceTrafficTileMesh(obj);
+              groups.trafficDetail.add(obj);
+              entry.meshes.push(obj);
+            });
+            loadedTrafficTiles.set(tile.tile_id, entry);
+            updateStatsUI();
+            pumpTrafficTileQueue();
+          });
+        },
+        undefined,
+        () => {
+          activeTrfLoads--;
+          queuedTrafficTiles.delete(tile.tile_id);
+          pumpTrafficTileQueue();
+        }
+      );
+    }
+  }
+
   // ==================== 5D. HERO LANDMARKS STREAMER ====================
   const EXTRA_LANDMARK_ANCHORS = {
     saigon_centre_takashimaya: { id: 'saigon_centre_takashimaya', name: 'Saigon Centre (Takashimaya)', tile_id: 'T_E00_S00', x: 186.9, z: 756.3, ground_y: 6.94, plinth_offset: -0.5, height_m: 193.0 },
@@ -2062,6 +2194,33 @@
       }
     });
 
+    const trafficZonesList = document.getElementById('traffic-zones-list');
+    if (trafficZonesList) {
+      trafficZonesList.innerHTML = '';
+      const trafficZones = [
+        { title: 'Giao lộ Lê Lợi – Nguyễn Huệ (Q1)', x: 240, z: 540, dist: 240, yaw: 0.58, pitch: 0.44 },
+        { title: 'Cầu Sài Gòn & Metro Số 1 (Thảo Điền)', x: 2680, z: -1950, dist: 340, yaw: 0.65, pitch: 0.42 },
+        { title: 'Đại lộ Mai Chí Thọ – Thủ Thiêm', x: 2250, z: 480, dist: 320, yaw: -0.55, pitch: 0.42 },
+        { title: 'Đại lộ Võ Văn Kiệt – Cầu Calmette', x: 350, z: 1120, dist: 310, yaw: 0.48, pitch: 0.44 },
+        { title: 'Đại lộ Phạm Văn Đồng – Cầu Bình Lợi', x: 1120, z: -4980, dist: 420, yaw: 0.52, pitch: 0.46 },
+        { title: 'Đường băng Tân Sơn Nhất (SGN)', x: -4150, z: -4580, dist: 650, yaw: 0.45, pitch: 0.48 },
+      ];
+      const fragTrf = document.createDocumentFragment();
+      trafficZones.forEach(z => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'item-btn';
+        btn.dataset.search = stripVN(z.title + ' giao thong 3d');
+        btn.innerHTML = `<span>${z.title}</span><span class="badge ready">3D GT</span>`;
+        btn.addEventListener('click', () => {
+          flyTo(z.x, z.z, z.dist, 14, z.pitch, z.yaw);
+          if (deviceProfile.isMobile) setPanelOpen(false);
+        });
+        fragTrf.appendChild(btn);
+      });
+      trafficZonesList.appendChild(fragTrf);
+    }
+
     const lod3ZonesList = document.getElementById('lod3-zones-list');
     if (lod3ZonesList) {
       lod3ZonesList.innerHTML = '';
@@ -2157,6 +2316,11 @@
     const readyCount = worldData ? worldData.tiles.filter(t => t.glb_url).length : 143;
     const statTiles = document.getElementById('stat-tiles');
     if (statTiles) statTiles.textContent = `${loadedTiles.size} / ${readyCount}`;
+    const trfStatEl = document.getElementById('stat-traffic-tiles');
+    if (trfStatEl) {
+      const totalTrf = (worldData && worldData.stats && worldData.stats.traffic_tiles_count) ? worldData.stats.traffic_tiles_count : 143;
+      trfStatEl.textContent = `${loadedTrafficTiles.size} / ${totalTrf}`;
+    }
     const mbStatEl = document.getElementById('stat-microblocks');
     if (mbStatEl) {
       const totalMb = (worldData && worldData.microblocks) ? worldData.microblocks.length : 341;
@@ -2564,7 +2728,7 @@
   if (placesFilterInp) {
     placesFilterInp.addEventListener('input', () => {
       const q = stripVN(placesFilterInp.value.trim());
-      ['lod3-zones-list', 'landmarks-list', 'tiles-list'].forEach(listId => {
+      ['traffic-zones-list', 'lod3-zones-list', 'landmarks-list', 'tiles-list'].forEach(listId => {
         const list = document.getElementById(listId);
         if (!list) return;
         const btns = list.children;
@@ -2625,10 +2789,26 @@
       const k = cb.dataset.layer;
       layerVisible[k] = cb.checked;
       if (groups[k]) groups[k].visible = cb.checked;
+      if (k === 'roads') {
+        const trfToggle = document.getElementById('toggle-traffic-detail');
+        groups.trafficDetail.visible = cb.checked && (!trfToggle || trfToggle.checked);
+      }
       if (k === 'labels') lastLabelCamKey = '';
       markShadowDirty(true);
     });
   });
+
+  const trafficDetailToggle = document.getElementById('toggle-traffic-detail');
+  if (trafficDetailToggle) {
+    trafficDetailToggle.addEventListener('change', () => {
+      layerVisible.trafficDetail = trafficDetailToggle.checked;
+      groups.trafficDetail.visible = trafficDetailToggle.checked && layerVisible.roads;
+      if (pbrStudio && pbrStudio.setGraphicsOption) {
+        pbrStudio.setGraphicsOption('trafficDetail', trafficDetailToggle.checked);
+      }
+      markShadowDirty(true);
+    });
+  }
 
   const waterShaderToggle = document.getElementById('toggle-water-shader');
   if (waterShaderToggle) {
@@ -2874,7 +3054,7 @@
 
     applyCameraTransform(recentlyMoved);
     updateTreeFrustumAndLods(now);
-    if (pbrStudio) pbrStudio.tick(dt, camera.position, camState.dist);
+    if (pbrStudio) pbrStudio.tick(dt, camera.position, camState.dist, camState.target);
     renderer.render(scene, camera);
     lastRenderedAt = now;
     updateLabelsProjection(false);
@@ -2905,7 +3085,7 @@
       applyCameraTransform(false);
       updateSmartSunShadow(true, false);
       updateTreeFrustumAndLods(performance.now());
-      if (pbrStudio) pbrStudio.tick(0.016, camera.position, camState.dist);
+      if (pbrStudio) pbrStudio.tick(0.016, camera.position, camState.dist, camState.target);
       renderer.render(scene, camera);
       updateLabelsProjection(true);
     },
@@ -2938,9 +3118,10 @@
     getStats() {
       return {
         tilesLoaded: loadedTiles.size,
+        trafficTilesLoaded: loadedTrafficTiles.size,
         microblocksLoaded: loadedMicroblocks.size,
         landmarksLoaded: loadedLandmarks.size,
-        pendingLoads: activeLoads + activeMbLoads + activeLmLoads + tileQueue.length + microblockQueue.length + landmarkQueue.length + commitQueue.length,
+        pendingLoads: activeLoads + activeMbLoads + activeTrfLoads + activeLmLoads + tileQueue.length + microblockQueue.length + trafficTileQueue.length + landmarkQueue.length + commitQueue.length,
         treesLoaded: totalTreesCount,
         realTreesReady: Boolean(pbrStudio && pbrStudio.treePrototypes && pbrStudio.treePrototypes.ready),
         hasEnvMap: Boolean(scene.environment),

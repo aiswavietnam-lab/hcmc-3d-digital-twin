@@ -310,7 +310,7 @@ function encodePrimitiveDraco(encoderModule, gltf, bin, pr, defaultPosBits = 17)
 async function processOneFile(encoderModule, job) {
   const { filePath, kind } = job;
   const maxDim = kind === 'landmark' ? 2048 : 1024;
-  const defaultPosBits = kind === 'tile' ? 18 : kind === 'microblock' ? 17 : 15;
+  const defaultPosBits = kind === 'tile' ? 18 : kind === 'microblock' ? 17 : kind === 'traffic' ? 16 : 15;
 
   const { gltf, bin, origSize } = parseGlb(filePath);
   if ((gltf.extensionsUsed || []).includes('KHR_draco_mesh_compression') && !job.force) {

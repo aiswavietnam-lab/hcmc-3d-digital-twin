@@ -45,6 +45,7 @@ ASSETS_TILES_DIR = ROOT / "assets" / "tiles"
 ASSETS_GIS_DIR = ROOT / "assets" / "gis"
 ASSETS_LANDMARKS_DIR = ROOT / "assets" / "landmarks"
 ASSETS_MICROBLOCKS_DIR = ROOT / "assets" / "microblocks"
+ASSETS_TRAFFIC_DIR = ROOT / "assets" / "traffic"
 ASSETS_PBR_DIR = ROOT / "assets" / "pbr"
 ASSETS_ARCH_DIR = ROOT / "assets" / "archetypes"
 API_DIR = ROOT / "api"
@@ -1134,6 +1135,8 @@ def rebuild_world_index() -> dict:
         scat_p = ASSETS_TILES_DIR / f"{tid}_scatter_trees.bin"
         qa_p = ASSETS_TILES_DIR / f"{tid}_qa_gate1.json"
         sat_p = ASSETS_GIS_DIR / f"{tid}_satellite.jpg"
+        trf_p = ASSETS_TRAFFIC_DIR / f"TF_{tid}.glb"
+        has_trf = trf_p.exists() and trf_p.stat().st_size > 28
 
         has_glb = glb_p.exists() and glb_p.stat().st_size > 28
         status = "ready" if has_glb else "pending"
@@ -1171,6 +1174,8 @@ def rebuild_world_index() -> dict:
                 "scatter_bytes": scat_p.stat().st_size if scat_p.exists() else 0,
                 "qa_gate1": qa_obj,
                 "satellite_url": f"./assets/gis/{tid}_satellite.jpg" if sat_p.exists() else None,
+                "traffic_url": f"./assets/traffic/TF_{tid}.glb" if has_trf else None,
+                "traffic_bytes": trf_p.stat().st_size if has_trf else 0,
                 "status": status,
                 "worker_id": None,
             }
@@ -1311,6 +1316,7 @@ def rebuild_world_index() -> dict:
             "total_area_km2": round(total_area_km2, 1),
             "landmarks_count": len(lm_assets),
             "microblocks_count": len(microblocks_out),
+            "traffic_tiles_count": sum(1 for t in tiles_out if t.get("traffic_url")),
             "total_tasks": len(task_board.get("tasks", [])),
         },
     }
