@@ -88,6 +88,8 @@
     appliedDpr: 1,
     lastDprChangeAt: 0,
     emaFrameMs: 16.6,
+    isInteracting: false,
+    interactiveSettleMs: 240,
   };
 
   function getTargetBaseDpr() {
@@ -96,6 +98,17 @@
     if (qualityState.tier === 'balanced') return Math.min(nativeDpr, 1.5);
     if (qualityState.tier === 'ultra') return Math.min(nativeDpr, 2.0);
     return deviceProfile.isMobile ? Math.min(nativeDpr, 1.5) : Math.min(nativeDpr, 2.0);
+  }
+
+  function getInteractiveDpr(baseDpr) {
+    if (!qualityState.adaptiveDpr) return baseDpr;
+    if (qualityState.tier === 'mobile' || (qualityState.tier === 'auto' && deviceProfile.isMobile)) {
+      return Math.min(baseDpr, 0.85);
+    }
+    if (qualityState.tier === 'ultra') {
+      return Math.min(1.20, Math.max(0.95, baseDpr * 0.72));
+    }
+    return Math.min(1.05, Math.max(0.80, baseDpr * 0.65));
   }
 
   const renderer = new THREE.WebGLRenderer({
@@ -118,9 +131,10 @@
 
   function setRendererDprIfNeeded(nextDpr, force) {
     const clamped = Math.max(0.68, Math.min(2.0, nextDpr));
-    if (!force && Math.abs(clamped - qualityState.appliedDpr) < 0.08) return;
+    if (!force && Math.abs(clamped - qualityState.appliedDpr) < 0.06) return;
     const now = performance.now();
-    if (!force && now - qualityState.lastDprChangeAt < 160) return;
+    if (!force && now - qualityState.lastDprChangeAt < 180) return;
+    if (Math.abs(clamped - qualityState.appliedDpr) < 0.01) return;
     qualityState.appliedDpr = clamped;
     qualityState.lastDprChangeAt = now;
     renderer.setPixelRatio(clamped);
@@ -194,8 +208,13 @@
     const snapZ = _shadowRight.z * projR + _shadowUp.z * projU;
 
     const movedGrid = Math.abs(snapX - lastShadowSnapX) > 0.5 || Math.abs(snapZ - lastShadowSnapZ) > 0.5;
+    const farSnapJump = Math.hypot(snapX - lastShadowSnapX, snapZ - lastShadowSnapZ) > shadowHalfExtent * 0.45;
     const now = performance.now();
-    const canRefreshNow = force || qaPaused || (!isMoving && (movedGrid || shadowPendingSettle)) || (movedGrid && (now - lastShadowUpdateAt > 240));
+    const canRefreshNow =
+      force ||
+      qaPaused ||
+      (!isMoving && (movedGrid || shadowPendingSettle)) ||
+      (farSnapJump && (now - lastShadowUpdateAt > 600));
 
     if (canRefreshNow && (force || movedGrid || shadowPendingSettle)) {
       lastShadowSnapX = snapX;
@@ -257,6 +276,7 @@
 
   let lastInputAt = 0;
   let lastMotionAt = 0;
+  let lastInteractMotionAt = 0;
   let isPointerDragging = false;
   let lastCompassDeg = NaN;
   let lastIs2D = false;
@@ -265,6 +285,30 @@
     const now = performance.now();
     lastInputAt = now;
     lastMotionAt = now;
+    lastInteractMotionAt = now;
+  }
+
+  function isUserActivelyDragging() {
+    return !qaPaused && (isPointerDragging || (performance.now() - lastInputAt < 180));
+  }
+
+  function setInteractiveState(active) {
+    const next = Boolean(active) && !qaPaused;
+    if (next === qualityState.isInteracting) return;
+    qualityState.isInteracting = next;
+    document.body.classList.toggle('is-interacting', next);
+    const baseDpr = getTargetBaseDpr();
+    if (next) {
+      setRendererDprIfNeeded(getInteractiveDpr(baseDpr), true);
+    } else {
+      setRendererDprIfNeeded(baseDpr, true);
+      lastLabelCamKey = '';
+      pumpTileQueue();
+      pumpMicroblockQueue();
+      pumpTrafficTileQueue();
+      pumpLandmarkQueue();
+      scheduleCommitPump();
+    }
   }
 
   const keysDown = new Set();
@@ -339,6 +383,7 @@
     camState.goalPitch = pitch;
     camState.goalYaw = endYaw;
     lastMotionAt = performance.now();
+    lastInteractMotionAt = lastMotionAt;
   }
 
   function cancelFlyAnim() {
@@ -807,8 +852,8 @@
     if (commitQueue.length === 0) return;
 
     const now = performance.now();
-    // During active mouse/touch drag in live mode, defer heavy CPU ingestion briefly (max 200ms) for 60fps butter feel!
-    if (!qaPaused && (isPointerDragging || now - lastInputAt < 110) && (now - lastCommitAt < 200)) {
+    // During active mouse/touch drag in live mode, defer heavy CPU ingestion briefly (max 380ms) for 60fps butter feel!
+    if (!qaPaused && (isPointerDragging || now - lastInputAt < 180) && (now - lastCommitAt < 380)) {
       scheduleCommitPump();
       return;
     }
@@ -818,8 +863,8 @@
       commitQueue.sort((a, b) => a.priority - b.priority);
     }
 
-    const maxItems = qaPaused ? 8 : 4;
-    const budgetMs = qaPaused ? 45.0 : 10.0;
+    const maxItems = qaPaused ? 8 : 2;
+    const budgetMs = qaPaused ? 45.0 : 6.0;
     const startT = performance.now();
     let done = 0;
     while (commitQueue.length > 0 && done < maxItems) {
@@ -836,9 +881,13 @@
   }
 
   // Dynamic Radius Streaming + VRAM Governor
-  const MAX_CONCURRENT_TILE_LOADS = 3;
-  const MAX_CONCURRENT_LM_LOADS = 4;
-  const MAX_CONCURRENT_MB_LOADS = 3;
+  const MAX_CONCURRENT_TILE_LOADS = 2;
+  const MAX_CONCURRENT_LM_LOADS = 2;
+  const MAX_CONCURRENT_MB_LOADS = 2;
+  const MAX_TOTAL_CONCURRENT_LOADS = 4;
+  function getTotalActiveLoads() {
+    return activeLoads + activeMbLoads + activeTrfLoads + activeLmLoads;
+  }
   const tileQueue = [];
   const queuedIds = new Set();
   const loadedTiles = new Map();
@@ -852,7 +901,7 @@
   let totalTreesCount = 0;
   let labelItems = [];
 
-  const ASSET_CACHE_VER = '20261207a';
+  const ASSET_CACHE_VER = '20261207b';
   function withAssetVer(url) {
     if (!url) return url;
     return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + ASSET_CACHE_VER;
@@ -1138,8 +1187,14 @@
   }
 
   function pumpTileQueue() {
+    if (isUserActivelyDragging()) return;
     const budget = getStreamBudget();
-    while (activeLoads < MAX_CONCURRENT_TILE_LOADS && tileQueue.length > 0 && loadedTiles.size + activeLoads < budget.maxActiveTiles) {
+    while (
+      activeLoads < MAX_CONCURRENT_TILE_LOADS &&
+      getTotalActiveLoads() < MAX_TOTAL_CONCURRENT_LOADS &&
+      tileQueue.length > 0 &&
+      loadedTiles.size + activeLoads < budget.maxActiveTiles
+    ) {
       tileQueue.sort((a, b) => viewWeightedDist(a.center_x, a.center_z) - viewWeightedDist(b.center_x, b.center_z));
       const nextTile = tileQueue.shift();
       loadSingleTileAsync(nextTile);
@@ -1280,9 +1335,39 @@
   let lastTreeLodSweepAt = 0;
 
   function updateTreeFrustumAndLods(now) {
-    if (!layerVisible.trees || loadedTiles.size === 0) return;
     _projScreenMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     _camFrustum.setFromProjectionMatrix(_projScreenMatrix);
+
+    // Tile-level Frustum Culling cho LOD3 Microblocks
+    if (loadedMicroblocks.size > 0) {
+      loadedMicroblocks.forEach(entry => {
+        if (!entry || !entry.sphere || !entry.meshes || !entry.meshes.length) return;
+        const inView = _camFrustum.intersectsSphere(entry.sphere);
+        if (entry.visible !== inView) {
+          entry.visible = inView;
+          for (let i = 0; i < entry.meshes.length; i++) {
+            entry.meshes[i].visible = inView;
+          }
+        }
+      });
+    }
+
+    // Tile-level Frustum & Distance Culling cho Traffic Detail Tiles
+    if (loadedTrafficTiles.size > 0) {
+      const showTrfDist = qaPaused || camState.dist <= 3600;
+      loadedTrafficTiles.forEach(entry => {
+        if (!entry || !entry.sphere || !entry.meshes || !entry.meshes.length) return;
+        const inView = showTrfDist && _camFrustum.intersectsSphere(entry.sphere);
+        if (entry.visible !== inView) {
+          entry.visible = inView;
+          for (let i = 0; i < entry.meshes.length; i++) {
+            entry.meshes[i].visible = inView;
+          }
+        }
+      });
+    }
+
+    if (!layerVisible.trees || loadedTiles.size === 0) return;
 
     const doLodSweep = (now - lastTreeLodSweepAt > 380) || qaPaused;
     if (doLodSweep) lastTreeLodSweepAt = now;
@@ -1638,8 +1723,14 @@
   }
 
   function pumpMicroblockQueue() {
+    if (isUserActivelyDragging()) return;
     const budget = getStreamBudget();
-    while (activeMbLoads < MAX_CONCURRENT_MB_LOADS && microblockQueue.length > 0 && loadedMicroblocks.size + activeMbLoads < budget.maxActiveMicroblocks) {
+    while (
+      activeMbLoads < MAX_CONCURRENT_MB_LOADS &&
+      getTotalActiveLoads() < MAX_TOTAL_CONCURRENT_LOADS &&
+      microblockQueue.length > 0 &&
+      loadedMicroblocks.size + activeMbLoads < budget.maxActiveMicroblocks
+    ) {
       microblockQueue.sort((a, b) => viewWeightedDist(a.center_x, a.center_z) - viewWeightedDist(b.center_x, b.center_z));
       const mb = microblockQueue.shift();
       activeMbLoads++;
@@ -1676,7 +1767,12 @@
                 rawMeshes.push({ mesh: obj, layer });
               }
             });
-            const entry = { mb, meshes: [] };
+            const entry = {
+              mb,
+              meshes: [],
+              sphere: new THREE.Sphere(new THREE.Vector3(mb.center_x, 30, mb.center_z), 360),
+              visible: true,
+            };
             rawMeshes.forEach(({ mesh, layer }) => {
               mesh.updateWorldMatrix(true, false);
               if (pbrStudio && pbrStudio.enhanceMicroblockMesh) {
@@ -1710,7 +1806,7 @@
   }
 
   // ==================== 5C-2. 3D TRAFFIC DETAIL TILES STREAMER ====================
-  const MAX_CONCURRENT_TRF_LOADS = 3;
+  const MAX_CONCURRENT_TRF_LOADS = 2;
   const loadedTrafficTiles = new Map();
   const queuedTrafficTiles = new Set();
   const trafficTileQueue = [];
@@ -1781,8 +1877,14 @@
   }
 
   function pumpTrafficTileQueue() {
+    if (isUserActivelyDragging()) return;
     const budget = getStreamBudget();
-    while (activeTrfLoads < MAX_CONCURRENT_TRF_LOADS && trafficTileQueue.length > 0 && loadedTrafficTiles.size + activeTrfLoads < budget.maxActiveTrafficTiles) {
+    while (
+      activeTrfLoads < MAX_CONCURRENT_TRF_LOADS &&
+      getTotalActiveLoads() < MAX_TOTAL_CONCURRENT_LOADS &&
+      trafficTileQueue.length > 0 &&
+      loadedTrafficTiles.size + activeTrfLoads < budget.maxActiveTrafficTiles
+    ) {
       const tx = camState.goalTarget.x;
       const tz = camState.goalTarget.z;
       trafficTileQueue.sort((a, b) => Math.hypot(a.center_x - tx, a.center_z - tz) - Math.hypot(b.center_x - tx, b.center_z - tz));
@@ -1791,7 +1893,7 @@
       gltfLoader.load(
         withAssetVer(tile.traffic_url),
         gltf => {
-          requestAnimationFrame(() => {
+          enqueueSceneCommit(22, () => {
             activeTrfLoads--;
             queuedTrafficTiles.delete(tile.tile_id);
             const curB = getStreamBudget();
@@ -1803,7 +1905,12 @@
               pumpTrafficTileQueue();
               return;
             }
-            const entry = { tile, meshes: [] };
+            const entry = {
+              tile,
+              meshes: [],
+              sphere: new THREE.Sphere(new THREE.Vector3(tile.center_x, 15, tile.center_z), 1450),
+              visible: true,
+            };
             const rawMeshes = [];
             gltf.scene.traverse(obj => {
               if (obj.isMesh) rawMeshes.push(obj);
@@ -1880,7 +1987,12 @@
   ]);
 
   function pumpLandmarkQueue() {
-    while (activeLmLoads < MAX_CONCURRENT_LM_LOADS && landmarkQueue.length > 0) {
+    if (isUserActivelyDragging()) return;
+    while (
+      activeLmLoads < MAX_CONCURRENT_LM_LOADS &&
+      getTotalActiveLoads() < MAX_TOTAL_CONCURRENT_LOADS &&
+      landmarkQueue.length > 0
+    ) {
       landmarkQueue.sort((a, b) => {
         const pa = HERO_LOD3_PRIORITY.has(a.anchor.id) ? 6000 : (a.anchor.height_m >= 160 ? 2500 : 0);
         const pb = HERO_LOD3_PRIORITY.has(b.anchor.id) ? 6000 : (b.anchor.height_m >= 160 ? 2500 : 0);
@@ -1974,6 +2086,7 @@
   // ==================== 6. ZERO-STACK DIRTY-CHECKED LANDMARK TAGS ====================
   const projVec = new THREE.Vector3();
   let lastLabelCamKey = '';
+  let lastLabelUpdateAt = 0;
 
   const HERO_LABEL_PRIORITY = new Set([
     'landmark_81', 'bitexco_financial_tower', 'cau_ba_son', 'saigon_marina_ifc',
@@ -2033,12 +2146,14 @@
     lastLabelCamKey = '';
   }
 
-  function updateLabelsProjection(force) {
+  function updateLabelsProjection(force, isInteracting) {
     if (!layerVisible.labels) {
       if (labelsOverlay.style.display !== 'none') labelsOverlay.style.display = 'none';
       return;
     }
     if (labelsOverlay.style.display === 'none') labelsOverlay.style.display = 'block';
+    const nowLabel = performance.now();
+    if (!force && isInteracting && (nowLabel - lastLabelUpdateAt < 30)) return;
 
     const w = window.innerWidth;
     const h = window.innerHeight;
@@ -2046,6 +2161,7 @@
     const camKey = `${Math.round(camera.position.x * 2)}|${Math.round(camera.position.y * 2)}|${Math.round(camera.position.z * 2)}|${Math.round(camState.yaw * 500)}|${Math.round(camState.pitch * 500)}|${w}|${h}|${panelOpen ? 1 : 0}`;
     if (!force && camKey === lastLabelCamKey) return;
     lastLabelCamKey = camKey;
+    lastLabelUpdateAt = nowLabel;
 
     const placedBoxes = [];
     const maxDist = deviceProfile.isMobile ? 6200 : 9000;
@@ -2571,7 +2687,7 @@
     }
 
     const baseDpr = getTargetBaseDpr();
-    setRendererDprIfNeeded(baseDpr, true);
+    setRendererDprIfNeeded(qualityState.isInteracting ? getInteractiveDpr(baseDpr) : baseDpr, true);
 
     const nextShadow = (tier === 'mobile' || (tier === 'auto' && deviceProfile.isMobile)) ? 1024 : 2048;
     if (sunLight.shadow.mapSize.width !== nextShadow) {
@@ -2607,7 +2723,11 @@
   if (adaptiveDprToggle) {
     adaptiveDprToggle.addEventListener('change', () => {
       qualityState.adaptiveDpr = adaptiveDprToggle.checked;
-      if (!qualityState.adaptiveDpr) setRendererDprIfNeeded(getTargetBaseDpr(), true);
+      if (!qualityState.adaptiveDpr) {
+        setRendererDprIfNeeded(getTargetBaseDpr(), true);
+      } else if (qualityState.isInteracting) {
+        setRendererDprIfNeeded(getInteractiveDpr(getTargetBaseDpr()), true);
+      }
     });
   }
 
@@ -2883,6 +3003,7 @@
 
   // High-Res Synchronous Screenshot (forces full sharp native DPR!)
   function takeScreenshot() {
+    setInteractiveState(false);
     setRendererDprIfNeeded(getTargetBaseDpr(), true);
     updateSmartSunShadow(true, false);
     renderer.render(scene, camera);
@@ -2981,6 +3102,9 @@
         camState.velYaw *= flickDecay;
         camState.velPitch *= flickDecay;
         lastMotionAt = now;
+        if (Math.abs(camState.velYaw) > 0.06 || Math.abs(camState.velPitch) > 0.06) {
+          lastInteractMotionAt = now;
+        }
       } else {
         camState.velYaw = 0;
         camState.velPitch = 0;
@@ -2992,6 +3116,9 @@
         camState.velPanX *= flickDecay;
         camState.velPanZ *= flickDecay;
         lastMotionAt = now;
+        if (Math.abs(camState.velPanX) > 15 || Math.abs(camState.velPanZ) > 15) {
+          lastInteractMotionAt = now;
+        }
       } else {
         camState.velPanX = 0;
         camState.velPanZ = 0;
@@ -2999,6 +3126,7 @@
     }
 
     let isMoving = false;
+    let isSignificantlyMoving = false;
     if (camState.flyAnim) {
       const fa = camState.flyAnim;
       fa.elapsed += dt;
@@ -3009,7 +3137,9 @@
       camState.pitch = fa.startPitch + (fa.endPitch - fa.startPitch) * ease;
       camState.yaw = fa.startYaw + (fa.endYaw - fa.startYaw) * ease;
       isMoving = true;
+      isSignificantlyMoving = true;
       lastMotionAt = now;
+      lastInteractMotionAt = now;
       if (t >= 1) camState.flyAnim = null;
     } else {
       const alpha = 1 - Math.exp(-camState.dampingStrength * dt);
@@ -3029,35 +3159,34 @@
         camState.pitch += dPitch * alpha;
         isMoving = true;
         lastMotionAt = now;
+        if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) > 2.5 || Math.abs(dDist) > 6.0 || Math.abs(dYaw) > 0.004 || Math.abs(dPitch) > 0.004) {
+          isSignificantlyMoving = true;
+          lastInteractMotionAt = now;
+        }
       }
     }
 
-    const recentlyMoved = isPointerDragging || isMoving || (now - lastMotionAt < 150);
+    const activeInteract =
+      isPointerDragging ||
+      isSignificantlyMoving ||
+      (now - lastInputAt < 200) ||
+      (now - lastInteractMotionAt < 200);
 
     // On severely constrained / software GPUs when stationary, yield breathing room between ambient frames
     // so UI clicks, panels, sliders, search, and GLB commits stay 100% instant (fast GPUs run uncapped 60/120Hz!)
-    if (!recentlyMoved && !timelapseOn && qualityState.emaFrameMs > 75 && (now - lastRenderedAt) < 120) {
+    if (!activeInteract && !timelapseOn && qualityState.emaFrameMs > 75 && (now - lastRenderedAt) < 120) {
       return;
     }
 
-    // Dynamic Adaptive Resolution Scaling: stays 100% native sharp when viewing or on fast GPUs,
-    // gracefully boosts FPS ONLY while moving on heavier loads, then snaps right back to razor-sharp!
-    const baseDpr = getTargetBaseDpr();
-    if (qualityState.adaptiveDpr && qualityState.tier !== 'ultra') {
-      if (recentlyMoved && qualityState.emaFrameMs > 22) {
-        const scale = qualityState.emaFrameMs > 38 ? 0.68 : 0.78;
-        setRendererDprIfNeeded(Math.max(0.72, baseDpr * scale), false);
-      } else if (!recentlyMoved && qualityState.appliedDpr < baseDpr - 0.04) {
-        setRendererDprIfNeeded(baseDpr, true);
-      }
-    }
+    // Chuyển 2 mức DPR ổn định: mượt tay khi thao tác, khôi phục 100% độ nét ngay khi dừng
+    setInteractiveState(activeInteract);
 
-    applyCameraTransform(recentlyMoved);
+    applyCameraTransform(activeInteract);
     updateTreeFrustumAndLods(now);
-    if (pbrStudio) pbrStudio.tick(dt, camera.position, camState.dist, camState.target);
+    if (pbrStudio) pbrStudio.tick(dt, camera.position, camState.dist, camState.target, activeInteract);
     renderer.render(scene, camera);
     lastRenderedAt = now;
-    updateLabelsProjection(false);
+    updateLabelsProjection(false, activeInteract);
 
     frames++;
     if (now - lastFpsAt >= 500) {
@@ -3067,7 +3196,7 @@
         perfDot.className = 'perf-dot ' + (fps >= 45 ? 'good' : (fps >= 24 ? 'mid' : 'low'));
       }
       if (coordsEl) coordsEl.textContent = formatGpsTelemetry();
-      updateDynamicStreaming(false);
+      if (!isPointerDragging) updateDynamicStreaming(false);
       if (!controlPanel.classList.contains('collapsed')) updateStatsUI();
 
       frames = 0;
@@ -3078,16 +3207,22 @@
   window.__hcmcViewer = {
     setPaused(v) {
       qaPaused = Boolean(v);
-      if (qaPaused) setRendererDprIfNeeded(getTargetBaseDpr(), true);
+      if (qaPaused) {
+        qualityState.isInteracting = false;
+        document.body.classList.remove('is-interacting');
+        setRendererDprIfNeeded(getTargetBaseDpr(), true);
+      }
     },
     renderNow() {
+      qualityState.isInteracting = false;
+      document.body.classList.remove('is-interacting');
       setRendererDprIfNeeded(getTargetBaseDpr(), true);
       applyCameraTransform(false);
       updateSmartSunShadow(true, false);
       updateTreeFrustumAndLods(performance.now());
-      if (pbrStudio) pbrStudio.tick(0.016, camera.position, camState.dist, camState.target);
+      if (pbrStudio) pbrStudio.tick(0.016, camera.position, camState.dist, camState.target, false);
       renderer.render(scene, camera);
-      updateLabelsProjection(true);
+      updateLabelsProjection(true, false);
     },
     captureCanvas() {
       this.renderNow();
@@ -3095,6 +3230,8 @@
     },
     setView(x, z, dist, yaw, pitch, minutes, nightPct) {
       cancelFlyAnim();
+      qualityState.isInteracting = false;
+      document.body.classList.remove('is-interacting');
       setRendererDprIfNeeded(getTargetBaseDpr(), true);
       camState.target.set(x, 18, z);
       camState.goalTarget.set(x, 18, z);

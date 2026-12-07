@@ -69,11 +69,21 @@ html, body {
 /* Lightweight GPU-friendly architectural glass */
 .glass-panel {
   background: var(--surface);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-float);
+}
+
+/* Interactive Smooth Mode: tạm tắt kính mờ đè WebGL khi đang xoay/pan để giữ 60 FPS */
+body.is-interacting .glass-panel,
+body.is-interacting .search-results,
+body.is-interacting .joy-zone,
+body.is-interacting .joy-ring {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(11, 18, 29, 0.88);
 }
 
 /* Visibility helpers */
@@ -92,6 +102,7 @@ html[data-input="mouse"] .touch-prefer { display: none; }
   gap: 10px;
   z-index: 32;
   pointer-events: none;
+  contain: layout style;
   transition: transform 0.28s var(--ease-out), opacity 0.22s ease;
 }
 
@@ -558,6 +569,7 @@ html[data-input="mouse"] .touch-prefer { display: none; }
   z-index: 23;
   transition: transform 0.28s var(--ease-out), opacity 0.22s ease;
   will-change: transform;
+  contain: layout style;
 }
 body.panel-open .nav-rail {
   transform: translate3d(-330px, -50px, 0);
@@ -1074,6 +1086,7 @@ input[type="range"]::-moz-range-thumb {
   padding: 10px;
   background: var(--surface-strong);
   z-index: 26;
+  contain: layout style paint;
   transform-origin: bottom left;
   transform: translate3d(0, 10px, 0) scale(0.96);
   opacity: 0;
@@ -1289,6 +1302,7 @@ input[type="range"]::-moz-range-thumb {
   visibility: hidden;
   pointer-events: none;
   will-change: transform, opacity;
+  contain: layout style;
   padding: 3.5px 9px;
   border-radius: 7px;
   background: rgba(9, 15, 25, 0.78);

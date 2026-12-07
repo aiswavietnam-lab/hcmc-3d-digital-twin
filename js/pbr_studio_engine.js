@@ -1731,10 +1731,11 @@
       outDir.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize();
     }
 
-    function refreshNearbyTrafficProps(camTargetPos, force, camDist) {
+    function refreshNearbyTrafficProps(camTargetPos, force, camDist, isInteracting) {
       const showProps = !!graphicsOptions.trafficDetail && (typeof camDist !== 'number' || camDist < 4200);
       trafficPropsGroup.visible = showProps;
       if (!cityLifeState.propsData || !showProps) return;
+      if (isInteracting && !force) return;
       const tx = camTargetPos ? camTargetPos.x : 450;
       const tz = camTargetPos ? camTargetPos.z : 250;
       if (!force && Math.hypot(tx - cityLifeState.lastPropCamX, tz - cityLifeState.lastPropCamZ) < 180) return;
@@ -1742,6 +1743,7 @@
       cityLifeState.lastPropCamZ = tz;
 
       const rad = isMobileHint ? 1150 : 1850;
+      const radSq = rad * rad;
       const dummy = cityLifeState.dummy;
       const buckets = [
         { list: cityLifeState.propsData.single, inst: cityLifeState.propsInsts.single, max: 450 },
@@ -1753,10 +1755,12 @@
         const near = [];
         for (let i = 0; i < bk.list.length; i++) {
           const item = bk.list[i];
-          const d = Math.hypot(item.x - tx, item.z - tz);
-          if (d <= rad) near.push({ item, d });
+          const dx = item.x - tx;
+          const dz = item.z - tz;
+          const d2 = dx * dx + dz * dz;
+          if (d2 <= radSq) near.push({ item, d2 });
         }
-        near.sort((a, b) => a.d - b.d);
+        near.sort((a, b) => a.d2 - b.d2);
         const cnt = Math.min(bk.max, near.length);
         for (let i = 0; i < cnt; i++) {
           const it = near[i].item;
@@ -1771,10 +1775,11 @@
       });
     }
 
-    function updateCityLifeMatrices(dt, camDist) {
+    function updateCityLifeMatrices(dt, camDist, isInteracting) {
       if (!cityLifeState.ready || !cityLifeGroup.visible) return;
       cityLifeState.accumDt += dt;
-      const minStep = camDist > 5200 ? 0.14 : (camDist > 2800 ? 0.05 : 0.0);
+      let minStep = camDist > 5200 ? 0.14 : (camDist > 2400 ? 0.05 : 0.033);
+      if (isInteracting) minStep = Math.max(minStep, 0.065);
       if (minStep > 0 && cityLifeState.accumDt < minStep) return;
       const stepDt = cityLifeState.accumDt;
       cityLifeState.accumDt = 0;
@@ -2113,7 +2118,7 @@
       }
     }
 
-    function tick(dt, camPos, camDist, camTarget) {
+    function tick(dt, camPos, camDist, camTarget, isInteracting) {
       if (camPos) {
         visibleSkyDome.position.copy(camPos);
         cloudDome.position.copy(camPos);
@@ -2130,8 +2135,8 @@
       windUniforms.uWindTime.value += dt;
       trafficTimeUniform.value += dt;
       const dCam = typeof camDist === 'number' ? camDist : 1400;
-      refreshNearbyTrafficProps(camTarget || camPos, false, dCam);
-      updateCityLifeMatrices(dt, dCam);
+      refreshNearbyTrafficProps(camTarget || camPos, false, dCam, Boolean(isInteracting));
+      updateCityLifeMatrices(dt, dCam, Boolean(isInteracting));
       waterUniforms.uWaterTime.value += dt;
       waterNormalTex.offset.x = (waterNormalTex.offset.x + dt * 0.024) % 1.0;
       waterNormalTex.offset.y = (waterNormalTex.offset.y + dt * 0.015) % 1.0;
