@@ -3,77 +3,205 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#07111a">
+  <meta name="theme-color" content="#080f1a">
+  <meta name="description" content="Bản Sao Số 3D TP. Hồ Chí Minh tương tác thời gian thực với 143 ô quy hoạch (572 km²), 341 tiểu ô LOD3 PBR và 123 công trình biểu tượng.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>TP.HCM 3D · Studio Bản Sao Số Đa Thiết Bị</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b1d2e'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='800' font-size='24' fill='%2338bdf8'>HCM</text></svg>">
-  <link rel="stylesheet" href="./css/style.css?v=20261204c">
+  <title>TP.HCM 3D · Bản Sao Số Kiến Trúc Đô Thị</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230a1626'/><rect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2338bdf8' stroke-opacity='0.45' stroke-width='2'/><text x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='21' fill='%23e2f1ff'>HCM</text></svg>">
+  <link rel="stylesheet" href="./css/style.css?v=20261206a">
 </head>
 <body>
   <main id="viewport-container" aria-label="Khung cảnh 3D TP.HCM"></main>
 
-  <!-- Thanh điều hướng thông minh tự thích ứng PC / Tablet / Mobile -->
-  <header class="studio-bar glass-panel" id="studio-bar">
-    <div class="identity">
-      <div class="brand-badge" title="Bản Sao Số 3D TP.HCM">HCM</div>
-      <div class="identity-text">
-        <div class="title-row">
-          <h1>TP.HCM <span>3D</span></h1>
-          <span id="device-badge" class="device-pill" title="Chế độ thiết bị tự động nhận diện">💻 PC</span>
+  <!-- Floating Top HUD: Split into Brand/Search Island + Compact Action Island -->
+  <header class="studio-bar" id="studio-bar">
+    <div class="hud-island brand-search-island glass-panel">
+      <div class="identity">
+        <div class="brand-badge" title="Bản Sao Số 3D TP.HCM">HCM</div>
+        <div class="identity-text">
+          <div class="title-row">
+            <h1>TP.HCM <span>3D</span></h1>
+            <span id="device-badge" class="device-pill" title="Chế độ thiết bị tự động nhận diện">PC</span>
+          </div>
+          <p id="subtitle-status">Đang khởi tạo không gian 3D…</p>
         </div>
-        <p id="subtitle-status">Đang khởi tạo cảnh quan 3D…</p>
+      </div>
+
+      <div class="island-divider desktop-tablet-only" aria-hidden="true"></div>
+
+      <div class="search-wrap" id="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Tìm địa danh, quận, mã ô… (phím /)" autocomplete="off" aria-label="Tìm kiếm địa danh hoặc mã ô 3D">
+        <kbd class="search-kbd desktop-only" aria-hidden="true">/</kbd>
+        <button id="search-close-btn" class="icon-only-btn mobile-only" type="button" aria-label="Đóng tìm kiếm">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <div id="search-results" class="search-results" hidden></div>
       </div>
     </div>
 
-    <div class="search-wrap" id="search-wrap">
-      <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="search-input" type="search" placeholder="Tìm địa danh hoặc mã ô (Landmark 81, Bến Thành, T_E00_S00)…" autocomplete="off">
-      <button id="search-close-btn" class="icon-only-btn mobile-only" type="button" aria-label="Đóng tìm kiếm">✕</button>
-      <div id="search-results" class="search-results" hidden></div>
-    </div>
+    <div class="hud-island actions-island glass-panel">
+      <!-- Live Performance & Quality Pill -->
+      <div class="quality-pill-wrap">
+        <button id="perf-pill-btn" class="perf-pill" type="button" title="Hiệu năng & Chất lượng đồ họa">
+          <span id="perf-dot" class="perf-dot good" aria-hidden="true"></span>
+          <span id="fps-badge" class="fps-num">-- FPS</span>
+          <span id="quality-pill-label" class="quality-tag desktop-tablet-only">Tự động</span>
+        </button>
+        <div id="quality-popover" class="quality-popover glass-panel" hidden>
+          <div class="popover-head">
+            <span>Chất lượng &amp; Độ mượt</span>
+            <span id="perf-dpr-readout" class="muted">DPR 1.0×</span>
+          </div>
+          <button class="q-opt active" data-tier="auto" type="button">
+            <div><strong>Tự động thông minh</strong><small>Nét tối đa khi xem · tự giữ mượt khi xoay</small></div>
+            <span class="q-check">✓</span>
+          </button>
+          <button class="q-opt" data-tier="ultra" type="button">
+            <div><strong>Siêu nét Ultra</strong><small>Giữ nguyên HiDPI &amp; LOD3 dày nhất</small></div>
+            <span class="q-check">✓</span>
+          </button>
+          <button class="q-opt" data-tier="balanced" type="button">
+            <div><strong>Cân bằng Laptop</strong><small>Đồ họa cao PBR · tối ưu tản nhiệt</small></div>
+            <span class="q-check">✓</span>
+          </button>
+          <button class="q-opt" data-tier="mobile" type="button">
+            <div><strong>Mượt tối đa</strong><small>Ưu tiên 60 FPS &amp; tiết kiệm pin</small></div>
+            <span class="q-check">✓</span>
+          </button>
+        </div>
+      </div>
 
-    <div class="bar-actions">
-      <button id="mobile-search-btn" class="bar-btn mobile-only" type="button" title="Tìm kiếm địa danh" aria-label="Tìm kiếm">🔍</button>
-      <button id="reset-cam-btn" class="bar-btn" type="button" title="Về góc nhìn trung tâm (R)">⌖ <span class="btn-label">Trung tâm</span></button>
-      <button id="flypad-toggle-btn" class="bar-btn touch-prefer" type="button" title="Bật/tắt cần lái bay ảo trên màn hình">🕹️ <span class="btn-label">Lái bay</span></button>
-      <button id="cinema-btn" class="bar-btn desktop-tablet-only" type="button" title="Chế độ toàn cảnh ẩn giao diện (H)">🎬 <span class="btn-label"> Điện ảnh</span></button>
-      <button id="photo-btn" class="bar-btn" type="button" title="Chụp ảnh chất lượng cao (P)">📷 <span class="btn-label">Chụp ảnh</span></button>
-      <button id="refresh-btn" class="bar-btn desktop-only" type="button" title="Đồng bộ dữ liệu mới">⟳ <span class="btn-label">Làm mới</span></button>
-      <button id="toggle-panel-btn" class="bar-btn active" type="button" title="Mở/đóng Bảng điều khiển">☰ <span class="btn-label">Studio</span></button>
+      <div class="island-divider desktop-only" aria-hidden="true"></div>
+
+      <div class="bar-actions">
+        <button id="mobile-search-btn" class="bar-btn mobile-only" type="button" title="Tìm kiếm địa danh" aria-label="Tìm kiếm">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button id="reset-cam-btn" class="bar-btn" type="button" title="Về góc nhìn trung tâm Quận 1 (R)" aria-label="Về trung tâm">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+          <span class="btn-label">Trung tâm</span>
+        </button>
+        <button id="flypad-toggle-btn" class="bar-btn touch-prefer" type="button" title="Bật/tắt cần lái bay ảo" aria-label="Lái bay ảo">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 5v2m0 10v2M5 12h2m10 0h2"/></svg>
+          <span class="btn-label">Lái bay</span>
+        </button>
+        <button id="cinema-btn" class="bar-btn desktop-tablet-only" type="button" title="Chế độ toàn cảnh ẩn giao diện (H)" aria-label="Toàn cảnh">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          <span class="btn-label">Toàn cảnh</span>
+        </button>
+        <button id="photo-btn" class="bar-btn desktop-tablet-only" type="button" title="Chụp ảnh độ phân giải cao (P)" aria-label="Chụp ảnh">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </button>
+        <button id="refresh-btn" class="bar-btn desktop-only" type="button" title="Đồng bộ dữ liệu mới" aria-label="Làm mới">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </button>
+        <button id="toggle-panel-btn" class="bar-btn studio-btn" type="button" title="Mở/đóng Bảng Studio (S)" aria-label="Bảng Studio">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span class="btn-label">Studio</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Nút thoát nhanh chế độ Điện ảnh -->
-  <button id="exit-cinema-btn" class="exit-cinema-btn glass-panel" type="button" hidden>✕ Hiện lại giao diện (H)</button>
-
-  <!-- Thanh tiến độ nạp mượt không chặn thao tác -->
-  <div id="stream-progress-wrap" class="stream-progress-wrap" hidden>
-    <div id="stream-progress-bar" class="stream-progress-bar"></div>
-    <span id="stream-progress-text">Đang nạp ưu tiên theo tầm nhìn…</span>
-  </div>
-
-  <!-- Nút thu gọn Minimap trên điện thoại -->
-  <button id="minimap-fab" class="minimap-fab glass-panel" type="button" title="Mở bản đồ lưới TP.HCM">
-    🗺️ <span id="minimap-fab-count">0/143</span>
+  <!-- Nút thoát nhanh chế độ Toàn cảnh -->
+  <button id="exit-cinema-btn" class="exit-cinema-btn glass-panel" type="button" hidden>
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    Hiện giao diện (H)
   </button>
 
-  <!-- Thẻ Minimap Lưới Đa Vành Đai -->
-  <div id="minimap-card" class="minimap-card glass-panel">
+  <!-- Thanh tiến độ nạp gọn nhẹ không chặn thao tác -->
+  <div id="stream-progress-wrap" class="stream-progress-wrap glass-panel" hidden>
+    <span class="stream-spinner" aria-hidden="true"></span>
+    <span id="stream-progress-text">Đang tối ưu vùng nhìn…</span>
+    <div id="stream-progress-bar" class="stream-progress-bar"></div>
+  </div>
+
+  <!-- Thanh truy cập nhanh Ánh sáng & Điểm đến nổi bật (Bottom-Center Quick Dock) -->
+  <nav id="quick-dock" class="quick-dock glass-panel" aria-label="Truy cập nhanh khung cảnh và điểm đến">
+    <div class="dock-group mood-group" role="group" aria-label="Khung cảnh thời gian">
+      <button class="dock-mood-btn" data-minutes="370" data-fog="14" data-night="12" type="button" title="Bình minh 06:10 (Phím 1)">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 2v3M4.93 10.93l2.12 2.12M2 18h20M19.07 10.93l-2.12 2.12M8 18a4 4 0 0 1 8 0"/></svg>
+        <span>Bình minh</span>
+      </button>
+      <button class="dock-mood-btn" data-minutes="630" data-fog="7" data-night="0" type="button" title="Nắng Sài Gòn 10:30 (Phím 2)">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        <span>Nắng trưa</span>
+      </button>
+      <button class="dock-mood-btn active" data-minutes="1000" data-fog="11" data-night="34" type="button" title="Hoàng hôn Sông SG 16:40 (Phím 3)">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 10V2m-7.07 8.93 1.41 1.41M19.07 10.93l-1.41 1.41M2 18h20M8 18a4 4 0 0 1 8 0M6 22h12"/></svg>
+        <span>Hoàng hôn</span>
+      </button>
+      <button class="dock-mood-btn" data-minutes="1230" data-fog="18" data-night="95" type="button" title="Đêm CBD Lên Đèn 20:30 (Phím 4)">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span>Đêm CBD</span>
+      </button>
+    </div>
+
+    <div class="island-divider desktop-tablet-only" aria-hidden="true"></div>
+
+    <div class="dock-group jump-group desktop-tablet-only" role="group" aria-label="Điểm đến nổi bật">
+      <button class="dock-jump-btn" data-x="250" data-z="420" data-dist="1050" data-y="22" type="button">Quận 1</button>
+      <button class="dock-jump-btn" data-x="2395" data-z="-1620" data-dist="980" data-y="110" type="button">Landmark 81</button>
+      <button class="dock-jump-btn" data-x="1480" data-z="120" data-dist="1180" data-y="20" type="button">Thủ Thiêm</button>
+      <button class="dock-jump-btn" data-x="-4300" data-z="-4480" data-dist="1850" data-y="18" type="button">Tân Sơn Nhất</button>
+    </div>
+  </nav>
+
+  <!-- Thanh điều hướng Camera trực quan (La bàn 3D + 2D/3D + Thu phóng) -->
+  <div id="nav-rail" class="nav-rail" aria-label="Điều hướng góc nhìn">
+    <button id="compass-btn" class="nav-rail-btn glass-panel" type="button" title="Xoay hướng Bắc (Click để căn Bắc)" aria-label="La bàn căn hướng Bắc">
+      <svg id="compass-needle" class="compass-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <polygon points="12,3 15,12 12,10.5 9,12" fill="#ef4444"/>
+        <polygon points="12,21 9,12 12,13.5 15,12" fill="#cbd5e1"/>
+        <circle cx="12" cy="12" r="1.4" fill="#f8fafc"/>
+      </svg>
+    </button>
+    <button id="tilt-toggle-btn" class="nav-rail-btn glass-panel" type="button" title="Chuyển đổi góc nhìn 3D / Bản đồ 2D" aria-label="Chuyển 3D hoặc 2D">
+      <span id="tilt-toggle-label">3D</span>
+    </button>
+    <div class="zoom-stack glass-panel">
+      <button id="zoom-in-btn" class="zoom-btn" type="button" title="Phóng to (+)" aria-label="Phóng to">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <div class="zoom-sep" aria-hidden="true"></div>
+      <button id="zoom-out-btn" class="zoom-btn" type="button" title="Thu nhỏ (−)" aria-label="Thu nhỏ">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Thẻ Minimap Lưới Đa Vành Đai (Popover gọn theo nhu cầu trên mọi thiết bị!) -->
+  <div id="minimap-card" class="minimap-card glass-panel" aria-label="Bản đồ lưới TP.HCM 3D">
     <div class="minimap-head">
       <span id="minimap-title">Lưới TP.HCM 3D</span>
       <div class="minimap-head-right">
         <span id="minimap-progress" class="chip">0/143</span>
-        <button id="minimap-close-btn" class="icon-only-btn mobile-only" type="button" aria-label="Thu gọn bản đồ">✕</button>
+        <button id="minimap-close-btn" class="icon-only-btn" type="button" aria-label="Thu gọn bản đồ">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
       </div>
     </div>
     <div id="minimap-grid" class="minimap-grid"></div>
     <div class="minimap-legend">
-      <span><i class="dot streamed"></i>Đang nạp</span>
+      <span><i class="dot streamed"></i>Đang hiển thị</span>
       <span><i class="dot ready"></i>Sẵn sàng</span>
       <span><i class="dot pending"></i>Chờ</span>
     </div>
+  </div>
+
+  <!-- Thanh thông tin gọn gàng góc dưới trái (Nút mở Minimap + Tọa độ GPS & Cao độ) -->
+  <div id="hud-bottom" class="hud-bottom glass-panel">
+    <button id="minimap-fab" class="minimap-inline-btn" type="button" title="Mở/đóng bản đồ lưới 143 ô TP.HCM">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span id="minimap-fab-count">143/143</span>
+    </button>
+    <span class="hud-sep" aria-hidden="true"></span>
+    <span id="cursor-coords" class="coords-readout">10.780°N, 106.699°E · 820m</span>
+    <span class="hud-sep desktop-only" aria-hidden="true"></span>
+    <span id="hud-hint-primary" class="desktop-only">Kéo trái: Xoay · Kéo phải: Trượt · Cuộn: Zoom · Nhấp đúp: Bay tới</span>
   </div>
 
   <!-- Cần điều khiển ảo (Virtual Drone Pad) tối ưu cảm ứng Mobile/Tablet -->
@@ -90,30 +218,26 @@
     </div>
   </div>
 
-  <!-- Thanh hướng dẫn thao tác tự động đổi nội dung theo Chuột vs Cảm ứng -->
-  <div id="hud-bottom" class="hud-bottom glass-panel">
-    <span id="hud-hint-primary">Kéo trái: Xoay · Kéo phải: Trượt · Cuộn: Thu phóng · Nhấp đúp: Bay tới · WASD: Bay</span>
-    <span id="cursor-coords">X: 0 m · Z: 0 m</span>
-  </div>
-
-  <!-- Bảng Studio (Sidebar trên PC/Tablet, Bottom Sheet vuốt mượt trên Mobile) -->
-  <aside id="control-panel" class="control-panel glass-panel" aria-label="Bảng điều khiển Studio">
-    <div id="sheet-drag-handle" class="sheet-drag-handle" title="Vuốt hoặc chạm để thu gọn / mở rộng">
+  <!-- Bảng Studio (Sidebar gọn có thể đóng mở trên PC/Tablet, Bottom Sheet vuốt mượt trên Mobile) -->
+  <aside id="control-panel" class="control-panel glass-panel collapsed" aria-label="Bảng điều khiển Studio">
+    <div id="sheet-drag-handle" class="sheet-drag-handle" title="Vuốt hoặc chạm để thu gọn">
       <span class="handle-pill"></span>
     </div>
 
     <div class="panel-heading">
-      <h2>Bảng Điều Khiển</h2>
-      <div class="panel-heading-badges">
-        <span id="fps-badge" class="chip">— FPS</span>
-        <button id="panel-close-mobile" class="icon-only-btn mobile-only" type="button" aria-label="Thu gọn bảng">✕</button>
+      <div class="panel-title-wrap">
+        <h2>Studio Điều Khiển</h2>
+        <span class="panel-sub">Đồ họa PBR &amp; Khí quyển</span>
       </div>
+      <button id="panel-close-mobile" class="icon-only-btn" type="button" aria-label="Đóng bảng Studio">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
     </div>
 
     <div class="studio-tabs" role="tablist">
-      <button class="tab-btn active" data-tab="climate" type="button">☀ Ánh sáng</button>
-      <button class="tab-btn" data-tab="layers" type="button">◫ Lớp 3D</button>
-      <button class="tab-btn" data-tab="places" type="button">⌖ Địa danh &amp; Ô</button>
+      <button class="tab-btn active" data-tab="climate" type="button" role="tab" aria-selected="true">Ánh sáng</button>
+      <button class="tab-btn" data-tab="layers" type="button" role="tab" aria-selected="false">Lớp &amp; Đồ họa</button>
+      <button class="tab-btn" data-tab="places" type="button" role="tab" aria-selected="false">Địa danh &amp; Ô</button>
     </div>
 
     <div class="panel-scroll" id="panel-scroll">
@@ -126,59 +250,66 @@
           <input id="time-slider" type="range" min="0" max="1439" value="1000" step="1">
           <div class="row-between">
             <button id="timelapse-btn" class="small-btn" type="button">▶ Tua ngày đêm</button>
-            <span class="muted">Bóng đổ thực 2048px</span>
+            <span id="shadow-res-label" class="muted">Bóng đổ thực 2048px</span>
           </div>
         </div>
 
         <h3>Khung cảnh thời tiết Sài Gòn</h3>
         <div class="preset-grid">
-          <button class="preset-btn" data-minutes="370" data-fog="18" data-night="15" type="button">🌅 Bình minh<small>06:10 · Sương nhẹ</small></button>
-          <button class="preset-btn" data-minutes="630" data-fog="8" data-night="0" type="button">☀️ Nắng Sài Gòn<small>10:30 · Trong trẻo</small></button>
-          <button class="preset-btn active" data-minutes="1000" data-fog="14" data-night="38" type="button">🌇 Hoàng hôn Sông SG<small>16:40 · Phản chiếu</small></button>
-          <button class="preset-btn" data-minutes="1230" data-fog="20" data-night="95" type="button">🌃 Đêm CBD Lên Đèn<small>20:30 · Rực sáng</small></button>
+          <button class="preset-btn" data-minutes="370" data-fog="14" data-night="12" type="button"><strong>Bình minh</strong><small>06:10 · Sương sớm</small></button>
+          <button class="preset-btn" data-minutes="630" data-fog="7" data-night="0" type="button"><strong>Nắng Sài Gòn</strong><small>10:30 · Trong trẻo</small></button>
+          <button class="preset-btn active" data-minutes="1000" data-fog="11" data-night="34" type="button"><strong>Hoàng hôn Sông SG</strong><small>16:40 · Phản chiếu</small></button>
+          <button class="preset-btn" data-minutes="1230" data-fog="18" data-night="95" type="button"><strong>Đêm CBD Lên Đèn</strong><small>20:30 · Rực sáng</small></button>
         </div>
 
-        <h3>Tùy chỉnh khí quyển &amp; Đèn đêm</h3>
+        <h3>Khí quyển, Đèn đêm &amp; Camera</h3>
         <div class="range-row">
-          <div class="row-between-tight"><label for="fog-slider">Độ mù khí quyển xa</label><span id="fog-val" class="muted">14%</span></div>
-          <input id="fog-slider" type="range" min="0" max="100" value="14">
+          <div class="row-between-tight"><label for="fog-slider">Độ mù khí quyển xa</label><span id="fog-val" class="val-chip">11%</span></div>
+          <input id="fog-slider" type="range" min="0" max="100" value="11">
         </div>
         <div class="range-row">
-          <div class="row-between-tight"><label for="night-slider">Cường độ đèn cao ốc &amp; cầu đêm</label><span id="night-val" class="muted">38%</span></div>
-          <input id="night-slider" type="range" min="0" max="100" value="38">
+          <div class="row-between-tight"><label for="night-slider">Cường độ đèn cao ốc &amp; cầu đêm</label><span id="night-val" class="val-chip">34%</span></div>
+          <input id="night-slider" type="range" min="0" max="100" value="34">
         </div>
         <div class="range-row">
-          <div class="row-between-tight"><label for="damping-slider">Độ mượt quán tính Camera</label><span id="damping-val" class="muted">Chuẩn</span></div>
+          <div class="row-between-tight"><label for="damping-slider">Độ mượt quán tính Camera</label><span id="damping-val" class="val-chip">Chuẩn</span></div>
           <input id="damping-slider" type="range" min="20" max="100" value="72">
         </div>
       </section>
 
       <section id="pane-layers" class="tab-pane">
-        <h3>Lớp dữ liệu không gian 3D</h3>
-        <div class="layer-list">
-          <label class="layer-item"><input type="checkbox" data-layer="terrain" checked><span>Địa hình DEM &amp; Ảnh vệ tinh thật</span></label>
-          <label class="layer-item"><input type="checkbox" data-layer="water" checked><span>Sông Sài Gòn &amp; Hệ thống kênh rạch</span></label>
-          <label class="layer-item"><input type="checkbox" data-layer="roads" checked><span>Mạng lưới đường &amp; Tuyến Metro số 1</span></label>
-          <label class="layer-item"><input type="checkbox" data-layer="buildings" checked><span>Công trình đô thị &amp; Biểu tượng 3D</span></label>
-          <label class="layer-item"><input type="checkbox" data-layer="trees" checked><span>Cây xanh 4 loài nhiệt đới (Instanced)</span></label>
-          <label class="layer-item"><input type="checkbox" data-layer="satFloor" checked><span>Nền vệ tinh các ô đang chờ</span></label>
-          <label class="layer-item"><input type="checkbox" data-layer="grid"><span>Khung ranh giới các ô quy hoạch</span></label>
-          <label class="layer-item"><input type="checkbox" data-layer="labels" checked><span>Nhãn tên Địa danh thông minh</span></label>
-          <label class="layer-item"><input type="checkbox" id="toggle-water-shader" checked><span>Mặt nước phản chiếu &amp; Sóng thực</span></label>
-          <label class="layer-item"><input type="checkbox" id="toggle-atmosphere-sky" checked><span>Khí quyển 10.77°N, Mây &amp; Đèn đêm AAA</span></label>
-          <label class="layer-item"><input type="checkbox" id="toggle-city-life" checked><span>Giao thông, Tàu sông &amp; Cây đung đưa</span></label>
-          <label class="layer-item"><input type="checkbox" id="toggle-roof-details" checked><span>Chi tiết mái &amp; Kỹ thuật sân thượng</span></label>
+        <h3>Cấu hình đồ họa &amp; Độ mượt</h3>
+        <div class="quality-box">
+          <div class="row-between-tight">
+            <label for="quality-tier-select">Chế độ chất lượng</label>
+          </div>
+          <select id="quality-tier-select" class="studio-select">
+            <option value="auto" selected>Tự động thông minh (Nét + Mượt)</option>
+            <option value="ultra">Siêu nét Ultra (HiDPI 2× · Full LOD3)</option>
+            <option value="balanced">Cân bằng (Laptop)</option>
+            <option value="mobile">Mượt tối đa (Tiết kiệm pin)</option>
+          </select>
+          <label class="switch-row compact-switch">
+            <span>Tối ưu mượt tự động khi xoay Camera</span>
+            <input type="checkbox" id="toggle-adaptive-dpr" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
         </div>
 
-        <h3>Cấu hình đồ họa AAA</h3>
-        <div class="range-row">
-          <div class="row-between-tight"><label for="quality-tier-select">Mức chất lượng tự động</label></div>
-          <select id="quality-tier-select" class="small-btn" style="width:100%;text-align:left;margin-top:4px;">
-            <option value="auto" selected>Tự động theo thiết bị</option>
-            <option value="ultra">Desktop Ultra (60 FPS)</option>
-            <option value="balanced">Cân bằng (Laptop)</option>
-            <option value="mobile">Tiết kiệm pin (Mobile)</option>
-          </select>
+        <h3>Lớp dữ liệu không gian 3D</h3>
+        <div class="layer-list">
+          <label class="switch-row"><span>Địa hình DEM &amp; Ảnh vệ tinh thật</span><input type="checkbox" data-layer="terrain" checked><span class="switch-track" aria-hidden="true"></span></label>
+          <label class="switch-row"><span>Sông Sài Gòn &amp; Hệ thống kênh rạch</span><input type="checkbox" data-layer="water" checked><span class="switch-track" aria-hidden="true"></span></label>
+          <label class="switch-row"><span>Mạng lưới đường &amp; Tuyến Metro số 1</span><input type="checkbox" data-layer="roads" checked><span class="switch-track" aria-hidden="true"></span></label>
+          <label class="switch-row"><span>Công trình đô thị &amp; Biểu tượng 3D</span><input type="checkbox" data-layer="buildings" checked><span class="switch-track" aria-hidden="true"></span></label>
+          <label class="switch-row"><span>Cây xanh 4 loài nhiệt đới (3-LOD)</span><input type="checkbox" data-layer="trees" checked><span class="switch-track" aria-hidden="true"></span></label>
+          <label class="switch-row"><span>Nền vệ tinh tức thời các ô xa</span><input type="checkbox" data-layer="satFloor" checked><span class="switch-track" aria-hidden="true"></span></label>
+          <label class="switch-row"><span>Khung ranh giới các ô quy hoạch</span><input type="checkbox" data-layer="grid"><span class="switch-track" aria-hidden="true"></span></label>
+          <label class="switch-row"><span>Nhãn tên Địa danh thông minh</span><input type="checkbox" data-layer="labels" checked><span class="switch-track" aria-hidden="true"></span></label>
+          <label class="switch-row"><span>Mặt nước phản chiếu &amp; Sóng thực</span><input type="checkbox" id="toggle-water-shader" checked><span class="switch-track" aria-hidden="true"></span></label>
+          <label class="switch-row"><span>Khí quyển 10.77°N, Mây &amp; Đèn đêm</span><input type="checkbox" id="toggle-atmosphere-sky" checked><span class="switch-track" aria-hidden="true"></span></label>
+          <label class="switch-row"><span>Giao thông, Tàu sông &amp; Cây đung đưa</span><input type="checkbox" id="toggle-city-life" checked><span class="switch-track" aria-hidden="true"></span></label>
+          <label class="switch-row"><span>Chi tiết mái &amp; Kỹ thuật sân thượng</span><input type="checkbox" id="toggle-roof-details" checked><span class="switch-track" aria-hidden="true"></span></label>
         </div>
 
         <h3>Thông số đồ họa thời gian thực</h3>
@@ -193,6 +324,10 @@
       </section>
 
       <section id="pane-places" class="tab-pane">
+        <div class="places-filter-wrap">
+          <input id="places-filter-input" type="search" placeholder="Lọc nhanh khu vực, địa danh hoặc mã ô…" autocomplete="off">
+        </div>
+
         <h3>Khu đô thị LOD3 PBR (341 ô · 85 km²)</h3>
         <div id="lod3-zones-list" class="item-list"></div>
 
@@ -211,10 +346,10 @@
   <!-- Tâm phản hồi trực quan khi chạm đúp / nhấp đúp bay tới -->
   <div id="focus-ping" class="focus-ping" hidden></div>
 
-  <script src="./js/vendor/three.min.js?v=20261204c"></script>
-  <script src="./js/vendor/GLTFLoader.js?v=20261204c"></script>
-  <script src="./js/vendor/DRACOLoader.js?v=20261204c"></script>
-  <script src="./js/pbr_studio_engine.js?v=20261204c"></script>
-  <script src="./js/hcmc_viewer.js?v=20261204c"></script>
+  <script src="./js/vendor/three.min.js?v=20261206a"></script>
+  <script src="./js/vendor/GLTFLoader.js?v=20261206a"></script>
+  <script src="./js/vendor/DRACOLoader.js?v=20261206a"></script>
+  <script src="./js/pbr_studio_engine.js?v=20261206a"></script>
+  <script src="./js/hcmc_viewer.js?v=20261206a"></script>
 </body>
 </html>
