@@ -10,7 +10,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <title>TP.HCM 3D · Bản Sao Số Kiến Trúc Đô Thị</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230a1626'/><rect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2338bdf8' stroke-opacity='0.45' stroke-width='2'/><text x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='21' fill='%23e2f1ff'>HCM</text></svg>">
-  <link rel="stylesheet" href="./css/style.css?v=20261207b">
+  <link rel="stylesheet" href="./css/style.css?v=20261208a">
 </head>
 <body>
   <main id="viewport-container" aria-label="Khung cảnh 3D TP.HCM"></main>
@@ -98,7 +98,7 @@
         <button id="refresh-btn" class="bar-btn desktop-only" type="button" title="Đồng bộ dữ liệu mới" aria-label="Làm mới">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
         </button>
-        <button id="toggle-panel-btn" class="bar-btn studio-btn" type="button" title="Mở/đóng Bảng Studio (S)" aria-label="Bảng Studio">
+        <button id="toggle-panel-btn" class="bar-btn studio-btn" type="button" title="Mở/đóng Bảng Studio (B)" aria-label="Bảng Studio">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
           <span class="btn-label">Studio</span>
         </button>
@@ -159,8 +159,14 @@
         <circle cx="12" cy="12" r="1.4" fill="#f8fafc"/>
       </svg>
     </button>
-    <button id="tilt-toggle-btn" class="nav-rail-btn glass-panel" type="button" title="Chuyển đổi góc nhìn 3D / Bản đồ 2D" aria-label="Chuyển 3D hoặc 2D">
+    <button id="tilt-toggle-btn" class="nav-rail-btn glass-panel" type="button" title="Chuyển đổi góc nhìn 3D / Bản đồ 2D (Phím G)" aria-label="Chuyển 3D hoặc 2D">
       <span id="tilt-toggle-label">3D</span>
+    </button>
+    <button id="nav-mode-btn" class="nav-rail-btn glass-panel" type="button" title="Chuyển chế độ chuột trái: Xoay 3D / Kéo bản đồ" aria-label="Chế độ chuột trái">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 1 9 9"/><path d="M12 21a9 9 0 0 1-9-9"/><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></svg>
+    </button>
+    <button id="measure-btn" class="nav-rail-btn glass-panel" type="button" title="Đo khoảng cách &amp; Chênh cao 3D (Phím K)" aria-label="Đo khoảng cách 3D">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 8.7 8.7 21.3a2 2 0 0 1-2.8 0L2.7 18.1a2 2 0 0 1 0-2.8L15.3 2.7a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8z"/><path d="m7.5 10.5 2 2m1-5 2 2m1-5 2 2m-9 9 2 2"/></svg>
     </button>
     <div class="zoom-stack glass-panel">
       <button id="zoom-in-btn" class="zoom-btn" type="button" title="Phóng to (+)" aria-label="Phóng to">
@@ -201,7 +207,7 @@
     <span class="hud-sep" aria-hidden="true"></span>
     <span id="cursor-coords" class="coords-readout">10.780°N, 106.699°E · 820m</span>
     <span class="hud-sep desktop-only" aria-hidden="true"></span>
-    <span id="hud-hint-primary" class="desktop-only">Kéo trái: Xoay · Kéo phải: Trượt · Cuộn: Zoom · Nhấp đúp: Bay tới</span>
+    <span id="hud-hint-primary" class="desktop-only">Kéo trái: Xoay · Kéo phải: Trượt · Cuộn: Zoom · K: Đo 3D · B: Studio</span>
   </div>
 
   <!-- Cần điều khiển ảo (Virtual Drone Pad) tối ưu cảm ứng Mobile/Tablet -->
@@ -351,10 +357,42 @@
   <!-- Tâm phản hồi trực quan khi chạm đúp / nhấp đúp bay tới -->
   <div id="focus-ping" class="focus-ping" hidden></div>
 
-  <script src="./js/vendor/three.min.js?v=20261207b"></script>
-  <script src="./js/vendor/GLTFLoader.js?v=20261207b"></script>
-  <script src="./js/vendor/DRACOLoader.js?v=20261207b"></script>
-  <script src="./js/pbr_studio_engine.js?v=20261207b"></script>
-  <script src="./js/hcmc_viewer.js?v=20261207b"></script>
+  <!-- Thanh đo khoảng cách & chênh cao 3D (Phím K) -->
+  <div id="measure-hud" class="measure-hud glass-panel" hidden>
+    <div class="measure-head">
+      <span class="measure-title">Đo Khoảng Cách &amp; Chênh Cao 3D</span>
+      <div class="measure-actions">
+        <button id="measure-clear-btn" class="mini-hud-btn" type="button">Đo mới</button>
+        <button id="measure-close-btn" class="icon-only-btn" type="button" aria-label="Đóng công cụ đo">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <p id="measure-readout" class="measure-readout">Chọn điểm thứ 1 trên mô hình 3D hoặc mặt đất…</p>
+  </div>
+
+  <!-- Thẻ xem nhanh thông tin 3D khi nhấp đơn -->
+  <div id="inspect-card" class="inspect-card glass-panel" hidden>
+    <div class="inspect-head">
+      <div class="inspect-title-wrap">
+        <strong id="inspect-title">Vị trí 3D TP.HCM</strong>
+        <span id="inspect-sub" class="muted">Ô quy hoạch</span>
+      </div>
+      <button id="inspect-close-btn" class="icon-only-btn" type="button" aria-label="Đóng thông tin vị trí">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="inspect-coords" class="inspect-coords">10.7800°N, 106.6990°E · Cao độ 12.0 m</div>
+    <div class="inspect-actions">
+      <button id="inspect-fly-btn" class="mini-hud-btn accent" type="button">Bay tới</button>
+      <button id="inspect-measure-btn" class="mini-hud-btn" type="button">Đo từ đây</button>
+    </div>
+  </div>
+
+  <script src="./js/vendor/three.min.js?v=20261208a"></script>
+  <script src="./js/vendor/GLTFLoader.js?v=20261208a"></script>
+  <script src="./js/vendor/DRACOLoader.js?v=20261208a"></script>
+  <script src="./js/pbr_studio_engine.js?v=20261208a"></script>
+  <script src="./js/hcmc_viewer.js?v=20261208a"></script>
 </body>
 </html>

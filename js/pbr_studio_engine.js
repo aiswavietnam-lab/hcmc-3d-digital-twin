@@ -348,6 +348,8 @@
       { x: 1030, y: 42,  z: -98,   s: 42,  k: 'amber' },   // Ba Son Bridge Cables W
       { x: 1070, y: 48,  z: -74,   s: 42,  k: 'cyan' },    // Ba Son Bridge Cables E
       { x: 1110, y: 36,  z: -52,   s: 38,  k: 'amber' },   // Ba Son Bridge Deck E
+      { x: 1690, y: 26,  z: -680,  s: 48,  k: 'gold' },    // Thu Thiem 1 Bridge
+      { x: 2610, y: 32,  z: -1935, s: 54,  k: 'cyan' },    // Saigon Bridge
       { x: 2045, y: 345, z: -180,  s: 85,  k: 'crimson' }, // Empire City Thu Thiem
     ];
     beaconSpecs.forEach(bs => {
@@ -511,8 +513,9 @@
           '#include <map_fragment>',
           `#include <map_fragment>
           if (uContactAoEnabled > 0.5) {
-            float contactAo = mix(0.74, 1.0, smoothstep(0.0, 4.8, vWallHeightM));
-            diffuseColor.rgb *= contactAo;
+            float contactAo = mix(0.64, 1.0, smoothstep(0.0, 6.5, vWallHeightM));
+            float topAccent = mix(0.95, 1.04, smoothstep(8.0, 48.0, vWallHeightM));
+            diffuseColor.rgb *= contactAo * topAccent;
           }`
         );
       };
@@ -521,11 +524,12 @@
       sharedWallMats[arch] = wallMat;
     });
 
-    // Shared Animated Saigon River PBR Water Material (AAA Custom Shader via onBeforeCompile + Anti-Z-Fighting)
+    // Shared Animated Saigon River PBR Water Material (Linear HDR Shader + Fresnel + Deep Night + Anti-Z-Fighting)
     const waterNormalTex = loadRepeatTex('./assets/pbr/water_normal.png', false);
     const waterUniforms = {
       uWaterTime: { value: 0.0 },
       uWaterNightFactor: { value: 0.25 },
+      uWaterDayFactor: { value: 0.85 },
       uWaterSunDir: { value: new THREE.Vector3(0.4, 0.7, 0.4) },
       uWaterSkyColor: { value: new THREE.Color(0x6ab4d8) },
       uWaterEnabled: { value: 1.0 },
@@ -534,17 +538,18 @@
       name: 'STUDIO_SAIGON_RIVER_WATER',
       color: new THREE.Color(0x11495c),
       normalMap: waterNormalTex,
-      normalScale: new THREE.Vector2(0.78, 0.78),
-      roughness: 0.14,
-      metalness: 0.48,
-      envMapIntensity: 1.24,
+      normalScale: new THREE.Vector2(0.72, 0.72),
+      roughness: 0.16,
+      metalness: 0.42,
+      envMapIntensity: 1.15,
       polygonOffset: true,
-      polygonOffsetFactor: -1,
-      polygonOffsetUnits: -1,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2,
     });
     sharedWaterMat.onBeforeCompile = function (shader) {
       shader.uniforms.uWaterTime = waterUniforms.uWaterTime;
       shader.uniforms.uWaterNightFactor = waterUniforms.uWaterNightFactor;
+      shader.uniforms.uWaterDayFactor = waterUniforms.uWaterDayFactor;
       shader.uniforms.uWaterSunDir = waterUniforms.uWaterSunDir;
       shader.uniforms.uWaterSkyColor = waterUniforms.uWaterSkyColor;
       shader.uniforms.uWaterEnabled = waterUniforms.uWaterEnabled;
@@ -558,6 +563,7 @@
         'varying vec3 vWaterWorldPos;',
         'uniform float uWaterTime;',
         'uniform float uWaterNightFactor;',
+        'uniform float uWaterDayFactor;',
         'uniform vec3 uWaterSunDir;',
         'uniform vec3 uWaterSkyColor;',
         'uniform float uWaterEnabled;',
@@ -567,44 +573,66 @@
         if (uWaterEnabled > 0.5) {
           vec2 wp = vWaterWorldPos.xz;
           float camDistW = length(cameraPosition - vWaterWorldPos);
-          float waveFade = 1.0 - 0.72 * smoothstep(260.0, 1650.0, camDistW);
+          float waveFade = 1.0 - smoothstep(160.0, 780.0, camDistW);
           float tW = uWaterTime;
-          float w1 = sin(wp.x * 0.11 + wp.y * 0.07 + tW * 1.65) * cos(wp.y * 0.13 - wp.x * 0.05 + tW * 1.25);
-          float w2 = sin(wp.x * 0.27 - wp.y * 0.21 + tW * 2.35) * 0.5;
-          float w3 = cos(wp.x * 0.43 + wp.y * 0.37 - tW * 2.95) * 0.28;
-          vec3 rippleOffset = vec3((w1 + w2) * 0.14 * waveFade, 0.0, (w2 - w3) * 0.14 * waveFade);
+          float p1 = dot(wp, vec2(0.067, 0.113)) + tW * 1.55;
+          float p2 = dot(wp, vec2(-0.141, 0.083)) + tW * 2.15;
+          float p3 = dot(wp, vec2(0.039, -0.097)) - tW * 2.65;
+          float w1 = sin(p1) + 0.55 * sin(p2) + 0.30 * cos(p3);
+          float w2 = cos(p1 * 1.13 + 0.7) - 0.55 * cos(p2 * 0.91) + 0.30 * sin(p3 * 1.21);
+          vec3 rippleOffset = vec3(w1 * 0.06 * waveFade, 0.0, w2 * 0.06 * waveFade);
           normal = normalize(normal + rippleOffset);
         }`
       ).replace(
-        '#include <dithering_fragment>',
+        '#include <tonemapping_fragment>',
         `if (uWaterEnabled > 0.5) {
           vec3 viewDirW = normalize(cameraPosition - vWaterWorldPos);
           float camDistF = length(cameraPosition - vWaterWorldPos);
-          float detailFade = 1.0 - 0.65 * smoothstep(320.0, 1800.0, camDistF);
-          float fresnel = pow(1.0 - clamp(dot(vec3(0.0, 1.0, 0.0), viewDirW), 0.0, 1.0), 3.4);
+          float detailFade = 1.0 - smoothstep(180.0, 820.0, camDistF);
+          float pW1 = dot(vWaterWorldPos.xz, vec2(0.071, 0.109)) + uWaterTime * 1.75;
+          float pW2 = dot(vWaterWorldPos.xz, vec2(-0.137, 0.079)) - uWaterTime * 1.45;
+          vec3 waveN = normalize(vec3(
+            (sin(pW1) + 0.6 * cos(pW2)) * 0.055 * detailFade,
+            1.0,
+            (cos(pW1 * 1.11) - 0.6 * sin(pW2 * 0.93)) * 0.055 * detailFade
+          ));
+          float fresnel = pow(1.0 - clamp(dot(waveN, viewDirW), 0.0, 1.0), 3.6);
           float channelMask = smoothstep(220.0, 1100.0, abs(vWaterWorldPos.x - 1080.0));
-          vec3 siltColor = vec3(0.08, 0.24, 0.27);
-          vec3 deepRiver = vec3(0.04, 0.18, 0.25);
-          vec3 baseRiver = mix(deepRiver, siltColor, channelMask * 0.38);
-          gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(baseRiver, uWaterSkyColor, fresnel * 0.72), 0.42);
+          float dayW = clamp(uWaterDayFactor, 0.0, 1.0);
+          vec3 deepRiverDay = vec3(0.015, 0.085, 0.125);
+          vec3 siltDay = vec3(0.045, 0.125, 0.135);
+          vec3 deepRiverNight = vec3(0.001, 0.004, 0.010);
+          vec3 riverDayCol = mix(deepRiverDay, siltDay, channelMask * 0.42);
+          vec3 baseRiver = mix(deepRiverNight, riverDayCol, dayW);
+          vec3 skyRefl = mix(vec3(0.004, 0.011, 0.026), uWaterSkyColor * 0.42, dayW);
+          vec3 targetWater = mix(baseRiver, skyRefl, fresnel * (0.48 + 0.26 * dayW));
+          gl_FragColor.rgb = mix(gl_FragColor.rgb, targetWater, 0.62 + (1.0 - dayW) * 0.30);
           vec3 halfV = normalize(normalize(uWaterSunDir) + viewDirW);
-          float sunSpec = pow(max(dot(normalize(vec3(0.0, 1.0, 0.0) + vec3(sin(vWaterWorldPos.x*0.18+uWaterTime*2.1)*0.10*detailFade, 0.0, cos(vWaterWorldPos.z*0.18-uWaterTime*1.7)*0.10*detailFade)), halfV), 0.0), 96.0);
-          gl_FragColor.rgb += vec3(1.0, 0.90, 0.72) * sunSpec * (0.45 * (1.0 - uWaterNightFactor * 0.7));
-          if (uWaterNightFactor > 0.02) {
-            float shimmer = 0.5 + 0.5 * sin(vWaterWorldPos.x * 0.22 + uWaterTime * 2.4) * cos(vWaterWorldPos.z * 0.16 - uWaterTime * 1.9);
-            shimmer = mix(0.5, shimmer, detailFade);
-            float shoreBand = exp(-abs(vWaterWorldPos.x - 1040.0) * 0.0022);
-            vec3 cityGlow = mix(vec3(0.18, 0.52, 0.85), vec3(1.0, 0.72, 0.34), shimmer);
-            gl_FragColor.rgb += cityGlow * (uWaterNightFactor * 0.22 * fresnel + uWaterNightFactor * 0.16 * shoreBand * shimmer);
+          float ndh = max(dot(waveN, halfV), 0.0);
+          float sunCore = pow(ndh, 180.0);
+          float sunHalo = pow(ndh, 28.0);
+          float sunVis = dayW * (1.0 - uWaterNightFactor * 0.85);
+          gl_FragColor.rgb += vec3(1.0, 0.92, 0.76) * (sunCore * 0.85 + sunHalo * 0.14) * sunVis;
+          if (uWaterNightFactor > 0.04) {
+            float sh1 = 0.5 + 0.5 * sin(dot(vWaterWorldPos.xz, vec2(0.053, 0.089)) + uWaterTime * 1.85);
+            float sh2 = 0.5 + 0.5 * cos(dot(vWaterWorldPos.xz, vec2(-0.079, 0.041)) - uWaterTime * 1.45);
+            float shimmer = mix(0.32, sh1 * 0.58 + sh2 * 0.42, detailFade);
+            float shoreBand = exp(-abs(vWaterWorldPos.x - 1040.0) * 0.0020);
+            vec3 cityGlow = mix(vec3(0.06, 0.22, 0.44), vec3(0.88, 0.52, 0.18), shimmer);
+            gl_FragColor.rgb += cityGlow * (uWaterNightFactor * 0.10 * fresnel + uWaterNightFactor * 0.09 * shoreBand * shimmer);
           }
         }
-        #include <dithering_fragment>`
+        #include <tonemapping_fragment>`
       );
     };
-    sharedWaterMat.customProgramCacheKey = () => 'hcmc-saigon-water-v1';
+    sharedWaterMat.customProgramCacheKey = () => 'hcmc-saigon-water-v3';
     sharedWaterMat.userData = { isStudioShared: true };
 
-    // Shared Tropical Saigon Asphalt Road Material (Real Asphalt PBR + Anti-Z-Fighting polygonOffset)
+    // Shared Materials for 3D Traffic Detail Tiles (TF_<TILE_ID>.glb)
+    const trafficNightUniform = { value: 0.25 };
+    const trafficTimeUniform = { value: 0.0 };
+
+    // Shared Tropical Saigon Asphalt Road Material (Real Asphalt PBR + Night Streetlight Wash + Anti-Z-Fighting polygonOffset)
     const roadAlbedoTex = loadRepeatTex('./assets/pbr/road_asphalt_albedo.jpg?v=7', true);
     const roadNormalTex = loadRepeatTex('./assets/pbr/road_asphalt_normal.jpg?v=7', false);
     const roadRoughTex  = loadRepeatTex('./assets/pbr/road_asphalt_rough.jpg?v=7', false);
@@ -624,11 +652,24 @@
       polygonOffsetFactor: -3,
       polygonOffsetUnits: -3,
     });
+    sharedRoadMat.onBeforeCompile = function (shader) {
+      shader.uniforms.uRoadNightFactor = trafficNightUniform;
+      shader.vertexShader = 'varying vec3 vRoadWorldPos;\n' + shader.vertexShader.replace(
+        '#include <worldpos_vertex>',
+        '#include <worldpos_vertex>\n  vRoadWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;'
+      );
+      shader.fragmentShader = 'varying vec3 vRoadWorldPos;\nuniform float uRoadNightFactor;\n' + shader.fragmentShader.replace(
+        '#include <emissivemap_fragment>',
+        `#include <emissivemap_fragment>
+        if (uRoadNightFactor > 0.1) {
+          float lampBand = 0.5 + 0.5 * sin(vRoadWorldPos.x * 0.18) * cos(vRoadWorldPos.z * 0.18);
+          float lampPool = smoothstep(0.25, 0.95, lampBand);
+          totalEmissiveRadiance += vec3(1.0, 0.72, 0.38) * (uRoadNightFactor * 0.16 * lampPool);
+        }`
+      );
+    };
+    sharedRoadMat.customProgramCacheKey = () => 'hcmc-road-night-v2';
     sharedRoadMat.userData = { isStudioShared: true, isRoad: true };
-
-    // Shared Materials for 3D Traffic Detail Tiles (TF_<TILE_ID>.glb)
-    const trafficNightUniform = { value: 0.25 };
-    const trafficTimeUniform = { value: 0.0 };
 
     const sharedTrafficMarkingMat = new THREE.MeshStandardMaterial({
       name: 'STUDIO_TRAFFIC_MARKINGS_MAT',
@@ -647,11 +688,11 @@
 
     const sharedTrafficInfraMat = new THREE.MeshStandardMaterial({
       name: 'STUDIO_TRAFFIC_INFRA_MAT',
-      color: new THREE.Color(0xffffff),
+      color: new THREE.Color(0xdbe2ea),
       vertexColors: true,
-      roughness: 0.72,
-      metalness: 0.18,
-      envMapIntensity: 0.58,
+      roughness: 0.78,
+      metalness: 0.14,
+      envMapIntensity: 0.45,
       polygonOffset: true,
       polygonOffsetFactor: -2,
       polygonOffsetUnits: -2,
@@ -893,6 +934,438 @@
     // Legacy compatibility wrapper used by microblock cutout filtering
     function filterMeshTrianglesInPlace(mesh, excludeBoxes, excludeCutouts) {
       return syncMeshBoxFilter(mesh, excludeBoxes, excludeCutouts);
+    }
+
+    // 4B. Whole-Building Microblock Group Cutout + Stray Triangle Cleaner (Zero Half-Cut Buildings / Piercing Roofs)
+    function filterMicroblockBuildingGroup(bldgMeshes, nearbyCutouts) {
+      if (!bldgMeshes || !bldgMeshes.length) return [];
+      const hasCutouts = Boolean(nearbyCutouts && nearbyCutouts.length > 0);
+      const meshEntries = [];
+      let totalTris = 0;
+
+      for (let m = 0; m < bldgMeshes.length; m++) {
+        const mesh = bldgMeshes[m];
+        const geo = mesh && mesh.geometry;
+        if (!geo || !geo.attributes || !geo.attributes.position) continue;
+        const posAttr = geo.attributes.position;
+        const vCount = posAttr.count;
+        const origIdx = geo.index;
+        const triCount = Math.floor(origIdx ? (origIdx.count / 3) : (vCount / 3));
+        if (triCount <= 0) continue;
+
+        mesh.updateWorldMatrix(true, false);
+        const mat4 = mesh.matrixWorld;
+        const me = mat4.elements;
+        const isId =
+          me[0] === 1 && me[5] === 1 && me[10] === 1 &&
+          me[12] === 0 && me[13] === 0 && me[14] === 0;
+
+        const wVerts = new Float32Array(vCount * 3);
+        if (isId && posAttr.array instanceof Float32Array && !posAttr.isInterleavedBufferAttribute) {
+          wVerts.set(posAttr.array.subarray(0, vCount * 3));
+        } else {
+          for (let i = 0; i < vCount; i++) {
+            _tmpV.fromBufferAttribute(posAttr, i);
+            if (!isId) _tmpV.applyMatrix4(mat4);
+            const i3 = i * 3;
+            wVerts[i3] = _tmpV.x;
+            wVerts[i3 + 1] = _tmpV.y;
+            wVerts[i3 + 2] = _tmpV.z;
+          }
+        }
+
+        const mn = (mesh.name || '').toUpperCase();
+        meshEntries.push({
+          mesh,
+          geo,
+          origIdx,
+          origArr: origIdx ? origIdx.array : null,
+          vCount,
+          triCount,
+          triOffset: totalTris,
+          wVerts,
+          isRoof: mn.includes('ROOF') || mn.includes('SUPERSTRUCTURE'),
+        });
+        totalTris += triCount;
+      }
+
+      if (totalTris === 0) return [];
+
+      // Fast 2D Spatial Hash Union-Find (0.5m resolution) across walls + roofs of the entire microblock
+      const parent = new Int32Array(totalTris);
+      for (let i = 0; i < totalTris; i++) parent[i] = i;
+      function findRoot(x) {
+        while (parent[x] !== x) {
+          parent[x] = parent[parent[x]];
+          x = parent[x];
+        }
+        return x;
+      }
+
+      const vMap = new Map();
+      for (let m = 0; m < meshEntries.length; m++) {
+        const me = meshEntries[m];
+        const wv = me.wVerts;
+        const oa = me.origArr;
+        const base = me.triOffset;
+        for (let t = 0; t < me.triCount; t++) {
+          const t3 = t * 3;
+          const i0 = (oa ? oa[t3] : t3) * 3;
+          const i1 = (oa ? oa[t3 + 1] : t3 + 1) * 3;
+          const i2 = (oa ? oa[t3 + 2] : t3 + 2) * 3;
+          let r = findRoot(base + t);
+
+          const pts = [i0, i1, i2];
+          for (let p = 0; p < 3; p++) {
+            const vi = pts[p];
+            let qx = Math.round((wv[vi] + 20000.0) * 2.0);
+            let qz = Math.round((wv[vi + 2] + 20000.0) * 2.0);
+            if (qx < 0) qx = 0; else if (qx > 131071) qx = 131071;
+            if (qz < 0) qz = 0; else if (qz > 131071) qz = 131071;
+            const key = qx * 131072 + qz;
+            const prev = vMap.get(key);
+            if (prev === undefined) {
+              vMap.set(key, r);
+            } else {
+              const pr = findRoot(prev);
+              if (pr !== r) {
+                parent[pr] = r;
+                r = findRoot(r);
+              }
+            }
+          }
+        }
+      }
+      vMap.clear();
+
+      const cInit = new Uint8Array(totalTris);
+      const cMinX = new Float32Array(totalTris);
+      const cMaxX = new Float32Array(totalTris);
+      const cMinZ = new Float32Array(totalTris);
+      const cMaxZ = new Float32Array(totalTris);
+      const cTotalTris = new Int32Array(totalTris);
+      const cTouchTris = new Int32Array(totalTris);
+      const cHasCoreVert = new Uint8Array(totalTris);
+      const triDrop = new Uint8Array(totalTris);
+
+      for (let m = 0; m < meshEntries.length; m++) {
+        const me = meshEntries[m];
+        const wv = me.wVerts;
+        const oa = me.origArr;
+        const base = me.triOffset;
+        for (let t = 0; t < me.triCount; t++) {
+          const gIdx = base + t;
+          const r = findRoot(gIdx);
+          const t3 = t * 3;
+          const i0 = (oa ? oa[t3] : t3) * 3;
+          const i1 = (oa ? oa[t3 + 1] : t3 + 1) * 3;
+          const i2 = (oa ? oa[t3 + 2] : t3 + 2) * 3;
+
+          const x0 = wv[i0], y0 = wv[i0 + 1], z0 = wv[i0 + 2];
+          const x1 = wv[i1], y1 = wv[i1 + 1], z1 = wv[i1 + 2];
+          const x2 = wv[i2], y2 = wv[i2 + 1], z2 = wv[i2 + 2];
+
+          const minX = Math.min(x0, x1, x2);
+          const maxX = Math.max(x0, x1, x2);
+          const minZ = Math.min(z0, z1, z2);
+          const maxZ = Math.max(z0, z1, z2);
+
+          if (!cInit[r]) {
+            cInit[r] = 1;
+            cMinX[r] = minX; cMaxX[r] = maxX;
+            cMinZ[r] = minZ; cMaxZ[r] = maxZ;
+          } else {
+            if (minX < cMinX[r]) cMinX[r] = minX;
+            if (maxX > cMaxX[r]) cMaxX[r] = maxX;
+            if (minZ < cMinZ[r]) cMinZ[r] = minZ;
+            if (maxZ > cMaxZ[r]) cMaxZ[r] = maxZ;
+          }
+          cTotalTris[r]++;
+
+          let anyVertCutout = false;
+          if (hasCutouts) {
+            const cx = (x0 + x1 + x2) / 3.0;
+            const cz = (z0 + z1 + z2) / 3.0;
+            let touched = false;
+            for (let k = 0; k < nearbyCutouts.length; k++) {
+              const co = nearbyCutouts[k];
+              const coreR2 = co.r2 * 0.7744; // (0.88 * r)^2
+              const dx0 = x0 - co.x, dz0 = z0 - co.z;
+              const dx1 = x1 - co.x, dz1 = z1 - co.z;
+              const dx2 = x2 - co.x, dz2 = z2 - co.z;
+              const d0 = dx0 * dx0 + dz0 * dz0;
+              const d1 = dx1 * dx1 + dz1 * dz1;
+              const d2 = dx2 * dx2 + dz2 * dz2;
+              if (d0 <= coreR2 || d1 <= coreR2 || d2 <= coreR2) {
+                cHasCoreVert[r] = 1;
+              }
+              if (d0 <= co.r2 || d1 <= co.r2 || d2 <= co.r2) {
+                anyVertCutout = true;
+                touched = true;
+              } else {
+                const dxc = cx - co.x, dzc = cz - co.z;
+                if (dxc * dxc + dzc * dzc <= co.r2) touched = true;
+              }
+            }
+            if (touched) cTouchTris[r]++;
+          }
+
+          if (me.isRoof) {
+            const e0x = x1 - x0, e0y = y1 - y0, e0z = z1 - z0;
+            const e1x = x2 - x1, e1y = y2 - y1, e1z = z2 - z1;
+            const e2x = x0 - x2, e2y = y0 - y2, e2z = z0 - z2;
+            const d01 = e0x * e0x + e0y * e0y + e0z * e0z;
+            const d12 = e1x * e1x + e1y * e1y + e1z * e1z;
+            const d20 = e2x * e2x + e2y * e2y + e2z * e2z;
+            const emax = Math.sqrt(Math.max(d01, d12, d20));
+            const emin = Math.sqrt(Math.max(1e-6, Math.min(d01, d12, d20)));
+            const ux = x2 - x0, uy = y2 - y0, uz = z2 - z0;
+            const cxN = e0y * uz - e0z * uy;
+            const cyN = e0z * ux - e0x * uz;
+            const czN = e0x * uy - e0y * ux;
+            const area2 = Math.hypot(cxN, cyN, czN) || 1e-6;
+            const absNy = Math.abs(cyN) / area2;
+            if ((absNy > 0.75 && emax > 78.0 && (emax / Math.max(0.1, emin)) > 9.5) || (emax > 65.0 && anyVertCutout)) {
+              triDrop[gIdx] = 1;
+            }
+          }
+        }
+      }
+
+      const compRemove = new Uint8Array(totalTris);
+      if (hasCutouts) {
+        for (let r = 0; r < totalTris; r++) {
+          if (!cInit[r]) continue;
+          const cx = 0.5 * (cMinX[r] + cMaxX[r]);
+          const cz = 0.5 * (cMinZ[r] + cMaxZ[r]);
+          if (pointInAnyCutout(cx, cz, nearbyCutouts) || cHasCoreVert[r] || (cTouchTris[r] / Math.max(1, cTotalTris[r])) >= 0.15) {
+            compRemove[r] = 1;
+          }
+        }
+      }
+
+      const keptMeshes = [];
+      for (let m = 0; m < meshEntries.length; m++) {
+        const me = meshEntries[m];
+        const oa = me.origArr;
+        const base = me.triOffset;
+        let removed = 0;
+        for (let t = 0; t < me.triCount; t++) {
+          const gIdx = base + t;
+          if (triDrop[gIdx] || compRemove[findRoot(gIdx)]) removed++;
+        }
+        if (removed === 0) {
+          keptMeshes.push(me.mesh);
+          continue;
+        }
+        const keepCount = me.triCount - removed;
+        if (keepCount <= 0) {
+          me.geo.dispose();
+          if (me.mesh.material) {
+            const ms = Array.isArray(me.mesh.material) ? me.mesh.material : [me.mesh.material];
+            ms.forEach(mt => mt && !(mt.userData && mt.userData.isStudioShared) && mt.dispose());
+          }
+          continue;
+        }
+        const arr = me.vCount > 65535 ? new Uint32Array(keepCount * 3) : new Uint16Array(keepCount * 3);
+        let wp = 0;
+        for (let t = 0; t < me.triCount; t++) {
+          const gIdx = base + t;
+          if (triDrop[gIdx] || compRemove[findRoot(gIdx)]) continue;
+          const t3 = t * 3;
+          if (oa) {
+            arr[wp++] = oa[t3];
+            arr[wp++] = oa[t3 + 1];
+            arr[wp++] = oa[t3 + 2];
+          } else {
+            arr[wp++] = t3;
+            arr[wp++] = t3 + 1;
+            arr[wp++] = t3 + 2;
+          }
+        }
+        me.geo.setIndex(new THREE.BufferAttribute(arr, 1));
+        me.geo.setDrawRange(0, wp);
+        me.geo.computeBoundingSphere();
+        me.mesh.visible = true;
+        keptMeshes.push(me.mesh);
+      }
+      return keptMeshes;
+    }
+
+    // 4C. Per-Tile River & Canal Water Mask Carving (Zero Terrain Z-Fighting / Canal Bisection)
+    const tileWaterMasks = new Map();
+    const WATER_GRID_N = 384;
+
+    function registerTileWaterMask(tileId, waterMeshes, bounds) {
+      if (!tileId || !waterMeshes || !waterMeshes.length) return;
+      let xMin = Infinity, xMax = -Infinity, zMin = Infinity, zMax = -Infinity;
+      if (bounds && typeof bounds.x_min === 'number' && typeof bounds.x_max === 'number') {
+        xMin = bounds.x_min; xMax = bounds.x_max;
+        zMin = bounds.z_min; zMax = bounds.z_max;
+      }
+      let ySum = 0;
+      let yCnt = 0;
+      const worldTris = [];
+
+      for (let m = 0; m < waterMeshes.length; m++) {
+        const mesh = waterMeshes[m];
+        const geo = mesh && mesh.geometry;
+        if (!geo || !geo.attributes || !geo.attributes.position) continue;
+        const pos = geo.attributes.position;
+        const idx = geo.index;
+        const triCount = Math.floor(idx ? idx.count / 3 : pos.count / 3);
+        if (triCount <= 0) continue;
+        mesh.updateWorldMatrix(true, false);
+        const mat4 = mesh.matrixWorld;
+        const me = mat4.elements;
+        const isId =
+          me[0] === 1 && me[5] === 1 && me[10] === 1 &&
+          me[12] === 0 && me[13] === 0 && me[14] === 0;
+
+        const wv = new Float32Array(pos.count * 3);
+        for (let i = 0; i < pos.count; i++) {
+          _tmpV.fromBufferAttribute(pos, i);
+          if (!isId) _tmpV.applyMatrix4(mat4);
+          const i3 = i * 3;
+          wv[i3] = _tmpV.x;
+          wv[i3 + 1] = _tmpV.y;
+          wv[i3 + 2] = _tmpV.z;
+          if (!bounds) {
+            if (_tmpV.x < xMin) xMin = _tmpV.x;
+            if (_tmpV.x > xMax) xMax = _tmpV.x;
+            if (_tmpV.z < zMin) zMin = _tmpV.z;
+            if (_tmpV.z > zMax) zMax = _tmpV.z;
+          }
+          if (i % 4 === 0) {
+            ySum += _tmpV.y;
+            yCnt++;
+          }
+        }
+        worldTris.push({ wv, oa: idx ? idx.array : null, triCount });
+      }
+
+      if (!worldTris.length || !(xMax > xMin) || !(zMax > zMin)) return;
+      const waterY = yCnt > 0 ? Math.max(-1.5, Math.min(4.0, ySum / yCnt)) : 0.40;
+      const N = WATER_GRID_N;
+      const grid = new Uint8Array(N * N);
+      const invW = (N - 1) / (xMax - xMin);
+      const invH = (N - 1) / (zMax - zMin);
+
+      for (let w = 0; w < worldTris.length; w++) {
+        const wt = worldTris[w];
+        const wv = wt.wv;
+        const oa = wt.oa;
+        for (let t = 0; t < wt.triCount; t++) {
+          const t3 = t * 3;
+          const i0 = (oa ? oa[t3] : t3) * 3;
+          const i1 = (oa ? oa[t3 + 1] : t3 + 1) * 3;
+          const i2 = (oa ? oa[t3 + 2] : t3 + 2) * 3;
+
+          const ax = (wv[i0] - xMin) * invW, az = (wv[i0 + 2] - zMin) * invH;
+          const bx = (wv[i1] - xMin) * invW, bz = (wv[i1 + 2] - zMin) * invH;
+          const cx = (wv[i2] - xMin) * invW, cz = (wv[i2 + 2] - zMin) * invH;
+
+          const ix0 = Math.max(0, Math.floor(Math.min(ax, bx, cx)));
+          const ix1 = Math.min(N - 1, Math.ceil(Math.max(ax, bx, cx)));
+          const iz0 = Math.max(0, Math.floor(Math.min(az, bz, cz)));
+          const iz1 = Math.min(N - 1, Math.ceil(Math.max(az, bz, cz)));
+
+          const area = (bx - ax) * (cz - az) - (bz - az) * (cx - ax);
+          if (Math.abs(area) < 1e-6) continue;
+          const sign = area > 0 ? 1 : -1;
+          const margin0 = Math.hypot(bx - ax, bz - az) * 0.60;
+          const margin1 = Math.hypot(cx - bx, cz - bz) * 0.60;
+          const margin2 = Math.hypot(ax - cx, az - cz) * 0.60;
+
+          for (let iz = iz0; iz <= iz1; iz++) {
+            const pz = iz + 0.5;
+            const row = iz * N;
+            for (let ix = ix0; ix <= ix1; ix++) {
+              const px = ix + 0.5;
+              const e0 = ((bx - ax) * (pz - az) - (bz - az) * (px - ax)) * sign;
+              const e1 = ((cx - bx) * (pz - bz) - (cz - bz) * (px - bx)) * sign;
+              const e2 = ((ax - cx) * (pz - cz) - (az - cz) * (px - cx)) * sign;
+              if (e0 >= -margin0 && e1 >= -margin1 && e2 >= -margin2) {
+                grid[row + ix] = 2;
+              }
+            }
+          }
+        }
+      }
+
+      // Dilate 1 cell around core water for smooth canal bank transition
+      for (let iz = 0; iz < N; iz++) {
+        const row = iz * N;
+        for (let ix = 0; ix < N; ix++) {
+          if (grid[row + ix] !== 2) continue;
+          if (ix > 0 && grid[row + ix - 1] === 0) grid[row + ix - 1] = 1;
+          if (ix < N - 1 && grid[row + ix + 1] === 0) grid[row + ix + 1] = 1;
+          if (iz > 0 && grid[(iz - 1) * N + ix] === 0) grid[(iz - 1) * N + ix] = 1;
+          if (iz < N - 1 && grid[(iz + 1) * N + ix] === 0) grid[(iz + 1) * N + ix] = 1;
+        }
+      }
+
+      tileWaterMasks.set(tileId, { grid, N, xMin, xMax, zMin, zMax, invW, invH, waterY });
+    }
+
+    function carveTerrainMeshForWater(terrainMesh, tileId) {
+      if (!terrainMesh || !terrainMesh.isMesh || !tileId) return false;
+      if (terrainMesh.userData && terrainMesh.userData._waterCarved) return false;
+      const mask = tileWaterMasks.get(tileId);
+      if (!mask) return false;
+      const geo = terrainMesh.geometry;
+      if (!geo || !geo.attributes || !geo.attributes.position) return false;
+
+      terrainMesh.updateWorldMatrix(true, false);
+      const mat4 = terrainMesh.matrixWorld;
+      const me = mat4.elements;
+      const isId =
+        me[0] === 1 && me[5] === 1 && me[10] === 1 &&
+        me[12] === 0 && me[13] === 0 && me[14] === 0;
+      const pos = geo.attributes.position;
+      const N = mask.N;
+      const grid = mask.grid;
+      const wY = mask.waterY;
+      let modified = 0;
+
+      for (let i = 0; i < pos.count; i++) {
+        _tmpV.fromBufferAttribute(pos, i);
+        if (!isId) _tmpV.applyMatrix4(mat4);
+        const wx = _tmpV.x;
+        const wy = _tmpV.y;
+        const wz = _tmpV.z;
+        if (wx < mask.xMin || wx > mask.xMax || wz < mask.zMin || wz > mask.zMax) continue;
+        const ix = Math.max(0, Math.min(N - 1, Math.round((wx - mask.xMin) * mask.invW)));
+        const iz = Math.max(0, Math.min(N - 1, Math.round((wz - mask.zMin) * mask.invH)));
+        const cell = grid[iz * N + ix];
+        if (cell === 2 && wy < wY + 4.8) {
+          const targetWy = Math.min(wy, wY - 0.95);
+          if (targetWy < wy - 0.01) {
+            pos.setY(i, pos.getY(i) - (wy - targetWy));
+            modified++;
+          }
+        } else if (cell === 1 && wy < wY + 4.2) {
+          const targetWy = Math.min(wy, wY - 0.25);
+          if (targetWy < wy - 0.01) {
+            pos.setY(i, pos.getY(i) - (wy - targetWy));
+            modified++;
+          }
+        }
+      }
+
+      if (!terrainMesh.userData) terrainMesh.userData = {};
+      terrainMesh.userData._waterCarved = true;
+      if (modified > 0) {
+        pos.needsUpdate = true;
+        geo.computeVertexNormals();
+        geo.computeBoundingSphere();
+        return true;
+      }
+      return false;
+    }
+
+    function clearTileWaterMask(tileId) {
+      if (tileId) tileWaterMasks.delete(tileId);
     }
 
     // 5. Fast Whole-Building Connected-Component Re-UV + Shared Tile Roof Merging (Zero Strings, ~65% Fewer Draw Calls!)
@@ -1494,6 +1967,9 @@
                 m.roughnessMap = aptMatRef.roughnessMap;
               }
             }
+            if (!m.emissiveMap && m.emissive && (nm.includes('ROOF') || nm.includes('CONCRETE') || nm.includes('TOP') || nm.includes('CAP') || nm.includes('PLAZA'))) {
+              m.emissive.multiplyScalar(0.12);
+            }
           }
           if (registerNightFn) registerNightFn(m, true);
         });
@@ -1501,8 +1977,8 @@
     }
 
     // 7. Enhance LOD3 Q1 Microblocks
-    function enhanceMicroblockMesh(mesh, layer, nearbyCutouts, registerNightFn) {
-      if (layer === 'buildings' && nearbyCutouts && nearbyCutouts.length > 0) {
+    function enhanceMicroblockMesh(mesh, layer, nearbyCutouts, registerNightFn, skipCutoutFilter) {
+      if (!skipCutoutFilter && layer === 'buildings' && nearbyCutouts && nearbyCutouts.length > 0) {
         const kept = syncMeshBoxFilter(mesh, null, nearbyCutouts);
         if (!kept) return false;
       }
@@ -1583,8 +2059,10 @@
       // Tint Saigon River dynamically with sun phase
       _cDayTop.copy(_waterDay).lerp(_waterGolden, goldenBlend);
       sharedWaterMat.color.copy(_waterNight).lerp(_cDayTop, skyWeight);
+      sharedWaterMat.envMapIntensity = 0.32 + dayFactor * 0.85;
       waterUniforms.uWaterSkyColor.value.copy(_cHor).lerp(_cTop, 0.42);
       waterUniforms.uWaterSunDir.value.set(sunAzim, Math.max(0.18, sunElev), 0.5).normalize();
+      waterUniforms.uWaterDayFactor.value = dayFactor;
 
       lastDayFactor = dayFactor;
       const effNight = updateNightFactor(nightFactor);
@@ -1620,7 +2098,7 @@
     }
 
     // 8B. Real-Time Multimodal Traffic & Saigon Streetlight/Signal Network (GPU InstancedMesh + Distance-Adaptive Zero-GC Tick)
-    const ASSET_VER = '20261207a';
+    const ASSET_VER = '20261208a';
     const cityLifeGroup = new THREE.Group();
     cityLifeGroup.name = 'SAIGON_CITY_LIFE_INSTANCED';
     scene.add(cityLifeGroup);
@@ -2156,6 +2634,10 @@
       setGraphicsOption,
       syncMeshBoxFilter,
       filterMeshTrianglesInPlace,
+      filterMicroblockBuildingGroup,
+      registerTileWaterMask,
+      carveTerrainMeshForWater,
+      clearTileWaterMask,
       upgradeTileBuildingMeshes,
       upgradeBuildingMesh,
       upgradeWaterMesh,

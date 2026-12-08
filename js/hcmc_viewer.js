@@ -161,7 +161,7 @@
   sunLight.shadow.camera.far = 9200;
   sunLight.shadow.bias = -0.00035;
   sunLight.shadow.normalBias = 0.02;
-  const shadowHalfExtent = 3200;
+  let shadowHalfExtent = 3200;
   sunLight.shadow.camera.left = -shadowHalfExtent;
   sunLight.shadow.camera.right = shadowHalfExtent;
   sunLight.shadow.camera.top = shadowHalfExtent;
@@ -190,8 +190,19 @@
   }
 
   function updateSmartSunShadow(force, isMoving) {
-    // Coarse Light-Space Texel Snapping: step = 32 shadow texels (~100m, exact integer multiple of texelSize!)
-    // Eliminates 60Hz shadow re-renders during panning/flying while preserving 100% crisp 2048px shadows!
+    // Dynamic Shadow Frustum Tightening (~3x sharper close-up shadows) + Coarse Texel Snapping (Zero Swimming!)
+    const targetExtent = camState.dist < 1300 ? 1150 : (camState.dist < 2400 ? 2100 : 3200);
+    let extentChanged = false;
+    if (Math.abs(targetExtent - shadowHalfExtent) > 400 && (force || qaPaused || !isMoving)) {
+      shadowHalfExtent = targetExtent;
+      sunLight.shadow.camera.left = -shadowHalfExtent;
+      sunLight.shadow.camera.right = shadowHalfExtent;
+      sunLight.shadow.camera.top = shadowHalfExtent;
+      sunLight.shadow.camera.bottom = -shadowHalfExtent;
+      sunLight.shadow.camera.updateProjectionMatrix();
+      extentChanged = true;
+    }
+
     const mapRes = Math.max(512, sunLight.shadow.mapSize.width || 2048);
     const texelSize = (shadowHalfExtent * 2) / mapRes;
     const coarseStep = texelSize * 32;
@@ -216,7 +227,7 @@
       (!isMoving && (movedGrid || shadowPendingSettle)) ||
       (farSnapJump && (now - lastShadowUpdateAt > 600));
 
-    if (canRefreshNow && (force || movedGrid || shadowPendingSettle)) {
+    if (canRefreshNow && (force || movedGrid || shadowPendingSettle || extentChanged)) {
       lastShadowSnapX = snapX;
       lastShadowSnapZ = snapZ;
       sunLight.target.position.set(snapX, snapY, snapZ);
@@ -365,7 +376,9 @@
     camState.velPanX = 0;
     camState.velPanZ = 0;
     const endDist = Math.max(45, Math.min(26000, dist));
-    const endYaw = typeof optYaw === 'number' ? optYaw : camState.goalYaw;
+    const rawEndYaw = typeof optYaw === 'number' ? optYaw : camState.goalYaw;
+    const deltaYaw = ((rawEndYaw - camState.yaw + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
+    const endYaw = camState.yaw + deltaYaw;
     camState.flyAnim = {
       startTarget: camState.target.clone(),
       endTarget: new THREE.Vector3(x, y, z),
@@ -421,10 +434,13 @@
       tmpVec2.set((clientX / window.innerWidth) * 2 - 1, -(clientY / window.innerHeight) * 2 + 1);
       raycaster.setFromCamera(tmpVec2, camera);
       if (raycaster.ray.intersectPlane(groundPlane, tmpHit)) {
-        const pull = Math.min(0.45, Math.abs(zoomRatio)) * Math.sign(zoomRatio);
-        camState.goalTarget.x += (tmpHit.x - camState.goalTarget.x) * pull * 0.65;
-        camState.goalTarget.z += (tmpHit.z - camState.goalTarget.z) * pull * 0.65;
-        clampTargetBounds(camState.goalTarget);
+        const hitDist = Math.hypot(tmpHit.x - camState.goalTarget.x, tmpHit.z - camState.goalTarget.z);
+        if (hitDist < camState.goalDist * 3.8) {
+          const pull = Math.max(-0.55, Math.min(0.55, zoomRatio));
+          camState.goalTarget.x += (tmpHit.x - camState.goalTarget.x) * pull * 0.90;
+          camState.goalTarget.z += (tmpHit.z - camState.goalTarget.z) * pull * 0.90;
+          clampTargetBounds(camState.goalTarget);
+        }
       }
     }
     camState.goalDist = nextDist;
@@ -441,13 +457,11 @@
     setTimeout(() => { focusPing.hidden = true; }, 540);
   }
 
-  // Fast Spatial-Pre-Filtered Double-Click Focus (< 3ms instead of 300ms full-scene raycast!)
+  // Fast Spatial-Pre-Filtered 3D Picker (< 3ms instead of 300ms full-scene raycast!)
   const _sphereWorld = new THREE.Sphere();
-  function focusAtScreenPoint(clientX, clientY) {
+  function pickWorldPoint(clientX, clientY) {
     tmpVec2.set((clientX / window.innerWidth) * 2 - 1, -(clientY / window.innerHeight) * 2 + 1);
     raycaster.setFromCamera(tmpVec2, camera);
-    showFocusPing(clientX, clientY);
-
     const hasGround = Boolean(raycaster.ray.intersectPlane(groundPlane, tmpHit));
     const candidates = [];
     const pickRoots = [groups.buildings, groups.terrain];
@@ -473,21 +487,34 @@
     if (candidates.length > 0 && candidates.length <= 45) {
       const hits = raycaster.intersectObjects(candidates, false);
       if (hits.length > 0) {
-        const p = hits[0].point;
-        const nextDist = Math.max(160, Math.min(1200, camState.dist * 0.52));
-        flyTo(p.x, p.z, nextDist, Math.max(8, Math.min(180, p.y + 8)), Math.max(0.34, camState.pitch));
-        return;
+        return { point: hits[0].point.clone(), mesh: hits[0].object, isMeshHit: true };
       }
     }
     if (hasGround) {
-      flyTo(tmpHit.x, tmpHit.z, Math.max(220, camState.dist * 0.55), 14, Math.max(0.36, camState.pitch));
+      return { point: tmpHit.clone(), mesh: null, isMeshHit: false };
+    }
+    return null;
+  }
+
+  function focusAtScreenPoint(clientX, clientY) {
+    showFocusPing(clientX, clientY);
+    const picked = pickWorldPoint(clientX, clientY);
+    if (!picked) return;
+    const p = picked.point;
+    if (picked.isMeshHit) {
+      const nextDist = Math.max(160, Math.min(1200, camState.dist * 0.52));
+      flyTo(p.x, p.z, nextDist, Math.max(8, Math.min(180, p.y + 8)), Math.max(0.34, camState.pitch));
+    } else {
+      flyTo(p.x, p.z, Math.max(220, camState.dist * 0.55), 14, Math.max(0.36, camState.pitch));
     }
   }
 
-  // ==================== 4. UNIFIED MOUSE + TRACKPAD + MULTI-TOUCH ENGINE ====================
+  // ==================== 4. UNIFIED MOUSE + TRACKPAD + MULTI-TOUCH + MEASURE + INSPECT ENGINE ====================
   const dom = renderer.domElement;
   dom.addEventListener('contextmenu', e => e.preventDefault());
 
+  let leftClickMode = 'orbit'; // 'orbit' | 'pan'
+  let saved3DPitch = 0.46;
   let mouseMode = null;
   let lastMouseX = 0;
   let lastMouseY = 0;
@@ -496,11 +523,190 @@
   let dragVelPitch = 0;
   let dragVelPanX = 0;
   let dragVelPanZ = 0;
+  let mouseDownInfo = { x: 0, y: 0, btn: -1, moved: 0 };
+  let singleClickTimer = null;
+
+  // 3D Distance & Elevation Measure State
+  const measureGroup = new THREE.Group();
+  measureGroup.name = 'MEASURE_OVERLAY_3D';
+  scene.add(measureGroup);
+  const measureHud = document.getElementById('measure-hud');
+  const measureReadout = document.getElementById('measure-readout');
+  const measureBtn = document.getElementById('measure-btn');
+  const measureClearBtn = document.getElementById('measure-clear-btn');
+  const measureCloseBtn = document.getElementById('measure-close-btn');
+  const inspectCard = document.getElementById('inspect-card');
+  const inspectTitleEl = document.getElementById('inspect-title');
+  const inspectSubEl = document.getElementById('inspect-sub');
+  const inspectCoordsEl = document.getElementById('inspect-coords');
+  const inspectFlyBtn = document.getElementById('inspect-fly-btn');
+  const inspectMeasureBtn = document.getElementById('inspect-measure-btn');
+  const inspectCloseBtn = document.getElementById('inspect-close-btn');
+
+  const measureState = {
+    active: false,
+    pts: [],
+    markers: [],
+    lineObj: null,
+    markerGeo: new THREE.SphereGeometry(2.6, 12, 10),
+    markerMatA: new THREE.MeshBasicMaterial({ color: 0x38bdf8, depthTest: false, transparent: true, opacity: 0.95 }),
+    markerMatB: new THREE.MeshBasicMaterial({ color: 0x34d399, depthTest: false, transparent: true, opacity: 0.95 }),
+    lineMat: new THREE.LineBasicMaterial({ color: 0x38bdf8, depthTest: false, transparent: true, opacity: 0.95 }),
+  };
+
+  let lastInspectedPoint = null;
+
+  function clearMeasurePoints() {
+    measureState.pts.length = 0;
+    measureState.markers.forEach(m => { if (m.parent) m.parent.remove(m); });
+    measureState.markers.length = 0;
+    if (measureState.lineObj) {
+      if (measureState.lineObj.parent) measureState.lineObj.parent.remove(measureState.lineObj);
+      if (measureState.lineObj.geometry) measureState.lineObj.geometry.dispose();
+      measureState.lineObj = null;
+    }
+    if (measureReadout) measureReadout.textContent = 'Chọn điểm thứ 1 trên mô hình 3D hoặc mặt đất…';
+  }
+
+  function setMeasureActive(next) {
+    measureState.active = Boolean(next);
+    document.body.classList.toggle('measure-active', measureState.active);
+    if (measureBtn) measureBtn.classList.toggle('active', measureState.active);
+    if (measureHud) measureHud.hidden = !measureState.active;
+    if (!measureState.active) {
+      clearMeasurePoints();
+    } else if (inspectCard) {
+      inspectCard.hidden = true;
+    }
+  }
+
+  function addMeasurePoint3D(pt) {
+    if (!pt) return;
+    if (measureState.pts.length >= 2) clearMeasurePoints();
+    const pCopy = pt.clone();
+    measureState.pts.push(pCopy);
+    const mat = measureState.pts.length === 1 ? measureState.markerMatA : measureState.markerMatB;
+    const mk = new THREE.Mesh(measureState.markerGeo, mat);
+    mk.position.copy(pCopy);
+    mk.renderOrder = 99;
+    const s = Math.max(1.0, camState.dist * 0.0042);
+    mk.scale.set(s, s, s);
+    measureGroup.add(mk);
+    measureState.markers.push(mk);
+
+    if (measureState.pts.length === 1) {
+      if (measureReadout) measureReadout.textContent = `Điểm A (cao ${pCopy.y.toFixed(1)} m) · Chọn điểm thứ 2 để đo…`;
+    } else {
+      const a = measureState.pts[0];
+      const b = measureState.pts[1];
+      const lineGeo = new THREE.BufferGeometry().setFromPoints([a, b]);
+      const ln = new THREE.Line(lineGeo, measureState.lineMat);
+      ln.renderOrder = 98;
+      ln.frustumCulled = false;
+      measureGroup.add(ln);
+      measureState.lineObj = ln;
+
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const dz = b.z - a.z;
+      const horiz = Math.hypot(dx, dz);
+      const dist3d = Math.hypot(dx, dy, dz);
+      const fmtDist = v => (v >= 1000 ? `${(v / 1000).toFixed(2)} km` : `${v.toFixed(1)} m`);
+      const dhSign = dy >= 0 ? '+' : '';
+      if (measureReadout) {
+        measureReadout.textContent = `Ngang: ${fmtDist(horiz)} · Chênh cao ΔH: ${dhSign}${dy.toFixed(1)} m · Dài 3D: ${fmtDist(dist3d)}`;
+      }
+    }
+  }
+
+  function findContextNameForWorldPoint(px, pz) {
+    let bestLm = null;
+    let bestD2 = 145 * 145;
+    if (worldData && worldData.landmarks) {
+      for (let i = 0; i < worldData.landmarks.length; i++) {
+        const lm = worldData.landmarks[i];
+        const dx = lm.x - px;
+        const dz = lm.z - pz;
+        const d2 = dx * dx + dz * dz;
+        if (d2 < bestD2) {
+          bestD2 = d2;
+          bestLm = lm;
+        }
+      }
+    }
+    let tileLabel = 'TP. Hồ Chí Minh';
+    let mbLabel = '';
+    if (worldData && worldData.microblocks) {
+      for (let i = 0; i < worldData.microblocks.length; i++) {
+        const mb = worldData.microblocks[i];
+        const b = mb.bounds;
+        if (b && px >= b.x_min && px <= b.x_max && pz >= b.z_min && pz <= b.z_max) {
+          mbLabel = mb.block_id;
+          break;
+        }
+      }
+    }
+    if (worldData && worldData.tiles) {
+      for (let i = 0; i < worldData.tiles.length; i++) {
+        const t = worldData.tiles[i];
+        const b = t.bounds;
+        if (b && px >= b.x_min && px <= b.x_max && pz >= b.z_min && pz <= b.z_max) {
+          tileLabel = mbLabel ? `Tiểu ô ${mbLabel} · Ô ${t.tile_id}` : `Ô quy hoạch ${t.tile_id}`;
+          break;
+        }
+      }
+    }
+    return {
+      title: bestLm ? (bestLm.name || bestLm.id) : (mbLabel || 'Vị trí 3D TP.HCM'),
+      sub: bestLm ? `Công trình biểu tượng · ${tileLabel}` : tileLabel,
+    };
+  }
+
+  function showInspectAtScreenPoint(clientX, clientY) {
+    const picked = pickWorldPoint(clientX, clientY);
+    if (!picked || !inspectCard) return;
+    const p = picked.point;
+    lastInspectedPoint = p;
+    const info = findContextNameForWorldPoint(p.x, p.z);
+    const lat = 10.7798 - (p.z / 110612.0);
+    const lon = 106.6990 + (p.x / 109375.0);
+    if (inspectTitleEl) inspectTitleEl.textContent = info.title;
+    if (inspectSubEl) inspectSubEl.textContent = info.sub;
+    if (inspectCoordsEl) inspectCoordsEl.textContent = `${lat.toFixed(4)}°N, ${lon.toFixed(4)}°E · Cao độ ${Math.max(0, p.y).toFixed(1)} m`;
+    inspectCard.hidden = false;
+  }
+
+  if (measureBtn) measureBtn.addEventListener('click', () => setMeasureActive(!measureState.active));
+  if (measureClearBtn) measureClearBtn.addEventListener('click', clearMeasurePoints);
+  if (measureCloseBtn) measureCloseBtn.addEventListener('click', () => setMeasureActive(false));
+  if (inspectCloseBtn && inspectCard) inspectCloseBtn.addEventListener('click', () => { inspectCard.hidden = true; });
+  if (inspectFlyBtn) {
+    inspectFlyBtn.addEventListener('click', () => {
+      if (!lastInspectedPoint) return;
+      const p = lastInspectedPoint;
+      flyTo(p.x, p.z, Math.max(180, Math.min(720, camState.dist * 0.55)), Math.max(8, Math.min(180, p.y + 8)), Math.max(0.36, camState.pitch));
+    });
+  }
+  if (inspectMeasureBtn) {
+    inspectMeasureBtn.addEventListener('click', () => {
+      if (!lastInspectedPoint) return;
+      const p = lastInspectedPoint.clone();
+      setMeasureActive(true);
+      clearMeasurePoints();
+      addMeasurePoint3D(p);
+    });
+  }
 
   dom.addEventListener('mousedown', e => {
-    if (e.button === 0) mouseMode = e.shiftKey ? 'pan' : 'orbit';
-    else if (e.button === 1 || e.button === 2) mouseMode = 'pan';
+    if (e.button === 0) {
+      mouseMode = leftClickMode === 'pan' ? (e.shiftKey ? 'orbit' : 'pan') : (e.shiftKey ? 'pan' : 'orbit');
+    } else if (e.button === 1) {
+      mouseMode = 'pan';
+    } else if (e.button === 2) {
+      mouseMode = leftClickMode === 'pan' ? 'orbit' : 'pan';
+    }
     if (!mouseMode) return;
+    clearTimeout(singleClickTimer);
     cancelFlyAnim();
     noteUserInput();
     isPointerDragging = true;
@@ -511,6 +717,7 @@
     dragVelYaw = dragVelPitch = dragVelPanX = dragVelPanZ = 0;
     lastMouseX = e.clientX;
     lastMouseY = e.clientY;
+    mouseDownInfo = { x: e.clientX, y: e.clientY, btn: e.button, moved: 0 };
     lastMoveTime = performance.now();
     container.classList.add('dragging');
   });
@@ -525,6 +732,7 @@
     const dy = e.clientY - lastMouseY;
     lastMouseX = e.clientX;
     lastMouseY = e.clientY;
+    mouseDownInfo.moved = Math.max(mouseDownInfo.moved, Math.hypot(e.clientX - mouseDownInfo.x, e.clientY - mouseDownInfo.y));
 
     if (mouseMode === 'orbit') {
       const dYaw = -dx * 0.0052;
@@ -540,10 +748,13 @@
     }
   }, { passive: true });
 
-  window.addEventListener('mouseup', () => {
+  window.addEventListener('mouseup', e => {
     if (!mouseMode) return;
+    const clickX = e.clientX;
+    const clickY = e.clientY;
+    const isLeftQuickClick = mouseDownInfo.btn === 0 && mouseDownInfo.moved < 5;
     const sinceMove = performance.now() - lastMoveTime;
-    if (sinceMove < 70) {
+    if (sinceMove < 70 && mouseDownInfo.moved >= 5) {
       // Subtle inertial flick glide (feels like Apple Maps / Google Earth!)
       if (mouseMode === 'orbit') {
         camState.velYaw = Math.max(-2.2, Math.min(2.2, dragVelYaw * 0.18));
@@ -557,6 +768,18 @@
     mouseMode = null;
     isPointerDragging = false;
     container.classList.remove('dragging');
+
+    if (isLeftQuickClick && (e.target === dom || container.contains(e.target))) {
+      if (measureState.active) {
+        const picked = pickWorldPoint(clickX, clickY);
+        if (picked) addMeasurePoint3D(picked.point);
+      } else {
+        clearTimeout(singleClickTimer);
+        singleClickTimer = setTimeout(() => {
+          showInspectAtScreenPoint(clickX, clickY);
+        }, 230);
+      }
+    }
   });
 
   dom.addEventListener('wheel', e => {
@@ -569,14 +792,17 @@
   }, { passive: false });
 
   dom.addEventListener('dblclick', e => {
+    clearTimeout(singleClickTimer);
+    if (measureState.active) return;
     focusAtScreenPoint(e.clientX, e.clientY);
   });
 
-  // Multi-Touch Gesture Controls
+  // Multi-Touch Gesture Controls (1-Finger Orbit + 2-Finger Pan/Pinch/Twist Rotate)
   let prevTouchCount = 0;
   let tLastX = 0;
   let tLastY = 0;
   let tLastSpan = 0;
+  let tLastAngle = 0;
   let tLastMoveTime = 0;
   let lastTapTime = 0;
   let lastTapX = 0;
@@ -602,6 +828,7 @@
       tLastX = 0.5 * (t0.clientX + t1.clientX);
       tLastY = 0.5 * (t0.clientY + t1.clientY);
       tLastSpan = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+      tLastAngle = Math.atan2(t1.clientY - t0.clientY, t1.clientX - t0.clientX);
       tapMoved = true;
     }
     prevTouchCount = n;
@@ -634,6 +861,7 @@
       const midX = 0.5 * (t0.clientX + t1.clientX);
       const midY = 0.5 * (t0.clientY + t1.clientY);
       const span = Math.max(12, Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY));
+      const angle = Math.atan2(t1.clientY - t0.clientY, t1.clientX - t0.clientX);
 
       if (prevTouchCount >= 2 && tLastSpan > 12) {
         const dx = midX - tLastX;
@@ -643,6 +871,15 @@
         if (Math.abs(1 - zoomFactor) > 0.002) {
           zoomTowardScreenPoint(zoomFactor, midX, midY);
         }
+        let dAng = angle - tLastAngle;
+        while (dAng > Math.PI) dAng -= Math.PI * 2;
+        while (dAng < -Math.PI) dAng += Math.PI * 2;
+        if (Math.abs(dAng) > 0.015) {
+          camState.goalYaw += dAng * 0.95;
+          tLastAngle = angle;
+        }
+      } else {
+        tLastAngle = angle;
       }
       tLastX = midX;
       tLastY = midY;
@@ -656,14 +893,19 @@
       isPointerDragging = false;
       if (prevTouchCount === 1 && !tapMoved) {
         const ct = e.changedTouches[0];
-        const now = performance.now();
-        if (now - lastTapTime < 310 && Math.hypot(ct.clientX - lastTapX, ct.clientY - lastTapY) < 34) {
-          focusAtScreenPoint(ct.clientX, ct.clientY);
-          lastTapTime = 0;
+        if (measureState.active) {
+          const picked = pickWorldPoint(ct.clientX, ct.clientY);
+          if (picked) addMeasurePoint3D(picked.point);
         } else {
-          lastTapTime = now;
-          lastTapX = ct.clientX;
-          lastTapY = ct.clientY;
+          const now = performance.now();
+          if (now - lastTapTime < 310 && Math.hypot(ct.clientX - lastTapX, ct.clientY - lastTapY) < 34) {
+            focusAtScreenPoint(ct.clientX, ct.clientY);
+            lastTapTime = 0;
+          } else {
+            lastTapTime = now;
+            lastTapX = ct.clientX;
+            lastTapY = ct.clientY;
+          }
         }
       } else if (prevTouchCount === 1 && performance.now() - tLastMoveTime < 80) {
         camState.velYaw = Math.max(-2.6, Math.min(2.6, dragVelYaw * 0.22));
@@ -739,25 +981,39 @@
   bindHoldButton('joy-up-btn', 1);
   bindHoldButton('joy-down-btn', -1);
 
-  // Tactile Camera Nav Rail (Compass, 2D/3D Toggle, Zoom +/-)
-  const compassBtn = document.getElementById('compass-btn');
-  if (compassBtn) {
-    compassBtn.addEventListener('click', () => {
-      cancelFlyAnim();
-      noteUserInput();
-      // Snap to nearest multiple of 2*PI so it takes the shortest arc to North
-      const twoPi = Math.PI * 2;
-      const nearestNorth = Math.round(camState.yaw / twoPi) * twoPi;
-      camState.goalYaw = nearestNorth;
-    });
+  // Tactile Camera Nav Rail (Compass, 2D/3D Toggle, Orbit/Pan Mode, Zoom +/-)
+  function alignNorth() {
+    cancelFlyAnim();
+    noteUserInput();
+    const twoPi = Math.PI * 2;
+    camState.goalYaw = Math.round(camState.yaw / twoPi) * twoPi;
   }
 
+  function toggleTilt2D3D() {
+    cancelFlyAnim();
+    noteUserInput();
+    if (camState.pitch > 1.05) {
+      camState.goalPitch = saved3DPitch;
+    } else {
+      saved3DPitch = Math.max(0.22, Math.min(0.95, camState.pitch));
+      camState.goalPitch = 1.42;
+    }
+  }
+
+  const compassBtn = document.getElementById('compass-btn');
+  if (compassBtn) compassBtn.addEventListener('click', alignNorth);
+
   const tiltToggleBtn = document.getElementById('tilt-toggle-btn');
-  if (tiltToggleBtn) {
-    tiltToggleBtn.addEventListener('click', () => {
-      cancelFlyAnim();
-      noteUserInput();
-      camState.goalPitch = camState.pitch > 1.05 ? 0.46 : 1.42;
+  if (tiltToggleBtn) tiltToggleBtn.addEventListener('click', toggleTilt2D3D);
+
+  const navModeBtn = document.getElementById('nav-mode-btn');
+  if (navModeBtn) {
+    navModeBtn.addEventListener('click', () => {
+      leftClickMode = leftClickMode === 'orbit' ? 'pan' : 'orbit';
+      navModeBtn.classList.toggle('active', leftClickMode === 'pan');
+      navModeBtn.title = leftClickMode === 'pan'
+        ? 'Chế độ chuột trái: Đang Kéo bản đồ (Bấm để đổi sang Xoay 3D)'
+        : 'Chế độ chuột trái: Đang Xoay 3D (Bấm để đổi sang Kéo bản đồ)';
     });
   }
 
@@ -809,8 +1065,9 @@
       if (isLandmark) {
         if (mat.emissiveMap) mat.userData.nightMax = 1.15;
         else if (isLitFeature) mat.userData.nightMax = 0.42;
+        else if (nm.includes('ROOF') || nm.includes('SLAB') || nm.includes('CONCRETE') || nm.includes('PLINTH')) mat.userData.nightMax = 0.015;
         else if (hasIntrinsicEmi) mat.userData.nightMax = 0.35;
-        else mat.userData.nightMax = 0.03;
+        else mat.userData.nightMax = 0.02;
       } else {
         mat.userData.nightMax = (nm.includes('ROAD') || nm.includes('METRO')) ? 0.18 : 0.24;
       }
@@ -901,7 +1158,7 @@
   let totalTreesCount = 0;
   let labelItems = [];
 
-  const ASSET_CACHE_VER = '20261207b';
+  const ASSET_CACHE_VER = '20261208a';
   function withAssetVer(url) {
     if (!url) return url;
     return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + ASSET_CACHE_VER;
@@ -1073,6 +1330,13 @@
       if (treesEl) treesEl.textContent = totalTreesCount.toLocaleString('vi-VN');
     }
     loadedTiles.delete(tileId);
+    if (pbrStudio && pbrStudio.clearTileWaterMask) {
+      let hasChildMb = false;
+      loadedMicroblocks.forEach(mbEntry => {
+        if (mbEntry.mb && mbEntry.mb.parent_tile_id === tileId) hasChildMb = true;
+      });
+      if (!hasChildMb) pbrStudio.clearTileWaterMask(tileId);
+    }
     ensureSatPlaneForTile(entry.tile);
     markShadowDirty(false);
   }
@@ -1580,6 +1844,8 @@
             });
           }
 
+          const waterMeshes = [];
+          const terrainMeshes = [];
           rawOther.forEach(({ mesh, layer }) => {
             if (pbrStudio && layer === 'water') {
               mesh.updateWorldMatrix(true, false);
@@ -1587,6 +1853,7 @@
               mesh.userData.layer = 'water';
               groups.water.add(mesh);
               entry.meshes.push(mesh);
+              waterMeshes.push(mesh);
             } else if (pbrStudio && layer === 'roads') {
               mesh.updateWorldMatrix(true, false);
               pbrStudio.upgradeRoadMesh(mesh);
@@ -1611,8 +1878,25 @@
               mesh.userData.layer = layer;
               groups[layer].add(mesh);
               entry.meshes.push(mesh);
+              if (layer === 'terrain') terrainMeshes.push(mesh);
             }
           });
+
+          if (pbrStudio && waterMeshes.length > 0 && pbrStudio.registerTileWaterMask) {
+            pbrStudio.registerTileWaterMask(tile.tile_id, waterMeshes, tile.bounds);
+            if (pbrStudio.carveTerrainMeshForWater) {
+              terrainMeshes.forEach(tm => pbrStudio.carveTerrainMeshForWater(tm, tile.tile_id));
+              loadedMicroblocks.forEach(mbEntry => {
+                if (mbEntry.mb && mbEntry.mb.parent_tile_id === tile.tile_id) {
+                  mbEntry.meshes.forEach(mm => {
+                    if (mm.userData && mm.userData.layer === 'terrain') {
+                      pbrStudio.carveTerrainMeshForWater(mm, tile.tile_id);
+                    }
+                  });
+                }
+              });
+            }
+          }
 
           loadedTiles.set(tile.tile_id, entry);
           markShadowDirty(false);
@@ -1760,11 +2044,13 @@
               return;
             }
             const nearbyCutouts = getCutoutsForTile(mb);
-            const rawMeshes = [];
+            let bldgMeshes = [];
+            const nonBldgMeshes = [];
             gltf.scene.traverse(obj => {
               if (obj.isMesh) {
                 const layer = classifyMeshLayer(obj.name || (obj.parent && obj.parent.name) || '');
-                rawMeshes.push({ mesh: obj, layer });
+                if (layer === 'buildings') bldgMeshes.push(obj);
+                else nonBldgMeshes.push({ mesh: obj, layer });
               }
             });
             const entry = {
@@ -1773,16 +2059,39 @@
               sphere: new THREE.Sphere(new THREE.Vector3(mb.center_x, 30, mb.center_z), 360),
               visible: true,
             };
-            rawMeshes.forEach(({ mesh, layer }) => {
+
+            if (bldgMeshes.length > 0 && pbrStudio && pbrStudio.filterMicroblockBuildingGroup) {
+              bldgMeshes = pbrStudio.filterMicroblockBuildingGroup(bldgMeshes, nearbyCutouts);
+            }
+
+            nonBldgMeshes.forEach(({ mesh, layer }) => {
               mesh.updateWorldMatrix(true, false);
+              if (layer === 'terrain' && pbrStudio && pbrStudio.carveTerrainMeshForWater) {
+                pbrStudio.carveTerrainMeshForWater(mesh, mb.parent_tile_id);
+              }
               if (pbrStudio && pbrStudio.enhanceMicroblockMesh) {
-                const keep = pbrStudio.enhanceMicroblockMesh(mesh, layer, nearbyCutouts, registerNightMaterial);
+                const keep = pbrStudio.enhanceMicroblockMesh(mesh, layer, nearbyCutouts, registerNightMaterial, true);
                 if (!keep) {
                   if (mesh.geometry) mesh.geometry.dispose();
                   return;
                 }
               }
+              mesh.userData.layer = layer;
               groups[layer].add(mesh);
+              entry.meshes.push(mesh);
+            });
+
+            bldgMeshes.forEach(mesh => {
+              mesh.updateWorldMatrix(true, false);
+              if (pbrStudio && pbrStudio.enhanceMicroblockMesh) {
+                const keep = pbrStudio.enhanceMicroblockMesh(mesh, 'buildings', nearbyCutouts, registerNightMaterial, true);
+                if (!keep) {
+                  if (mesh.geometry) mesh.geometry.dispose();
+                  return;
+                }
+              }
+              mesh.userData.layer = 'buildings';
+              groups.buildings.add(mesh);
               entry.meshes.push(mesh);
             });
             loadedMicroblocks.set(mb.block_id, entry);
@@ -2541,9 +2850,11 @@
     scene.background.copy(_nightSky).lerp(_tmpSky, Math.pow(dayFactor, 0.8));
     scene.fog.color.copy(scene.background);
 
-    sunLight.intensity = 0.28 + dayFactor * 1.85;
-    hemiLight.intensity = 0.36 + dayFactor * 0.54;
+    sunLight.intensity = 0.18 + dayFactor * 2.10;
+    hemiLight.intensity = 0.20 + dayFactor * 0.34;
+    hemiLight.groundColor.setHex(dayFactor > 0.3 ? 0x2a3644 : 0x0b1220);
     sunLight.color.setHSL(0.08 + dayFactor * 0.04, 0.58 - dayFactor * 0.44, 0.72 + dayFactor * 0.24);
+    renderer.toneMappingExposure = 0.90 + (1.0 - dayFactor) * 0.16 + goldenBlend * 0.06;
 
     sunDirOffset.set(
       sunAzim * 2250,
@@ -2964,7 +3275,22 @@
     });
   }
 
-  // Keyboard shortcuts
+  function resetAllInputs() {
+    keysDown.clear();
+    mouseMode = null;
+    isPointerDragging = false;
+    zoomHoldDir = 0;
+    virtualJoy.x = 0;
+    virtualJoy.y = 0;
+    virtualJoy.vert = 0;
+    container.classList.remove('dragging');
+  }
+  window.addEventListener('blur', resetAllInputs);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) resetAllInputs();
+  });
+
+  // Keyboard shortcuts (S freed for WASD movement; B opens Studio Panel!)
   window.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -2984,13 +3310,19 @@
     }
     const k = e.key.toLowerCase();
     keysDown.add(k);
+    if (e.repeat) return;
     if (k === 'p') takeScreenshot();
     else if (k === 'h') toggleCinemaMode();
     else if (k === 'r') flyTo(280, 320, 1650, 20, 0.46, -0.68);
-    else if (k === 's') setPanelOpen(controlPanel.classList.contains('collapsed'));
+    else if (k === 'b') setPanelOpen(controlPanel.classList.contains('collapsed'));
     else if (k === 'm') setMinimapOpen(!minimapCard.classList.contains('open'));
+    else if (k === 'n') alignNorth();
+    else if (k === 'g') toggleTilt2D3D();
+    else if (k === 'k') setMeasureActive(!measureState.active);
     else if (k === 'escape') {
-      if (document.body.classList.contains('cinema-mode')) toggleCinemaMode(false);
+      if (measureState.active) setMeasureActive(false);
+      else if (inspectCard && !inspectCard.hidden) inspectCard.hidden = true;
+      else if (document.body.classList.contains('cinema-mode')) toggleCinemaMode(false);
       else if (!controlPanel.classList.contains('collapsed')) setPanelOpen(false);
       else if (minimapCard.classList.contains('open')) setMinimapOpen(false);
     } else if (k >= '1' && k <= '4') {
@@ -3087,10 +3419,18 @@
 
       if (keysDown.has('e') || virtualJoy.vert < 0) camState.goalDist = Math.max(38, camState.goalDist - spd * 0.85);
       if (keysDown.has('q') || virtualJoy.vert > 0) camState.goalDist = Math.min(26000, camState.goalDist + spd * 0.85);
+      if (keysDown.has('z')) camState.goalYaw += dt * 1.45;
+      if (keysDown.has('c')) camState.goalYaw -= dt * 1.45;
       if (zoomHoldDir !== 0) {
         camState.goalDist = Math.max(38, Math.min(26000, camState.goalDist * Math.exp(zoomHoldDir * dt * 1.45)));
       }
       clampTargetBounds(camState.goalTarget);
+    }
+    if (measureState.active && measureState.markers.length > 0) {
+      const mkScale = Math.max(1.0, camState.dist * 0.0042);
+      for (let i = 0; i < measureState.markers.length; i++) {
+        measureState.markers[i].scale.set(mkScale, mkScale, mkScale);
+      }
     }
 
     // Subtle Inertial Flick Decay

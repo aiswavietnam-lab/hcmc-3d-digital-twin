@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-07T03:25:00Z",
-  "current_publish_size_mb": 978.93,
+  "last_updated_utc": "2026-12-08T14:24:00Z",
+  "current_publish_size_mb": 978.98,
   "in_progress": null,
   "completed": [
     {
@@ -751,6 +751,38 @@
       ],
       "commit_hash": "cycle-3.12-studio-v7-traffic-all143",
       "push_status": "pushed_origin_main"
+    },
+    {
+      "cycle_id": "3.13",
+      "phase": "PHASE_5_AAA_GRAPHICS_GEOMETRY_FIX_AND_UX",
+      "title": "Sửa dứt điểm lỗi cắt đôi khối công trình (Rex Hotel & Landmarks) bằng 2D Spatial Hash Union-Find và lỗi đứt khúc kênh rạch Thủ Thiêm/nội đô bằng mặt nạ khoét địa hình 384×384; nâng cấp shader mặt nước Linear HDR hết chấm bi đêm, Dynamic Shadow Frustum Tightening, Contact AO & đèn đường đêm; tối ưu thao tác B/N/G/Z/C/K, Đo 3D, Zoom-to-Cursor, xoay 2 ngón Mobile & thẻ Inspect nhấp đơn (?v=20261208a)",
+      "completed_at_utc": "2026-12-08T14:24:00Z",
+      "size_before_mb": 978.93,
+      "size_after_mb": 978.98,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "s_keeps_panel_collapsed": true,
+        "b_toggles_panel": true,
+        "n_align_north_transform": "rotate(0deg)",
+        "g_toggle_2d_3d": true,
+        "k_measure_ok": true,
+        "single_click_inspect_ok": true,
+        "cache_ver": "20261208a"
+      },
+      "files": [
+        "index.html",
+        "css/style.css",
+        "js/pbr_studio_engine.js",
+        "js/hcmc_viewer.js",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "pending_push_3.13",
+      "push_status": "ready_to_push"
     }
   ],
   "skipped_with_reason": [
