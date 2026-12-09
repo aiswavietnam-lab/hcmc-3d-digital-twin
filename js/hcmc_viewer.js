@@ -157,10 +157,10 @@
   const initShadowRes = deviceProfile.isMobile ? 1024 : 2048;
   sunLight.shadow.mapSize.set(initShadowRes, initShadowRes);
   if (shadowResLabel) shadowResLabel.textContent = `Bóng đổ thực ${initShadowRes}px`;
-  sunLight.shadow.camera.near = 100;
-  sunLight.shadow.camera.far = 9200;
-  sunLight.shadow.bias = -0.00035;
-  sunLight.shadow.normalBias = 0.02;
+  sunLight.shadow.camera.near = 200;
+  sunLight.shadow.camera.far = 5600;
+  sunLight.shadow.bias = -0.00055;
+  sunLight.shadow.normalBias = 0.42;
   let shadowHalfExtent = 3200;
   sunLight.shadow.camera.left = -shadowHalfExtent;
   sunLight.shadow.camera.right = shadowHalfExtent;
@@ -202,6 +202,7 @@
       sunLight.shadow.camera.updateProjectionMatrix();
       extentChanged = true;
     }
+    sunLight.shadow.normalBias = shadowHalfExtent < 1500 ? 0.38 : 0.65;
 
     const mapRes = Math.max(512, sunLight.shadow.mapSize.width || 2048);
     const texelSize = (shadowHalfExtent * 2) / mapRes;
@@ -1158,7 +1159,7 @@
   let totalTreesCount = 0;
   let labelItems = [];
 
-  const ASSET_CACHE_VER = '20261208a';
+  const ASSET_CACHE_VER = '20261209a';
   function withAssetVer(url) {
     if (!url) return url;
     return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + ASSET_CACHE_VER;
@@ -1846,6 +1847,7 @@
 
           const waterMeshes = [];
           const terrainMeshes = [];
+          const roadMeshes = [];
           rawOther.forEach(({ mesh, layer }) => {
             if (pbrStudio && layer === 'water') {
               mesh.updateWorldMatrix(true, false);
@@ -1861,6 +1863,7 @@
               mesh.userData.layer = 'roads';
               groups.roads.add(mesh);
               entry.meshes.push(mesh);
+              roadMeshes.push(mesh);
             } else {
               mesh.updateWorldMatrix(true, false);
               if (pbrStudio && coveredBoxes.length) pbrStudio.syncMeshBoxFilter(mesh, coveredBoxes, null);
@@ -1891,6 +1894,18 @@
                   mbEntry.meshes.forEach(mm => {
                     if (mm.userData && mm.userData.layer === 'terrain') {
                       pbrStudio.carveTerrainMeshForWater(mm, tile.tile_id);
+                    }
+                  });
+                }
+              });
+            }
+            if (pbrStudio.carveRoadMeshOverWater) {
+              roadMeshes.forEach(rm => pbrStudio.carveRoadMeshOverWater(rm, tile.tile_id));
+              loadedMicroblocks.forEach(mbEntry => {
+                if (mbEntry.mb && mbEntry.mb.parent_tile_id === tile.tile_id) {
+                  mbEntry.meshes.forEach(mm => {
+                    if (mm.userData && mm.userData.layer === 'roads') {
+                      pbrStudio.carveRoadMeshOverWater(mm, tile.tile_id);
                     }
                   });
                 }
@@ -2076,6 +2091,9 @@
                   return;
                 }
               }
+              if (layer === 'roads' && pbrStudio && pbrStudio.carveRoadMeshOverWater) {
+                pbrStudio.carveRoadMeshOverWater(mesh, mb.parent_tile_id);
+              }
               mesh.userData.layer = layer;
               groups[layer].add(mesh);
               entry.meshes.push(mesh);
@@ -2250,7 +2268,7 @@
     saigon_centre_takashimaya: { id: 'saigon_centre_takashimaya', name: 'Saigon Centre (Takashimaya)', tile_id: 'T_E00_S00', x: 186.9, z: 756.3, ground_y: 6.94, plinth_offset: -0.5, height_m: 193.0 },
     times_square_nguyen_hue: { id: 'times_square_nguyen_hue', name: 'Times Square Nguyễn Huệ', tile_id: 'T_E00_S00', x: 545.0, z: 595.0, ground_y: 4.5, plinth_offset: -0.5, height_m: 165.0 },
     vinhomes_central_park_cluster: { id: 'vinhomes_central_park_cluster', name: 'Quần thể Vinhomes Central Park', tile_id: 'T_E01_N01', x: 2380.0, z: -1580.0, ground_y: 3.5, plinth_offset: -0.5, height_m: 185.0 },
-    cau_mong_heritage: { id: 'cau_mong_heritage', name: 'Cầu Móng Lịch sử', tile_id: 'T_E00_S01', x: 542.0, z: 1042.0, ground_y: 1.35, plinth_offset: -0.4, height_m: 14.5 },
+    cau_mong_heritage: { id: 'cau_mong_heritage', name: 'Cầu Móng Lịch sử', tile_id: 'T_E00_S01', x: 533.9, z: 1293.7, ground_y: 0.0, plinth_offset: 0.0, height_m: 14.5 },
     metro_line1_elevated_stations_viaduct: { id: 'metro_line1_elevated_stations_viaduct', name: 'Ga Trên Cao Tuyến Metro Số 1', tile_id: 'T_E02_N01', x: 3180.0, z: -2150.0, ground_y: 3.0, plinth_offset: -0.4, height_m: 22.0 },
     thuthiem_exhibition_and_tower: { id: 'thuthiem_exhibition_and_tower', name: 'Trung tâm Triển lãm & Tháp Thủ Thiêm', tile_id: 'T_E01_S00', x: 1580.0, z: 620.0, ground_y: 2.5, plinth_offset: -0.4, height_m: 85.0 },
     crescent_mall_secc_pmh: { id: 'crescent_mall_secc_pmh', name: 'Crescent Mall & SECC Phú Mỹ Hưng', tile_id: 'T_E01_S03', x: 2390.0, z: 5820.0, ground_y: 2.5, plinth_offset: -0.5, height_m: 38.0 },
@@ -2851,6 +2869,9 @@
     scene.fog.color.copy(scene.background);
 
     sunLight.intensity = 0.18 + dayFactor * 2.10;
+    const prevCastShadow = sunLight.castShadow;
+    sunLight.castShadow = dayFactor >= 0.05;
+    if (sunLight.castShadow !== prevCastShadow) markShadowDirty(true);
     hemiLight.intensity = 0.20 + dayFactor * 0.34;
     hemiLight.groundColor.setHex(dayFactor > 0.3 ? 0x2a3644 : 0x0b1220);
     sunLight.color.setHSL(0.08 + dayFactor * 0.04, 0.58 - dayFactor * 0.44, 0.72 + dayFactor * 0.24);

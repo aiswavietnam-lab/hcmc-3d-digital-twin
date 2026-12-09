@@ -152,6 +152,24 @@ def build_corridors_v2(metas: list[dict[str, Any]], old_corridors_path: pathlib.
                 continue
             by_name.setdefault(nm, []).append(c)
 
+    # Bổ sung trực tiếp các nhánh cầu chính của 10 cầu giao thông Hero để dòng xe leo dốc khớp cao độ mặt cầu thật
+    bg_path = pathlib.Path(r"D:\MAA\HCMC_3D_DIGITAL_TWIN\OUTPUT\02_NHAT_KY_HE_THONG_AI\global_bridge_graph.json")
+    if bg_path.exists():
+        bg = json.loads(bg_path.read_text(encoding="utf-8"))
+        for hid, chs in bg.get("hero_bridges", {}).items():
+            if hid in ("cau_mong_heritage", "cau_anh_sao"):
+                continue
+            for ch in chs:
+                pts3 = [[round(float(p[0]), 1), round(float(p[1]) + 0.16, 2), round(float(p[2]), 1)] for p in ch.get("pts", [])]
+                if len(pts3) >= 2 and _poly_len(pts3) >= 160.0:
+                    nm = str(ch.get("name") or hid)
+                    by_name.setdefault(nm, []).append({
+                        "name": nm,
+                        "width_m": float(ch.get("width_m") or 12.0),
+                        "is_bridge": True,
+                        "pts": pts3,
+                    })
+
     scored_roads: list[dict[str, Any]] = []
     for nm, items in by_name.items():
         segs = [it["pts"] for it in items]
@@ -167,7 +185,12 @@ def build_corridors_v2(metas: list[dict[str, Any]], old_corridors_path: pathlib.
             cx = sum(p[0] for p in ch) / len(ch)
             cz = sum(p[2] for p in ch) / len(ch)
             dist_cbd = math.hypot(cx - 400.0, cz - 200.0)
-            score = (3500.0 if is_prio_kw else 0.0) + min(4500.0, ln) + avg_w * 45.0 - dist_cbd * 0.12
+            is_hero_br = any_br and any(k in nm_l for k in (
+                "cầu ba son", "cầu thủ thiêm", "cầu sài gòn", "cầu phú mỹ",
+                "cầu calmette", "cầu kênh tẻ", "cầu ông lãnh", "cầu khánh hội",
+                "cầu chữ y", "cầu nguyễn văn cừ",
+            ))
+            score = (5500.0 if is_hero_br else (3500.0 if is_prio_kw else 0.0)) + min(4500.0, ln) + avg_w * 45.0 - dist_cbd * 0.12
             scored_roads.append({
                 "name": nm,
                 "width_m": round(avg_w, 1),
@@ -177,6 +200,7 @@ def build_corridors_v2(metas: list[dict[str, Any]], old_corridors_path: pathlib.
                 "_cx": cx,
                 "_cz": cz,
                 "_score": score,
+                "_hero_br": is_hero_br,
             })
 
     # Chọn lọc cân bằng theo vùng: đảm bảo phủ đều cả trung tâm lẫn 4 hướng Vành đai 2
@@ -185,7 +209,7 @@ def build_corridors_v2(metas: list[dict[str, Any]], old_corridors_path: pathlib.
     cell_counts: dict[tuple[int, int], int] = {}
     for r in scored_roads:
         ck = (int(round(r["_cx"] / 4000.0)), int(round(r["_cz"] / 4000.0)))
-        if cell_counts.get(ck, 0) >= 8 and len(selected_roads) >= 90:
+        if not r.get("_hero_br") and cell_counts.get(ck, 0) >= 8 and len(selected_roads) >= 90:
             continue
         cell_counts[ck] = cell_counts.get(ck, 0) + 1
         r_clean = {k: v for k, v in r.items() if not k.startswith("_")}

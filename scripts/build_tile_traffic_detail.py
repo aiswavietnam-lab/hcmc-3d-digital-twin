@@ -30,14 +30,28 @@ ASSETS_TILES_DIR = ROOT / "assets" / "tiles"
 ASSETS_TRAFFIC_DIR = ROOT / "assets" / "traffic"
 REG_PATH = ROOT / "state" / "contracts" / "LANDMARKS_MASTER_REGISTRY.json"
 GIS_CACHE_DIR = pathlib.Path(r"D:\MAA\HCMC_3D_DIGITAL_TWIN\OUTPUT\02_NHAT_KY_HE_THONG_AI\gis_cache")
+BRIDGE_GRAPH_PATH = pathlib.Path(r"D:\MAA\HCMC_3D_DIGITAL_TWIN\OUTPUT\02_NHAT_KY_HE_THONG_AI\global_bridge_graph.json")
+QA_TILES_CACHE_DIR = pathlib.Path(r"D:\MAA\HCMC_3D_DIGITAL_TWIN\OUTPUT\02_NHAT_KY_HE_THONG_AI\qa_glb_cache\assets\tiles")
 DRIVE_GIS_R1 = pathlib.Path(r"I:\My Drive\02 JOB\02 WORKING\VIBE CODE\HCMC_3D_DIGITAL_TWIN\01_DATA_REFS\gis_tiles")
 DRIVE_GIS_R2 = pathlib.Path(r"I:\My Drive\02 JOB\02 WORKING\VIBE CODE\HCMC_3D_DIGITAL_TWIN\01_DATA_REFS\gis_tiles_r2")
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import sync_from_drive as sfd  # noqa: E402
 
-TRI_BUDGET_SOFT = 5200
-TRI_BUDGET_HARD = 6800
+TRI_BUDGET_SOFT = 6200
+TRI_BUDGET_HARD = 8800
+
+_BRIDGE_GRAPH_MEM: dict[str, Any] | None = None
+
+
+def _get_bridge_graph() -> dict[str, Any]:
+    global _BRIDGE_GRAPH_MEM
+    if _BRIDGE_GRAPH_MEM is None:
+        if BRIDGE_GRAPH_PATH.exists():
+            _BRIDGE_GRAPH_MEM = json.loads(BRIDGE_GRAPH_PATH.read_text(encoding="utf-8"))
+        else:
+            _BRIDGE_GRAPH_MEM = {}
+    return _BRIDGE_GRAPH_MEM
 
 
 def _pad4(b: bytes, ch: bytes = b"\x00") -> bytes:
@@ -56,6 +70,8 @@ def _load_tile_terrain_grid(tile_id: str, gis: dict) -> tuple[np.ndarray, dict]:
     grid = np.full((65, 65), np.nan, dtype=np.float64)
 
     glb_p = ASSETS_TILES_DIR / f"{tile_id}.glb"
+    if not glb_p.exists():
+        glb_p = QA_TILES_CACHE_DIR / f"{tile_id}.glb"
     if glb_p.exists():
         parsed = sfd._parse_glb_header_and_json(glb_p)
         if parsed:
@@ -291,6 +307,7 @@ def _export_traffic_glb(out_path: pathlib.Path, mesh_specs: list[dict[str, Any]]
         {"name": "MAT_TRAFFIC_MARKINGS", "pbrMetallicRoughness": {"metallicFactor": 0.05, "roughnessFactor": 0.62}},
         {"name": "MAT_TRAFFIC_INFRA", "pbrMetallicRoughness": {"metallicFactor": 0.18, "roughnessFactor": 0.72}},
         {"name": "MAT_TRAFFIC_SIGNS", "pbrMetallicRoughness": {"metallicFactor": 0.25, "roughnessFactor": 0.45}},
+        {"name": "MAT_BRIDGE_ROAD_ASPHALT", "pbrMetallicRoughness": {"baseColorFactor": [0.95, 0.95, 0.98, 1.0], "metallicFactor": 0.04, "roughnessFactor": 0.88}},
     ]
     gltf = {
         "asset": {"version": "2.0", "generator": "HCMC_Traffic_Detail_Builder_v1"},
@@ -386,6 +403,7 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
     mb_mark = TrafficMeshBuilder()
     mb_infra = TrafficMeshBuilder()
     mb_signs = TrafficMeshBuilder()
+    mb_br_deck = TrafficMeshBuilder()
 
     streetlights: list[list[float]] = []
     signals: list[list[float]] = []
@@ -394,7 +412,7 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
     water_lanes: list[list[list[float]]] = []
 
     def total_tris() -> int:
-        return mb_mark.tri_count + mb_infra.tri_count + mb_signs.tri_count
+        return mb_mark.tri_count + mb_infra.tri_count + mb_signs.tri_count + mb_br_deck.tri_count
 
     # 1. Thu thập và gom tuyến đường theo tên + cấp đường
     raw_roads = gis.get("roads", [])
@@ -601,6 +619,146 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
                     signals.append([round(sig_x, 2), round(sig_y, 2), round(sig_z, 2), round(rot_y, 3), float(phase_group)])
 
     # 4. Vẽ vạch tim đường, phân làn, biên đường, dải phân cách, cầu vượt, giá long môn & nhà chờ xe buýt
+    # 4A. Dựng 100% cầu nội đô & cầu vượt (phi-Hero) từ Đồ thị Cầu Toàn Thành Phố
+    bg = _get_bridge_graph()
+    tile_bridges = bg.get("tiles", {}).get(tile_id, [])
+    for br_chain in tile_bridges:
+        pts_b = br_chain.get("pts", [])
+        if len(pts_b) < 2:
+            continue
+        w_raw = float(br_chain.get("width_m") or 8.0)
+        psep = float(br_chain.get("parallel_sep_m") or 99.0)
+        hw_b = str(br_chain.get("hw") or "")
+        is_dual = psep < w_raw * 1.32 and not hw_b.endswith("_link")
+        if hw_b.endswith("_link"):
+            bw = min(9.2, max(4.2, w_raw))
+        elif is_dual:
+            bw = min(w_raw, max(5.4, psep * 0.90))
+        else:
+            bw = min(20.0, max(4.2, w_raw))
+        bhw = bw * 0.5
+
+        n_b = len(pts_b)
+        s_dirs: list[tuple[float, float]] = []
+        for k in range(n_b - 1):
+            dx = pts_b[k + 1][0] - pts_b[k][0]
+            dz = pts_b[k + 1][2] - pts_b[k][2]
+            l = math.hypot(dx, dz)
+            s_dirs.append((dx / l, dz / l) if l > 1e-4 else (1.0, 0.0))
+        v_norms: list[tuple[float, float]] = []
+        for k in range(n_b):
+            if k == 0:
+                tx, tz = s_dirs[0]
+                rx, rz = -tz, tx
+            elif k == n_b - 1:
+                tx, tz = s_dirs[-1]
+                rx, rz = -tz, tx
+            else:
+                t0x, t0z = s_dirs[k - 1]
+                t1x, t1z = s_dirs[k]
+                tx, tz = t0x + t1x, t0z + t1z
+                tl = math.hypot(tx, tz)
+                if tl < 1e-4:
+                    tx, tz = t1x, t1z
+                else:
+                    tx, tz = tx / tl, tz / tl
+                dot = max(0.65, t0x * tx + t0z * tz)
+                miter = min(1.30, 1.0 / dot)
+                rx, rz = -tz * miter, tx * miter
+            v_norms.append((rx, rz))
+
+        pier_acc_b = 14.0
+        br_len = sum(math.hypot(pts_b[k + 1][0] - pts_b[k][0], pts_b[k + 1][2] - pts_b[k][2]) for k in range(n_b - 1))
+        if br_len >= 95.0 and bw >= 7.0 and len(corridors) < 28:
+            corridors.append({
+                "name": br_chain.get("name") or f"br_{tile_id}",
+                "hw": hw_b,
+                "width_m": round(bw, 1),
+                "is_bridge": True,
+                "pts": [[round(float(p[0]), 1), round(float(p[1]) + 0.15, 2), round(float(p[2]), 1)] for p in pts_b],
+            })
+
+        for k in range(n_b - 1):
+            p0, p1 = pts_b[k], pts_b[k + 1]
+            ax, y0_r, az, yg0, ow0 = float(p0[0]), float(p0[1]), float(p0[2]), float(p0[3]), int(p0[4])
+            bx, y1_r, bz, yg1, ow1 = float(p1[0]), float(p1[1]), float(p1[2]), float(p1[3]), int(p1[4])
+            sl = math.hypot(bx - ax, bz - az)
+            if sl < 0.3:
+                continue
+            rx0, rz0 = v_norms[k]
+            rx1, rz1 = v_norms[k + 1]
+            stx, stz = (bx - ax) / sl, (bz - az) / sl
+            srx, srz = -stz, stx
+            yaw_b = math.atan2(stx, stz)
+
+            y0 = (y0_r - 0.025) if (y0_r - yg0) < 0.08 else y0_r
+            y1 = (y1_r - 0.025) if (y1_r - yg1) < 0.08 else y1_r
+
+            mb_br_deck.add_quad(
+                (ax - rx0 * bhw, y0, az - rz0 * bhw),
+                (ax + rx0 * bhw, y0, az + rz0 * bhw),
+                (bx + rx1 * bhw, y1, bz + rz1 * bhw),
+                (bx - rx1 * bhw, y1, bz - rz1 * bhw),
+                (0.0, 1.0, 0.0), (0.26, 0.28, 0.31), uv_tag=(0.0, 0.0),
+            )
+            if bw >= 7.0:
+                mb_mark.add_quad(
+                    (ax - rx0 * 0.08, y0 + 0.035, az - rz0 * 0.08),
+                    (ax + rx0 * 0.08, y0 + 0.035, az + rz0 * 0.08),
+                    (bx + rx1 * 0.08, y1 + 0.035, bz + rz1 * 0.08),
+                    (bx - rx1 * 0.08, y1 + 0.035, bz - rz1 * 0.08),
+                    (0.0, 1.0, 0.0), (0.96, 0.76, 0.16), uv_tag=(0.45, 0.0),
+                )
+
+            h_mid = 0.5 * ((y0_r - yg0) + (y1_r - yg1))
+            ow_seg = bool(ow0 or ow1)
+            ym = 0.5 * (y0_r + y1_r)
+            ygm = 0.5 * (yg0 + yg1)
+            mx_b, mz_b = 0.5 * (ax + bx), 0.5 * (az + bz)
+
+            for side in (-1.0, 1.0):
+                so0x, so0z = rx0 * (bhw * 0.96 * side), rz0 * (bhw * 0.96 * side)
+                so1x, so1z = rx1 * (bhw * 0.96 * side), rz1 * (bhw * 0.96 * side)
+                mb_infra.add_quad(
+                    (ax + so0x, y0 - 0.1, az + so0z), (bx + so1x, y1 - 0.1, bz + so1z),
+                    (bx + so1x, y1 + 0.85, bz + so1z), (ax + so0x, y0 + 0.85, az + so0z),
+                    (srx * side, 0.0, srz * side), (0.76, 0.78, 0.81), uv_tag=(0.15, 0.0),
+                )
+
+            if not ow_seg and h_mid < 3.4:
+                if h_mid > 0.16:
+                    yb0, yb1 = min(y0 - 0.2, yg0 - 0.9), min(y1 - 0.2, yg1 - 0.9)
+                    for side in (-1.0, 1.0):
+                        wo0x, wo0z = rx0 * (bhw * 0.96 * side), rz0 * (bhw * 0.96 * side)
+                        wo1x, wo1z = rx1 * (bhw * 0.96 * side), rz1 * (bhw * 0.96 * side)
+                        mb_infra.add_quad(
+                            (ax + wo0x, yb0, az + wo0z), (bx + wo1x, yb1, bz + wo1z),
+                            (bx + wo1x, y1 - 0.05, bz + wo1z), (ax + wo0x, y0 - 0.05, az + wo0z),
+                            (srx * side, 0.0, srz * side), (0.68, 0.70, 0.73), uv_tag=(0.15, 0.0),
+                        )
+            else:
+                gw = bhw * 0.92
+                yb0, yb1 = y0 - 0.75, y1 - 0.75
+                mb_infra.add_quad(
+                    (ax - rx0 * gw, yb0, az - rz0 * gw), (bx - rx1 * gw, yb1, bz - rz1 * gw),
+                    (bx + rx1 * gw, yb1, bz + rz1 * gw), (ax + rx0 * gw, yb0, az + rz0 * gw),
+                    (0.0, -1.0, 0.0), (0.64, 0.66, 0.69), uv_tag=(0.15, 0.0),
+                )
+                for side in (-1.0, 1.0):
+                    go0x, go0z = rx0 * (gw * side), rz0 * (gw * side)
+                    go1x, go1z = rx1 * (gw * side), rz1 * (gw * side)
+                    mb_infra.add_quad(
+                        (ax + go0x, yb0, az + go0z), (bx + go1x, yb1, bz + go1z),
+                        (bx + go1x, y1, bz + go1z), (ax + go0x, y0, az + go0z),
+                        (srx * side, 0.0, srz * side), (0.70, 0.72, 0.75), uv_tag=(0.15, 0.0),
+                    )
+                pier_acc_b += sl
+                if pier_acc_b >= (36.0 if ow_seg else 26.0) and (ym - ygm) >= 2.0:
+                    pier_acc_b = 0.0
+                    g_bot = -1.6 if ow_seg else (ygm - 0.8)
+                    mb_infra.add_oriented_box(mx_b, g_bot, mz_b, 1.8, (ym - 0.55) - g_bot, 1.8, yaw_b, (0.66, 0.68, 0.71), uv_tag=(0.15, 0.0))
+                    mb_infra.add_oriented_box(mx_b, ym - 1.05, mz_b, bw * 0.84, 0.55, 1.6, yaw_b, (0.72, 0.74, 0.77), uv_tag=(0.15, 0.0))
+
     gantry_spots: list[tuple[float, float]] = []
     shelter_spots: list[tuple[float, float]] = []
     light_spots: list[tuple[float, float]] = []
@@ -613,8 +771,7 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
         prio = road["prio"]
         is_br = road["is_bridge"]
 
-        # Kiểm tra độ dài hợp lệ ngoài vùng cutout cầu biểu tượng
-        if is_br and in_bridge_cutout(ln.centroid.x, ln.centroid.y):
+        if is_br:
             continue
 
         # Ghi nhận hành lang xe chạy toàn thành phố (đại lộ & đường chính >= 160m)
@@ -839,11 +996,33 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
             if ln.geom_type != "LineString" or ln.length < 15.0:
                 continue
             coords = list(ln.simplify(1.5, preserve_topology=False).coords)
+
+            def _is_tile_edge(px: float, pz: float) -> bool:
+                return min(abs(px - x0), abs(x1 - px), abs(pz - z0), abs(z1 - pz)) < 18.0
+
+            start_interior = is_metro and not _is_tile_edge(coords[0][0], coords[0][1])
+            end_interior = is_metro and not _is_tile_edge(coords[-1][0], coords[-1][1])
+            cum_m = [0.0]
+            for ci in range(len(coords) - 1):
+                cum_m.append(cum_m[-1] + math.hypot(coords[ci + 1][0] - coords[ci][0], coords[ci + 1][1] - coords[ci][1]))
+            tot_m = max(1.0, cum_m[-1])
+
+            def _metro_deck_y(idx_c: int) -> float:
+                gy_c = elev_ground(coords[idx_c][0], coords[idx_c][1])
+                d0 = cum_m[idx_c]
+                d1 = tot_m - cum_m[idx_c]
+                ramp = 1.0
+                if start_interior and d0 < 95.0:
+                    ramp = min(ramp, max(0.05, d0 / 95.0))
+                if end_interior and d1 < 95.0:
+                    ramp = min(ramp, max(0.05, d1 / 95.0))
+                lift_m = 0.5 + 9.0 * (ramp * ramp * (3.0 - 2.0 * ramp))
+                return max(gy_c + lift_m, 1.0 + lift_m)
+
             if is_metro:
                 m_pts = []
-                for p in coords:
-                    gy = elev_ground(p[0], p[1])
-                    m_pts.append([round(p[0], 1), round(max(gy + 10.1, 10.6), 2), round(p[1], 1)])
+                for idx_c, p in enumerate(coords):
+                    m_pts.append([round(p[0], 1), round(_metro_deck_y(idx_c) + 0.6, 2), round(p[1], 1)])
                 metro_segments.append(m_pts)
 
             pier_acc = 0.0
@@ -861,8 +1040,7 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
                 ga, gb = elev_ground(ax, az), elev_ground(bx, bz)
 
                 if is_metro:
-                    ya, yb = max(ga + 9.5, 10.0), max(gb + 9.5, 10.0)
-                    # Dầm chữ U cầu cạn Metro trắng xám + 2 lan can cách âm + 2 đôi ray thép
+                    ya, yb = _metro_deck_y(si), _metro_deck_y(si + 1)
                     mb_infra.add_flat_strip(ax, ya, az, bx, yb, bz, rx, rz, 4.9, (0.82, 0.84, 0.87), uv_tag=(0.15, 0.0))
                     mb_infra.add_flat_strip(ax, ya - 0.85, az, bx, yb - 0.85, bz, rx, rz, 4.6, (0.68, 0.70, 0.74), uv_tag=(0.15, 0.0))
                     for side in (-1.0, 1.0):
@@ -872,13 +1050,17 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
                             (bx + ox, yb + 1.35, bz + oz), (ax + ox, ya + 1.35, az + oz),
                             (rx * side, 0.0, rz * side), (0.86, 0.88, 0.90), uv_tag=(0.15, 0.0),
                         )
-                    # 4 thanh ray thép dọc dầm
+                        if 0.5 * ((ya - ga) + (yb - gb)) < 3.4:
+                            mb_infra.add_quad(
+                                (ax + ox, ga - 0.8, az + oz), (bx + ox, gb - 0.8, bz + oz),
+                                (bx + ox, yb - 0.7, bz + oz), (ax + ox, ya - 0.7, az + oz),
+                                (rx * side, 0.0, rz * side), (0.72, 0.74, 0.76), uv_tag=(0.15, 0.0),
+                            )
                     for rail_off in (-2.4, -1.0, 1.0, 2.4):
                         ox, oz = rx * rail_off, rz * rail_off
                         mb_infra.add_flat_strip(ax + ox, ya + 0.42, az + oz, bx + ox, yb + 0.42, bz + oz, rx, rz, 0.10, (0.36, 0.40, 0.45), uv_tag=(0.25, 0.0))
-                    # Trụ đơn bê tông & Cổng tiếp điện trên cao mỗi 30m
                     pier_acc += sl
-                    if pier_acc >= 28.0:
+                    if pier_acc >= 28.0 and 0.5 * ((ya - ga) + (yb - gb)) >= 3.2:
                         pier_acc = 0.0
                         mx_m, mz_m = 0.5 * (ax + bx), 0.5 * (az + bz)
                         gm = 0.5 * (ga + gb)
@@ -951,6 +1133,7 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
         {"name": "TRAFFIC_MARKINGS_3D", "builder": mb_mark, "material": 0},
         {"name": "TRAFFIC_INFRA_BRIDGES_METRO_3D", "builder": mb_infra, "material": 1},
         {"name": "TRAFFIC_FURNITURE_GANTRIES_3D", "builder": mb_signs, "material": 2},
+        {"name": "TRAFFIC_BRIDGE_DECK_ASPHALT_3D", "builder": mb_br_deck, "material": 3},
     ]
     _export_traffic_glb(out_raw_glb, mesh_specs)
     ok_glb, note_glb = sfd.is_valid_glb(out_raw_glb)

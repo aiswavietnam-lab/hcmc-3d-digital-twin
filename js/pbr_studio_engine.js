@@ -344,12 +344,13 @@
       { x: 396,  y: 266, z: 922,   s: 88,  k: 'gold' },    // Bitexco Financial Tower
       { x: 682,  y: 210, z: 610,   s: 72,  k: 'cyan' },    // Vietcombank Tower
       { x: 915,  y: 245, z: -185,  s: 78,  k: 'amber' },   // Marina Central Tower
-      { x: 1048, y: 118, z: -86,   s: 62,  k: 'gold' },    // Ba Son Bridge Pylon Top
-      { x: 1030, y: 42,  z: -98,   s: 42,  k: 'amber' },   // Ba Son Bridge Cables W
-      { x: 1070, y: 48,  z: -74,   s: 42,  k: 'cyan' },    // Ba Son Bridge Cables E
-      { x: 1110, y: 36,  z: -52,   s: 38,  k: 'amber' },   // Ba Son Bridge Deck E
-      { x: 1690, y: 26,  z: -680,  s: 48,  k: 'gold' },    // Thu Thiem 1 Bridge
-      { x: 2610, y: 32,  z: -1935, s: 54,  k: 'cyan' },    // Saigon Bridge
+      { x: 1212.6, y: 117, z: 7.5,   s: 64, k: 'gold' },    // Ba Son Bridge Leaning Pylon Top
+      { x: 1175,   y: 44,  z: -6,    s: 42, k: 'amber' },   // Ba Son Bridge Cables W
+      { x: 1198,   y: 48,  z: 4,     s: 42, k: 'cyan' },    // Ba Son Bridge Cables E
+      { x: 2090.6, y: 24,  z: -698.9, s: 48, k: 'gold' },   // Thu Thiem 1 Bridge
+      { x: 3137.8, y: 26,  z: -2132.4, s: 54, k: 'cyan' },  // Saigon Bridges 1 & 2
+      { x: 5130.2, y: 148, z: 3765.1, s: 66, k: 'gold' },   // Phu My Bridge Pylon East
+      { x: 4797.4, y: 148, z: 3926.8, s: 66, k: 'gold' },   // Phu My Bridge Pylon West
       { x: 2045, y: 345, z: -180,  s: 85,  k: 'crimson' }, // Empire City Thu Thiem
     ];
     beaconSpecs.forEach(bs => {
@@ -591,21 +592,22 @@
           float detailFade = 1.0 - smoothstep(180.0, 820.0, camDistF);
           float pW1 = dot(vWaterWorldPos.xz, vec2(0.071, 0.109)) + uWaterTime * 1.75;
           float pW2 = dot(vWaterWorldPos.xz, vec2(-0.137, 0.079)) - uWaterTime * 1.45;
+          float dayW = clamp(uWaterDayFactor, 0.0, 1.0);
+          float waveAmp = mix(0.024, 0.055, dayW) * detailFade;
           vec3 waveN = normalize(vec3(
-            (sin(pW1) + 0.6 * cos(pW2)) * 0.055 * detailFade,
+            (sin(pW1) + 0.6 * cos(pW2)) * waveAmp,
             1.0,
-            (cos(pW1 * 1.11) - 0.6 * sin(pW2 * 0.93)) * 0.055 * detailFade
+            (cos(pW1 * 1.11) - 0.6 * sin(pW2 * 0.93)) * waveAmp
           ));
           float fresnel = pow(1.0 - clamp(dot(waveN, viewDirW), 0.0, 1.0), 3.6);
           float channelMask = smoothstep(220.0, 1100.0, abs(vWaterWorldPos.x - 1080.0));
-          float dayW = clamp(uWaterDayFactor, 0.0, 1.0);
           vec3 deepRiverDay = vec3(0.015, 0.085, 0.125);
           vec3 siltDay = vec3(0.045, 0.125, 0.135);
-          vec3 deepRiverNight = vec3(0.001, 0.004, 0.010);
+          vec3 deepRiverNight = vec3(0.002, 0.007, 0.016);
           vec3 riverDayCol = mix(deepRiverDay, siltDay, channelMask * 0.42);
           vec3 baseRiver = mix(deepRiverNight, riverDayCol, dayW);
-          vec3 skyRefl = mix(vec3(0.004, 0.011, 0.026), uWaterSkyColor * 0.42, dayW);
-          vec3 targetWater = mix(baseRiver, skyRefl, fresnel * (0.48 + 0.26 * dayW));
+          vec3 skyRefl = mix(vec3(0.008, 0.020, 0.042), uWaterSkyColor * 0.42, dayW);
+          vec3 targetWater = mix(baseRiver, skyRefl, fresnel * (0.42 + 0.32 * dayW));
           gl_FragColor.rgb = mix(gl_FragColor.rgb, targetWater, 0.62 + (1.0 - dayW) * 0.30);
           vec3 halfV = normalize(normalize(uWaterSunDir) + viewDirW);
           float ndh = max(dot(waveN, halfV), 0.0);
@@ -614,18 +616,19 @@
           float sunVis = dayW * (1.0 - uWaterNightFactor * 0.85);
           gl_FragColor.rgb += vec3(1.0, 0.92, 0.76) * (sunCore * 0.85 + sunHalo * 0.14) * sunVis;
           if (uWaterNightFactor > 0.04) {
-            float sh1 = 0.5 + 0.5 * sin(dot(vWaterWorldPos.xz, vec2(0.053, 0.089)) + uWaterTime * 1.85);
-            float sh2 = 0.5 + 0.5 * cos(dot(vWaterWorldPos.xz, vec2(-0.079, 0.041)) - uWaterTime * 1.45);
-            float shimmer = mix(0.32, sh1 * 0.58 + sh2 * 0.42, detailFade);
+            float sh1 = 0.5 + 0.5 * sin(dot(vWaterWorldPos.xz, vec2(0.29, 0.41)) + uWaterTime * 1.85);
+            float sh2 = 0.5 + 0.5 * cos(dot(vWaterWorldPos.xz, vec2(-0.37, 0.23)) - uWaterTime * 1.45);
+            float sh3 = 0.5 + 0.5 * sin(dot(vWaterWorldPos.xz, vec2(0.53, -0.31)) + uWaterTime * 1.15);
+            float shimmer = mix(0.25, pow(sh1 * 0.42 + sh2 * 0.35 + sh3 * 0.23, 1.8), detailFade);
             float shoreBand = exp(-abs(vWaterWorldPos.x - 1040.0) * 0.0020);
-            vec3 cityGlow = mix(vec3(0.06, 0.22, 0.44), vec3(0.88, 0.52, 0.18), shimmer);
-            gl_FragColor.rgb += cityGlow * (uWaterNightFactor * 0.10 * fresnel + uWaterNightFactor * 0.09 * shoreBand * shimmer);
+            vec3 cityGlow = mix(vec3(0.03, 0.10, 0.22), vec3(0.32, 0.24, 0.16), shimmer);
+            gl_FragColor.rgb += cityGlow * (uWaterNightFactor * 0.055 * fresnel + uWaterNightFactor * 0.040 * shoreBand * shimmer);
           }
         }
         #include <tonemapping_fragment>`
       );
     };
-    sharedWaterMat.customProgramCacheKey = () => 'hcmc-saigon-water-v3';
+    sharedWaterMat.customProgramCacheKey = () => 'hcmc-saigon-water-v4';
     sharedWaterMat.userData = { isStudioShared: true };
 
     // Shared Materials for 3D Traffic Detail Tiles (TF_<TILE_ID>.glb)
@@ -662,13 +665,13 @@
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
         if (uRoadNightFactor > 0.1) {
-          float lampBand = 0.5 + 0.5 * sin(vRoadWorldPos.x * 0.18) * cos(vRoadWorldPos.z * 0.18);
-          float lampPool = smoothstep(0.25, 0.95, lampBand);
-          totalEmissiveRadiance += vec3(1.0, 0.72, 0.38) * (uRoadNightFactor * 0.16 * lampPool);
+          float lampBand = 0.5 + 0.35 * sin(vRoadWorldPos.x * 0.11 + vRoadWorldPos.z * 0.09) * cos(vRoadWorldPos.z * 0.13);
+          float lampPool = smoothstep(0.05, 0.95, lampBand);
+          totalEmissiveRadiance += vec3(1.0, 0.72, 0.38) * (uRoadNightFactor * 0.07 * lampPool);
         }`
       );
     };
-    sharedRoadMat.customProgramCacheKey = () => 'hcmc-road-night-v2';
+    sharedRoadMat.customProgramCacheKey = () => 'hcmc-road-night-v3';
     sharedRoadMat.userData = { isStudioShared: true, isRoad: true };
 
     const sharedTrafficMarkingMat = new THREE.MeshStandardMaterial({
@@ -1364,6 +1367,108 @@
       return false;
     }
 
+    function carveRoadMeshOverWater(roadMesh, tileId) {
+      if (!roadMesh || !roadMesh.isMesh || !tileId) return false;
+      if (roadMesh.userData && roadMesh.userData._roadWaterCarved) return false;
+      const mask = tileWaterMasks.get(tileId);
+      if (!mask) return false;
+      const geo = roadMesh.geometry;
+      if (!geo || !geo.attributes || !geo.attributes.position) return false;
+
+      roadMesh.updateWorldMatrix(true, false);
+      const mat4 = roadMesh.matrixWorld;
+      const me = mat4.elements;
+      const isId =
+        me[0] === 1 && me[5] === 1 && me[10] === 1 &&
+        me[12] === 0 && me[13] === 0 && me[14] === 0;
+      const pos = geo.attributes.position;
+      const idx = geo.index;
+      const rawTriCount = Math.floor(
+        idx ? (geo.drawRange && geo.drawRange.count > 0 && geo.drawRange.count < idx.count ? geo.drawRange.count : idx.count) / 3 : pos.count / 3
+      );
+      if (rawTriCount <= 0) return false;
+
+      const N = mask.N;
+      const grid = mask.grid;
+      const wY = mask.waterY;
+      const xMin = mask.xMin, zMin = mask.zMin;
+      const invW = mask.invW, invH = mask.invH;
+      const kept = [];
+      let removed = 0;
+
+      const isCoreWater = (wx, wz) => {
+        if (wx < xMin || wx > mask.xMax || wz < zMin || wz > mask.zMax) return false;
+        const ix = Math.max(0, Math.min(N - 1, Math.round((wx - xMin) * invW)));
+        const iz = Math.max(0, Math.min(N - 1, Math.round((wz - zMin) * invH)));
+        return grid[iz * N + ix] === 2;
+      };
+
+      const oa = idx ? idx.array : null;
+      for (let t = 0; t < rawTriCount; t++) {
+        const t3 = t * 3;
+        const i0 = oa ? oa[t3] : t3;
+        const i1 = oa ? oa[t3 + 1] : t3 + 1;
+        const i2 = oa ? oa[t3 + 2] : t3 + 2;
+
+        _tmpV.fromBufferAttribute(pos, i0);
+        if (!isId) _tmpV.applyMatrix4(mat4);
+        const x0 = _tmpV.x, y0 = _tmpV.y, z0 = _tmpV.z;
+
+        _tmpV.fromBufferAttribute(pos, i1);
+        if (!isId) _tmpV.applyMatrix4(mat4);
+        const x1 = _tmpV.x, y1 = _tmpV.y, z1 = _tmpV.z;
+
+        _tmpV.fromBufferAttribute(pos, i2);
+        if (!isId) _tmpV.applyMatrix4(mat4);
+        const x2 = _tmpV.x, y2 = _tmpV.y, z2 = _tmpV.z;
+
+        // Strip vertical end-cap faces inside baked road ribbons as backup
+        const e1x = x1 - x0, e1y = y1 - y0, e1z = z1 - z0;
+        const e2x = x2 - x0, e2y = y2 - y0, e2z = z2 - z0;
+        const nx = e1y * e2z - e1z * e2y;
+        const ny = e1z * e2x - e1x * e2z;
+        const nz = e1x * e2y - e1y * e2x;
+        const nLen = Math.hypot(nx, ny, nz);
+        if (nLen > 1e-6 && (Math.abs(ny) / nLen) < 0.38) {
+          removed++;
+          continue;
+        }
+
+        const avgY = (y0 + y1 + y2) / 3.0;
+        if (avgY < wY + 18.0) {
+          const cx = (x0 + x1 + x2) / 3.0;
+          const cz = (z0 + z1 + z2) / 3.0;
+          if (isCoreWater(cx, cz)) {
+            const vtxHits = (isCoreWater(x0, z0) ? 1 : 0) + (isCoreWater(x1, z1) ? 1 : 0) + (isCoreWater(x2, z2) ? 1 : 0);
+            const midHits =
+              (isCoreWater(0.5 * (x0 + x1), 0.5 * (z0 + z1)) ? 1 : 0) +
+              (isCoreWater(0.5 * (x1 + x2), 0.5 * (z1 + z2)) ? 1 : 0) +
+              (isCoreWater(0.5 * (x2 + x0), 0.5 * (z2 + z0)) ? 1 : 0);
+            if (vtxHits >= 2 || midHits >= 2) {
+              removed++;
+              continue;
+            }
+          }
+        }
+        kept.push(i0, i1, i2);
+      }
+
+      if (!roadMesh.userData) roadMesh.userData = {};
+      roadMesh.userData._roadWaterCarved = true;
+      if (removed > 0) {
+        const idxArr = pos.count > 65535 ? new Uint32Array(kept) : new Uint16Array(kept);
+        const keptAttr = new THREE.BufferAttribute(idxArr, 1);
+        geo.setIndex(keptAttr);
+        geo.setDrawRange(0, idxArr.length);
+        roadMesh.userData.origIndex = keptAttr;
+        roadMesh.userData.triCenters = null;
+        roadMesh.userData.wasNonIndexed = false;
+        geo.computeBoundingSphere();
+        return true;
+      }
+      return false;
+    }
+
     function clearTileWaterMask(tileId) {
       if (tileId) tileWaterMasks.delete(tileId);
     }
@@ -1783,12 +1888,49 @@
           uvs[i * 2 + 1] = pos.getZ(i) / 14.0;
         }
         geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+
+        // Remove baked vertical end-cap faces inside segmented road ribbons (fixes transverse bright stripes)
+        const idx = geo.index;
+        const triCount = Math.floor((idx ? idx.count : pos.count) / 3);
+        const oa = idx ? idx.array : null;
+        const kept = [];
+        let stripped = 0;
+        for (let t = 0; t < triCount; t++) {
+          const t3 = t * 3;
+          const i0 = oa ? oa[t3] : t3;
+          const i1 = oa ? oa[t3 + 1] : t3 + 1;
+          const i2 = oa ? oa[t3 + 2] : t3 + 2;
+          const x0 = pos.getX(i0), y0 = pos.getY(i0), z0 = pos.getZ(i0);
+          const x1 = pos.getX(i1), y1 = pos.getY(i1), z1 = pos.getZ(i1);
+          const x2 = pos.getX(i2), y2 = pos.getY(i2), z2 = pos.getZ(i2);
+          const e1x = x1 - x0, e1y = y1 - y0, e1z = z1 - z0;
+          const e2x = x2 - x0, e2y = y2 - y0, e2z = z2 - z0;
+          const nx = e1y * e2z - e1z * e2y;
+          const ny = e1z * e2x - e1x * e2z;
+          const nz = e1x * e2y - e1y * e2x;
+          const nLen = Math.hypot(nx, ny, nz);
+          if (nLen > 1e-6 && (Math.abs(ny) / nLen) < 0.38) {
+            stripped++;
+            continue;
+          }
+          kept.push(i0, i1, i2);
+        }
+        if (stripped > 0) {
+          const idxArr = pos.count > 65535 ? new Uint32Array(kept) : new Uint16Array(kept);
+          const cleanAttr = new THREE.BufferAttribute(idxArr, 1);
+          geo.setIndex(cleanAttr);
+          geo.setDrawRange(0, idxArr.length);
+          if (!mesh.userData) mesh.userData = {};
+          mesh.userData.origIndex = cleanAttr;
+          mesh.userData.triCenters = null;
+          mesh.userData.wasNonIndexed = false;
+          geo.computeBoundingSphere();
+        }
       }
       if (mesh.material) {
         const ms = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-        ms.forEach(m => m && m.dispose());
+        ms.forEach(m => m && !(m.userData && m.userData.isStudioShared) && m.dispose());
       }
-      mesh.material = sharedRoadMat;
       mesh.castShadow = false;
       mesh.receiveShadow = true;
       return mesh;
@@ -1803,6 +1945,20 @@
       }
       if (mn.includes('MARKING')) {
         mesh.material = sharedTrafficMarkingMat;
+        mesh.castShadow = false;
+        mesh.receiveShadow = true;
+      } else if (mn.includes('BRIDGE_DECK') || mn.includes('ASPHALT')) {
+        const geo = mesh.geometry;
+        if (geo && geo.attributes && geo.attributes.position) {
+          const pos = geo.attributes.position;
+          const uvs = new Float32Array(pos.count * 2);
+          for (let i = 0; i < pos.count; i++) {
+            uvs[i * 2] = pos.getX(i) / 14.0;
+            uvs[i * 2 + 1] = pos.getZ(i) / 14.0;
+          }
+          geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+        }
+        mesh.material = sharedRoadMat;
         mesh.castShadow = false;
         mesh.receiveShadow = true;
       } else if (mn.includes('SIGN') || mn.includes('FURNITURE') || mn.includes('GANTR')) {
@@ -1889,7 +2045,29 @@
           return;
         }
 
+        if (objName === 'BRIDGE_DECK_ASPHALT' && landmarkId !== 'cau_mong_heritage' && landmarkId !== 'cau_anh_sao') {
+          const geo = obj.geometry;
+          if (geo && geo.attributes && geo.attributes.position) {
+            const pos = geo.attributes.position;
+            const uvs = new Float32Array(pos.count * 2);
+            for (let i = 0; i < pos.count; i++) {
+              uvs[i * 2] = pos.getX(i) / 14.0;
+              uvs[i * 2 + 1] = pos.getZ(i) / 14.0;
+            }
+            geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+          }
+          if (obj.material) {
+            const oldMs = Array.isArray(obj.material) ? obj.material : [obj.material];
+            oldMs.forEach(m => m && !(m.userData && m.userData.isStudioShared) && m.dispose());
+          }
+          obj.material = sharedRoadMat;
+          obj.castShadow = false;
+          obj.receiveShadow = true;
+          return;
+        }
+
         const isFlatGroundMesh =
+          objName === 'BRIDGE_MARKINGS' ||
           objName.includes('RUNWAYS_') ||
           objName.includes('APRONS_') ||
           objName.includes('RWY_MARKINGS_') ||
@@ -1911,8 +2089,8 @@
 
           if (isFlatGroundMesh) {
             m.polygonOffset = true;
-            m.polygonOffsetFactor = objName.includes('RWY_MARKINGS_') ? -4 : -2;
-            m.polygonOffsetUnits = objName.includes('RWY_MARKINGS_') ? -4 : -2;
+            m.polygonOffsetFactor = objName === 'BRIDGE_MARKINGS' ? -5 : (objName.includes('RWY_MARKINGS_') ? -3 : -2);
+            m.polygonOffsetUnits = objName === 'BRIDGE_MARKINGS' ? -5 : (objName.includes('RWY_MARKINGS_') ? -3 : -2);
           }
 
           if (hasNativePbr) {
@@ -1960,7 +2138,7 @@
               if (m.color && m.color.r > 0.88 && m.color.g > 0.88 && m.color.b > 0.88) {
                 m.color.multiplyScalar(0.84);
               }
-              if (aptMatRef && !isFlatGroundMesh && !nm.includes('ROAD') && !nm.includes('GROUND') && !nm.includes('PARK') && !nm.includes('PLAZA') && !nm.includes('ROOF')) {
+              if (aptMatRef && !isFlatGroundMesh && !nm.includes('ROAD') && !nm.includes('GROUND') && !nm.includes('PARK') && !nm.includes('PLAZA') && !nm.includes('ROOF') && !nm.includes('BRIDGE') && !objName.includes('BRIDGE')) {
                 ensureBoxUVsOnGeometry(obj.geometry, 26.0, 26.0);
                 m.normalMap = aptMatRef.normalMap;
                 m.normalScale = new THREE.Vector2(0.45, 0.45);
@@ -1984,6 +2162,10 @@
       }
       if (layer === 'water') {
         upgradeWaterMesh(mesh);
+        return true;
+      }
+      if (layer === 'roads') {
+        upgradeRoadMesh(mesh);
         return true;
       }
       mesh.castShadow = layer === 'buildings';
@@ -2098,7 +2280,7 @@
     }
 
     // 8B. Real-Time Multimodal Traffic & Saigon Streetlight/Signal Network (GPU InstancedMesh + Distance-Adaptive Zero-GC Tick)
-    const ASSET_VER = '20261208a';
+    const ASSET_VER = '20261209a';
     const cityLifeGroup = new THREE.Group();
     cityLifeGroup.name = 'SAIGON_CITY_LIFE_INSTANCED';
     scene.add(cityLifeGroup);
@@ -2637,6 +2819,7 @@
       filterMicroblockBuildingGroup,
       registerTileWaterMask,
       carveTerrainMeshForWater,
+      carveRoadMeshOverWater,
       clearTileWaterMask,
       upgradeTileBuildingMeshes,
       upgradeBuildingMesh,

@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-08T14:24:00Z",
-  "current_publish_size_mb": 978.98,
+  "last_updated_utc": "2026-12-09T01:42:00Z",
+  "current_publish_size_mb": 963.85,
   "in_progress": null,
   "completed": [
     {
@@ -782,6 +782,45 @@
         "state/LOCAL_UPGRADE_LOG.json"
       ],
       "commit_hash": "pending_push_3.13",
+      "push_status": "ready_to_push"
+    },
+    {
+      "cycle_id": "3.14",
+      "phase": "PHASE_6_TRUE_BRIDGES_AND_APPROACH_RAMPS",
+      "title": "Dựng chính xác hệ thống 12 cầu biểu tượng (Ba Son, Phú Mỹ, Thủ Thiêm 1, Sài Gòn 1–2, Calmette, Ông Lãnh, Khánh Hội, Móng, Chữ Y, Kênh Tẻ, Nguyễn Văn Cừ, Ánh Sao) và toàn bộ 143 ô cầu nội đô cùng đầy đủ nhánh dẫn lên xuống tiếp cận chuẩn GIS với độ dốc <= 6.8% nối khít elev_road (td_err=0.0000m), nén Draco 12 cầu còn 4.28 MB; đồng bộ xử lý đường trong các khối tiểu khu (lọc vách đứng & cắt đường cũ chìm trên mặt sông), làm dịu sóng phản chiếu mặt nước & ánh đèn đường ban đêm (?v=20261209a)",
+      "completed_at_utc": "2026-12-09T01:42:00Z",
+      "size_before_mb": 978.98,
+      "size_after_mb": 963.85,
+      "saved_mb": 15.13,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "hero_bridges_rebuilt": 12,
+        "traffic_tiles_rebuilt": 143,
+        "max_td_err_m": 0.0,
+        "cache_ver": "20261209a"
+      },
+      "files": [
+        "index.html",
+        "js/pbr_studio_engine.js",
+        "js/hcmc_viewer.js",
+        "api/world-index.json",
+        "state/contracts/LANDMARKS_MASTER_REGISTRY.json",
+        "state/LOCAL_UPGRADE_LOG.json",
+        "scripts/build_global_bridge_graph.py",
+        "scripts/build_hero_bridges_gis.py",
+        "scripts/build_tile_traffic_detail.py",
+        "scripts/merge_traffic_network.py",
+        "assets/landmarks/cau_*.glb",
+        "assets/traffic/TF_*.glb",
+        "assets/traffic/traffic_props_instances.bin",
+        "assets/gis/city_life_corridors.json"
+      ],
+      "commit_hash": "pending_push_3.14",
       "push_status": "ready_to_push"
     }
   ],
