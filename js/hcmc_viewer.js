@@ -1159,7 +1159,7 @@
   let totalTreesCount = 0;
   let labelItems = [];
 
-  const ASSET_CACHE_VER = '20261209a';
+  const ASSET_CACHE_VER = '20261209b';
   function withAssetVer(url) {
     if (!url) return url;
     return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + ASSET_CACHE_VER;
@@ -1741,7 +1741,13 @@
       const r = lm.cutout_radius_m || 0;
       if (r <= 0) continue;
       if (lm.x >= b.x_min - r && lm.x <= b.x_max + r && lm.z >= b.z_min - r && lm.z <= b.z_max + r) {
-        out.push({ x: lm.x, z: lm.z, r2: r * r });
+        const obb = Array.isArray(lm.obb_cutout) && lm.obb_cutout.length === 3 ? lm.obb_cutout : null;
+        if (obb && obb[0] > 0 && obb[1] > 0) {
+          const rotY = obb[2] || 0;
+          out.push({ x: lm.x, z: lm.z, r2: r * r, hx: obb[0], hz: obb[1], cosR: Math.cos(rotY), sinR: Math.sin(rotY) });
+        } else {
+          out.push({ x: lm.x, z: lm.z, r2: r * r });
+        }
       }
     }
     return out;
@@ -2265,21 +2271,21 @@
 
   // ==================== 5D. HERO LANDMARKS STREAMER ====================
   const EXTRA_LANDMARK_ANCHORS = {
-    saigon_centre_takashimaya: { id: 'saigon_centre_takashimaya', name: 'Saigon Centre (Takashimaya)', tile_id: 'T_E00_S00', x: 186.9, z: 756.3, ground_y: 6.94, plinth_offset: -0.5, height_m: 193.0 },
-    times_square_nguyen_hue: { id: 'times_square_nguyen_hue', name: 'Times Square Nguyễn Huệ', tile_id: 'T_E00_S00', x: 545.0, z: 595.0, ground_y: 4.5, plinth_offset: -0.5, height_m: 165.0 },
-    vinhomes_central_park_cluster: { id: 'vinhomes_central_park_cluster', name: 'Quần thể Vinhomes Central Park', tile_id: 'T_E01_N01', x: 2380.0, z: -1580.0, ground_y: 3.5, plinth_offset: -0.5, height_m: 185.0 },
-    cau_mong_heritage: { id: 'cau_mong_heritage', name: 'Cầu Móng Lịch sử', tile_id: 'T_E00_S01', x: 533.9, z: 1293.7, ground_y: 0.0, plinth_offset: 0.0, height_m: 14.5 },
-    metro_line1_elevated_stations_viaduct: { id: 'metro_line1_elevated_stations_viaduct', name: 'Ga Trên Cao Tuyến Metro Số 1', tile_id: 'T_E02_N01', x: 3180.0, z: -2150.0, ground_y: 3.0, plinth_offset: -0.4, height_m: 22.0 },
-    thuthiem_exhibition_and_tower: { id: 'thuthiem_exhibition_and_tower', name: 'Trung tâm Triển lãm & Tháp Thủ Thiêm', tile_id: 'T_E01_S00', x: 1580.0, z: 620.0, ground_y: 2.5, plinth_offset: -0.4, height_m: 85.0 },
-    crescent_mall_secc_pmh: { id: 'crescent_mall_secc_pmh', name: 'Crescent Mall & SECC Phú Mỹ Hưng', tile_id: 'T_E01_S03', x: 2390.0, z: 5820.0, ground_y: 2.5, plinth_offset: -0.5, height_m: 38.0 },
-    tansonnhhat_airfield_full: { id: 'tansonnhhat_airfield_full', name: 'Cảng Hàng không Quốc tế Tân Sơn Nhất (T1/T2/T3)', tile_id: 'T_W02_N02', x: -4198.7, z: -4485.2, ground_y: 9.55, plinth_offset: -0.2, height_m: 56.4 },
-    cholon_heritage_cluster: { id: 'cholon_heritage_cluster', name: 'Quần thể Di sản Chợ Lớn – Chợ Bình Tây', tile_id: 'T_W02_S01', x: -4562.3, z: 2917.3, ground_y: 8.5, plinth_offset: -0.5, height_m: 118.0 },
-    vanphuc_binhloi_cluster: { id: 'vanphuc_binhloi_cluster', name: 'KĐT Vạn Phúc City – Cầu Bình Lợi – Cầu SG 2', tile_id: 'T_E01_N02', x: 1098.6, z: -4995.0, ground_y: 0.8, plinth_offset: -0.2, height_m: 50.3 },
-    shtp_vnu_thuduc: { id: 'shtp_vnu_thuduc', name: 'Khu Công nghệ cao SHTP & ĐHQG TP.HCM', tile_id: 'T_E06_N05', x: 11060.7, z: -10627.8, ground_y: 21.0, plinth_offset: -0.5, height_m: 57.1 },
-    vinhomes_grandpark: { id: 'vinhomes_grandpark', name: 'Vinhomes Grand Park & Công viên Ánh sáng 36ha', tile_id: 'T_E07_N03', x: 15397.7, z: -6784.6, ground_y: 4.5, plinth_offset: -0.5, height_m: 114.9 },
-    damsen_aeon_west: { id: 'damsen_aeon_west', name: 'Đầm Sen – SVĐ Thống Nhất – Phú Thọ – AEON', tile_id: 'T_W03_S00', x: -5894.6, z: 560.2, ground_y: 7.2, plinth_offset: -0.5, height_m: 60.0 },
-    suoitien_metro_depot: { id: 'suoitien_metro_depot', name: 'KDL Văn hóa Suối Tiên & Depot Long Bình Metro 1', tile_id: 'T_E06_N05', x: 11318.3, z: -9600.5, ground_y: 17.33, plinth_offset: -0.5, height_m: 87.8 },
-    catlai_port_south: { id: 'catlai_port_south', name: 'Cảng Quốc tế Tân Cảng Cát Lái & Khu Nam', tile_id: 'T_E05_S01', x: 10021.6, z: 2354.5, ground_y: 1.4, plinth_offset: -0.2, height_m: 113.2 },
+    saigon_centre_takashimaya: { id: 'saigon_centre_takashimaya', name: 'Saigon Centre (Takashimaya)', tile_id: 'T_E00_S00', x: 202.94, z: 734.36, ground_y: 7.053, plinth_offset: -0.5, rotation_y: 0.0, scale_xz: 1.0, height_m: 193.0 },
+    times_square_nguyen_hue: { id: 'times_square_nguyen_hue', name: 'Times Square Nguyễn Huệ', tile_id: 'T_E00_S00', x: 633.8, z: 643.9, ground_y: 8.341, plinth_offset: -0.5, rotation_y: 0.5189, scale_xz: 1.0, height_m: 164.9 },
+    vinhomes_central_park_cluster: { id: 'vinhomes_central_park_cluster', name: 'Quần thể Vinhomes Central Park', tile_id: 'T_E01_N01', x: 2498.31, z: -1449.99, ground_y: 3.285, plinth_offset: -0.5, rotation_y: 0.8449, scale_xz: 0.72, height_m: 185.0 },
+    cau_mong_heritage: { id: 'cau_mong_heritage', name: 'Cầu Móng Lịch sử', tile_id: 'T_E00_S01', x: 533.897, z: 1293.659, ground_y: 0.0, plinth_offset: 0.0, rotation_y: 0.0, scale_xz: 1.0, height_m: 14.5 },
+    metro_line1_elevated_stations_viaduct: { id: 'metro_line1_elevated_stations_viaduct', name: 'Ga Trên Cao Tuyến Metro Số 1', tile_id: 'T_E01_N01', x: 2639.33, z: -2093.05, ground_y: 3.811, plinth_offset: -0.5, rotation_y: 0.7943, scale_xz: 0.72, height_m: 28.5 },
+    thuthiem_exhibition_and_tower: { id: 'thuthiem_exhibition_and_tower', name: 'Trung tâm Triển lãm & Tháp Thủ Thiêm', tile_id: 'T_E01_S00', x: 1552.1, z: 606.4, ground_y: 3.253, plinth_offset: -0.5, rotation_y: 0.0667, scale_xz: 1.0, height_m: 168.0 },
+    crescent_mall_secc_pmh: { id: 'crescent_mall_secc_pmh', name: 'Crescent Mall & SECC Phú Mỹ Hưng', tile_id: 'T_E01_S03', x: 2194.1, z: 5611.0, ground_y: 2.151, plinth_offset: -0.5, rotation_y: -1.5067, scale_xz: 0.72, height_m: 68.0 },
+    tansonnhhat_airfield_full: { id: 'tansonnhhat_airfield_full', name: 'Cảng Hàng không Quốc tế Tân Sơn Nhất (T1/T2/T3)', tile_id: 'T_W02_N02', x: -4675.3, z: -4299.7, ground_y: 9.55, plinth_offset: -0.2, rotation_y: -0.0632, scale_xz: 1.0, height_m: 56.4 },
+    cholon_heritage_cluster: { id: 'cholon_heritage_cluster', name: 'Quần thể Di sản Chợ Lớn – Chợ Bình Tây', tile_id: 'T_W02_S01', x: -4562.3, z: 2917.3, ground_y: 9.306, plinth_offset: -0.5, rotation_y: 0.0, scale_xz: 1.0, height_m: 118.0 },
+    vanphuc_binhloi_cluster: { id: 'vanphuc_binhloi_cluster', name: 'KĐT Vạn Phúc City – Cầu Bình Lợi – Cầu SG 2', tile_id: 'T_E01_N02', x: 1098.6, z: -4995.0, ground_y: 0.8, plinth_offset: -0.2, rotation_y: 0.0, scale_xz: 1.0, height_m: 50.3 },
+    shtp_vnu_thuduc: { id: 'shtp_vnu_thuduc', name: 'Khu Công nghệ cao SHTP & ĐHQG TP.HCM', tile_id: 'T_E06_N05', x: 11060.7, z: -10627.8, ground_y: 21.0, plinth_offset: -0.5, rotation_y: 0.0, scale_xz: 1.0, height_m: 57.1 },
+    vinhomes_grandpark: { id: 'vinhomes_grandpark', name: 'Vinhomes Grand Park & Công viên Ánh sáng 36ha', tile_id: 'T_E07_N03', x: 15397.7, z: -6784.6, ground_y: 4.5, plinth_offset: -0.5, rotation_y: 0.0, scale_xz: 1.0, height_m: 114.9 },
+    damsen_aeon_west: { id: 'damsen_aeon_west', name: 'Đầm Sen – SVĐ Thống Nhất – Phú Thọ – AEON', tile_id: 'T_W03_S00', x: -5894.6, z: 560.2, ground_y: 9.924, plinth_offset: -0.5, rotation_y: 0.0, scale_xz: 1.0, height_m: 60.0 },
+    suoitien_metro_depot: { id: 'suoitien_metro_depot', name: 'KDL Văn hóa Suối Tiên & Depot Long Bình Metro 1', tile_id: 'T_E06_N05', x: 11318.3, z: -9600.5, ground_y: 17.33, plinth_offset: -0.5, rotation_y: 0.0, scale_xz: 1.0, height_m: 87.8 },
+    catlai_port_south: { id: 'catlai_port_south', name: 'Cảng Quốc tế Tân Cảng Cát Lái & Khu Nam', tile_id: 'T_E05_S01', x: 10021.6, z: 2354.5, ground_y: 1.4, plinth_offset: -0.2, rotation_y: 0.0, scale_xz: 1.0, height_m: 113.2 },
   };
 
   const loadedLandmarks = new Set();

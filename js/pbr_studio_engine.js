@@ -64,13 +64,22 @@
     return false;
   }
 
+  function pointInCutout(x, z, co, scale) {
+    const dx = x - co.x;
+    const dz = z - co.z;
+    const s = scale || 1.0;
+    if (co.hx > 0 && co.hz > 0) {
+      const lx = dx * co.cosR - dz * co.sinR;
+      const lz = dx * co.sinR + dz * co.cosR;
+      return Math.abs(lx) <= co.hx * s && Math.abs(lz) <= co.hz * s;
+    }
+    return dx * dx + dz * dz <= co.r2 * s * s;
+  }
+
   function pointInAnyCutout(x, z, cutouts) {
     if (!cutouts || !cutouts.length) return false;
     for (let k = 0; k < cutouts.length; k++) {
-      const co = cutouts[k];
-      const dx = x - co.x;
-      const dz = z - co.z;
-      if (dx * dx + dz * dz <= co.r2) return true;
+      if (pointInCutout(x, z, cutouts[k], 1.0)) return true;
     }
     return false;
   }
@@ -1092,22 +1101,22 @@
             let touched = false;
             for (let k = 0; k < nearbyCutouts.length; k++) {
               const co = nearbyCutouts[k];
-              const coreR2 = co.r2 * 0.7744; // (0.88 * r)^2
-              const dx0 = x0 - co.x, dz0 = z0 - co.z;
-              const dx1 = x1 - co.x, dz1 = z1 - co.z;
-              const dx2 = x2 - co.x, dz2 = z2 - co.z;
-              const d0 = dx0 * dx0 + dz0 * dz0;
-              const d1 = dx1 * dx1 + dz1 * dz1;
-              const d2 = dx2 * dx2 + dz2 * dz2;
-              if (d0 <= coreR2 || d1 <= coreR2 || d2 <= coreR2) {
+              if (
+                pointInCutout(x0, z0, co, 0.86) ||
+                pointInCutout(x1, z1, co, 0.86) ||
+                pointInCutout(x2, z2, co, 0.86)
+              ) {
                 cHasCoreVert[r] = 1;
               }
-              if (d0 <= co.r2 || d1 <= co.r2 || d2 <= co.r2) {
+              if (
+                pointInCutout(x0, z0, co, 1.0) ||
+                pointInCutout(x1, z1, co, 1.0) ||
+                pointInCutout(x2, z2, co, 1.0)
+              ) {
                 anyVertCutout = true;
                 touched = true;
-              } else {
-                const dxc = cx - co.x, dzc = cz - co.z;
-                if (dxc * dxc + dzc * dzc <= co.r2) touched = true;
+              } else if (pointInCutout(cx, cz, co, 1.0)) {
+                touched = true;
               }
             }
             if (touched) cTouchTris[r]++;
@@ -1276,9 +1285,9 @@
           const area = (bx - ax) * (cz - az) - (bz - az) * (cx - ax);
           if (Math.abs(area) < 1e-6) continue;
           const sign = area > 0 ? 1 : -1;
-          const margin0 = Math.hypot(bx - ax, bz - az) * 0.60;
-          const margin1 = Math.hypot(cx - bx, cz - bz) * 0.60;
-          const margin2 = Math.hypot(ax - cx, az - cz) * 0.60;
+          const margin0 = Math.hypot(bx - ax, bz - az) * 0.15;
+          const margin1 = Math.hypot(cx - bx, cz - bz) * 0.15;
+          const margin2 = Math.hypot(ax - cx, az - cz) * 0.15;
 
           for (let iz = iz0; iz <= iz1; iz++) {
             const pz = iz + 0.5;
@@ -1341,13 +1350,13 @@
         const ix = Math.max(0, Math.min(N - 1, Math.round((wx - mask.xMin) * mask.invW)));
         const iz = Math.max(0, Math.min(N - 1, Math.round((wz - mask.zMin) * mask.invH)));
         const cell = grid[iz * N + ix];
-        if (cell === 2 && wy < wY + 4.8) {
-          const targetWy = Math.min(wy, wY - 0.95);
+        if (cell === 2 && wy < wY + 0.95) {
+          const targetWy = Math.min(wy, wY - 0.65);
           if (targetWy < wy - 0.01) {
             pos.setY(i, pos.getY(i) - (wy - targetWy));
             modified++;
           }
-        } else if (cell === 1 && wy < wY + 4.2) {
+        } else if (cell === 1 && wy < wY + 0.45) {
           const targetWy = Math.min(wy, wY - 0.25);
           if (targetWy < wy - 0.01) {
             pos.setY(i, pos.getY(i) - (wy - targetWy));
@@ -1438,16 +1447,19 @@
         if (avgY < wY + 18.0) {
           const cx = (x0 + x1 + x2) / 3.0;
           const cz = (z0 + z1 + z2) / 3.0;
-          if (isCoreWater(cx, cz)) {
-            const vtxHits = (isCoreWater(x0, z0) ? 1 : 0) + (isCoreWater(x1, z1) ? 1 : 0) + (isCoreWater(x2, z2) ? 1 : 0);
-            const midHits =
-              (isCoreWater(0.5 * (x0 + x1), 0.5 * (z0 + z1)) ? 1 : 0) +
-              (isCoreWater(0.5 * (x1 + x2), 0.5 * (z1 + z2)) ? 1 : 0) +
-              (isCoreWater(0.5 * (x2 + x0), 0.5 * (z2 + z0)) ? 1 : 0);
-            if (vtxHits >= 2 || midHits >= 2) {
-              removed++;
-              continue;
-            }
+          const cHit = isCoreWater(cx, cz);
+          const vtxHits = (isCoreWater(x0, z0) ? 1 : 0) + (isCoreWater(x1, z1) ? 1 : 0) + (isCoreWater(x2, z2) ? 1 : 0);
+          const midHits =
+            (isCoreWater(0.5 * (x0 + x1), 0.5 * (z0 + z1)) ? 1 : 0) +
+            (isCoreWater(0.5 * (x1 + x2), 0.5 * (z1 + z2)) ? 1 : 0) +
+            (isCoreWater(0.5 * (x2 + x0), 0.5 * (z2 + z0)) ? 1 : 0);
+          if (cHit && (vtxHits >= 2 || midHits >= 2)) {
+            removed++;
+            continue;
+          }
+          if (avgY < wY + 2.5 && (cHit || midHits >= 2)) {
+            removed++;
+            continue;
           }
         }
         kept.push(i0, i1, i2);
@@ -1878,7 +1890,7 @@
       return mesh;
     }
 
-    function upgradeRoadMesh(mesh) {
+    function upgradeRoadMesh(mesh, isMicroblock) {
       const geo = mesh.geometry;
       if (geo && geo.attributes && geo.attributes.position) {
         const pos = geo.attributes.position;
@@ -1886,7 +1898,9 @@
         for (let i = 0; i < pos.count; i++) {
           uvs[i * 2] = pos.getX(i) / 14.0;
           uvs[i * 2 + 1] = pos.getZ(i) / 14.0;
+          if (isMicroblock) pos.setY(i, pos.getY(i) + 0.02);
         }
+        if (isMicroblock) pos.needsUpdate = true;
         geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
 
         // Remove baked vertical end-cap faces inside segmented road ribbons (fixes transverse bright stripes)
@@ -1931,6 +1945,7 @@
         const ms = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
         ms.forEach(m => m && !(m.userData && m.userData.isStudioShared) && m.dispose());
       }
+      mesh.material = sharedRoadMat;
       mesh.castShadow = false;
       mesh.receiveShadow = true;
       return mesh;
@@ -2165,7 +2180,7 @@
         return true;
       }
       if (layer === 'roads') {
-        upgradeRoadMesh(mesh);
+        upgradeRoadMesh(mesh, true);
         return true;
       }
       mesh.castShadow = layer === 'buildings';
@@ -2280,7 +2295,7 @@
     }
 
     // 8B. Real-Time Multimodal Traffic & Saigon Streetlight/Signal Network (GPU InstancedMesh + Distance-Adaptive Zero-GC Tick)
-    const ASSET_VER = '20261209a';
+    const ASSET_VER = '20261209b';
     const cityLifeGroup = new THREE.Group();
     cityLifeGroup.name = 'SAIGON_CITY_LIFE_INSTANCED';
     scene.add(cityLifeGroup);
@@ -2458,10 +2473,12 @@
           a.dist += a.speed * a.dirSign * stepDt;
           samplePolyline(a.runner, a.dist, pos, dir);
           if (a.dirSign < 0) dir.negate();
-          const rx = -dir.z, rz = dir.x;
+          const hLen = Math.hypot(dir.x, dir.z) || 1.0;
+          const rx = -dir.z / hLen, rz = dir.x / hLen;
           const yaw = Math.atan2(dir.x, dir.z);
+          const pitch = Math.asin(Math.max(-0.22, Math.min(0.22, dir.y)));
           dummy.position.set(pos.x + rx * a.laneOffset, pos.y + a.yOff, pos.z + rz * a.laneOffset);
-          dummy.rotation.set(0, yaw, 0);
+          dummy.rotation.set(-pitch, yaw, 0, 'YXZ');
           dummy.scale.set(a.scale, a.scale, a.scale);
           dummy.updateMatrix();
           grp.inst.setMatrixAt(i, dummy.matrix);
@@ -2476,10 +2493,12 @@
           a.dist += a.speed * a.dirSign * stepDt;
           samplePolyline(a.runner, a.dist, pos, dir);
           if (a.dirSign < 0) dir.negate();
-          const rx = -dir.z, rz = dir.x;
+          const hLen = Math.hypot(dir.x, dir.z) || 1.0;
+          const rx = -dir.z / hLen, rz = dir.x / hLen;
           const yaw = Math.atan2(dir.x, dir.z);
+          const pitch = Math.asin(Math.max(-0.22, Math.min(0.22, dir.y)));
           dummy.position.set(pos.x + rx * a.laneOffset, pos.y - 0.15, pos.z + rz * a.laneOffset);
-          dummy.rotation.set(0, yaw, 0);
+          dummy.rotation.set(-pitch, yaw, 0, 'YXZ');
           dummy.scale.set(1, 1, 1);
           dummy.updateMatrix();
           grp.inst.setMatrixAt(i, dummy.matrix);
@@ -2539,7 +2558,7 @@
 
       const roadRunners = (cData.roads || [])
         .filter(r => r.pts && r.pts.length >= 2)
-        .map(r => ({ runner: buildPolylineRunner(r.pts), widthM: r.width_m || 12 }))
+        .map(r => ({ runner: buildPolylineRunner(r.pts), widthM: r.width_m || 12, oneway: Boolean(r.oneway) }))
         .filter(r => r.runner.total > 80);
       const metroRunners = (cData.metro_lines || [])
         .filter(m => m.pts && m.pts.length >= 2)
@@ -2560,7 +2579,7 @@
       const densityScale = isMobileHint ? 0.36 : 1.0;
 
       roadRunners.forEach((item, rIdx) => {
-        const { runner, widthM } = item;
+        const { runner, widthM, oneway } = item;
         const lenKm = runner.total / 1000.0;
         const nMoto = Math.max(1, Math.min(6, Math.round(lenKm * 1.4 * densityScale)));
         const nTaxi = Math.max(1, Math.min(4, Math.round(lenKm * 0.9 * densityScale)));
@@ -2571,8 +2590,10 @@
             runner,
             dist: (k / nMoto) * runner.total + rIdx * 23.1,
             speed: 8.5 + ((rIdx + k) % 4) * 1.4,
-            dirSign: k % 2 === 0 ? 1 : -1,
-            laneOffset: Math.max(2.2, Math.min(widthM * 0.36, 5.8)) + (k % 2) * 0.75,
+            dirSign: oneway ? 1 : (k % 2 === 0 ? 1 : -1),
+            laneOffset: oneway
+              ? (Math.min(4.0, Math.max(1.2, widthM * 0.24)) + (k % 2) * 0.55)
+              : (Math.max(1.8, Math.min(widthM * 0.34, 4.4)) + (k % 2) * 0.55),
             yOff: 0.0,
             scale: 1.05,
           });
@@ -2582,8 +2603,10 @@
             runner,
             dist: (k / nTaxi) * runner.total + rIdx * 47.7,
             speed: 10.5 + ((rIdx + k) % 4) * 1.7,
-            dirSign: k % 2 === 0 ? 1 : -1,
-            laneOffset: Math.max(1.6, Math.min(widthM * 0.22, 3.2)),
+            dirSign: oneway ? 1 : (k % 2 === 0 ? 1 : -1),
+            laneOffset: oneway
+              ? (((k % 2 === 0) ? -1.0 : 0.2) * Math.min(2.2, widthM * 0.16))
+              : Math.max(1.3, Math.min(widthM * 0.20, 2.8)),
             yOff: 0.0,
             scale: 1.0,
           });
@@ -2594,8 +2617,10 @@
             runner,
             dist: (k / Math.max(1, nBus)) * runner.total + rIdx * 81.3,
             speed: 8.2 + (k % 2) * 1.5,
-            dirSign: k % 2 === 0 ? 1 : -1,
-            laneOffset: Math.max(2.0, Math.min(widthM * 0.26, 3.8)),
+            dirSign: oneway ? 1 : (k % 2 === 0 ? 1 : -1),
+            laneOffset: oneway
+              ? Math.min(2.6, widthM * 0.14)
+              : Math.max(1.7, Math.min(widthM * 0.24, 3.4)),
             yOff: 0.0,
             scale: 1.0,
           });

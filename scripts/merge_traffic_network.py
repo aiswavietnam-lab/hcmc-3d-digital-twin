@@ -51,24 +51,77 @@ def _dist2d(a: list[float], b: list[float]) -> float:
     return math.hypot(a[0] - b[0], a[2] - b[2])
 
 
-def _chain_segments(segs: list[list[list[float]]], max_gap_m: float = 28.0) -> list[list[list[float]]]:
-    """Nối các đoạn polyline rời qua biên ô thành chuỗi hành lang dài liên tục."""
+def _end_tangents(pts: list[list[float]]) -> tuple[tuple[float, float], tuple[float, float]]:
+    """Trả về vector tiếp tuyến đơn vị tại điểm đầu và điểm cuối (chiều đi theo thứ tự đỉnh)."""
+    t0 = (1.0, 0.0)
+    for i in range(1, len(pts)):
+        dx = pts[i][0] - pts[0][0]
+        dz = pts[i][2] - pts[0][2]
+        ln = math.hypot(dx, dz)
+        if ln >= 1.5 or i == len(pts) - 1:
+            if ln > 1e-4:
+                t0 = (dx / ln, dz / ln)
+            break
+    t1 = t0
+    for i in range(len(pts) - 2, -1, -1):
+        dx = pts[-1][0] - pts[i][0]
+        dz = pts[-1][2] - pts[i][2]
+        ln = math.hypot(dx, dz)
+        if ln >= 1.5 or i == 0:
+            if ln > 1e-4:
+                t1 = (dx / ln, dz / ln)
+            break
+    return t0, t1
+
+
+def _cross_track_err(p_from: list[float], t_vec: tuple[float, float], p_to: list[float]) -> float:
+    dx = p_to[0] - p_from[0]
+    dz = p_to[2] - p_from[2]
+    return abs(dx * (-t_vec[1]) + dz * t_vec[0])
+
+
+def _chain_segments(
+    segs: list[list[list[float]]], max_gap_m: float = 24.0, is_oneway: bool = False
+) -> list[list[list[float]]]:
+    """Nối các đoạn polyline rời qua biên ô theo góc tiếp tuyến chuẩn (chống U-turn & ngược chiều)."""
     pool = [list(s) for s in segs if len(s) >= 2]
     chains: list[list[list[float]]] = []
+    modes = ("append", "prepend") if is_oneway else ("append", "append_rev", "prepend", "prepend_rev")
     while pool:
         cur = pool.pop(0)
         changed = True
         while changed:
             changed = False
+            c_t0, c_t1 = _end_tangents(cur)
             best_i = -1
             best_mode = ""
             best_d = max_gap_m
             for idx, cand in enumerate(pool):
-                d_ee = _dist2d(cur[-1], cand[0])
-                d_er = _dist2d(cur[-1], cand[-1])
-                d_se = _dist2d(cur[0], cand[-1])
-                d_sr = _dist2d(cur[0], cand[0])
-                for d_val, mode in ((d_ee, "append"), (d_er, "append_rev"), (d_se, "prepend"), (d_sr, "prepend_rev")):
+                k_t0, k_t1 = _end_tangents(cand)
+                checks: list[tuple[float, str]] = []
+                for mode in modes:
+                    if mode == "append":
+                        p_from, p_to, t_out, t_in = cur[-1], cand[0], c_t1, k_t0
+                    elif mode == "append_rev":
+                        p_from, p_to, t_out, t_in = cur[-1], cand[-1], c_t1, (-k_t1[0], -k_t1[1])
+                    elif mode == "prepend":
+                        p_from, p_to, t_out, t_in = cand[-1], cur[0], k_t1, c_t0
+                    else:
+                        p_from, p_to, t_out, t_in = cand[0], cur[0], (-k_t0[0], -k_t0[1]), c_t0
+                    d_val = _dist2d(p_from, p_to)
+                    if d_val >= best_d:
+                        continue
+                    dot_t = t_out[0] * t_in[0] + t_out[1] * t_in[1]
+                    if dot_t < 0.50:
+                        continue
+                    if d_val > 1.5:
+                        if _cross_track_err(p_from, t_out, p_to) >= 6.0:
+                            continue
+                        gx, gz = (p_to[0] - p_from[0]) / d_val, (p_to[2] - p_from[2]) / d_val
+                        if gx * t_out[0] + gz * t_out[1] < 0.20:
+                            continue
+                    checks.append((d_val, mode))
+                for d_val, mode in checks:
                     if d_val < best_d:
                         best_d = d_val
                         best_i = idx
@@ -94,11 +147,118 @@ def _poly_len(pts: list[list[float]]) -> float:
     return sum(_dist2d(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
 
 
-def _downsample_pts(pts: list[list[float]], max_pts: int = 28) -> list[list[float]]:
-    if len(pts) <= max_pts:
-        return [[round(p[0], 1), round(p[1], 2), round(p[2], 1)] for p in pts]
-    idxs = [round(i * (len(pts) - 1) / (max_pts - 1)) for i in range(max_pts)]
-    return [[round(pts[k][0], 1), round(pts[k][1], 2), round(pts[k][2], 1)] for k in idxs]
+def _rdp_2d(pts: list[list[float]], tol_m: float) -> list[list[float]]:
+    if len(pts) <= 2:
+        return pts
+    ax, az = pts[0][0], pts[0][2]
+    bx, bz = pts[-1][0], pts[-1][2]
+    abx, abz = bx - ax, bz - az
+    abl = math.hypot(abx, abz)
+    max_d = -1.0
+    max_i = 0
+    for i in range(1, len(pts) - 1):
+        px, pz = pts[i][0], pts[i][2]
+        if abl < 1e-4:
+            d = math.hypot(px - ax, pz - az)
+        else:
+            d = abs((px - ax) * abz - (pz - az) * abx) / abl
+        if d > max_d:
+            max_d = d
+            max_i = i
+    if max_d > tol_m:
+        left = _rdp_2d(pts[: max_i + 1], tol_m)
+        right = _rdp_2d(pts[max_i:], tol_m)
+        return left[:-1] + right
+    return [pts[0], pts[-1]]
+
+
+def _clean_and_resample_pts(
+    pts: list[list[float]], tol_m: float = 1.8, max_seg_m: float = 95.0, max_pts: int = 44
+) -> list[list[list[float]]]:
+    """Làm sạch sụt Y, tách khúc U-turn > 120°, nén RDP 2D giữ hình cong và chia nhỏ đoạn > max_seg_m."""
+    dedup: list[list[float]] = []
+    for p in pts:
+        if not dedup or _dist2d(dedup[-1], p) >= 1.2:
+            dedup.append([float(p[0]), float(p[1]), float(p[2])])
+    if len(dedup) < 2:
+        return []
+
+    ys = sorted(p[1] for p in dedup)
+    med_y = ys[len(ys) // 2]
+    if med_y > 2.0:
+        valid_i = [i for i, p in enumerate(dedup) if p[1] > 1.15]
+        if valid_i:
+            for i in range(len(dedup)):
+                if dedup[i][1] <= 1.15:
+                    pv = max((vi for vi in valid_i if vi < i), default=None)
+                    nv = min((vi for vi in valid_i if vi > i), default=None)
+                    if pv is not None and nv is not None:
+                        fr = (i - pv) / max(1, nv - pv)
+                        dedup[i][1] = dedup[pv][1] + (dedup[nv][1] - dedup[pv][1]) * fr
+                    else:
+                        ri = pv if pv is not None else nv
+                        dedup[i][1] = dedup[ri][1]
+
+    # Tách nhánh nếu tồn tại khúc ngoặt gắt > 120 độ ngay bên trong một polyline
+    pieces: list[list[list[float]]] = []
+    cur_p = [dedup[0]]
+    for i in range(1, len(dedup) - 1):
+        ax, az = cur_p[-1][0], cur_p[-1][2]
+        bx, bz = dedup[i][0], dedup[i][2]
+        cx, cz = dedup[i + 1][0], dedup[i + 1][2]
+        v1x, v1z = bx - ax, bz - az
+        v2x, v2z = cx - bx, cz - bz
+        l1, l2 = math.hypot(v1x, v1z), math.hypot(v2x, v2z)
+        if l1 > 1.0 and l2 > 1.0 and ((v1x * v2x + v1z * v2z) / (l1 * l2)) < -0.50:
+            cur_p.append(dedup[i])
+            if len(cur_p) >= 2:
+                pieces.append(cur_p)
+            cur_p = [dedup[i]]
+        else:
+            cur_p.append(dedup[i])
+    cur_p.append(dedup[-1])
+    if len(cur_p) >= 2:
+        pieces.append(cur_p)
+
+    out_pieces: list[list[list[float]]] = []
+    for pc in pieces:
+        if _poly_len(pc) < 120.0:
+            continue
+        t_cur = tol_m
+        simp = _rdp_2d(pc, t_cur)
+        while len(simp) > max_pts and t_cur < 20.0:
+            t_cur *= 1.35
+            simp = _rdp_2d(pc, t_cur)
+        sub: list[list[float]] = [simp[0]]
+        for i in range(len(simp) - 1):
+            a, b = simp[i], simp[i + 1]
+            d = _dist2d(a, b)
+            if d > max_seg_m:
+                steps = int(math.ceil(d / max_seg_m))
+                for st in range(1, steps):
+                    fr = st / steps
+                    sub.append([
+                        a[0] + (b[0] - a[0]) * fr,
+                        a[1] + (b[1] - a[1]) * fr,
+                        a[2] + (b[2] - a[2]) * fr,
+                    ])
+            sub.append(b)
+        ys_sub = sorted(p[1] for p in sub)
+        if ys_sub[len(ys_sub) // 2] > 1.80:
+            valid_s = [i for i, p in enumerate(sub) if p[1] > 1.15]
+            if valid_s:
+                for i in range(len(sub)):
+                    if sub[i][1] <= 1.15:
+                        pv = max((vi for vi in valid_s if vi < i), default=None)
+                        nv = min((vi for vi in valid_s if vi > i), default=None)
+                        if pv is not None and nv is not None:
+                            fr = (i - pv) / max(1, nv - pv)
+                            sub[i][1] = sub[pv][1] + (sub[nv][1] - sub[pv][1]) * fr
+                        else:
+                            ri = pv if pv is not None else nv
+                            sub[i][1] = sub[ri][1]
+        out_pieces.append([[round(p[0], 1), round(p[1], 2), round(p[2], 1)] for p in sub])
+    return out_pieces
 
 
 def build_props_bin(metas: list[dict[str, Any]], out_bin: pathlib.Path) -> tuple[int, int, int]:
@@ -110,6 +270,8 @@ def build_props_bin(metas: list[dict[str, Any]], out_bin: pathlib.Path) -> tuple
     for m in metas:
         for lt in m.get("streetlights", []):
             x, y, z, rot_y, kind_f = float(lt[0]), float(lt[1]), float(lt[2]), float(lt[3]), int(round(lt[4]))
+            if y < 1.10:
+                continue
             gk = (int(round(x * 0.2)), int(round(z * 0.2)), kind_f)
             if gk in seen_grid:
                 continue
@@ -123,6 +285,8 @@ def build_props_bin(metas: list[dict[str, Any]], out_bin: pathlib.Path) -> tuple
 
         for sg in m.get("signals", []):
             x, y, z, rot_y, phase = float(sg[0]), float(sg[1]), float(sg[2]), float(sg[3]), int(round(sg[4]))
+            if y < 1.10:
+                continue
             gk = (int(round(x * 0.25)), int(round(z * 0.25)), 2)
             if gk in seen_grid:
                 continue
@@ -142,15 +306,16 @@ def build_props_bin(metas: list[dict[str, Any]], out_bin: pathlib.Path) -> tuple
 
 
 def build_corridors_v2(metas: list[dict[str, Any]], old_corridors_path: pathlib.Path, out_path: pathlib.Path) -> dict[str, Any]:
-    # Giữ lại hành lang lõi trung tâm cũ nếu hợp lệ + bổ sung đại lộ mới trên toàn 143 ô
-    by_name: dict[str, list[dict[str, Any]]] = {}
+    # Giữ tách biệt nhánh một chiều vs hai chiều theo (tên, oneway) để không nối trộn chiều đi & chiều về
+    by_name: dict[tuple[str, bool], list[dict[str, Any]]] = {}
     for m in metas:
         for c in m.get("corridors", []):
             nm = str(c.get("name") or "").strip()
             pts = c.get("pts", [])
             if len(pts) < 2:
                 continue
-            by_name.setdefault(nm, []).append(c)
+            is_ow = bool(c.get("oneway", False))
+            by_name.setdefault((nm, is_ow), []).append(c)
 
     # Bổ sung trực tiếp các nhánh cầu chính của 10 cầu giao thông Hero để dòng xe leo dốc khớp cao độ mặt cầu thật
     bg_path = pathlib.Path(r"D:\MAA\HCMC_3D_DIGITAL_TWIN\OUTPUT\02_NHAT_KY_HE_THONG_AI\global_bridge_graph.json")
@@ -163,45 +328,48 @@ def build_corridors_v2(metas: list[dict[str, Any]], old_corridors_path: pathlib.
                 pts3 = [[round(float(p[0]), 1), round(float(p[1]) + 0.16, 2), round(float(p[2]), 1)] for p in ch.get("pts", [])]
                 if len(pts3) >= 2 and _poly_len(pts3) >= 160.0:
                     nm = str(ch.get("name") or hid)
-                    by_name.setdefault(nm, []).append({
+                    by_name.setdefault((nm, False), []).append({
                         "name": nm,
                         "width_m": float(ch.get("width_m") or 12.0),
+                        "oneway": False,
                         "is_bridge": True,
                         "pts": pts3,
                     })
 
     scored_roads: list[dict[str, Any]] = []
-    for nm, items in by_name.items():
+    for (nm, is_ow), items in by_name.items():
         segs = [it["pts"] for it in items]
         avg_w = max(float(it.get("width_m", 10.0)) for it in items)
         any_br = any(bool(it.get("is_bridge")) for it in items)
-        chains = _chain_segments(segs, max_gap_m=24.0)
+        chains = _chain_segments(segs, max_gap_m=24.0, is_oneway=is_ow)
         nm_l = nm.lower()
         is_prio_kw = any(k in nm_l for k in PRIORITY_KEYWORDS)
-        for ch in chains:
-            ln = _poly_len(ch)
-            if ln < 240.0:
-                continue
-            cx = sum(p[0] for p in ch) / len(ch)
-            cz = sum(p[2] for p in ch) / len(ch)
-            dist_cbd = math.hypot(cx - 400.0, cz - 200.0)
-            is_hero_br = any_br and any(k in nm_l for k in (
-                "cầu ba son", "cầu thủ thiêm", "cầu sài gòn", "cầu phú mỹ",
-                "cầu calmette", "cầu kênh tẻ", "cầu ông lãnh", "cầu khánh hội",
-                "cầu chữ y", "cầu nguyễn văn cừ",
-            ))
-            score = (5500.0 if is_hero_br else (3500.0 if is_prio_kw else 0.0)) + min(4500.0, ln) + avg_w * 45.0 - dist_cbd * 0.12
-            scored_roads.append({
-                "name": nm,
-                "width_m": round(avg_w, 1),
-                "is_bridge": any_br,
-                "length_m": round(ln, 1),
-                "pts": _downsample_pts(ch, 24),
-                "_cx": cx,
-                "_cz": cz,
-                "_score": score,
-                "_hero_br": is_hero_br,
-            })
+        for raw_ch in chains:
+            for ch in _clean_and_resample_pts(raw_ch, tol_m=1.8, max_seg_m=95.0, max_pts=44):
+                ln = _poly_len(ch)
+                if ln < 240.0:
+                    continue
+                cx = sum(p[0] for p in ch) / len(ch)
+                cz = sum(p[2] for p in ch) / len(ch)
+                dist_cbd = math.hypot(cx - 400.0, cz - 200.0)
+                is_hero_br = any_br and any(k in nm_l for k in (
+                    "cầu ba son", "cầu thủ thiêm", "cầu sài gòn", "cầu phú mỹ",
+                    "cầu calmette", "cầu kênh tẻ", "cầu ông lãnh", "cầu khánh hội",
+                    "cầu chữ y", "cầu nguyễn văn cừ",
+                ))
+                score = (5500.0 if is_hero_br else (3500.0 if is_prio_kw else 0.0)) + min(4500.0, ln) + avg_w * 45.0 - dist_cbd * 0.12
+                scored_roads.append({
+                    "name": nm,
+                    "width_m": round(avg_w, 1),
+                    "oneway": is_ow,
+                    "is_bridge": any_br,
+                    "length_m": round(ln, 1),
+                    "pts": ch,
+                    "_cx": cx,
+                    "_cz": cz,
+                    "_score": score,
+                    "_hero_br": is_hero_br,
+                })
 
     # Chọn lọc cân bằng theo vùng: đảm bảo phủ đều cả trung tâm lẫn 4 hướng Vành đai 2
     scored_roads.sort(key=lambda r: -r["_score"])
@@ -233,19 +401,18 @@ def build_corridors_v2(metas: list[dict[str, Any]], old_corridors_path: pathlib.
             best_seg = list(reversed(best_seg))
         longest_per_tile.append(best_seg)
 
-    metro_chained = _chain_segments(longest_per_tile, max_gap_m=60.0)
+    metro_chained = _chain_segments(longest_per_tile, max_gap_m=60.0, is_oneway=True)
     metro_lines: list[dict[str, Any]] = []
-    for idx_m, ch in enumerate(metro_chained):
-        ln = _poly_len(ch)
-        if ln < 450.0:
-            continue
-        # Tuyến khứ hồi offset ngang 2.1m trên dầm U đôi
-        pts_fwd = _downsample_pts(ch, 64)
-        metro_lines.append({
-            "name": f"METRO_LINE1_L{idx_m+1}",
-            "length_m": round(ln, 1),
-            "pts": pts_fwd,
-        })
+    for idx_m, raw_ch in enumerate(metro_chained):
+        for ch in _clean_and_resample_pts(raw_ch, tol_m=1.6, max_seg_m=95.0, max_pts=68):
+            ln = _poly_len(ch)
+            if ln < 450.0:
+                continue
+            metro_lines.append({
+                "name": f"METRO_LINE1_L{idx_m+1}_{len(metro_lines)+1}",
+                "length_m": round(ln, 1),
+                "pts": ch,
+            })
 
     # Luồng tàu sông Sài Gòn: giữ 2 luồng chuẩn trung tâm + chọn thêm luồng chính ngoài vùng Cát Lái/Bình Lợi
     river_lanes: list[dict[str, Any]] = []
@@ -262,30 +429,32 @@ def build_corridors_v2(metas: list[dict[str, Any]], old_corridors_path: pathlib.
     for m in metas:
         for wl in m.get("water_lanes", []):
             raw_wl.append(wl)
-    for idx_w, ch in enumerate(_chain_segments(raw_wl, max_gap_m=90.0)):
-        ln = _poly_len(ch)
-        if ln >= 900.0 and len(river_lanes) < 10:
-            river_lanes.append({"name": f"HCMC_RIVER_CHANNEL_{idx_w+1}", "pts": _downsample_pts(ch, 20)})
+    for idx_w, raw_ch in enumerate(_chain_segments(raw_wl, max_gap_m=90.0, is_oneway=False)):
+        for ch in _clean_and_resample_pts(raw_ch, tol_m=2.0, max_seg_m=120.0, max_pts=24):
+            ln = _poly_len(ch)
+            if ln >= 900.0 and len(river_lanes) < 10:
+                river_lanes.append({"name": f"HCMC_RIVER_CHANNEL_{idx_w+1}", "pts": ch})
 
-    # 2 đường băng cất hạ cánh sân bay Tân Sơn Nhất (lăn trên đường băng -> cất cánh nhẹ lên trời)
+    # 2 đường băng cất hạ cánh sân bay Tân Sơn Nhất khớp AIP 07R/25L và 07L/25R
     airport_lanes = [
         {
-            "name": "TSN_RWY_25R_07L",
+            "name": "TSN_RWY_07R_25L",
             "pts": [
-                [-2480.0, 9.85, -5060.0],
-                [-3500.0, 9.85, -4882.0],
-                [-4700.0, 9.85, -4674.0],
-                [-5480.0, 12.50, -4538.0],
-                [-6450.0, 115.00, -4368.0],
+                [-6436.6, 9.85, -3701.5],
+                [-4720.0, 9.85, -4271.5],
+                [-3000.3, 9.85, -4841.8],
+                [-2280.0, 38.00, -5081.0],
+                [-1550.0, 125.00, -5323.0],
             ],
         },
         {
-            "name": "TSN_RWY_25L_07R",
+            "name": "TSN_RWY_25R_07L",
             "pts": [
-                [-6015.0, 9.85, -3788.0],
-                [-5050.0, 9.85, -4040.0],
-                [-3790.0, 12.00, -4368.0],
-                [-2750.0, 108.00, -4640.0],
+                [-3296.0, 9.85, -4923.1],
+                [-4720.0, 9.85, -4451.0],
+                [-6139.6, 9.85, -3979.6],
+                [-6820.0, 38.00, -3754.0],
+                [-7520.0, 125.00, -3521.0],
             ],
         },
     ]

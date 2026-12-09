@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-09T01:42:00Z",
-  "current_publish_size_mb": 963.85,
+  "last_updated_utc": "2026-12-09T02:59:21Z",
+  "current_publish_size_mb": 961.67,
   "in_progress": null,
   "completed": [
     {
@@ -820,7 +820,51 @@
         "assets/traffic/traffic_props_instances.bin",
         "assets/gis/city_life_corridors.json"
       ],
-      "commit_hash": "pending_push_3.14",
+      "commit_hash": "e2b28f0aa683cb50055926ca76abe911d4b16ac9",
+      "push_status": "pushed_to_main"
+    },
+    {
+      "cycle_id": "3.15",
+      "phase": "PHASE_7_LANDMARK_ALIGNMENT_AND_TRAFFIC_PRECISION",
+      "title": "Chuẩn hóa chính xác vị trí, góc xoay và OBB cutout cho 122 công trình lớn (gỡ trùng lắp nhà ga Tân Sơn Nhất, cắt ranh cụm Vạn Phúc City & Suối Tiên Depot), đại tu hệ thống giao thông 143 ô (nhận diện đường đôi một chiều, chống va chạm 4 lớp trụ đèn/tín hiệu, khử sạch 100% khúc quay đầu U-turn và sụt cao độ, khớp đường băng AIP Tân Sơn Nhất), thêm góc nghiêng pitch và khôi phục vật liệu PBR mặt đường không sọc Z-fighting (?v=20261209b)",
+      "completed_at_utc": "2026-12-09T02:59:21Z",
+      "size_before_mb": 963.85,
+      "size_after_mb": 961.67,
+      "saved_mb": 2.18,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "http_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "landmarks_aligned": 122,
+        "pairwise_landmark_overlaps": 0,
+        "traffic_tiles_rebuilt": 143,
+        "traffic_props_count": 13503,
+        "low_props_count": 0,
+        "corridor_u_turns": 0,
+        "corridor_jumps_over_200m": 0,
+        "corridor_y_dips": 0,
+        "cache_ver": "20261209b"
+      },
+      "files": [
+        "index.html",
+        "js/pbr_studio_engine.js",
+        "js/hcmc_viewer.js",
+        "api/world-index.json",
+        "state/LOCAL_UPGRADE_LOG.json",
+        "state/contracts/LANDMARKS_MASTER_REGISTRY.json",
+        "scripts/align_landmarks_true_gis.py",
+        "scripts/build_tile_traffic_detail.py",
+        "scripts/merge_traffic_network.py",
+        "assets/landmarks/vanphuc_binhloi_cluster.glb",
+        "assets/landmarks/suoitien_metro_depot.glb",
+        "assets/traffic/TF_*.glb",
+        "assets/traffic/traffic_props_instances.bin",
+        "assets/gis/city_life_corridors.json"
+      ],
+      "commit_hash": "pending_push_3.15",
       "push_status": "ready_to_push"
     }
   ],

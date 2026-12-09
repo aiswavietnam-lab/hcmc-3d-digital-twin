@@ -24,6 +24,7 @@ from typing import Any
 import numpy as np
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box as sbox
 from shapely.ops import linemerge, unary_union
+from shapely.strtree import STRtree
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ASSETS_TILES_DIR = ROOT / "assets" / "tiles"
@@ -357,16 +358,21 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
     # Landmark cutouts (nhất là vùng cầu lớn / nhà ga Tân Sơn Nhất / công trình lấn đường)
     reg = json.loads(REG_PATH.read_text(encoding="utf-8")).get("landmarks", [])
     bridge_cutouts = []
+    lm_obbs: list[tuple] = []
     tsn_cutout = (x0 <= -2400 and x1 >= -6100 and z0 <= -3500 and z1 >= -5500)
     for lm in reg:
         lx, lz = float(lm["x"]), float(lm["z"])
         lid = str(lm.get("id", "")).lower()
         rad = float(lm.get("cutout_radius_m", 0.0))
-        if rad <= 0:
-            continue
-        if (x0 - 200) <= lx <= (x1 + 200) and (z0 - 200) <= lz <= (z1 + 200):
-            if lid.startswith("cau_") or "bridge" in lid or "airfield" in lid:
+        if (x0 - 260) <= lx <= (x1 + 260) and (z0 - 260) <= lz <= (z1 + 260):
+            if rad > 0 and (lid.startswith("cau_") or "bridge" in lid or "airfield" in lid):
                 bridge_cutouts.append((lx, lz, rad * 1.15))
+            obb = lm.get("obb_cutout")
+            if isinstance(obb, (list, tuple)) and len(obb) == 3 and float(obb[0]) > 0 and float(obb[1]) > 0:
+                hx_o, hz_o, ry_o = float(obb[0]) + 1.5, float(obb[1]) + 1.5, float(obb[2])
+                lm_obbs.append(("obb", lx, lz, hx_o, hz_o, math.cos(ry_o), math.sin(ry_o)))
+            elif rad > 0:
+                lm_obbs.append(("circ", lx, lz, max(12.0, rad) + 1.5))
 
     def in_bridge_cutout(px: float, pz: float) -> bool:
         for lx, lz, rad in bridge_cutouts:
@@ -392,13 +398,91 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
                 water_polys.append(inter_w)
         except Exception:
             continue
-    safe_water = unary_union(water_polys).buffer(-7.0) if water_polys else None
+    water_union = unary_union(water_polys) if water_polys else None
+    safe_water = water_union.buffer(-7.0) if water_union is not None else None
+    water_strict = water_union.buffer(1.2) if water_union is not None else None
+
+    # Chỉ mục 4 lớp chống va chạm cho cột đèn, tín hiệu, nhà chờ & chân giá long môn
+    bldg_polys: list[Any] = []
+    tile_b_pad = (x0 - 25.0, z0 - 25.0, x1 + 25.0, z1 + 25.0)
+    for b in gis.get("buildings", []):
+        fp = b.get("fp") or b.get("footprint_xz") or b.get("outer") or b.get("polygon")
+        if not fp or len(fp) < 3:
+            continue
+        try:
+            xs_b = [float(q[0]) for q in fp]
+            zs_b = [float(q[1]) for q in fp]
+            if max(xs_b) < tile_b_pad[0] or min(xs_b) > tile_b_pad[2] or max(zs_b) < tile_b_pad[1] or min(zs_b) > tile_b_pad[3]:
+                continue
+            pb = Polygon(list(zip(xs_b, zs_b)))
+            if not pb.is_valid:
+                pb = pb.buffer(0.0)
+            if not pb.is_empty and pb.area > 2.0:
+                bldg_polys.append(pb)
+        except Exception:
+            continue
+    bldg_tree = STRtree(bldg_polys) if bldg_polys else None
+
+    bg = _get_bridge_graph()
+    tile_bridges = bg.get("tiles", {}).get(tile_id, [])
+    bridge_excl_polys: list[Any] = []
+    for br_chain in tile_bridges:
+        pts_b = br_chain.get("pts", [])
+        if len(pts_b) >= 2:
+            bw_ex = min(24.0, max(6.0, float(br_chain.get("width_m") or 10.0)))
+            try:
+                bridge_excl_polys.append(LineString([(float(p[0]), float(p[2])) for p in pts_b]).buffer(bw_ex * 0.5 + 1.8))
+            except Exception:
+                pass
+    for ha in bg.get("hero_avoid", {}).get(tile_id, []):
+        pts_ha = ha.get("pts_xz", [])
+        if len(pts_ha) >= 2:
+            try:
+                bridge_excl_polys.append(LineString([(float(p[0]), float(p[1])) for p in pts_ha]).buffer(14.0))
+            except Exception:
+                pass
+    bridge_tree = STRtree(bridge_excl_polys) if bridge_excl_polys else None
 
     def elev_ground(px: float, pz: float) -> float:
         return _sample_grid(grid65, bounds, px, pz)
 
     def elev_road(px: float, pz: float, bridge_lift: float = 0.0) -> float:
         return max(elev_ground(px, pz) + 0.30, 0.80) + bridge_lift
+
+    def is_prop_clear(px: float, pz: float, margin_bldg: float = 0.8) -> bool:
+        if not (x0 + 1.5 <= px <= x1 - 1.5 and z0 + 1.5 <= pz <= z1 - 1.5):
+            return False
+        if elev_ground(px, pz) < 0.55:
+            return False
+        if in_bridge_cutout(px, pz):
+            return False
+        for ob in lm_obbs:
+            if ob[0] == "obb":
+                _, lx, lz, hx_o, hz_o, c_o, s_o = ob
+                dx_o, dz_o = px - lx, pz - lz
+                u_o = dx_o * c_o - dz_o * s_o
+                v_o = dx_o * s_o + dz_o * c_o
+                if abs(u_o) <= hx_o and abs(v_o) <= hz_o:
+                    return False
+            else:
+                _, lx, lz, r_o = ob
+                if (px - lx) ** 2 + (pz - lz) ** 2 <= r_o * r_o:
+                    return False
+        pt = Point(px, pz)
+        if water_strict is not None and water_strict.contains(pt):
+            return False
+        if bridge_tree is not None:
+            for bi in bridge_tree.query(pt):
+                g_br = bridge_excl_polys[int(bi)] if isinstance(bi, (int, np.integer)) else bi
+                if g_br.contains(pt):
+                    return False
+        if bldg_tree is not None:
+            pt_b = pt.buffer(margin_bldg) if margin_bldg > 0.0 else pt
+            for bi in bldg_tree.query(pt_b):
+                g_bl = bldg_polys[int(bi)] if isinstance(bi, (int, np.integer)) else bi
+                if g_bl.intersects(pt_b):
+                    return False
+        return True
 
     mb_mark = TrafficMeshBuilder()
     mb_infra = TrafficMeshBuilder()
@@ -456,12 +540,73 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
                 "hw": hw,
                 "is_bridge": is_br,
                 "width_m": ent["width_m"],
+                "rw_draw": ent["width_m"],
                 "prio": prio,
                 "line": ln_s,
                 "len": ln_s.length,
+                "is_dual_arm": False,
+                "dual_sep": 0.0,
+                "emit_median": False,
+                "partner_line": None,
             })
 
     merged_roads.sort(key=lambda item: (-item["prio"], -item["is_bridge"], -item["len"]))
+
+    # 1B. Phát hiện nhánh đường đôi một chiều (dual carriageway arms) chạy song song
+    def _line_tangent(ln_g: LineString, d_along: float) -> tuple[float, float]:
+        tot_lg = max(0.5, ln_g.length)
+        pa = ln_g.interpolate(max(0.0, d_along - 3.0))
+        pb = ln_g.interpolate(min(tot_lg, d_along + 3.0))
+        vx, vz = pb.x - pa.x, pb.y - pa.y
+        vl = math.hypot(vx, vz)
+        return (vx / vl, vz / vl) if vl > 1e-4 else (1.0, 0.0)
+
+    n_mr = len(merged_roads)
+    for i in range(n_mr):
+        r1 = merged_roads[i]
+        if r1["is_bridge"] or r1["prio"] < 2:
+            continue
+        b1 = r1["line"].bounds
+        for j in range(i + 1, n_mr):
+            r2 = merged_roads[j]
+            if r2["is_bridge"] or r2["prio"] < 2:
+                continue
+            same_name = bool(r1["name"] and r1["name"] == r2["name"])
+            same_major = r1["prio"] >= 3 and r2["prio"] >= 3 and r1["hw"] == r2["hw"]
+            if not (same_name or same_major):
+                continue
+            b2 = r2["line"].bounds
+            if b1[2] + 35.0 < b2[0] or b2[2] + 35.0 < b1[0] or b1[3] + 35.0 < b2[1] or b2[3] + 35.0 < b1[1]:
+                continue
+            ln_s, ln_l = (r1["line"], r2["line"]) if r1["len"] <= r2["len"] else (r2["line"], r1["line"])
+            seps: list[float] = []
+            dots: list[float] = []
+            for frac in (0.25, 0.50, 0.75):
+                ds = frac * ln_s.length
+                ps = ln_s.interpolate(ds)
+                seps.append(ps.distance(ln_l))
+                t1x, t1z = _line_tangent(ln_s, ds)
+                dl = ln_l.project(ps)
+                t2x, t2z = _line_tangent(ln_l, dl)
+                dots.append(abs(t1x * t2x + t1z * t2z))
+            seps.sort()
+            sep_med = seps[1]
+            dot_avg = sum(dots) / 3.0
+            if 5.0 <= sep_med <= 32.0 and dot_avg >= 0.85:
+                r1["is_dual_arm"] = True
+                r2["is_dual_arm"] = True
+                r1["dual_sep"] = sep_med if r1["dual_sep"] <= 0.0 else min(r1["dual_sep"], sep_med)
+                r2["dual_sep"] = sep_med if r2["dual_sep"] <= 0.0 else min(r2["dual_sep"], sep_med)
+                if r1["partner_line"] is None and r2["partner_line"] is None:
+                    r1["emit_median"] = True
+                    r1["partner_line"] = r2["line"]
+                    r2["partner_line"] = r1["line"]
+
+    for r in merged_roads:
+        if r["is_dual_arm"] and r["dual_sep"] > 0.0:
+            r["rw_draw"] = min(r["width_m"], max(6.8, r["dual_sep"] * 0.80))
+        else:
+            r["rw_draw"] = r["width_m"]
 
     # 2. Phát hiện nút giao thực tế trên mạng đường chính (prio >= 1)
     # Gom các điểm giao cắt cặp tuyến đường prio >= 2 và điểm rẽ >= 3 nhánh
@@ -482,15 +627,15 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
             bx, bz = coords[1]
             el = math.hypot(bx - ax, bz - az)
             if el > 1.0:
-                add_node_ray(ax, az, (bx - ax) / el, (bz - az) / el, r["width_m"], r["prio"])
+                add_node_ray(ax, az, (bx - ax) / el, (bz - az) / el, r["rw_draw"], r["prio"])
             cx, cz = coords[-1]
             px, pz = coords[-2]
             el2 = math.hypot(px - cx, pz - cz)
             if el2 > 1.0:
-                add_node_ray(cx, cz, (px - cx) / el2, (pz - cz) / el2, r["width_m"], r["prio"])
+                add_node_ray(cx, cz, (px - cx) / el2, (pz - cz) / el2, r["rw_draw"], r["prio"])
 
     # Giao điểm các tuyến prio >= 2 (tối đa 55 tuyến dài nhất để cực nhanh)
-    cand_inter = [r for r in major_roads if r["prio"] >= 2 or r["width_m"] >= 11.0][:55]
+    cand_inter = [r for r in major_roads if r["prio"] >= 2 or r["rw_draw"] >= 11.0][:55]
     for i in range(len(cand_inter)):
         r1 = cand_inter[i]
         for j in range(i + 1, len(cand_inter)):
@@ -517,7 +662,7 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
                         vx, vz = p_dir.x - pt.x, p_dir.y - pt.y
                         vl = math.hypot(vx, vz)
                         if vl > 1.5:
-                            add_node_ray(pt.x, pt.y, vx / vl, vz / vl, rr["width_m"], rr["prio"])
+                            add_node_ray(pt.x, pt.y, vx / vl, vz / vl, rr["rw_draw"], rr["prio"])
 
     intersections: list[dict[str, Any]] = []
     used_centers: list[tuple[float, float]] = []
@@ -611,8 +756,13 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
             if r_idx < 3 and ray["prio"] >= 2 and len(signals) < 36:
                 sig_x = px + dx * 2.1 - rx * (rw * 0.5 + 0.9)
                 sig_z = pz + dz * 2.1 - rz * (rw * 0.5 + 0.9)
-                if x0 + 2 <= sig_x <= x1 - 2 and z0 + 2 <= sig_z <= z1 - 2:
-                    sig_y = elev_ground(sig_x, sig_z) + 0.12
+                sig_ok = is_prop_clear(sig_x, sig_z, 0.7)
+                if not sig_ok:
+                    sig_x = px + dx * 2.1 - rx * (rw * 0.5 + 0.35)
+                    sig_z = pz + dz * 2.1 - rz * (rw * 0.5 + 0.35)
+                    sig_ok = is_prop_clear(sig_x, sig_z, 0.35)
+                if sig_ok:
+                    sig_y = max(elev_ground(sig_x, sig_z) + 0.08, elev_road(px, pz) - 0.16, 1.15)
                     # Trụ Signal cần vươn +X, mặt đèn quay về +Z -> để cần vươn vươn ra đường (+rx) và mặt đèn đón hướng (+dx,+dz):
                     rot_y = math.atan2(dx, dz)
                     phase_group = 0 if abs(dz) >= abs(dx) else 1
@@ -620,8 +770,6 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
 
     # 4. Vẽ vạch tim đường, phân làn, biên đường, dải phân cách, cầu vượt, giá long môn & nhà chờ xe buýt
     # 4A. Dựng 100% cầu nội đô & cầu vượt (phi-Hero) từ Đồ thị Cầu Toàn Thành Phố
-    bg = _get_bridge_graph()
-    tile_bridges = bg.get("tiles", {}).get(tile_id, [])
     for br_chain in tile_bridges:
         pts_b = br_chain.get("pts", [])
         if len(pts_b) < 2:
@@ -761,31 +909,52 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
 
     gantry_spots: list[tuple[float, float]] = []
     shelter_spots: list[tuple[float, float]] = []
-    light_spots: list[tuple[float, float]] = []
+    median_light_spots: list[tuple[float, float]] = []
+    side_light_spots: list[tuple[float, float]] = []
 
     for r_idx, road in enumerate(merged_roads):
         if total_tris() >= TRI_BUDGET_HARD:
             break
         ln: LineString = road["line"]
-        rw = road["width_m"]
+        rw_orig = road["width_m"]
+        rw = road["rw_draw"]
+        is_dual_arm = road["is_dual_arm"]
+        emit_median = road["emit_median"]
+        partner_line = road["partner_line"]
         prio = road["prio"]
         is_br = road["is_bridge"]
 
         if is_br:
             continue
 
-        # Ghi nhận hành lang xe chạy toàn thành phố (đại lộ & đường chính >= 160m)
-        if ln.length >= 150.0 and (prio >= 2 or rw >= 12.0) and len(corridors) < 28:
+        # Ghi nhận hành lang xe chạy toàn thành phố (đại lộ & đường chính >= 150m)
+        if ln.length >= 150.0 and (prio >= 2 or rw_orig >= 12.0) and len(corridors) < 28:
             n_sp = max(3, min(18, int(ln.length // 55) + 2))
             c_pts = []
             for i in range(n_sp):
                 p = ln.interpolate(i / (n_sp - 1), normalized=True)
-                br_h = (4.6 * math.sin((i / (n_sp - 1)) * math.pi)) if is_br else 0.0
-                c_pts.append([round(p.x, 1), round(elev_road(p.x, p.y, br_h) + 0.15, 2), round(p.y, 1)])
+                c_pts.append([round(p.x, 1), round(elev_road(p.x, p.y, 0.0) + 0.15, 2), round(p.y, 1)])
+            ys_c = sorted(pt_c[1] for pt_c in c_pts)
+            med_y_c = ys_c[len(ys_c) // 2]
+            if med_y_c > 2.2:
+                valid_c = [idx_c for idx_c, pt_c in enumerate(c_pts) if pt_c[1] > 1.25]
+                if valid_c:
+                    for idx_c in range(len(c_pts)):
+                        if c_pts[idx_c][1] <= 1.25:
+                            prev_v = max((vi for vi in valid_c if vi < idx_c), default=None)
+                            next_v = min((vi for vi in valid_c if vi > idx_c), default=None)
+                            if prev_v is not None and next_v is not None:
+                                fr = (idx_c - prev_v) / max(1, next_v - prev_v)
+                                y_new = c_pts[prev_v][1] + (c_pts[next_v][1] - c_pts[prev_v][1]) * fr
+                            else:
+                                ref_i = prev_v if prev_v is not None else next_v
+                                y_new = c_pts[ref_i][1]
+                            c_pts[idx_c][1] = round(max(1.45, y_new), 2)
             corridors.append({
                 "name": road["name"] or f"{tile_id}_{r_idx}",
                 "hw": road["hw"],
                 "width_m": round(rw, 1),
+                "oneway": bool(is_dual_arm),
                 "is_bridge": is_br,
                 "pts": c_pts,
             })
@@ -852,8 +1021,15 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
                         mb_infra.add_oriented_box(px_p, gmid, pz_p, 2.2, ymid - gmid - 0.35, 2.2, yaw, (0.66, 0.68, 0.71), uv_tag=(0.15, 0.0))
                         mb_infra.add_oriented_box(px_p, ymid - 0.95, pz_p, bw * 0.88, 0.55, 1.8, yaw, (0.66, 0.68, 0.71), uv_tag=(0.15, 0.0))
 
-            # B) Vạch tim đường (trên prio >= 2 hoặc width >= 11m)
-            if prio >= 2 or rw >= 11.0:
+            # B) Vạch tim đường & vạch biên (phân biệt nhánh một chiều vs hai chiều)
+            if is_dual_arm:
+                # Nhánh đường đôi một chiều: KHÔNG vẽ tim vàng đôi; chỉ vẽ vạch biên trắng 2 lề
+                if rw >= 6.8 and total_tris() < TRI_BUDGET_SOFT:
+                    edge_off = min(6.5, rw * 0.46)
+                    for side in (-1.0, 1.0):
+                        ox, oz = rx * (edge_off * side), rz * (edge_off * side)
+                        mb_mark.add_flat_strip(ax + ox, y0 + 0.032, az + oz, bx + ox, y1 + 0.032, bz + oz, rx, rz, 0.075, (0.93, 0.94, 0.96), uv_tag=(0.35, 0.0))
+            elif prio >= 2 or rw >= 11.0:
                 if rw >= 15.0 or prio >= 4:
                     # Tim đôi vàng phản quang
                     for s_off in (-0.16, 0.16):
@@ -869,13 +1045,19 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
                         ox, oz = rx * (edge_off * side), rz * (edge_off * side)
                         mb_mark.add_flat_strip(ax + ox, y0 + 0.032, az + oz, bx + ox, y1 + 0.032, bz + oz, rx, rz, 0.075, (0.93, 0.94, 0.96), uv_tag=(0.35, 0.0))
 
-            # C) Vạch phân làn đứt quãng màu trắng cho trục chính rộng >= 14m (dài >= 22m)
-            if (prio >= 3 or rw >= 14.0) and seg_len >= 22.0 and total_tris() < TRI_BUDGET_SOFT:
+            # C) Vạch phân làn đứt quãng màu trắng
+            if (prio >= 3 or rw >= 14.0 or (is_dual_arm and rw >= 7.2)) and seg_len >= 22.0 and total_tris() < TRI_BUDGET_SOFT:
                 lane_offsets = []
-                if rw >= 20.0:
-                    lane_offsets = [-6.8, -3.5, 3.5, 6.8]
-                elif rw >= 14.0:
-                    lane_offsets = [-3.3, 3.3]
+                if is_dual_arm:
+                    if rw >= 11.5:
+                        lane_offsets = [-2.6, 2.6]
+                    elif rw >= 7.2:
+                        lane_offsets = [0.0]
+                else:
+                    if rw >= 20.0:
+                        lane_offsets = [-6.8, -3.5, 3.5, 6.8]
+                    elif rw >= 14.0:
+                        lane_offsets = [-3.3, 3.3]
                 if lane_offsets:
                     step_dash = 14.0
                     d_cur = 4.0
@@ -892,54 +1074,71 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
                                 mb_mark.add_flat_strip(dx0 + ox, dy0, dz0 + oz, dx1 + ox, dy1, dz1 + oz, rx, rz, 0.08, (0.94, 0.95, 0.97), uv_tag=(0.35, 0.0))
                         d_cur += step_dash
 
-            # D) Dải phân cách giữa đại lộ (width >= 20m, không phải cầu hẹp, cách ngã tư >= 18m)
-            if rw >= 20.0 and not is_br and seg_len >= 28.0 and total_tris() < TRI_BUDGET_SOFT:
+            # D) Dải phân cách giữa đại lộ (đặt giữa 2 nhánh đối tác hoặc đại lộ đơn >= 20m)
+            if not is_br and seg_len >= 28.0 and total_tris() < TRI_BUDGET_SOFT:
                 d_start = 16.0
                 d_end = seg_len - 16.0
-                if d_end - d_start >= 14.0 and not near_intersection(mid_x, mid_z, 22.0):
+                if d_end - d_start >= 14.0:
                     med_len = min(45.0, d_end - d_start)
-                    mcx = ax + tx * (0.5 * (d_start + d_end))
-                    mcz = az + tz * (0.5 * (d_start + d_end))
-                    my = elev_road(mcx, mcz) - 0.02
-                    # Bó vỉa bê tông xám sáng
-                    mb_infra.add_oriented_box(mcx, my, mcz, 1.05, 0.28, med_len, yaw, (0.74, 0.75, 0.76), uv_tag=(0.15, 0.0))
-                    # Bồn cỏ xanh trên dải phân cách (cầu nối dải xanh Sài Gòn)
-                    mb_infra.add_oriented_box(mcx, my + 0.28, mcz, 0.75, 0.22, med_len - 1.2, yaw, (0.20, 0.52, 0.24), uv_tag=(0.20, 0.0))
+                    t_c = 0.5 * (d_start + d_end)
+                    base_x, base_z = ax + tx * t_c, az + tz * t_c
+                    mcx: float | None = None
+                    mcz: float | None = None
+                    if is_dual_arm:
+                        if emit_median and partner_line is not None:
+                            dp_m = partner_line.project(Point(base_x, base_z))
+                            pp_m = partner_line.interpolate(dp_m)
+                            d_pair = math.hypot(pp_m.x - base_x, pp_m.y - base_z)
+                            if 6.5 <= d_pair <= 28.0:
+                                mcx = 0.5 * (base_x + pp_m.x)
+                                mcz = 0.5 * (base_z + pp_m.y)
+                    elif rw >= 20.0:
+                        mcx, mcz = base_x, base_z
+                    if mcx is not None and mcz is not None and not near_intersection(mcx, mcz, 22.0) and is_prop_clear(mcx, mcz, 0.6):
+                        my = elev_road(mcx, mcz) - 0.02
+                        mb_infra.add_oriented_box(mcx, my, mcz, 1.05, 0.28, med_len, yaw, (0.74, 0.75, 0.76), uv_tag=(0.15, 0.0))
+                        mb_infra.add_oriented_box(mcx, my + 0.28, mcz, 0.75, 0.22, med_len - 1.2, yaw, (0.20, 0.52, 0.24), uv_tag=(0.20, 0.0))
 
-            # E) Cổng giá long môn biển báo giao thông (trục đại lộ prio >= 3, width >= 17m)
-            if prio >= 3 and rw >= 17.0 and seg_len >= 32.0 and not is_br and total_tris() < TRI_BUDGET_SOFT:
+            # E) Cổng giá long môn biển báo giao thông (trục đại lộ prio >= 3, width >= 17m hoặc nhánh đôi >= 10.5m)
+            if prio >= 3 and (rw >= 17.0 or (is_dual_arm and rw >= 10.5)) and seg_len >= 32.0 and not is_br and total_tris() < TRI_BUDGET_SOFT:
                 if not near_intersection(mid_x, mid_z, 35.0) and all(math.hypot(mid_x - gx, mid_z - gz) > 390.0 for gx, gz in gantry_spots):
-                    gantry_spots.append((mid_x, mid_z))
                     span_w = min(20.0, rw + 1.4)
-                    gy_base = elev_road(mid_x, mid_z) - 0.2
-                    # 2 cột thép hai bên
-                    for side in (-0.5, 0.5):
-                        cx_p = mid_x + rx * (span_w * side)
-                        cz_p = mid_z + rz * (span_w * side)
-                        mb_signs.add_oriented_box(cx_p, gy_base, cz_p, 0.36, 6.4, 0.36, yaw, (0.76, 0.78, 0.80), uv_tag=(0.15, 0.0))
-                    # Dầm ngang trên cao
-                    mb_signs.add_oriented_box(mid_x, gy_base + 5.85, mid_z, span_w + 0.4, 0.42, 0.38, yaw, (0.78, 0.80, 0.82), uv_tag=(0.15, 0.0))
-                    # 2 biển chỉ dẫn hướng xe màu xanh lá phản quang
-                    for s_off in (-span_w * 0.22, span_w * 0.22):
-                        bx_s = mid_x + rx * s_off
-                        bz_s = mid_z + rz * s_off
-                        mb_signs.add_oriented_box(bx_s, gy_base + 5.15, bz_s, 3.6, 1.45, 0.14, yaw, (0.08, 0.46, 0.26), uv_tag=(0.85, 0.0))
+                    c_left = (mid_x - rx * (span_w * 0.5), mid_z - rz * (span_w * 0.5))
+                    c_right = (mid_x + rx * (span_w * 0.5), mid_z + rz * (span_w * 0.5))
+                    if is_prop_clear(c_left[0], c_left[1], 0.5) and is_prop_clear(c_right[0], c_right[1], 0.5):
+                        gantry_spots.append((mid_x, mid_z))
+                        gy_base = elev_road(mid_x, mid_z) - 0.2
+                        # 2 cột thép hai bên
+                        for cx_p, cz_p in (c_left, c_right):
+                            mb_signs.add_oriented_box(cx_p, gy_base, cz_p, 0.36, 6.4, 0.36, yaw, (0.76, 0.78, 0.80), uv_tag=(0.15, 0.0))
+                        # Dầm ngang trên cao
+                        mb_signs.add_oriented_box(mid_x, gy_base + 5.85, mid_z, span_w + 0.4, 0.42, 0.38, yaw, (0.78, 0.80, 0.82), uv_tag=(0.15, 0.0))
+                        # 2 biển chỉ dẫn hướng xe màu xanh lá phản quang
+                        for s_off in (-span_w * 0.22, span_w * 0.22):
+                            bx_s = mid_x + rx * s_off
+                            bz_s = mid_z + rz * s_off
+                            mb_signs.add_oriented_box(bx_s, gy_base + 5.15, bz_s, 3.6, 1.45, 0.14, yaw, (0.08, 0.46, 0.26), uv_tag=(0.85, 0.0))
 
-            # F) Nhà chờ xe buýt Sài Gòn + ô sơn vàng điểm dừng (prio >= 2, cách ngã tư >= 28m)
-            if prio >= 2 and rw >= 10.0 and seg_len >= 26.0 and not is_br and total_tris() < TRI_BUDGET_SOFT:
-                sh_x = mid_x + rx * (rw * 0.5 + 1.1)
-                sh_z = mid_z + rz * (rw * 0.5 + 1.1)
-                if (x0 + 6 <= sh_x <= x1 - 6 and z0 + 6 <= sh_z <= z1 - 6) and not near_intersection(sh_x, sh_z, 30.0):
+            # F) Nhà chờ xe buýt Sài Gòn + ô sơn vàng điểm dừng (prio >= 2, cách ngã tư >= 30m)
+            if prio >= 2 and rw >= 9.0 and seg_len >= 26.0 and not is_br and total_tris() < TRI_BUDGET_SOFT:
+                side_sh = 1.0
+                if is_dual_arm and partner_line is not None:
+                    pp_sh = partner_line.interpolate(partner_line.project(Point(mid_x, mid_z)))
+                    if rx * (pp_sh.x - mid_x) + rz * (pp_sh.y - mid_z) > 0.0:
+                        side_sh = -1.0
+                sh_x = mid_x + rx * (rw * 0.5 + 1.1) * side_sh
+                sh_z = mid_z + rz * (rw * 0.5 + 1.1) * side_sh
+                if (x0 + 6 <= sh_x <= x1 - 6 and z0 + 6 <= sh_z <= z1 - 6) and not near_intersection(sh_x, sh_z, 30.0) and is_prop_clear(sh_x, sh_z, 0.8):
                     if all(math.hypot(sh_x - sx, sh_z - sz) > 340.0 for sx, sz in shelter_spots):
                         shelter_spots.append((sh_x, sh_z))
-                        shy = elev_ground(sh_x, sh_z)
+                        shy = max(elev_ground(sh_x, sh_z) + 0.08, elev_road(mid_x, mid_z) - 0.16, 1.15)
                         # Đảo chờ + Mái vòm xanh dương SAMCO + băng ghế + vạch sơn vàng điểm dừng
                         mb_signs.add_oriented_box(sh_x, shy - 0.15, sh_z, 1.8, 0.28, 7.2, yaw, (0.76, 0.76, 0.74), uv_tag=(0.15, 0.0))
-                        mb_signs.add_oriented_box(sh_x + rx * 0.65, shy + 0.13, sh_z + rz * 0.65, 0.12, 2.75, 6.4, yaw, (0.38, 0.66, 0.84), uv_tag=(0.15, 0.0))
+                        mb_signs.add_oriented_box(sh_x + rx * 0.65 * side_sh, shy + 0.13, sh_z + rz * 0.65 * side_sh, 0.12, 2.75, 6.4, yaw, (0.38, 0.66, 0.84), uv_tag=(0.15, 0.0))
                         mb_signs.add_oriented_box(sh_x, shy + 2.85, sh_z, 2.0, 0.18, 7.0, yaw, (0.08, 0.42, 0.78), uv_tag=(0.85, 0.0))
                         # Vạch sơn vàng zigzag/bến xe buýt trên mặt đường
-                        bus_rx = mid_x + rx * (rw * 0.36)
-                        bus_rz = mid_z + rz * (rw * 0.36)
+                        bus_rx = mid_x + rx * (rw * 0.36) * side_sh
+                        bus_rz = mid_z + rz * (rw * 0.36) * side_sh
                         by_r = elev_road(bus_rx, bus_rz) + 0.04
                         mb_mark.add_flat_strip(
                             bus_rx - tx * 5.0, by_r, bus_rz - tz * 5.0,
@@ -948,33 +1147,63 @@ def build_tile_traffic(tile_id: str, out_raw_glb: pathlib.Path, out_meta_json: p
                         )
 
             # G) Lấy mẫu tọa độ cột đèn đường cho GPU InstancedMesh
-            if (prio >= 2 or rw >= 11.0) and not is_br and len(streetlights) < 95:
-                step_l = 44.0 if rw >= 20.0 else 52.0
+            if (prio >= 2 or rw >= 10.0) and not is_br and len(streetlights) < 95:
+                step_l = 44.0 if (is_dual_arm or rw >= 20.0) else 52.0
                 d_l = 12.0
                 while d_l <= seg_len - 12.0 and len(streetlights) < 95:
                     f = d_l / seg_len
                     lx = ax + (bx - ax) * f
                     lz = az + (bz - az) * f
-                    if x0 + 3 <= lx <= x1 - 3 and z0 + 3 <= lz <= z1 - 3:
-                        if not near_intersection(lx, lz, 20.0) and (safe_water is None or not safe_water.contains(Point(lx, lz))):
-                            if all(math.hypot(lx - px_o, lz - pz_o) > 36.0 for px_o, pz_o in light_spots):
-                                light_spots.append((lx, lz))
-                                if rw >= 20.0:
-                                    # Đèn đôi giữa dải phân cách (cần đèn vươn theo +/-X -> quay rot_y sao cho +X trùng +rx)
-                                    ly = elev_road(lx, lz) - 0.05
-                                    rot_l = math.atan2(-rz, rx)
-                                    streetlights.append([round(lx, 2), round(ly, 2), round(lz, 2), round(rot_l, 3), 1.0])
-                                else:
-                                    # Đèn đơn lề phải quay vào tâm đường
-                                    side_s = 1.0 if (len(streetlights) % 2 == 0) else -1.0
-                                    px_l = lx + rx * (rw * 0.5 + 0.7) * side_s
-                                    pz_l = lz + rz * (rw * 0.5 + 0.7) * side_s
-                                    if x0 + 2 <= px_l <= x1 - 2 and z0 + 2 <= pz_l <= z1 - 2:
-                                        ly = elev_ground(px_l, pz_l) + 0.12
-                                        # Cần đèn đơn hướng +X; muốn hướng vào tâm (-rx*side_s, -rz*side_s)
-                                        vx_in, vz_in = -rx * side_s, -rz * side_s
+                    if x0 + 3 <= lx <= x1 - 3 and z0 + 3 <= lz <= z1 - 3 and not near_intersection(lx, lz, 20.0):
+                        if is_dual_arm:
+                            # 1) Đèn đôi giữa dải phân cách (chỉ nhánh emit_median)
+                            if emit_median and partner_line is not None and len(streetlights) < 95:
+                                pp_l = partner_line.interpolate(partner_line.project(Point(lx, lz)))
+                                d_pair = math.hypot(pp_l.x - lx, pp_l.y - lz)
+                                if 6.5 <= d_pair <= 28.0:
+                                    mx_d, mz_d = 0.5 * (lx + pp_l.x), 0.5 * (lz + pp_l.y)
+                                    if is_prop_clear(mx_d, mz_d, 0.5) and all(math.hypot(mx_d - px_o, mz_d - pz_o) > 36.0 for px_o, pz_o in median_light_spots):
+                                        median_light_spots.append((mx_d, mz_d))
+                                        ly_d = max(elev_road(lx, lz) - 0.05, elev_ground(mx_d, mz_d) + 0.08, 1.15)
+                                        rot_l = math.atan2(-rz, rx)
+                                        streetlights.append([round(mx_d, 2), round(ly_d, 2), round(mz_d, 2), round(rot_l, 3), 1.0])
+                            # 2) Đèn đơn ở mép lề ngoài của từng nhánh một chiều
+                            if len(streetlights) < 95 and partner_line is not None:
+                                pp_o = partner_line.interpolate(partner_line.project(Point(lx, lz)))
+                                side_out = -1.0 if (rx * (pp_o.x - lx) + rz * (pp_o.y - lz)) > 0.0 else 1.0
+                                for off_m, marg in ((rw * 0.5 + 0.65, 0.7), (rw * 0.5 + 0.30, 0.35)):
+                                    px_l = lx + rx * off_m * side_out
+                                    pz_l = lz + rz * off_m * side_out
+                                    if is_prop_clear(px_l, pz_l, marg) and all(math.hypot(px_l - px_o, pz_l - pz_o) > 36.0 for px_o, pz_o in side_light_spots):
+                                        side_light_spots.append((px_l, pz_l))
+                                        ly_s = max(elev_ground(px_l, pz_l) + 0.08, elev_road(lx, lz) - 0.16, 1.15)
+                                        vx_in, vz_in = -rx * side_out, -rz * side_out
+                                        rot_l = math.atan2(-vz_in, vx_in)
+                                        streetlights.append([round(px_l, 2), round(ly_s, 2), round(pz_l, 2), round(rot_l, 3), 0.0])
+                                        break
+                        elif rw >= 20.0:
+                            if is_prop_clear(lx, lz, 0.5) and all(math.hypot(lx - px_o, lz - pz_o) > 36.0 for px_o, pz_o in median_light_spots):
+                                median_light_spots.append((lx, lz))
+                                ly = max(elev_road(lx, lz) - 0.05, elev_ground(lx, lz) + 0.08, 1.15)
+                                rot_l = math.atan2(-rz, rx)
+                                streetlights.append([round(lx, 2), round(ly, 2), round(lz, 2), round(rot_l, 3), 1.0])
+                        else:
+                            side_s = 1.0 if (len(streetlights) % 2 == 0) else -1.0
+                            placed_s = False
+                            for cand_side in (side_s, -side_s):
+                                for off_m, marg in ((rw * 0.5 + 0.70, 0.7), (rw * 0.5 + 0.30, 0.35)):
+                                    px_l = lx + rx * off_m * cand_side
+                                    pz_l = lz + rz * off_m * cand_side
+                                    if is_prop_clear(px_l, pz_l, marg) and all(math.hypot(px_l - px_o, pz_l - pz_o) > 36.0 for px_o, pz_o in side_light_spots):
+                                        side_light_spots.append((px_l, pz_l))
+                                        ly = max(elev_ground(px_l, pz_l) + 0.08, elev_road(lx, lz) - 0.16, 1.15)
+                                        vx_in, vz_in = -rx * cand_side, -rz * cand_side
                                         rot_l = math.atan2(-vz_in, vx_in)
                                         streetlights.append([round(px_l, 2), round(ly, 2), round(pz_l, 2), round(rot_l, 3), 0.0])
+                                        placed_s = True
+                                        break
+                                if placed_s:
+                                    break
                     d_l += step_l
 
             acc_d += seg_len
