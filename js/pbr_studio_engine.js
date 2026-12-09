@@ -241,7 +241,8 @@
 
   function createPbrStudio(renderer, scene, gltfLoader) {
     const texLoader = new THREE.TextureLoader();
-    const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
+    const maxAniso = Math.min(16, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 8);
+    const maxTexSize = (renderer.capabilities && renderer.capabilities.maxTextureSize) || 4096;
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     pmremGenerator.compileEquirectangularShader();
 
@@ -1988,22 +1989,39 @@
       return mesh;
     }
 
-    function ensureBoxUVsOnGeometry(geo, scaleW, scaleH) {
-      if (!geo || !geo.attributes || !geo.attributes.position || geo.attributes.uv) return;
+    function ensureBoxUVsOnGeometry(geo, scaleW, scaleH, forceRebuild) {
+      if (!geo || !geo.attributes || !geo.attributes.position) return;
       const pos = geo.attributes.position;
+      const existingUv = geo.attributes.uv;
+      let needBuild = Boolean(forceRebuild) || !existingUv;
+      if (!needBuild && existingUv && existingUv.count > 0) {
+        let uMin = Infinity, uMax = -Infinity, vMin = Infinity, vMax = -Infinity;
+        const step = Math.max(1, Math.floor(existingUv.count / 24));
+        for (let i = 0; i < existingUv.count; i += step) {
+          const u = existingUv.getX(i), v = existingUv.getY(i);
+          if (u < uMin) uMin = u;
+          if (u > uMax) uMax = u;
+          if (v < vMin) vMin = v;
+          if (v > vMax) vMax = v;
+        }
+        if ((uMax - uMin) < 1e-4 && (vMax - vMin) < 1e-4) needBuild = true;
+      }
+      if (!needBuild) return;
       const nrm = geo.attributes.normal;
       const uvs = new Float32Array(pos.count * 2);
+      const sw = scaleW || 16.0;
+      const sh = scaleH || 16.0;
       for (let i = 0; i < pos.count; i++) {
         const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
         const nx = nrm ? Math.abs(nrm.getX(i)) : 0;
         const ny = nrm ? Math.abs(nrm.getY(i)) : 0;
         const nz = nrm ? Math.abs(nrm.getZ(i)) : 1;
         if (ny > 0.65) {
-          uvs[i * 2] = x / 24.0; uvs[i * 2 + 1] = z / 24.0;
+          uvs[i * 2] = x / sw; uvs[i * 2 + 1] = z / sh;
         } else if (nx > nz) {
-          uvs[i * 2] = z / scaleW; uvs[i * 2 + 1] = y / scaleH;
+          uvs[i * 2] = z / sw; uvs[i * 2 + 1] = y / sh;
         } else {
-          uvs[i * 2] = x / scaleW; uvs[i * 2 + 1] = y / scaleH;
+          uvs[i * 2] = x / sw; uvs[i * 2 + 1] = y / sh;
         }
       }
       geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
@@ -2044,13 +2062,84 @@
       if (m.aoMap) downscaleTextureIfNeeded(m.aoMap, auxMax);
     }
 
-    // 6. Enhance Hero Landmarks
+    const HERO_PBR_VER = '?v=20261209c';
+    const heroPbrPacks = {};
+    function loadHeroPbrPack(key) {
+      if (heroPbrPacks[key]) return heroPbrPacks[key];
+      const base = './assets/pbr/hero_' + key;
+      const pack = {
+        map: loadRepeatTex(base + '_albedo.jpg' + HERO_PBR_VER, true),
+        normalMap: loadRepeatTex(base + '_normal.jpg' + HERO_PBR_VER, false),
+        roughnessMap: loadRepeatTex(base + '_rough.jpg' + HERO_PBR_VER, false),
+        emissiveMap: key === 'glass_curtain' ? loadRepeatTex(base + '_emissive.jpg' + HERO_PBR_VER, true) : null,
+      };
+      heroPbrPacks[key] = pack;
+      return pack;
+    }
+
+    function pickHeroPackKey(objName, matName) {
+      const s = (objName + ' ' + matName).toUpperCase();
+      if (s.includes('ASPHALT') || s.includes('EXPRESSWAY_ASPHALT') || s.includes('HIGHWAY_DECK')) return 'road_asphalt';
+      if (s.includes('TERRACOTTA') || s.includes('MANSARD') || s.includes('TILE') || s.includes('CLAY') || s.includes('YINYANG') || s.includes('ROOF')) return 'terracotta_roof';
+      if (s.includes('GLASS') || s.includes('CURTAIN') || s.includes('WINDOW') || s.includes('GLAZING') || s.includes('SPANDREL') || s.includes('BALCONY')) return 'glass_curtain';
+      if (s.includes('STEEL') || s.includes('ALU') || s.includes('MULLION') || s.includes('FIN') || s.includes('TITANIUM') || s.includes('BRONZE') || s.includes('COPPER') || s.includes('CRANE') || s.includes('CANOPY') || s.includes('METAL')) return 'metal_cladding';
+      if (s.includes('GRANITE') || s.includes('PLINTH') || s.includes('PLAZA') || s.includes('PODIUM') || s.includes('WALKWAY') || s.includes('COURTYARD') || s.includes('ASHLAR') || s.includes('TERRAZZO') || s.includes('STONE')) return 'granite_plaza';
+      if (s.includes('LIMESTONE') || s.includes('MARBLE') || s.includes('TRAVERTINE') || s.includes('SANDSTONE') || s.includes('CERAMIC')) return 'limestone_marble';
+      if (s.includes('CONCRETE') || s.includes('PIER') || s.includes('GIRDER') || s.includes('BRUTALIST') || s.includes('QUAY') || s.includes('VIADUCT') || s.includes('PARK') || s.includes('PROMENADE')) return 'bridge_concrete';
+      return 'colonial_stucco';
+    }
+
+    function attachWaterlineShader(mat, archTintHex) {
+      if (mat.userData && mat.userData._waterlineAttached) return;
+      mat.userData = mat.userData || {};
+      mat.userData._waterlineAttached = true;
+      mat.onBeforeCompile = function (shader) {
+        shader.vertexShader = 'varying vec3 vBridgeWorldPos;\n' + shader.vertexShader.replace(
+          '#include <worldpos_vertex>',
+          '#include <worldpos_vertex>\n  vBridgeWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;'
+        );
+        shader.fragmentShader = 'varying vec3 vBridgeWorldPos;\n' + shader.fragmentShader.replace(
+          '#include <map_fragment>',
+          `#include <map_fragment>
+          float wetBand = 1.0 - smoothstep(0.15, 2.55, vBridgeWorldPos.y);
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.44, 0.48, 0.42), wetBand * 0.72);`
+        );
+      };
+      mat.customProgramCacheKey = () => 'hcmc-bridge-pier-waterline-v1-' + (archTintHex || 'std');
+    }
+
+    function attachAnhSaoLedShader(mat, isDeckSurface) {
+      if (mat.userData && mat.userData._anhSaoAttached) return;
+      mat.userData = mat.userData || {};
+      mat.userData._anhSaoAttached = true;
+      const gain = isDeckSurface ? 0.28 : 1.55;
+      const baseGlow = isDeckSurface ? 0.05 : 0.28;
+      mat.onBeforeCompile = function (shader) {
+        shader.uniforms.uTimeAS = waterUniforms.uWaterTime;
+        shader.uniforms.uNightAS = trafficNightUniform;
+        shader.vertexShader = 'varying vec3 vAnhSaoPos;\n' + shader.vertexShader.replace(
+          '#include <worldpos_vertex>',
+          '#include <worldpos_vertex>\n  vAnhSaoPos = (modelMatrix * vec4(transformed, 1.0)).xyz;'
+        );
+        shader.fragmentShader = 'varying vec3 vAnhSaoPos;\nuniform float uTimeAS;\nuniform float uNightAS;\n' + shader.fragmentShader.replace(
+          '#include <emissivemap_fragment>',
+          `#include <emissivemap_fragment>
+          float phaseAS = vAnhSaoPos.x * 0.035 + vAnhSaoPos.z * 0.035 - uTimeAS * 1.45;
+          vec3 rainbowAS = 0.55 + 0.45 * cos(phaseAS + vec3(0.0, 2.094, 4.188));
+          totalEmissiveRadiance += rainbowAS * (${baseGlow.toFixed(2)} + ${gain.toFixed(2)} * uNightAS);`
+        );
+      };
+      mat.customProgramCacheKey = () => 'hcmc-anhsao-led-v2-' + (isDeckSurface ? 'deck' : 'trim');
+    }
+
+    // 6. Enhance Hero Landmarks & Iconic Bridges (1K-2K Real PBR Textures + Waterline + Glass IBL)
     function enhanceLandmarkScene(gltfScene, registerNightFn, landmarkId) {
-      const towerMatRef = sharedWallMats.modern_tower;
-      const aptMatRef = sharedWallMats.apartment;
       const isSmoothTier = graphicsOptions.qualityTier === 'mobile';
-      const lmMapCap = (isMobileHint || isSmoothTier) ? 512 : 1024;
-      const lmAuxCap = (isMobileHint || isSmoothTier) ? 256 : 512;
+      const lmMapCap = (isMobileHint || isSmoothTier) ? 1024 : 2048;
+      const lmAuxCap = (isMobileHint || isSmoothTier) ? 512 : 1024;
+      const isBridgeLm = Boolean(landmarkId && landmarkId.startsWith('cau_'));
+      const isAirfieldLm = landmarkId === 'tansonnhhat_airfield_full';
+
       gltfScene.traverse(obj => {
         if (!obj.isMesh) return;
         const objName = (obj.name || '').toUpperCase();
@@ -2061,16 +2150,7 @@
         }
 
         if (objName === 'BRIDGE_DECK_ASPHALT' && landmarkId !== 'cau_mong_heritage' && landmarkId !== 'cau_anh_sao') {
-          const geo = obj.geometry;
-          if (geo && geo.attributes && geo.attributes.position) {
-            const pos = geo.attributes.position;
-            const uvs = new Float32Array(pos.count * 2);
-            for (let i = 0; i < pos.count; i++) {
-              uvs[i * 2] = pos.getX(i) / 14.0;
-              uvs[i * 2 + 1] = pos.getZ(i) / 14.0;
-            }
-            geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
-          }
+          ensureBoxUVsOnGeometry(obj.geometry, 14.0, 14.0, true);
           if (obj.material) {
             const oldMs = Array.isArray(obj.material) ? obj.material : [obj.material];
             oldMs.forEach(m => m && !(m.userData && m.userData.isStudioShared) && m.dispose());
@@ -2089,7 +2169,8 @@
           objName.includes('GREEN_CAMPUS_BASE') ||
           objName.includes('GREEN_PAD') ||
           objName.includes('DEPOT_30_TRACKS') ||
-          objName.includes('XA_LO_HA_NOI');
+          objName.includes('XA_LO_HA_NOI') ||
+          (isBridgeLm && objName === 'BRIDGE_DECK_ASPHALT');
 
         obj.castShadow = !isFlatGroundMesh;
         obj.receiveShadow = true;
@@ -2104,38 +2185,171 @@
 
           if (isFlatGroundMesh) {
             m.polygonOffset = true;
-            m.polygonOffsetFactor = objName === 'BRIDGE_MARKINGS' ? -5 : (objName.includes('RWY_MARKINGS_') ? -3 : -2);
-            m.polygonOffsetUnits = objName === 'BRIDGE_MARKINGS' ? -5 : (objName.includes('RWY_MARKINGS_') ? -3 : -2);
+            const po = (objName === 'BRIDGE_MARKINGS' || objName.includes('RWY_MARKINGS_'))
+              ? -5
+              : ((objName.includes('RUNWAYS_') || objName.includes('APRONS_')) ? -3 : -2);
+            m.polygonOffsetFactor = po;
+            m.polygonOffsetUnits = po;
+          }
+
+          if (isBridgeLm) {
+            if (objName === 'BRIDGE_PIERS_GIRDERS_ABUTMENTS') {
+              const pk = loadHeroPbrPack('bridge_concrete');
+              ensureBoxUVsOnGeometry(obj.geometry, 16.0, 12.0, true);
+              m.map = pk.map;
+              m.normalMap = pk.normalMap;
+              m.normalScale = new THREE.Vector2(0.85, 0.85);
+              m.roughnessMap = pk.roughnessMap;
+              m.roughness = 0.84;
+              m.metalness = 0.05;
+              m.envMapIntensity = 0.58;
+              const cHex = landmarkId === 'cau_ba_son' ? 0xeef2f6 : (landmarkId === 'cau_phu_my' ? 0xdde3e9 : 0xd2d7dc);
+              if (m.color) m.color.setHex(cHex);
+              attachWaterlineShader(m, landmarkId);
+            } else if (objName === 'BRIDGE_RAILINGS_CABLES') {
+              const pk = loadHeroPbrPack('bridge_steel');
+              ensureBoxUVsOnGeometry(obj.geometry, 8.0, 8.0, true);
+              m.map = pk.map;
+              m.normalMap = pk.normalMap;
+              m.normalScale = new THREE.Vector2(0.55, 0.55);
+              m.roughnessMap = pk.roughnessMap;
+              if (landmarkId === 'cau_mong_heritage') {
+                if (m.color) m.color.setHex(0x2d8678);
+                m.metalness = 0.66;
+                m.roughness = 0.36;
+                m.envMapIntensity = 1.25;
+              } else if (landmarkId === 'cau_ba_son' || landmarkId === 'cau_phu_my') {
+                if (m.color) m.color.setHex(0xeaf0f6);
+                m.metalness = 0.88;
+                m.roughness = 0.22;
+                m.envMapIntensity = 1.75;
+              } else {
+                if (m.color) m.color.setHex(0xe2e7ec);
+                m.metalness = 0.80;
+                m.roughness = 0.28;
+                m.envMapIntensity = 1.50;
+              }
+            } else if (objName === 'BRIDGE_DECK_ASPHALT') {
+              const pk = loadHeroPbrPack('granite_plaza');
+              ensureBoxUVsOnGeometry(obj.geometry, 10.0, 10.0, true);
+              m.map = pk.map;
+              m.normalMap = pk.normalMap;
+              m.normalScale = new THREE.Vector2(0.75, 0.75);
+              m.roughnessMap = pk.roughnessMap;
+              m.roughness = 0.72;
+              m.metalness = 0.08;
+              m.envMapIntensity = 0.75;
+              if (m.color) m.color.setHex(landmarkId === 'cau_anh_sao' ? 0xcfd6de : 0xaeb4ba);
+              if (landmarkId === 'cau_anh_sao') attachAnhSaoLedShader(m, true);
+            } else if (objName === 'BRIDGE_NIGHT_LIGHTS') {
+              m.emissive = m.emissive || new THREE.Color(0xffe099);
+              m.emissiveIntensity = Math.max(m.emissiveIntensity || 0.8, 0.9);
+              if (landmarkId === 'cau_anh_sao') attachAnhSaoLedShader(m, false);
+            }
+            m.needsUpdate = true;
+            if (registerNightFn) registerNightFn(m, true);
+            return;
+          }
+
+          if (isAirfieldLm) {
+            if (objName.includes('RUNWAYS_')) {
+              obj.position.y += 0.22;
+              const pk = loadHeroPbrPack('airfield_runway');
+              ensureBoxUVsOnGeometry(obj.geometry, 36.0, 36.0, true);
+              m.map = pk.map;
+              m.normalMap = pk.normalMap;
+              m.normalScale = new THREE.Vector2(0.65, 0.65);
+              m.roughnessMap = pk.roughnessMap;
+              m.roughness = 0.86;
+              m.metalness = 0.04;
+              m.envMapIntensity = 0.35;
+              if (m.color) m.color.setHex(0xc4c8cc);
+            } else if (objName.includes('RWY_MARKINGS_')) {
+              obj.position.y += 0.30;
+            } else if (objName.includes('APRONS_')) {
+              obj.position.y += 0.10;
+              const pk = loadHeroPbrPack('airfield_apron');
+              ensureBoxUVsOnGeometry(obj.geometry, 28.0, 28.0, true);
+              m.map = pk.map;
+              m.normalMap = pk.normalMap;
+              m.normalScale = new THREE.Vector2(0.65, 0.65);
+              m.roughnessMap = pk.roughnessMap;
+              m.roughness = 0.84;
+              m.metalness = 0.04;
+              m.envMapIntensity = 0.42;
+              if (m.color) m.color.setHex(0xb2b6ba);
+            } else if (objName.includes('AERO_ROOFS') || objName.includes('HANGARS')) {
+              const pk = loadHeroPbrPack('metal_cladding');
+              ensureBoxUVsOnGeometry(obj.geometry, 18.0, 18.0, true);
+              m.map = pk.map;
+              m.normalMap = pk.normalMap;
+              m.normalScale = new THREE.Vector2(0.55, 0.55);
+              m.roughnessMap = pk.roughnessMap;
+              m.metalness = 0.72;
+              m.roughness = 0.30;
+              m.envMapIntensity = 1.35;
+            } else if (objName.includes('CURTAINWALL')) {
+              const pk = loadHeroPbrPack('glass_curtain');
+              ensureBoxUVsOnGeometry(obj.geometry, 16.0, 14.0, true);
+              m.map = pk.map;
+              m.normalMap = pk.normalMap;
+              m.normalScale = new THREE.Vector2(0.65, 0.65);
+              m.roughnessMap = pk.roughnessMap;
+              if (!m.emissiveMap && pk.emissiveMap) {
+                m.emissiveMap = pk.emissiveMap;
+                m.emissive = new THREE.Color(0xffe0a8);
+              }
+              m.metalness = 0.78;
+              m.roughness = 0.16;
+              m.envMapIntensity = 1.75;
+            }
+            m.needsUpdate = true;
+            if (registerNightFn) registerNightFn(m, true);
+            return;
           }
 
           if (hasNativePbr) {
             if (m.map) m.map.anisotropy = maxAniso;
             if (m.normalMap) m.normalMap.anisotropy = maxAniso;
             if (nm.includes('GLASS') || nm.includes('CURTAIN') || nm.includes('GLAZING') || nm.includes('WINDOW')) {
-              m.envMapIntensity = 1.55;
+              m.envMapIntensity = 1.75;
             } else if (nm.includes('STEEL') || nm.includes('ALU') || nm.includes('BRONZE') || nm.includes('METAL') || nm.includes('SPIRE')) {
-              m.envMapIntensity = 1.35;
+              m.envMapIntensity = 1.45;
             } else {
-              m.envMapIntensity = 0.72;
+              m.envMapIntensity = 0.78;
             }
-          } else if (nm.includes('GLASS') || nm.includes('CURTAIN') || nm.includes('WINDOW') || nm.includes('FACADE')) {
-            m.roughness = Math.min(m.roughness ?? 0.25, 0.16);
-            m.metalness = Math.max(m.metalness ?? 0.5, 0.70);
-            m.envMapIntensity = 1.65;
-            if (!m.map && !m.normalMap && towerMatRef) {
-              ensureBoxUVsOnGeometry(obj.geometry, 26.0, 30.0);
-              m.normalMap = towerMatRef.normalMap;
-              m.normalScale = new THREE.Vector2(0.55, 0.55);
-              m.roughnessMap = towerMatRef.roughnessMap;
+          } else if (m.map) {
+            m.map.anisotropy = maxAniso;
+            const packKey = pickHeroPackKey(objName, nm);
+            if (packKey !== 'road_asphalt') {
+              const pk = loadHeroPbrPack(packKey);
+              ensureBoxUVsOnGeometry(obj.geometry, 22.0, 22.0, false);
+              m.normalMap = pk.normalMap;
+              m.normalScale = new THREE.Vector2(packKey === 'glass_curtain' ? 0.65 : 0.70, packKey === 'glass_curtain' ? 0.65 : 0.70);
+              m.roughnessMap = pk.roughnessMap;
+            }
+            if (nm.includes('GLASS') || nm.includes('CURTAIN') || nm.includes('WINDOW') || nm.includes('GLAZING')) {
+              m.roughness = Math.min(m.roughness ?? 0.20, 0.15);
+              m.metalness = Math.max(m.metalness ?? 0.60, 0.75);
+              m.envMapIntensity = 1.85;
               if (!m.emissiveMap) {
-                m.emissiveMap = towerMatRef.emissiveMap;
+                const gk = loadHeroPbrPack('glass_curtain');
+                m.emissiveMap = gk.emissiveMap;
                 m.emissive = new THREE.Color(0xffe0a8);
               }
+            } else if (nm.includes('STEEL') || nm.includes('ALU') || nm.includes('MULLION') || nm.includes('METAL') || nm.includes('FIN')) {
+              m.roughness = Math.min(m.roughness ?? 0.34, 0.28);
+              m.metalness = Math.max(m.metalness ?? 0.65, 0.78);
+              m.envMapIntensity = 1.45;
+            } else if (nm.includes('WATER') || nm.includes('RIVER') || nm.includes('LAKE')) {
+              m.normalMap = waterNormalTex;
+              m.normalScale = new THREE.Vector2(0.55, 0.55);
+              m.roughness = 0.18;
+              m.metalness = 0.42;
+              m.envMapIntensity = 1.15;
+            } else {
+              m.envMapIntensity = 0.76;
             }
-          } else if (nm.includes('STEEL') || nm.includes('ALU') || nm.includes('MULLION') || nm.includes('SPIRE') || nm.includes('METAL')) {
-            m.roughness = Math.min(m.roughness ?? 0.35, 0.28);
-            m.metalness = Math.max(m.metalness ?? 0.7, 0.80);
-            m.envMapIntensity = 1.40;
           } else if (nm.includes('WATER') || nm.includes('RIVER') || nm.includes('LAKE') || nm.includes('CANAL')) {
             m.normalMap = waterNormalTex;
             m.normalScale = new THREE.Vector2(0.55, 0.55);
@@ -2146,24 +2360,51 @@
             m.polygonOffsetFactor = -1;
             m.polygonOffsetUnits = -1;
           } else {
-            m.roughness = Math.max(m.roughness ?? 0.76, 0.78);
-            m.metalness = Math.min(m.metalness ?? 0.12, 0.12);
-            m.envMapIntensity = 0.55;
-            if (!m.map && !m.normalMap) {
-              if (m.color && m.color.r > 0.88 && m.color.g > 0.88 && m.color.b > 0.88) {
-                m.color.multiplyScalar(0.84);
+            const packKey = pickHeroPackKey(objName, nm);
+            if (packKey === 'road_asphalt') {
+              ensureBoxUVsOnGeometry(obj.geometry, 14.0, 14.0, false);
+              m.map = roadAlbedoTex;
+              m.normalMap = roadNormalTex;
+              m.normalScale = new THREE.Vector2(0.50, 0.50);
+              m.roughnessMap = roadRoughTex;
+              m.roughness = 0.86;
+              m.metalness = 0.04;
+              m.envMapIntensity = 0.36;
+            } else {
+              const pk = loadHeroPbrPack(packKey);
+              const uvScale = packKey === 'terracotta_roof' ? 10.0 : (packKey === 'granite_plaza' || packKey === 'limestone_marble' ? 12.0 : (packKey === 'glass_curtain' ? 24.0 : 18.0));
+              ensureBoxUVsOnGeometry(obj.geometry, uvScale, uvScale, false);
+              m.map = pk.map;
+              m.normalMap = pk.normalMap;
+              m.normalScale = new THREE.Vector2(packKey === 'terracotta_roof' ? 0.90 : 0.72, packKey === 'terracotta_roof' ? 0.90 : 0.72);
+              m.roughnessMap = pk.roughnessMap;
+              if (packKey === 'glass_curtain') {
+                m.roughness = Math.min(m.roughness ?? 0.22, 0.16);
+                m.metalness = Math.max(m.metalness ?? 0.55, 0.76);
+                m.envMapIntensity = 1.80;
+                if (!m.emissiveMap && pk.emissiveMap) {
+                  m.emissiveMap = pk.emissiveMap;
+                  m.emissive = new THREE.Color(0xffe0a8);
+                }
+              } else if (packKey === 'metal_cladding') {
+                m.roughness = Math.min(m.roughness ?? 0.34, 0.28);
+                m.metalness = Math.max(m.metalness ?? 0.65, 0.78);
+                m.envMapIntensity = 1.45;
+              } else if (packKey === 'granite_plaza' || packKey === 'limestone_marble') {
+                m.roughness = 0.58;
+                m.metalness = 0.08;
+                m.envMapIntensity = 0.78;
+              } else {
+                m.roughness = Math.max(m.roughness ?? 0.76, 0.78);
+                m.metalness = Math.min(m.metalness ?? 0.10, 0.08);
+                m.envMapIntensity = 0.60;
               }
-              if (aptMatRef && !isFlatGroundMesh && !nm.includes('ROAD') && !nm.includes('GROUND') && !nm.includes('PARK') && !nm.includes('PLAZA') && !nm.includes('ROOF') && !nm.includes('BRIDGE') && !objName.includes('BRIDGE')) {
-                ensureBoxUVsOnGeometry(obj.geometry, 26.0, 26.0);
-                m.normalMap = aptMatRef.normalMap;
-                m.normalScale = new THREE.Vector2(0.45, 0.45);
-                m.roughnessMap = aptMatRef.roughnessMap;
+              if (m.color && m.color.r > 0.96 && m.color.g > 0.96 && m.color.b > 0.96) {
+                m.color.multiplyScalar(0.90);
               }
-            }
-            if (!m.emissiveMap && m.emissive && (nm.includes('ROOF') || nm.includes('CONCRETE') || nm.includes('TOP') || nm.includes('CAP') || nm.includes('PLAZA'))) {
-              m.emissive.multiplyScalar(0.12);
             }
           }
+          m.needsUpdate = true;
           if (registerNightFn) registerNightFn(m, true);
         });
       });
@@ -2295,7 +2536,7 @@
     }
 
     // 8B. Real-Time Multimodal Traffic & Saigon Streetlight/Signal Network (GPU InstancedMesh + Distance-Adaptive Zero-GC Tick)
-    const ASSET_VER = '20261209b';
+    const ASSET_VER = '20261209c';
     const cityLifeGroup = new THREE.Group();
     cityLifeGroup.name = 'SAIGON_CITY_LIFE_INSTANCED';
     scene.add(cityLifeGroup);
@@ -2771,6 +3012,406 @@
         .catch(() => {});
     }
 
+    // 9. Ultra-HD Live Satellite Pyramid Manager (4K 4096x4096 @ 0.49 m/px for near tiles & 2K z19 @ 0.24 m/px for microblocks)
+    const UTM48_E0 = 685767.1778;
+    const UTM48_N0 = 1192147.2523;
+    const WGS84_A = 6378137.0;
+    const WGS84_F = 1.0 / 298.257223563;
+    const WGS84_E2 = WGS84_F * (2.0 - WGS84_F);
+    const WGS84_EP2 = WGS84_E2 / (1.0 - WGS84_E2);
+    const WGS84_E1 = (1.0 - Math.sqrt(1.0 - WGS84_E2)) / (1.0 + Math.sqrt(1.0 - WGS84_E2));
+    const UTM_K0 = 0.9996;
+    const UTM48_LON0 = 105.0 * Math.PI / 180.0;
+
+    function utm48ToWgs84(xLocal, zLocal) {
+      const E = UTM48_E0 + xLocal;
+      const Nn = UTM48_N0 - zLocal;
+      const x = E - 500000.0;
+      const M = Nn / UTM_K0;
+      const mu = M / (WGS84_A * (1.0 - WGS84_E2 * 0.25 - 3.0 * WGS84_E2 * WGS84_E2 / 64.0 - 5.0 * Math.pow(WGS84_E2, 3) / 256.0));
+      const phi1 =
+        mu +
+        (1.5 * WGS84_E1 - 27.0 * Math.pow(WGS84_E1, 3) / 32.0) * Math.sin(2.0 * mu) +
+        (21.0 * WGS84_E1 * WGS84_E1 / 16.0 - 55.0 * Math.pow(WGS84_E1, 4) / 32.0) * Math.sin(4.0 * mu) +
+        (151.0 * Math.pow(WGS84_E1, 3) / 96.0) * Math.sin(6.0 * mu) +
+        (1097.0 * Math.pow(WGS84_E1, 4) / 512.0) * Math.sin(8.0 * mu);
+      const s1 = Math.sin(phi1), c1 = Math.cos(phi1), t1 = Math.tan(phi1);
+      const N1 = WGS84_A / Math.sqrt(1.0 - WGS84_E2 * s1 * s1);
+      const T1 = t1 * t1;
+      const C1 = WGS84_EP2 * c1 * c1;
+      const R1 = WGS84_A * (1.0 - WGS84_E2) / Math.pow(1.0 - WGS84_E2 * s1 * s1, 1.5);
+      const D = x / (N1 * UTM_K0);
+      const latRad = phi1 - (N1 * t1 / R1) * (
+        0.5 * D * D -
+        (5.0 + 3.0 * T1 + 10.0 * C1 - 4.0 * C1 * C1 - 9.0 * WGS84_EP2) * Math.pow(D, 4) / 24.0 +
+        (61.0 + 90.0 * T1 + 298.0 * C1 + 45.0 * T1 * T1 - 252.0 * WGS84_EP2 - 3.0 * C1 * C1) * Math.pow(D, 6) / 720.0
+      );
+      const lonRad = UTM48_LON0 + (
+        D -
+        (1.0 + 2.0 * T1 + C1) * Math.pow(D, 3) / 6.0 +
+        (5.0 - 2.0 * C1 + 28.0 * T1 - 3.0 * C1 * C1 + 8.0 * WGS84_EP2 + 24.0 * T1 * T1) * Math.pow(D, 5) / 120.0
+      ) / c1;
+      return { lat: latRad * 180.0 / Math.PI, lon: lonRad * 180.0 / Math.PI };
+    }
+
+    function webMercatorPx(latDeg, lonDeg, z) {
+      const sinLat = Math.max(-0.9999, Math.min(0.9999, Math.sin(latDeg * Math.PI / 180.0)));
+      const worldSize = 256.0 * Math.pow(2.0, z);
+      const x = ((lonDeg + 180.0) / 360.0) * worldSize;
+      const y = (0.5 - Math.log((1.0 + sinLat) / (1.0 - sinLat)) / (4.0 * Math.PI)) * worldSize;
+      return { x, y };
+    }
+
+    const ultraSatState = {
+      enabled: true,
+      provider: 'esri',
+      entries: new Map(),
+      activeJobs: 0,
+      maxConcurrentJobs: 2,
+      subtileCache: new Map(),
+      queue: [],
+      queuedKeys: new Set(),
+      maxSubtilesConcurrent: 8,
+    };
+
+    function fetchSatSubtile(provider, z, tx, ty) {
+      const ck = provider + ':' + z + ':' + tx + ':' + ty;
+      if (ultraSatState.subtileCache.has(ck)) return ultraSatState.subtileCache.get(ck);
+      const prom = new Promise(resolve => {
+        const sub = (tx + ty) & 3;
+        const primaryUrl = provider === 'esri'
+          ? ('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/' + z + '/' + ty + '/' + tx)
+          : ('https://mt' + sub + '.google.com/vt/lyrs=s&x=' + tx + '&y=' + ty + '&z=' + z);
+        const fallbackUrl = provider === 'esri'
+          ? ('https://mt' + sub + '.google.com/vt/lyrs=s&x=' + tx + '&y=' + ty + '&z=' + z)
+          : ('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/' + z + '/' + ty + '/' + tx);
+
+        function tryLoad(url, allowFallback) {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => resolve(img);
+          img.onerror = () => {
+            if (allowFallback) tryLoad(fallbackUrl, false);
+            else resolve(null);
+          };
+          img.src = url;
+        }
+        tryLoad(primaryUrl, provider !== 'esri');
+      });
+      if (ultraSatState.subtileCache.size > 90) {
+        const firstKey = ultraSatState.subtileCache.keys().next().value;
+        ultraSatState.subtileCache.delete(firstKey);
+      }
+      ultraSatState.subtileCache.set(ck, prom);
+      return prom;
+    }
+
+    function applyTexToTerrainMeshes(meshes, tex, specLevel) {
+      if (!meshes || !meshes.length || !tex) return;
+      for (let i = 0; i < meshes.length; i++) {
+        const mesh = meshes[i];
+        const mats = Array.isArray(mesh.material) ? mesh.material : (mesh.material ? [mesh.material] : []);
+        mats.forEach(m => {
+          if (!m) return;
+          m.userData = m.userData || {};
+          if (!m.userData._origSatMap && m.map && m.map !== tex) {
+            m.userData._origSatMap = m.map;
+          }
+          m.map = tex;
+          if (m.color) m.color.setHex(0xffffff);
+          m.roughness = 0.94;
+          m.metalness = 0.0;
+          m.userData._ultraSatLevel = specLevel;
+          m.needsUpdate = true;
+        });
+      }
+    }
+
+    function restoreOrigSatOnEntry(entry) {
+      if (!entry) return;
+      if (entry.meshes) {
+        for (let i = 0; i < entry.meshes.length; i++) {
+          const mesh = entry.meshes[i];
+          const mats = Array.isArray(mesh.material) ? mesh.material : (mesh.material ? [mesh.material] : []);
+          mats.forEach(m => {
+            if (!m || !m.userData || !m.userData._origSatMap) return;
+            m.map = m.userData._origSatMap;
+            m.userData._ultraSatLevel = 0;
+            m.needsUpdate = true;
+          });
+        }
+      }
+      if (entry.tex) {
+        entry.tex.dispose();
+        entry.tex = null;
+      }
+    }
+
+    function releaseUltraHdSat(key) {
+      if (!key) return;
+      const entry = ultraSatState.entries.get(key);
+      if (entry) {
+        entry.aborted = true;
+        restoreOrigSatOnEntry(entry);
+        ultraSatState.entries.delete(key);
+      }
+      Array.from(ultraSatState.queuedKeys).forEach(t => {
+        if (t.startsWith(key + '@')) ultraSatState.queuedKeys.delete(t);
+      });
+    }
+
+    function runNextUltraSatJob() {
+      while (ultraSatState.activeJobs < ultraSatState.maxConcurrentJobs && ultraSatState.queue.length > 0 && ultraSatState.enabled) {
+        const job = ultraSatState.queue.shift();
+        if (job.tag) ultraSatState.queuedKeys.delete(job.tag);
+        const existing = ultraSatState.entries.get(job.key);
+        if (existing && existing.provider === ultraSatState.provider && existing.z >= job.z && existing.res >= job.res && existing.tex) {
+          existing.lastUsed = performance.now();
+          continue;
+        }
+        ultraSatState.activeJobs++;
+        buildUltraSatForJob(job).finally(() => {
+          ultraSatState.activeJobs = Math.max(0, ultraSatState.activeJobs - 1);
+          runNextUltraSatJob();
+        });
+      }
+    }
+
+    async function buildUltraSatForJob(job) {
+      const { key, kind, bounds, z, res, meshes, isStillActiveFn } = job;
+      if (!ultraSatState.enabled || !bounds || !meshes || !meshes.length) return;
+      const provider = ultraSatState.provider;
+      const geoNW = utm48ToWgs84(bounds.x_min, bounds.z_min);
+      const geoNE = utm48ToWgs84(bounds.x_max, bounds.z_min);
+      const geoSW = utm48ToWgs84(bounds.x_min, bounds.z_max);
+      const mNW = webMercatorPx(geoNW.lat, geoNW.lon, z);
+      const mNE = webMercatorPx(geoNE.lat, geoNE.lon, z);
+      const mSW = webMercatorPx(geoSW.lat, geoSW.lon, z);
+
+      const maxTileIdx = (1 << z) - 1;
+      const minX = Math.max(0, Math.floor(Math.min(mNW.x, mNE.x, mSW.x) / 256.0));
+      const maxX = Math.min(maxTileIdx, Math.floor(Math.max(mNW.x, mNE.x, mSW.x) / 256.0));
+      const minY = Math.max(0, Math.floor(Math.min(mNW.y, mNE.y, mSW.y) / 256.0));
+      const maxY = Math.min(maxTileIdx, Math.floor(Math.max(mNW.y, mNE.y, mSW.y) / 256.0));
+
+      const coords = [];
+      for (let ty = minY; ty <= maxY; ty++) {
+        for (let tx = minX; tx <= maxX; tx++) {
+          coords.push({ tx, ty });
+        }
+      }
+      if (!coords.length || coords.length > 280) return;
+
+      const imgs = [];
+      for (let i = 0; i < coords.length; i += ultraSatState.maxSubtilesConcurrent) {
+        if (!ultraSatState.enabled || (isStillActiveFn && !isStillActiveFn())) return;
+        const batch = coords.slice(i, i + ultraSatState.maxSubtilesConcurrent);
+        const batchImgs = await Promise.all(batch.map(c => fetchSatSubtile(provider, z, c.tx, c.ty)));
+        for (let b = 0; b < batch.length; b++) {
+          imgs.push({ tx: batch[b].tx, ty: batch[b].ty, img: batchImgs[b] });
+        }
+      }
+
+      if (!ultraSatState.enabled || (isStillActiveFn && !isStillActiveFn())) return;
+      const validImgs = imgs.filter(it => Boolean(it.img));
+      if (!validImgs.length) return;
+
+      const C = res;
+      const vXx = mNE.x - mNW.x, vXy = mNE.y - mNW.y;
+      const vYx = mSW.x - mNW.x, vYy = mSW.y - mNW.y;
+      const det = vXx * vYy - vYx * vXy;
+      if (Math.abs(det) < 1e-6) return;
+      const a = (C * vYy) / det;
+      const b = (-C * vXy) / det;
+      const c = (-C * vYx) / det;
+      const d = (C * vXx) / det;
+      const e = -(a * mNW.x + c * mNW.y);
+      const f = -(b * mNW.x + d * mNW.y);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = C;
+      canvas.height = C;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#253129';
+      ctx.fillRect(0, 0, C, C);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      if ('filter' in ctx) {
+        ctx.filter = provider === 'esri' ? 'brightness(1.22) contrast(1.06) saturate(1.10)' : 'contrast(1.06) saturate(1.08)';
+      }
+      ctx.save();
+      ctx.setTransform(a, b, c, d, e, f);
+      for (let i = 0; i < validImgs.length; i++) {
+        const it = validImgs[i];
+        try {
+          ctx.drawImage(it.img, it.tx * 256.0 - 0.35, it.ty * 256.0 - 0.35, 256.7, 256.7);
+        } catch (_) {}
+      }
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.flipY = false;
+      tex.encoding = THREE.sRGBEncoding;
+      tex.anisotropy = maxAniso;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = true;
+      tex.needsUpdate = true;
+
+      const prev = ultraSatState.entries.get(key);
+      if (prev && prev.tex) prev.tex.dispose();
+      const specLevel = kind === 'mb' ? (z + '_mb_' + C) : (z + '_tile_' + C);
+      applyTexToTerrainMeshes(meshes, tex, specLevel);
+      ultraSatState.entries.set(key, {
+        key,
+        kind,
+        provider,
+        z,
+        res: C,
+        tex,
+        meshes,
+        lastUsed: performance.now(),
+      });
+    }
+
+    function refreshUltraHdSatellite(camTarget, loadedTiles, loadedMicroblocks, force) {
+      if (!ultraSatState.enabled || !camTarget) return;
+      const tx = camTarget.x || 0;
+      const tz = camTarget.z || 0;
+      const isMobileTier = isMobileHint || graphicsOptions.qualityTier === 'mobile';
+      const can4k = !isMobileTier && maxTexSize >= 4096;
+      const now = performance.now();
+
+      const desiredTiles = [];
+      if (loadedTiles) {
+        loadedTiles.forEach((entry, tid) => {
+          if (!entry || entry.disposed || !entry.tile || !entry.tile.bounds) return;
+          const tMeshes = (entry.meshes || []).filter(m => m && m.userData && m.userData.layer === 'terrain');
+          if (!tMeshes.length) return;
+          const d = Math.hypot(entry.tile.center_x - tx, entry.tile.center_z - tz);
+          if (d <= 6200) {
+            desiredTiles.push({
+              key: tid,
+              kind: 'tile',
+              d,
+              bounds: entry.tile.bounds,
+              meshes: tMeshes,
+              isStillActiveFn: () => loadedTiles.has(tid) && !entry.disposed,
+            });
+          }
+        });
+      }
+      desiredTiles.sort((a, b) => a.d - b.d);
+      const maxTileKeep = isMobileTier ? 4 : 8;
+      const keptTiles = desiredTiles.slice(0, maxTileKeep);
+      const keptKeys = new Set();
+
+      const newQueue = [];
+      keptTiles.forEach((it, idx) => {
+        keptKeys.add(it.key);
+        const want4k = can4k && idx < 2 && it.d < 2100;
+        const targetZ = want4k ? 18 : 17;
+        const targetRes = want4k ? 4096 : 2048;
+        const ex = ultraSatState.entries.get(it.key);
+        if (ex && ex.provider === ultraSatState.provider && ex.z === targetZ && ex.res === targetRes && ex.tex) {
+          ex.lastUsed = now;
+          return;
+        }
+        newQueue.push({
+          key: it.key, kind: 'tile', bounds: it.bounds, z: targetZ, res: targetRes,
+          meshes: it.meshes, prio: it.d, isStillActiveFn: it.isStillActiveFn,
+        });
+      });
+
+      const desiredMbs = [];
+      if (loadedMicroblocks) {
+        loadedMicroblocks.forEach((entry, bid) => {
+          if (!entry || !entry.mb || !entry.mb.bounds) return;
+          const tMeshes = (entry.meshes || []).filter(m => m && m.userData && m.userData.layer === 'terrain');
+          if (!tMeshes.length) return;
+          const d = Math.hypot(entry.mb.center_x - tx, entry.mb.center_z - tz);
+          if (d <= (isMobileTier ? 900 : 1250)) {
+            desiredMbs.push({
+              key: bid,
+              kind: 'mb',
+              d,
+              bounds: entry.mb.bounds,
+              meshes: tMeshes,
+              isStillActiveFn: () => loadedMicroblocks.has(bid),
+            });
+          }
+        });
+      }
+      desiredMbs.sort((a, b) => a.d - b.d);
+      const maxMbKeep = isMobileTier ? 3 : 4;
+      desiredMbs.slice(0, maxMbKeep).forEach(it => {
+        keptKeys.add(it.key);
+        const targetZ = isMobileTier ? 18 : 19;
+        const targetRes = isMobileTier ? 1024 : 2048;
+        const ex = ultraSatState.entries.get(it.key);
+        if (ex && ex.provider === ultraSatState.provider && ex.z === targetZ && ex.res === targetRes && ex.tex) {
+          ex.lastUsed = now;
+          return;
+        }
+        newQueue.push({
+          key: it.key, kind: 'mb', bounds: it.bounds, z: targetZ, res: targetRes,
+          meshes: it.meshes, prio: it.d, isStillActiveFn: it.isStillActiveFn,
+        });
+      });
+
+      ultraSatState.entries.forEach((_, k) => {
+        if (!keptKeys.has(k)) releaseUltraHdSat(k);
+      });
+
+      if (force) {
+        ultraSatState.queue = [];
+        ultraSatState.queuedKeys.clear();
+      }
+      newQueue.forEach(job => {
+        const tag = job.key + '@' + job.z + 'x' + job.res;
+        job.tag = tag;
+        if (!ultraSatState.queuedKeys.has(tag)) {
+          ultraSatState.queuedKeys.add(tag);
+          ultraSatState.queue.push(job);
+        }
+      });
+      ultraSatState.queue.sort((a, b) => a.prio - b.prio);
+      runNextUltraSatJob();
+    }
+
+    function setUltraHdSatellite(enabled, provider, camTarget, loadedTiles, loadedMicroblocks) {
+      const nextProv = provider || ultraSatState.provider;
+      const provChanged = nextProv !== ultraSatState.provider;
+      ultraSatState.enabled = Boolean(enabled);
+      ultraSatState.provider = nextProv;
+      if (!ultraSatState.enabled || provChanged) {
+        ultraSatState.queue = [];
+        ultraSatState.queuedKeys.clear();
+        Array.from(ultraSatState.entries.keys()).forEach(k => releaseUltraHdSat(k));
+      }
+      if (ultraSatState.enabled && camTarget) {
+        refreshUltraHdSatellite(camTarget, loadedTiles, loadedMicroblocks, true);
+      }
+    }
+
+    function getUltraHdSatStats() {
+      let tile4k = 0, tile2k = 0, mb2k = 0;
+      ultraSatState.entries.forEach(e => {
+        if (!e || !e.tex) return;
+        if (e.kind === 'mb') mb2k++;
+        else if (e.res >= 4096) tile4k++;
+        else tile2k++;
+      });
+      return {
+        satUltraEnabled: ultraSatState.enabled,
+        satProvider: ultraSatState.provider,
+        satUltra4kCount: tile4k,
+        satUltra2kCount: tile2k,
+        satMb2kCount: mb2k,
+        satPendingJobs: ultraSatState.activeJobs + ultraSatState.queue.length,
+      };
+    }
+
     const graphicsOptions = {
       waterShader: true,
       atmosphereSky: true,
@@ -2858,6 +3499,11 @@
       updateNightFactor,
       getEffectiveNightFactor,
       tick,
+      utm48ToWgs84,
+      refreshUltraHdSatellite,
+      releaseUltraHdSat,
+      setUltraHdSatellite,
+      getUltraHdSatStats,
     };
   }
 

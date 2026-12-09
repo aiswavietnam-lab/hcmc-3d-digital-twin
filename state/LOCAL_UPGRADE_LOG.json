@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-09T02:59:21Z",
-  "current_publish_size_mb": 961.67,
+  "last_updated_utc": "2026-12-09T04:31:34Z",
+  "current_publish_size_mb": 965.43,
   "in_progress": null,
   "completed": [
     {
@@ -864,7 +864,40 @@
         "assets/traffic/traffic_props_instances.bin",
         "assets/gis/city_life_corridors.json"
       ],
-      "commit_hash": "pending_push_3.15",
+      "commit_hash": "e71a2f1162b4e3489ccaba8958a00dd34c21707e",
+      "push_status": "pushed_to_main"
+    },
+    {
+      "cycle_id": "3.16",
+      "phase": "PHASE_8_ULTRA_HD_SATELLITE_AND_HERO_PBR",
+      "title": "Tăng tối đa độ phân giải ảnh vệ tinh trực tiếp 4K/2K không phình kho (hệ tầng tháp Esri World Imagery 4K mặc định + tùy chọn Google 4K với chuẩn UTM 48N < 0.055 m: tối đa 2 ô 4096px @ z=18, 8 ô 2048px @ z=17, 4 tiểu khu 2048px @ z=19) và áp bộ 10 vật liệu PBR thực tế 1024px (albedo/normal/roughness, anti-checkerboard FFT) cho 12 cầu biểu tượng + 122 công trình nổi bật + sân bay Tân Sơn Nhất (bỏ trắng lóa & z-fighting đường băng) (?v=20261209c)",
+      "completed_at_utc": "2026-12-09T04:31:34Z",
+      "size_before_mb": 961.67,
+      "size_after_mb": 965.43,
+      "saved_mb": -3.76,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "local_http_errors": 0,
+        "ext_sat_errors_count": 0,
+        "pbr_fft_audit": "PASS",
+        "hero_pbr_files": 31,
+        "hero_pbr_mb": 3.68,
+        "hero_fft_max_snr": 3.07,
+        "qa_views_captured": 14,
+        "ux_all_ok": true,
+        "cache_ver": "20261209c"
+      },
+      "files": [
+        "index.html",
+        "js/pbr_studio_engine.js",
+        "js/hcmc_viewer.js",
+        "state/LOCAL_UPGRADE_LOG.json",
+        "scripts/generate_hero_pbr_materials.py",
+        "assets/pbr/hero_*.jpg"
+      ],
+      "commit_hash": "pending_push_3.16",
       "push_status": "ready_to_push"
     }
   ],

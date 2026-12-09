@@ -360,7 +360,7 @@
       }
     }
     if (tiltToggleLabel) {
-      const is2DNow = camState.pitch > 1.15;
+      const is2DNow = camState.pitch > 1.05;
       if (is2DNow !== lastIs2D) {
         lastIs2D = is2DNow;
         tiltToggleLabel.textContent = is2DNow ? '2D' : '3D';
@@ -669,8 +669,11 @@
     const p = picked.point;
     lastInspectedPoint = p;
     const info = findContextNameForWorldPoint(p.x, p.z);
-    const lat = 10.7798 - (p.z / 110612.0);
-    const lon = 106.6990 + (p.x / 109375.0);
+    const wgs = (pbrStudio && pbrStudio.utm48ToWgs84)
+      ? pbrStudio.utm48ToWgs84(p.x, p.z)
+      : { lat: 10.7798 - (p.z / 110612.0), lon: 106.6990 + (p.x / 109375.0) };
+    const lat = wgs.lat;
+    const lon = wgs.lon;
     if (inspectTitleEl) inspectTitleEl.textContent = info.title;
     if (inspectSubEl) inspectSubEl.textContent = info.sub;
     if (inspectCoordsEl) inspectCoordsEl.textContent = `${lat.toFixed(4)}°N, ${lon.toFixed(4)}°E · Cao độ ${Math.max(0, p.y).toFixed(1)} m`;
@@ -993,7 +996,7 @@
   function toggleTilt2D3D() {
     cancelFlyAnim();
     noteUserInput();
-    if (camState.pitch > 1.05) {
+    if (camState.goalPitch > 1.05) {
       camState.goalPitch = saved3DPitch;
     } else {
       saved3DPitch = Math.max(0.22, Math.min(0.95, camState.pitch));
@@ -1159,7 +1162,7 @@
   let totalTreesCount = 0;
   let labelItems = [];
 
-  const ASSET_CACHE_VER = '20261209b';
+  const ASSET_CACHE_VER = '20261209c';
   function withAssetVer(url) {
     if (!url) return url;
     return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + ASSET_CACHE_VER;
@@ -1288,6 +1291,7 @@
           return;
         }
         tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 8);
         const plane = new THREE.Mesh(
           new THREE.PlaneGeometry(tsize, tsize),
           new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.92, depthWrite: false })
@@ -1307,6 +1311,7 @@
   function disposeTileFromVRAM(tileId) {
     const entry = loadedTiles.get(tileId);
     if (!entry) return;
+    if (pbrStudio && pbrStudio.releaseUltraHdSat) pbrStudio.releaseUltraHdSat(tileId);
     entry.disposed = true;
     entry.meshes.forEach(mesh => {
       if (mesh.parent) mesh.parent.remove(mesh);
@@ -1448,6 +1453,9 @@
     queueNearbyMicroblocks(budget.mbStreamRadiusM);
     queueNearbyTrafficTiles(budget.trfStreamRadiusM);
     queueNearbyLandmarks(budget.lmRadiusM);
+    if (pbrStudio && pbrStudio.refreshUltraHdSatellite) {
+      pbrStudio.refreshUltraHdSatellite(camState.goalTarget, loadedTiles, loadedMicroblocks, false);
+    }
     updateMinimapHighlight();
   }
 
@@ -1878,7 +1886,7 @@
               if (mesh.material) {
                 const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
                 mats.forEach(m => {
-                  if (m.map) m.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+                  if (m.map) m.map.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 8);
                   m.roughness = 0.94;
                   m.metalness = 0.0;
                   m.envMapIntensity = 0.42;
@@ -1920,6 +1928,9 @@
           }
 
           loadedTiles.set(tile.tile_id, entry);
+          if (pbrStudio && pbrStudio.refreshUltraHdSatellite) {
+            pbrStudio.refreshUltraHdSatellite(camState.goalTarget, loadedTiles, loadedMicroblocks, false);
+          }
           markShadowDirty(false);
           loadScatterBin(tile);
           updateStatsUI();
@@ -1945,6 +1956,7 @@
   function disposeMicroblockFromVRAM(blockId) {
     const entry = loadedMicroblocks.get(blockId);
     if (!entry) return;
+    if (pbrStudio && pbrStudio.releaseUltraHdSat) pbrStudio.releaseUltraHdSat(blockId);
     entry.meshes.forEach(mesh => {
       if (mesh.parent) mesh.parent.remove(mesh);
       if (mesh.geometry) mesh.geometry.dispose();
@@ -2121,6 +2133,9 @@
             loadedMicroblocks.set(mb.block_id, entry);
             // Non-destructive parent tile cutout synced right when microblock arrives!
             syncParentTileCutouts(mb.parent_tile_id);
+            if (pbrStudio && pbrStudio.refreshUltraHdSatellite) {
+              pbrStudio.refreshUltraHdSatellite(camState.goalTarget, loadedTiles, loadedMicroblocks, false);
+            }
             markShadowDirty(false);
             updateStatsUI();
             updateStreamBanner();
@@ -3302,6 +3317,17 @@
     });
   }
 
+  const ultraSatToggle = document.getElementById('toggle-ultra-sat');
+  const satProviderSelect = document.getElementById('sat-provider-select');
+  function syncUltraSatSettings() {
+    if (!pbrStudio || !pbrStudio.setUltraHdSatellite) return;
+    const enabled = ultraSatToggle ? ultraSatToggle.checked : true;
+    const prov = satProviderSelect ? satProviderSelect.value : 'esri';
+    pbrStudio.setUltraHdSatellite(enabled, prov, camState.goalTarget, loadedTiles, loadedMicroblocks);
+  }
+  if (ultraSatToggle) ultraSatToggle.addEventListener('change', syncUltraSatSettings);
+  if (satProviderSelect) satProviderSelect.addEventListener('change', syncUltraSatSettings);
+
   function resetAllInputs() {
     keysDown.clear();
     mouseMode = null;
@@ -3394,11 +3420,11 @@
   const coordsEl = document.getElementById('cursor-coords');
 
   function formatGpsTelemetry() {
-    // EPSG:32648 local tangent around Q1 origin (10.7798°N, 106.6990°E; +X East, +Z South)
-    const lat = 10.7798 - (camState.target.z / 110612.0);
-    const lon = 106.6990 + (camState.target.x / 109375.0);
+    const wgs = (pbrStudio && pbrStudio.utm48ToWgs84)
+      ? pbrStudio.utm48ToWgs84(camState.target.x, camState.target.z)
+      : { lat: 10.7798 - (camState.target.z / 110612.0), lon: 106.6990 + (camState.target.x / 109375.0) };
     const alt = Math.round(camera.position.y);
-    return `${lat.toFixed(3)}°N, ${lon.toFixed(3)}°E · ${alt}m`;
+    return `${wgs.lat.toFixed(3)}°N, ${wgs.lon.toFixed(3)}°E · ${alt}m`;
   }
 
   let lastRenderedAt = 0;
@@ -3616,10 +3642,16 @@
       }
       applyCameraTransform(false);
       updateDynamicStreaming(true);
+      if (pbrStudio && pbrStudio.refreshUltraHdSatellite) {
+        pbrStudio.refreshUltraHdSatellite(camState.goalTarget, loadedTiles, loadedMicroblocks, true);
+      }
       updateTreeFrustumAndLods(performance.now());
       markShadowDirty(true);
     },
     getStats() {
+      const satSt = (pbrStudio && pbrStudio.getUltraHdSatStats)
+        ? pbrStudio.getUltraHdSatStats()
+        : { satUltraEnabled: true, satProvider: 'esri', satUltra4kCount: 0, satUltra2kCount: 0, satMb2kCount: 0, satPendingJobs: 0 };
       return {
         tilesLoaded: loadedTiles.size,
         trafficTilesLoaded: loadedTrafficTiles.size,
@@ -3632,6 +3664,12 @@
         drawCalls: renderer.info.render.calls,
         triangles: renderer.info.render.triangles,
         dpr: qualityState.appliedDpr,
+        satUltraEnabled: satSt.satUltraEnabled,
+        satProvider: satSt.satProvider,
+        satUltra4kCount: satSt.satUltra4kCount,
+        satUltra2kCount: satSt.satUltra2kCount,
+        satMb2kCount: satSt.satMb2kCount,
+        satPendingJobs: satSt.satPendingJobs,
       };
     },
   };

@@ -10,7 +10,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <title>TP.HCM 3D · Bản Sao Số Kiến Trúc Đô Thị</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230a1626'/><rect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2338bdf8' stroke-opacity='0.45' stroke-width='2'/><text x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='21' fill='%23e2f1ff'>HCM</text></svg>">
-  <link rel="stylesheet" href="./css/style.css?v=20261209b">
+  <link rel="stylesheet" href="./css/style.css?v=20261209c">
 </head>
 <body>
   <main id="viewport-container" aria-label="Khung cảnh 3D TP.HCM"></main>
@@ -300,11 +300,19 @@
             <input type="checkbox" id="toggle-adaptive-dpr" checked>
             <span class="switch-track" aria-hidden="true"></span>
           </label>
+          <div class="row-between-tight" style="margin-top:8px">
+            <label for="sat-provider-select">Nguồn ảnh vệ tinh siêu nét 4K</label>
+          </div>
+          <select id="sat-provider-select" class="studio-select">
+            <option value="esri" selected>Esri World Imagery 4K (Chính thức · Ổn định)</option>
+            <option value="google">Google Satellite 4K (Siêu nét · Dự phòng)</option>
+          </select>
         </div>
 
         <h3>Lớp dữ liệu không gian 3D</h3>
         <div class="layer-list">
           <label class="switch-row"><span>Địa hình DEM &amp; Ảnh vệ tinh thật</span><input type="checkbox" data-layer="terrain" checked><span class="switch-track" aria-hidden="true"></span></label>
+          <label class="switch-row"><span>Ảnh vệ tinh siêu nét 4K (Live)</span><input type="checkbox" id="toggle-ultra-sat" checked><span class="switch-track" aria-hidden="true"></span></label>
           <label class="switch-row"><span>Sông Sài Gòn &amp; Hệ thống kênh rạch</span><input type="checkbox" data-layer="water" checked><span class="switch-track" aria-hidden="true"></span></label>
           <label class="switch-row"><span>Mạng lưới đường &amp; Tuyến Metro số 1</span><input type="checkbox" data-layer="roads" checked><span class="switch-track" aria-hidden="true"></span></label>
           <label class="switch-row"><span>Công trình đô thị &amp; Biểu tượng 3D</span><input type="checkbox" data-layer="buildings" checked><span class="switch-track" aria-hidden="true"></span></label>
@@ -324,7 +332,7 @@
           <div><dt>Ô nền 3D</dt><dd id="stat-tiles">0 / 143</dd></div>
           <div><dt>Ô giao thông 3D</dt><dd id="stat-traffic-tiles">0 / 143</dd></div>
           <div><dt>Tiểu ô LOD3 PBR</dt><dd id="stat-microblocks">0 / 341</dd></div>
-          <div><dt>Biểu tượng 3D</dt><dd id="stat-landmarks">0 / 123</dd></div>
+          <div><dt>Biểu tượng 3D</dt><dd id="stat-landmarks">0 / 122</dd></div>
           <div><dt>Tổng cây 3D</dt><dd id="stat-trees">0</dd></div>
           <div><dt>Lệnh vẽ (Draw Calls)</dt><dd id="stat-calls">0</dd></div>
           <div><dt>Tam giác (Tris)</dt><dd id="stat-tris">0</dd></div>
@@ -389,10 +397,10 @@
     </div>
   </div>
 
-  <script src="./js/vendor/three.min.js?v=20261209b"></script>
-  <script src="./js/vendor/GLTFLoader.js?v=20261209b"></script>
-  <script src="./js/vendor/DRACOLoader.js?v=20261209b"></script>
-  <script src="./js/pbr_studio_engine.js?v=20261209b"></script>
-  <script src="./js/hcmc_viewer.js?v=20261209b"></script>
+  <script src="./js/vendor/three.min.js?v=20261209c"></script>
+  <script src="./js/vendor/GLTFLoader.js?v=20261209c"></script>
+  <script src="./js/vendor/DRACOLoader.js?v=20261209c"></script>
+  <script src="./js/pbr_studio_engine.js?v=20261209c"></script>
+  <script src="./js/hcmc_viewer.js?v=20261209c"></script>
 </body>
 </html>
