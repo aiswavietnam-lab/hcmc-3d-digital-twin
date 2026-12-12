@@ -1,0 +1,58 @@
+{
+  "schema": "HCMC_P4_1TO1_HERO_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH36",
+  "worker_id": "p3B3_f29b",
+  "landmark_id": "hocmon_binhdien_hub",
+  "source_drive_id": "1KshYw1RfCmau0MloQjhS6skanOB905oy",
+  "tile_id": "T_W05_S04",
+  "anchor_xz": [
+    -10237.8,
+    8218.4
+  ],
+  "before": {
+    "min_y_m": 0.0,
+    "max_y_m": 78.0,
+    "normal_maps": 0,
+    "images": 17
+  },
+  "after": {
+    "plinth_offset_m": -0.5,
+    "max_y_m": 78.0,
+    "seated_base_vertices": 768,
+    "normal_maps": 7,
+    "images": 18
+  },
+  "qa": {
+    "file_size_mb": 1.57,
+    "sha256": "558569161182fd04db29494c48a343c1ee92ee16590e2d06a0f3f0df83f2f8b5",
+    "sha256_short": "558569161182",
+    "triangles": 12524,
+    "vertices": 25176,
+    "uv_pct": 100.0,
+    "images": 18,
+    "normal_maps": 7,
+    "emissive_maps": 1,
+    "nan_inf": 0,
+    "min_xyz": [
+      -220.0,
+      -0.5,
+      -180.0
+    ],
+    "max_xyz": [
+      220.0,
+      78.0,
+      180.0
+    ],
+    "span_xyz": [
+      440.0,
+      78.5,
+      360.0
+    ],
+    "qa_pass": true
+  },
+  "references": [
+    "https://angiangtv.vn/tin-tuc-va-su-kien/ham-chui-an-suong-thong-xe/",
+    "https://vi.wikipedia.org/wiki/Ch%E1%BB%A3_%C4%91%E1%BA%A7u_m%E1%BB%91i_B%C3%ACnh_%C4%90i%E1%BB%81n",
+    "https://binhdienmarket.com.vn/gioi-thieu-3"
+  ]
+}

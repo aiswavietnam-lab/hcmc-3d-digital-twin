@@ -1,0 +1,81 @@
+{
+  "schema": "HCMC_P4_1TO1_HERO_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH33",
+  "worker_id": "p3B3_3b1d",
+  "landmark_id": "ga_metro_ba_son_va_nha_hat",
+  "source_drive_id": "1qVyc7-oqTZtKl8PmuHDbD-R5HEDnU69I",
+  "tile_id": "T_E00_S00",
+  "before": {
+    "anchor_xz": [
+      819.24,
+      140.6
+    ],
+    "azimuth_deg": 48.4,
+    "rotation_y_rad": 0.8447,
+    "span_xyz_m": [
+      136.0,
+      12.0,
+      68.0
+    ],
+    "min_y_m": 0.0,
+    "normal_maps": 0,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 1.44,
+    "building_overlap_pct": 56.67
+  },
+  "after": {
+    "anchor_xz": [
+      685.38,
+      164.66
+    ],
+    "relocation_m": 136.0,
+    "azimuth_deg": 48.4,
+    "rotation_y_rad": 0.8447,
+    "span_xyz_m": [
+      56.0,
+      12.5,
+      26.0
+    ],
+    "height_above_ground_m": 12.0,
+    "plinth_offset_m": -0.5,
+    "normal_maps": 7,
+    "road_overlap_pct": 0.0,
+    "road_clearance_m": 3.76,
+    "water_overlap_pct": 0.0,
+    "building_overlap_pct": 0.0,
+    "building_clearance_m": 7.61
+  },
+  "qa": {
+    "file_size_mb": 1.58,
+    "sha256": "788cc5c0cd24a2fb4cbf5611b11b82ce2c45e9e63d9250439326aec60fc9c45b",
+    "sha256_short": "788cc5c0cd24",
+    "triangles": 13244,
+    "vertices": 27656,
+    "uv_pct": 100.0,
+    "images": 9,
+    "normal_maps": 7,
+    "emissive_maps": 1,
+    "nan_inf": 0,
+    "min_xyz": [
+      -28.0,
+      -0.5,
+      -13.0
+    ],
+    "max_xyz": [
+      28.0,
+      12.0,
+      13.0
+    ],
+    "span_xyz": [
+      56.0,
+      12.5,
+      26.0
+    ],
+    "qa_pass": true
+  },
+  "references": [
+    "https://vi.wikipedia.org/wiki/Ga_Ba_Son",
+    "https://vnexpress.net/hon-200-nguoi-thi-cong-ga-ngam-ba-son-4221282.html",
+    "https://theconnect.vn/tuyen-metro-ben-thanh-suoi-tien/"
+  ]
+}

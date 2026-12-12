@@ -1,0 +1,82 @@
+{
+  "schema": "HCMC_P4_1TO1_HERO_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH33",
+  "worker_id": "p3B3_3b1d",
+  "landmark_id": "metro_line1_elevated_stations_viaduct",
+  "source_drive_id": "16T90u932ZeYn6L3Wxg3MKKecrhGgx3OW",
+  "tile_id": "T_E01_N01",
+  "before": {
+    "anchor_xz": [
+      2328.84,
+      -1852.0
+    ],
+    "azimuth_deg": 73.2,
+    "rotation_y_rad": 1.2776,
+    "span_xyz_m": [
+      201.08,
+      30.88,
+      160.99
+    ],
+    "min_y_m": -0.8,
+    "max_y_m": 30.08,
+    "normal_maps": 4,
+    "road_overlap_pct": 17.34,
+    "water_overlap_pct": 0.0,
+    "building_overlap_pct": 35.19
+  },
+  "after": {
+    "anchor_xz": [
+      2452.63,
+      -1891.69
+    ],
+    "relocation_m": 130.0,
+    "azimuth_deg": 118.2,
+    "rotation_y_rad": 2.063,
+    "span_xyz_m": [
+      110.0,
+      32.5,
+      36.0
+    ],
+    "height_above_ground_m": 32.0,
+    "plinth_offset_m": -0.5,
+    "normal_maps": 4,
+    "road_overlap_pct": 0.0,
+    "road_clearance_m": 1.02,
+    "water_overlap_pct": 0.0,
+    "water_clearance_m": 364.59,
+    "building_overlap_pct": 0.0,
+    "building_clearance_m": 2.5
+  },
+  "qa": {
+    "file_size_mb": 4.93,
+    "sha256": "8a1b941a0eb6c6bf336f69fc23fb8a8ea76504af3888d8baf99dd9b719c9870d",
+    "sha256_short": "8a1b941a0eb6",
+    "triangles": 33548,
+    "vertices": 51492,
+    "uv_pct": 100.0,
+    "images": 13,
+    "normal_maps": 4,
+    "emissive_maps": 1,
+    "nan_inf": 0,
+    "min_xyz": [
+      -55.0,
+      -0.5,
+      -18.0
+    ],
+    "max_xyz": [
+      55.0,
+      32.0,
+      18.0
+    ],
+    "span_xyz": [
+      110.0,
+      32.5,
+      36.0
+    ],
+    "qa_pass": true
+  },
+  "references": [
+    "https://vnexpress.net/dien-mao-ga-tren-cao-lon-nhat-metro-so-1-4522209.html",
+    "https://theconnect.vn/tuyen-metro-ben-thanh-suoi-tien/"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "HCMC_P4_B3_PASS2_SPATIAL_ALIGNED_V2",
+  "batch_id": "P4_B3_HERO_SPATIAL_OVERLAP_PASS2_BATCH01",
+  "worker_id": "p3B3_2d9a",
+  "landmark_id": "saigon_prince_caravelle",
+  "title": "Caravelle Saigon & Sheraton (Lam Sơn, Q.1)",
+  "folder": "cbd_skyscrapers",
+  "tile_id": "T_E00_S00",
+  "osm_target_ids": [
+    "osm_39598465",
+    "osm_165491081"
+  ],
+  "osm_forbid_neighbor_ids": [
+    "osm_165491089"
+  ],
+  "before": {
+    "x": 537.91,
+    "z": 406.3,
+    "rotation_y_rad": 0.7487,
+    "span_xz_m": [
+      118.0,
+      98.0
+    ],
+    "road_overlap_pct": 0.36,
+    "neighbor_intrusion_m2": 486.1,
+    "osm_iou_pct": 61.33
+  },
+  "after": {
+    "x": 532.04,
+    "z": 420.52,
+    "rotation_y_rad": -0.7641,
+    "azimuth_deg": -43.78,
+    "span_xz_m": [
+      101.48,
+      79.14
+    ],
+    "scale_xz_applied": [
+      0.86,
+      0.8075
+    ],
+    "shift_m": 15.38,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 5.04,
+    "neighbor_intrusion_m2": 0.0,
+    "osm_iou_pct": 86.48
+  },
+  "glb_output": {
+    "filename": "saigon_prince_caravelle_p4_v2_aligned.glb",
+    "bytes": 1331944,
+    "mb": 1.332,
+    "sha256": "f79a6a30ee502980d8278b6ea18d16cd34ab1851e11629b4d543fbd1640af73d",
+    "tris": 11244,
+    "mats": 8,
+    "imgs": 9,
+    "normal_maps": 8,
+    "nan_inf": 0,
+    "bbox_min": [
+      -50.74,
+      -0.5,
+      -39.568
+    ],
+    "bbox_max": [
+      50.74,
+      96.0,
+      39.568
+    ],
+    "span_xyz": [
+      101.48,
+      96.5,
+      79.135
+    ]
+  },
+  "qa_pass": true
+}

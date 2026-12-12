@@ -241,7 +241,19 @@
 
   function createPbrStudio(renderer, scene, gltfLoader) {
     const texLoader = new THREE.TextureLoader();
-    const maxAniso = Math.min(16, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 8);
+    let gpuRendererName = '';
+    try {
+      const glCtx = renderer.getContext && renderer.getContext();
+      if (glCtx) {
+        const dbg = glCtx.getExtension('WEBGL_debug_renderer_info');
+        gpuRendererName = dbg ? String(glCtx.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : String(glCtx.getParameter(glCtx.RENDERER) || '');
+      }
+    } catch (_) {}
+    const isSoftwareGpu = /swiftshader|llvmpipe|softpipe|mesa offscreen|microsoft basic/i.test(gpuRendererName);
+    if (isSoftwareGpu && renderer.shadowMap) {
+      renderer.shadowMap.type = THREE.PCFShadowMap;
+    }
+    const maxAniso = isSoftwareGpu ? 1 : Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 8);
     const maxTexSize = (renderer.capabilities && renderer.capabilities.maxTextureSize) || 4096;
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     pmremGenerator.compileEquirectangularShader();
@@ -549,10 +561,10 @@
       name: 'STUDIO_SAIGON_RIVER_WATER',
       color: new THREE.Color(0x11495c),
       normalMap: waterNormalTex,
-      normalScale: new THREE.Vector2(0.72, 0.72),
-      roughness: 0.16,
-      metalness: 0.42,
-      envMapIntensity: 1.15,
+      normalScale: new THREE.Vector2(0.84, 0.84),
+      roughness: 0.14,
+      metalness: 0.46,
+      envMapIntensity: 1.35,
       polygonOffset: true,
       polygonOffsetFactor: -2,
       polygonOffsetUnits: -2,
@@ -584,14 +596,14 @@
         if (uWaterEnabled > 0.5) {
           vec2 wp = vWaterWorldPos.xz;
           float camDistW = length(cameraPosition - vWaterWorldPos);
-          float waveFade = 1.0 - smoothstep(160.0, 780.0, camDistW);
+          float waveFade = 1.0 - smoothstep(180.0, 960.0, camDistW);
           float tW = uWaterTime;
           float p1 = dot(wp, vec2(0.067, 0.113)) + tW * 1.55;
           float p2 = dot(wp, vec2(-0.141, 0.083)) + tW * 2.15;
           float p3 = dot(wp, vec2(0.039, -0.097)) - tW * 2.65;
           float w1 = sin(p1) + 0.55 * sin(p2) + 0.30 * cos(p3);
           float w2 = cos(p1 * 1.13 + 0.7) - 0.55 * cos(p2 * 0.91) + 0.30 * sin(p3 * 1.21);
-          vec3 rippleOffset = vec3(w1 * 0.06 * waveFade, 0.0, w2 * 0.06 * waveFade);
+          vec3 rippleOffset = vec3(w1 * 0.072 * waveFade, 0.0, w2 * 0.072 * waveFade);
           normal = normalize(normal + rippleOffset);
         }`
       ).replace(
@@ -599,46 +611,57 @@
         `if (uWaterEnabled > 0.5) {
           vec3 viewDirW = normalize(cameraPosition - vWaterWorldPos);
           float camDistF = length(cameraPosition - vWaterWorldPos);
-          float detailFade = 1.0 - smoothstep(180.0, 820.0, camDistF);
+          float detailFade = 1.0 - smoothstep(200.0, 1050.0, camDistF);
           float pW1 = dot(vWaterWorldPos.xz, vec2(0.071, 0.109)) + uWaterTime * 1.75;
           float pW2 = dot(vWaterWorldPos.xz, vec2(-0.137, 0.079)) - uWaterTime * 1.45;
           float dayW = clamp(uWaterDayFactor, 0.0, 1.0);
-          float waveAmp = mix(0.024, 0.055, dayW) * detailFade;
+          float waveAmp = mix(0.028, 0.064, dayW) * detailFade;
           vec3 waveN = normalize(vec3(
             (sin(pW1) + 0.6 * cos(pW2)) * waveAmp,
             1.0,
             (cos(pW1 * 1.11) - 0.6 * sin(pW2 * 0.93)) * waveAmp
           ));
-          float fresnel = pow(1.0 - clamp(dot(waveN, viewDirW), 0.0, 1.0), 3.6);
+          float fresnel = 0.04 + 0.96 * pow(1.0 - clamp(dot(waveN, viewDirW), 0.0, 1.0), 4.0);
           float channelMask = smoothstep(220.0, 1100.0, abs(vWaterWorldPos.x - 1080.0));
-          vec3 deepRiverDay = vec3(0.015, 0.085, 0.125);
-          vec3 siltDay = vec3(0.045, 0.125, 0.135);
+          vec3 deepRiverDay = vec3(0.012, 0.076, 0.116);
+          vec3 siltDay = vec3(0.048, 0.128, 0.132);
           vec3 deepRiverNight = vec3(0.002, 0.007, 0.016);
           vec3 riverDayCol = mix(deepRiverDay, siltDay, channelMask * 0.42);
           vec3 baseRiver = mix(deepRiverNight, riverDayCol, dayW);
-          vec3 skyRefl = mix(vec3(0.008, 0.020, 0.042), uWaterSkyColor * 0.42, dayW);
-          vec3 targetWater = mix(baseRiver, skyRefl, fresnel * (0.42 + 0.32 * dayW));
-          gl_FragColor.rgb = mix(gl_FragColor.rgb, targetWater, 0.62 + (1.0 - dayW) * 0.30);
+          vec3 horizonSky = mix(uWaterSkyColor * 0.48, vec3(0.76, 0.89, 0.98), fresnel * 0.35 * dayW);
+          vec3 skyRefl = mix(vec3(0.010, 0.024, 0.052), horizonSky, dayW);
+          vec3 targetWater = mix(baseRiver, skyRefl, clamp(fresnel * (0.50 + 0.36 * dayW), 0.0, 0.92));
+          gl_FragColor.rgb = mix(gl_FragColor.rgb, targetWater, 0.66 + (1.0 - dayW) * 0.28);
           vec3 halfV = normalize(normalize(uWaterSunDir) + viewDirW);
           float ndh = max(dot(waveN, halfV), 0.0);
-          float sunCore = pow(ndh, 180.0);
-          float sunHalo = pow(ndh, 28.0);
+          float sunCore = pow(ndh, 200.0);
+          float sunHalo = pow(ndh, 30.0);
           float sunVis = dayW * (1.0 - uWaterNightFactor * 0.85);
-          gl_FragColor.rgb += vec3(1.0, 0.92, 0.76) * (sunCore * 0.85 + sunHalo * 0.14) * sunVis;
+          gl_FragColor.rgb += vec3(1.0, 0.93, 0.78) * (sunCore * 0.95 + sunHalo * 0.16) * sunVis;
           if (uWaterNightFactor > 0.04) {
             float sh1 = 0.5 + 0.5 * sin(dot(vWaterWorldPos.xz, vec2(0.29, 0.41)) + uWaterTime * 1.85);
             float sh2 = 0.5 + 0.5 * cos(dot(vWaterWorldPos.xz, vec2(-0.37, 0.23)) - uWaterTime * 1.45);
             float sh3 = 0.5 + 0.5 * sin(dot(vWaterWorldPos.xz, vec2(0.53, -0.31)) + uWaterTime * 1.15);
-            float shimmer = mix(0.25, pow(sh1 * 0.42 + sh2 * 0.35 + sh3 * 0.23, 1.8), detailFade);
-            float shoreBand = exp(-abs(vWaterWorldPos.x - 1040.0) * 0.0020);
-            vec3 cityGlow = mix(vec3(0.03, 0.10, 0.22), vec3(0.32, 0.24, 0.16), shimmer);
-            gl_FragColor.rgb += cityGlow * (uWaterNightFactor * 0.055 * fresnel + uWaterNightFactor * 0.040 * shoreBand * shimmer);
+            float shimmer = mix(0.28, pow(sh1 * 0.42 + sh2 * 0.35 + sh3 * 0.23, 1.75), detailFade);
+            vec2 wpN = vWaterWorldPos.xz;
+            float q1Shore = exp(-abs(wpN.x - 1020.0) * 0.0022) * exp(-abs(wpN.y - 350.0) * 0.00085);
+            vec2 dTT = wpN - vec2(1650.0, 350.0);
+            float thuThiemGlow = exp(-(dTT.x * dTT.x / 260000.0 + dTT.y * dTT.y / 600000.0));
+            vec2 dL81 = wpN - vec2(2440.0, -1520.0);
+            float landmark81Glow = exp(-(dL81.x * dL81.x / 180000.0 + dL81.y * dL81.y / 420000.0));
+            vec3 cityGlow = mix(vec3(0.03, 0.11, 0.24), vec3(0.38, 0.26, 0.14), shimmer);
+            vec3 ttColor = mix(vec3(0.05, 0.26, 0.34), vec3(0.42, 0.32, 0.16), sh2);
+            vec3 l81Color = mix(vec3(0.14, 0.42, 0.72), vec3(0.62, 0.30, 0.56), sh1);
+            float nf = uWaterNightFactor;
+            gl_FragColor.rgb += cityGlow * (nf * 0.085 * fresnel + nf * 0.065 * q1Shore * shimmer);
+            gl_FragColor.rgb += ttColor * (nf * 0.165 * thuThiemGlow * (0.45 + 0.55 * shimmer));
+            gl_FragColor.rgb += l81Color * (nf * 0.240 * landmark81Glow * (0.40 + 0.60 * shimmer));
           }
         }
         #include <tonemapping_fragment>`
       );
     };
-    sharedWaterMat.customProgramCacheKey = () => 'hcmc-saigon-water-v4';
+    sharedWaterMat.customProgramCacheKey = () => 'hcmc-saigon-water-v5';
     sharedWaterMat.userData = { isStudioShared: true };
 
     // Shared Materials for 3D Traffic Detail Tiles (TF_<TILE_ID>.glb)
@@ -2062,7 +2085,7 @@
       if (m.aoMap) downscaleTextureIfNeeded(m.aoMap, auxMax);
     }
 
-    const HERO_PBR_VER = '?v=20261209c';
+    const HERO_PBR_VER = '?v=20261212a';
     const heroPbrPacks = {};
     function loadHeroPbrPack(key) {
       if (heroPbrPacks[key]) return heroPbrPacks[key];
@@ -2132,13 +2155,20 @@
       mat.customProgramCacheKey = () => 'hcmc-anhsao-led-v2-' + (isDeckSurface ? 'deck' : 'trim');
     }
 
-    // 6. Enhance Hero Landmarks & Iconic Bridges (1K-2K Real PBR Textures + Waterline + Glass IBL)
+    // 6. Enhance Hero Landmarks & Iconic Bridges (Balanced PBR Textures + Waterline + Glass IBL)
+    const HIGH_RES_LANDMARK_SET = new Set([
+      'bitexco_financial_tower', 'landmark_81', 'nha_tho_duc_ba', 'cho_ben_thanh',
+      'dinh_doc_lap', 'ubnd_tphcm', 'nha_hat_thanh_pho', 'buu_dien_trung_tam',
+      'vietcombank_tower', 'saigon_marina_ifc', 'saigon_centre_takashimaya',
+      'rex_hotel_saigon', 'sunwah_tower', 'saigon_prince_caravelle',
+    ]);
     function enhanceLandmarkScene(gltfScene, registerNightFn, landmarkId) {
       const isSmoothTier = graphicsOptions.qualityTier === 'mobile';
-      const lmMapCap = (isMobileHint || isSmoothTier) ? 1024 : 2048;
-      const lmAuxCap = (isMobileHint || isSmoothTier) ? 512 : 1024;
       const isBridgeLm = Boolean(landmarkId && landmarkId.startsWith('cau_'));
       const isAirfieldLm = landmarkId === 'tansonnhhat_airfield_full';
+      const isHeroHighRes = isBridgeLm || isAirfieldLm || HIGH_RES_LANDMARK_SET.has(landmarkId) || graphicsOptions.qualityTier === 'ultra';
+      const lmMapCap = (isMobileHint || isSmoothTier) ? 512 : (isHeroHighRes ? (isSoftwareGpu ? 512 : 1024) : (isSoftwareGpu ? 256 : 512));
+      const lmAuxCap = (isMobileHint || isSmoothTier) ? 256 : (isHeroHighRes ? (isSoftwareGpu ? 256 : 512) : 256);
 
       gltfScene.traverse(obj => {
         if (!obj.isMesh) return;
@@ -2195,55 +2225,63 @@
           if (isBridgeLm) {
             if (objName === 'BRIDGE_PIERS_GIRDERS_ABUTMENTS') {
               const pk = loadHeroPbrPack('bridge_concrete');
-              ensureBoxUVsOnGeometry(obj.geometry, 16.0, 12.0, true);
+              ensureBoxUVsOnGeometry(obj.geometry, 12.0, 9.0, true);
               m.map = pk.map;
               m.normalMap = pk.normalMap;
-              m.normalScale = new THREE.Vector2(0.85, 0.85);
+              m.normalScale = new THREE.Vector2(1.18, 1.18);
               m.roughnessMap = pk.roughnessMap;
-              m.roughness = 0.84;
-              m.metalness = 0.05;
-              m.envMapIntensity = 0.58;
-              const cHex = landmarkId === 'cau_ba_son' ? 0xeef2f6 : (landmarkId === 'cau_phu_my' ? 0xdde3e9 : 0xd2d7dc);
+              m.roughness = 0.78;
+              m.metalness = 0.08;
+              m.envMapIntensity = 0.72;
+              const cHex = landmarkId === 'cau_ba_son' ? 0xf0f4f8 : (landmarkId === 'cau_phu_my' ? 0xe1e6ec : 0xd6dbe0);
               if (m.color) m.color.setHex(cHex);
               attachWaterlineShader(m, landmarkId);
             } else if (objName === 'BRIDGE_RAILINGS_CABLES') {
               const pk = loadHeroPbrPack('bridge_steel');
-              ensureBoxUVsOnGeometry(obj.geometry, 8.0, 8.0, true);
+              ensureBoxUVsOnGeometry(obj.geometry, 7.0, 7.0, true);
               m.map = pk.map;
               m.normalMap = pk.normalMap;
-              m.normalScale = new THREE.Vector2(0.55, 0.55);
+              m.normalScale = new THREE.Vector2(0.85, 0.85);
               m.roughnessMap = pk.roughnessMap;
               if (landmarkId === 'cau_mong_heritage') {
-                if (m.color) m.color.setHex(0x2d8678);
-                m.metalness = 0.66;
-                m.roughness = 0.36;
-                m.envMapIntensity = 1.25;
+                if (m.color) m.color.setHex(0x259283);
+                m.metalness = 0.72;
+                m.roughness = 0.30;
+                m.envMapIntensity = 1.45;
               } else if (landmarkId === 'cau_ba_son' || landmarkId === 'cau_phu_my') {
-                if (m.color) m.color.setHex(0xeaf0f6);
-                m.metalness = 0.88;
-                m.roughness = 0.22;
-                m.envMapIntensity = 1.75;
+                if (m.color) m.color.setHex(0xf1f5f9);
+                m.metalness = 0.90;
+                m.roughness = 0.18;
+                m.envMapIntensity = 1.95;
               } else {
-                if (m.color) m.color.setHex(0xe2e7ec);
-                m.metalness = 0.80;
-                m.roughness = 0.28;
-                m.envMapIntensity = 1.50;
+                if (m.color) m.color.setHex(0xe6ebf0);
+                m.metalness = 0.84;
+                m.roughness = 0.24;
+                m.envMapIntensity = 1.65;
               }
             } else if (objName === 'BRIDGE_DECK_ASPHALT') {
               const pk = loadHeroPbrPack('granite_plaza');
-              ensureBoxUVsOnGeometry(obj.geometry, 10.0, 10.0, true);
+              ensureBoxUVsOnGeometry(obj.geometry, 8.5, 8.5, true);
               m.map = pk.map;
               m.normalMap = pk.normalMap;
-              m.normalScale = new THREE.Vector2(0.75, 0.75);
+              m.normalScale = new THREE.Vector2(0.92, 0.92);
               m.roughnessMap = pk.roughnessMap;
-              m.roughness = 0.72;
-              m.metalness = 0.08;
-              m.envMapIntensity = 0.75;
-              if (m.color) m.color.setHex(landmarkId === 'cau_anh_sao' ? 0xcfd6de : 0xaeb4ba);
+              m.roughness = 0.66;
+              m.metalness = 0.12;
+              m.envMapIntensity = 0.92;
+              if (m.color) m.color.setHex(landmarkId === 'cau_anh_sao' ? 0xd4dbe3 : 0xb4bac1);
               if (landmarkId === 'cau_anh_sao') attachAnhSaoLedShader(m, true);
+            } else if (objName === 'BRIDGE_MARKINGS') {
+              m.roughness = 0.52;
+              m.metalness = 0.06;
+              m.envMapIntensity = 0.72;
+              m.emissive = m.emissive || new THREE.Color(0x1e293b);
+              m.userData.emiMax = 0.14;
             } else if (objName === 'BRIDGE_NIGHT_LIGHTS') {
-              m.emissive = m.emissive || new THREE.Color(0xffe099);
-              m.emissiveIntensity = Math.max(m.emissiveIntensity || 0.8, 0.9);
+              m.emissive = m.emissive || new THREE.Color(0xffdf94);
+              const isHeroCable = landmarkId === 'cau_ba_son' || landmarkId === 'cau_phu_my' || landmarkId === 'cau_thu_thiem_1';
+              m.emissiveIntensity = Math.max(m.emissiveIntensity || 0.9, isHeroCable ? 1.35 : 1.0);
+              m.userData.emiMax = isHeroCable ? 2.1 : 1.5;
               if (landmarkId === 'cau_anh_sao') attachAnhSaoLedShader(m, false);
             }
             m.needsUpdate = true;
@@ -2536,7 +2574,7 @@
     }
 
     // 8B. Real-Time Multimodal Traffic & Saigon Streetlight/Signal Network (GPU InstancedMesh + Distance-Adaptive Zero-GC Tick)
-    const ASSET_VER = '20261209c';
+    const ASSET_VER = '20261212a';
     const cityLifeGroup = new THREE.Group();
     cityLifeGroup.name = 'SAIGON_CITY_LIFE_INSTANCED';
     scene.add(cityLifeGroup);
@@ -3235,8 +3273,8 @@
       ctx.fillStyle = '#253129';
       ctx.fillRect(0, 0, C, C);
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      if ('filter' in ctx) {
+      ctx.imageSmoothingQuality = isSoftwareGpu ? 'medium' : 'high';
+      if ('filter' in ctx && !isSoftwareGpu) {
         ctx.filter = provider === 'esri' ? 'brightness(1.22) contrast(1.06) saturate(1.10)' : 'contrast(1.06) saturate(1.08)';
       }
       ctx.save();
@@ -3279,7 +3317,7 @@
       const tx = camTarget.x || 0;
       const tz = camTarget.z || 0;
       const isMobileTier = isMobileHint || graphicsOptions.qualityTier === 'mobile';
-      const can4k = !isMobileTier && maxTexSize >= 4096;
+      const can4k = !isMobileTier && !isSoftwareGpu && maxTexSize >= 4096;
       const now = performance.now();
 
       const desiredTiles = [];
@@ -3302,16 +3340,16 @@
         });
       }
       desiredTiles.sort((a, b) => a.d - b.d);
-      const maxTileKeep = isMobileTier ? 4 : 8;
+      const maxTileKeep = isSoftwareGpu ? 3 : (isMobileTier ? 4 : 8);
       const keptTiles = desiredTiles.slice(0, maxTileKeep);
       const keptKeys = new Set();
 
       const newQueue = [];
       keptTiles.forEach((it, idx) => {
         keptKeys.add(it.key);
-        const want4k = can4k && idx < 2 && it.d < 2100;
-        const targetZ = want4k ? 18 : 17;
-        const targetRes = want4k ? 4096 : 2048;
+        const want4k = can4k && idx < 1 && it.d < 1650;
+        const targetZ = isSoftwareGpu ? 17 : (want4k ? 18 : 17);
+        const targetRes = isSoftwareGpu ? 1024 : (want4k ? 4096 : 2048);
         const ex = ultraSatState.entries.get(it.key);
         if (ex && ex.provider === ultraSatState.provider && ex.z === targetZ && ex.res === targetRes && ex.tex) {
           ex.lastUsed = now;
@@ -3343,11 +3381,11 @@
         });
       }
       desiredMbs.sort((a, b) => a.d - b.d);
-      const maxMbKeep = isMobileTier ? 3 : 4;
+      const maxMbKeep = isSoftwareGpu ? 2 : (isMobileTier ? 3 : 4);
       desiredMbs.slice(0, maxMbKeep).forEach(it => {
         keptKeys.add(it.key);
-        const targetZ = isMobileTier ? 18 : 19;
-        const targetRes = isMobileTier ? 1024 : 2048;
+        const targetZ = (isMobileTier || isSoftwareGpu) ? 18 : 19;
+        const targetRes = (isMobileTier || isSoftwareGpu) ? 1024 : 2048;
         const ex = ultraSatState.entries.get(it.key);
         if (ex && ex.provider === ultraSatState.provider && ex.z === targetZ && ex.res === targetRes && ex.tex) {
           ex.lastUsed = now;
@@ -3504,6 +3542,7 @@
       releaseUltraHdSat,
       setUltraHdSatellite,
       getUltraHdSatStats,
+      isSoftwareGpu,
     };
   }
 

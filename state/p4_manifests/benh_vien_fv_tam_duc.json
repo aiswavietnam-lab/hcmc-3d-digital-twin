@@ -1,0 +1,67 @@
+{
+  "schema": "HCMC_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH23",
+  "worker_id": "p3B3_4c7a",
+  "audited_at_utc": "2026-12-10T05:55:30Z",
+  "landmark_id": "benh_vien_fv_tam_duc",
+  "title": "Bệnh viện FV Pháp – Việt & BV Tim Tâm Đức",
+  "address": "4–6 Nguyễn Lương Bằng, Phú Mỹ Hưng, Q.7",
+  "tile_id": "T_E01_S03",
+  "osm_reference_id": "osm_1217422726",
+  "architectural_notes": "Relocated +302.3m North from erroneous Crescent Mall overlap onto actual FV Hospital Medical Campus block (osm_1217422726, 6 Nguyen Luong Bang); height calibrated 37.1m -> 28.0m (6F hospital + rooftop garden), footprint 76.0x42.0m aligned with Nguyen Luong Bang street grid (Az 148.6deg), DEM ground_y 1.722m -> 4.005m.",
+  "before": {
+    "x": 2148.0,
+    "z": 5609.91,
+    "ground_y": 1.722,
+    "rotation_y_rad": -1.1257,
+    "scale_xz": 0.7,
+    "world_span_xz_m": [
+      74.34,
+      57.96
+    ],
+    "height_m": 37.12,
+    "spatial_qa": {
+      "road_overlap_pct": 0.0,
+      "water_overlap_pct": 0.0,
+      "road_clearance_m": 1.37,
+      "water_clearance_m": 1.68,
+      "osm_iou_pct": 0.0,
+      "osm_cov_pct": 0.0
+    },
+    "source_glb_sha256": "c8ae9fe447c6bf0c2144da8fefa7d5ced897c2f06e65674baf885a5459b0a1b1"
+  },
+  "after": {
+    "x": 2144.29,
+    "z": 5307.59,
+    "ground_y": 4.005,
+    "plinth_offset_m": -0.5,
+    "rotation_y_rad": -2.5936,
+    "azimuth_deg": 148.6,
+    "scale_xz": 1.0,
+    "world_span_xz_m": [
+      76.0,
+      40.0
+    ],
+    "height_m": 28.0,
+    "shift_from_before_m": 302.34,
+    "spatial_qa": {
+      "road_overlap_pct": 0.0,
+      "water_overlap_pct": 0.0,
+      "road_clearance_m": 8.05,
+      "water_clearance_m": 119.08,
+      "osm_iou_pct": 99.0,
+      "osm_cov_pct": 99.98
+    },
+    "glb_filename": "benh_vien_fv_tam_duc_p4_1to1.glb",
+    "glb_size_bytes": 4602824,
+    "glb_sha256": "abe5793cbe1ff89270a3779e20084eca83b03645f6da49b513b730fa0e71713f",
+    "geometry": {
+      "vertices": 41010,
+      "triangles": 27270,
+      "materials": 4,
+      "textures": 13,
+      "nan_inf_count": 0
+    }
+  },
+  "qa_passed": true
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "HCMC_P4_B3_PASS2_SPATIAL_ALIGNED_V2",
+  "batch_id": "P4_B3_HERO_SPATIAL_OVERLAP_PASS2_BATCH01",
+  "worker_id": "p3B3_2d9a",
+  "landmark_id": "rex_hotel_saigon",
+  "title": "Khách sạn Rex Sài Gòn (141 Nguyễn Huệ)",
+  "folder": "heritage_q1",
+  "tile_id": "T_E00_S00",
+  "osm_target_ids": [
+    "osm_39598474"
+  ],
+  "osm_forbid_neighbor_ids": [],
+  "before": {
+    "x": 256.06,
+    "z": 471.9,
+    "rotation_y_rad": 0.0,
+    "span_xz_m": [
+      89.3,
+      87.6
+    ],
+    "road_overlap_pct": 16.51,
+    "neighbor_intrusion_m2": 0.0,
+    "osm_iou_pct": 49.69
+  },
+  "after": {
+    "x": 235.74,
+    "z": 468.66,
+    "rotation_y_rad": -0.7334,
+    "azimuth_deg": -42.02,
+    "span_xz_m": [
+      91.09,
+      78.18
+    ],
+    "scale_xz_applied": [
+      1.02,
+      0.8925
+    ],
+    "shift_m": 20.58,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 3.75,
+    "neighbor_intrusion_m2": 0.0,
+    "osm_iou_pct": 72.08
+  },
+  "glb_output": {
+    "filename": "rex_hotel_saigon_p4_v2_aligned.glb",
+    "bytes": 2164424,
+    "mb": 2.164,
+    "sha256": "4bee307a4ad4bf00a763c08dabffb159d45f6816e505a02226022829078d55b3",
+    "tris": 11294,
+    "mats": 8,
+    "imgs": 2,
+    "normal_maps": 8,
+    "nan_inf": 0,
+    "bbox_min": [
+      -45.539,
+      -0.5,
+      -39.078
+    ],
+    "bbox_max": [
+      45.539,
+      26.0,
+      39.078
+    ],
+    "span_xyz": [
+      91.079,
+      26.5,
+      78.156
+    ]
+  },
+  "qa_pass": true
+}

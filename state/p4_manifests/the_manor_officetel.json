@@ -1,0 +1,74 @@
+{
+  "schema": "HCMC_3D_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH26",
+  "worker_id": "p3B3_7d4c",
+  "timestamp_utc": "2026-12-10T15:05:42Z",
+  "landmark_id": "the_manor_officetel",
+  "title": "The Manor 1 & 2 Officetel (29F)",
+  "address": "89–91 Nguyễn Hữu Cảnh, P.22, Bình Thạnh",
+  "tile_id": "T_E01_N01",
+  "osm_ground_truth_ids": [
+    "osm_193288959"
+  ],
+  "before": {
+    "x": 2201.4,
+    "z": -1406.1,
+    "ground_y": 4.078,
+    "rotation_y_rad": 0.0,
+    "span_m": [
+      88.0,
+      84.0
+    ],
+    "height_m": 110.0,
+    "road_overlap_pct": 0.2777,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 0.0,
+    "water_clearance_m": 363.12,
+    "osm_iou_pct": 0.0,
+    "osm_cov_pct": 0.0
+  },
+  "after": {
+    "x": 1998.52,
+    "z": -1578.38,
+    "ground_y": 4.491,
+    "plinth_offset": -0.5,
+    "rotation_y_rad": 0.2932,
+    "azimuth_deg": 163.2,
+    "span_m": [
+      68.0,
+      32.0
+    ],
+    "height_m": 103.0,
+    "relocation_m": 266.16,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 31.63,
+    "water_clearance_m": 155.32,
+    "osm_iou_pct": 97.25,
+    "osm_cov_pct": 97.26
+  },
+  "glb_output": {
+    "filename": "the_manor_officetel_p4_1to1.glb",
+    "verts": 59184,
+    "tris": 19728,
+    "materials": 8,
+    "textures": 0,
+    "raw_span": [
+      88.0,
+      110.0,
+      84.0
+    ],
+    "new_span": [
+      68.0,
+      103.5,
+      32.0
+    ],
+    "new_min_y": -0.5,
+    "new_max_y": 103.0,
+    "size_bytes": 1902044,
+    "sha256": "6933caa32582025e74e3332e29c8932476be6fb6802285be15dc0cd06bd44383",
+    "nan_inf_count": 0
+  },
+  "qa_status": "PASS",
+  "architectural_notes": "Relocated ~266m NW across Nguyen Huu Canh off Vinhomes/Saigon Pearl side (RoadOv 0.28%, OSM IoU 0.0%) onto named OSM The Manor 1 footprint (osm_193288959, 69.6x32.5m, Az 163.2deg); calibrated 29-floor Neoclassical tower height 110.0m -> 103.0m with 0.00% road overlap."
+}

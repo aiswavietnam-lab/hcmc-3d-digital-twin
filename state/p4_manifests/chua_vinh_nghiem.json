@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_43_VINHNGHIEM",
+  "landmark_id": "chua_vinh_nghiem",
+  "name": "Chùa Vĩnh Nghiêm — 339 Nam Kỳ Khởi Nghĩa (40.0m)",
+  "worker_id": "p3B3_8c3d",
+  "calibrated_at_utc": "2026-12-09T17:56:01Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "chua_vinh_nghiem_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "reference_id": "OSM_COMPOUND_CHUA_VINH_NGHIEM_494789260",
+  "world_anchor_xz": [
+    -1782.036,
+    -1156.843
+  ],
+  "previous_registry_anchor_xz": [
+    -1720.6,
+    -1217.1
+  ],
+  "anchor_correction_m": 86.05,
+  "ground_y_m": 5.033,
+  "height_m": 40.0,
+  "triangles": 14504,
+  "draw_calls": 8,
+  "uv_pct": 0.0,
+  "pbr_textures": 0,
+  "normal_maps": 0,
+  "size_bytes": 1922440,
+  "sha256": "986a75974ad325d9b562c3045709ad3066095904e9a54af1b7214f33f660de93",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 0.0,
+    "iou_at_osm_pct": 71.85,
+    "road_overlap_at_reg_pct": 5.695,
+    "road_overlap_at_osm_pct": 9.701,
+    "mrr_m": [
+      58.0,
+      48.0
+    ],
+    "heading_deg": 152.0,
+    "heading_diff_deg": 68.74,
+    "max_y_m": 40.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 74.07,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      53.59,
+      42.24
+    ],
+    "osm_target_mrr_m": [
+      61.23,
+      51.33
+    ],
+    "heading_deg": 40.74,
+    "heading_diff_deg": 0.0,
+    "applied_rotation_deg": 68.74,
+    "applied_axis_scales": [
+      0.924,
+      0.88
+    ],
+    "nan_inf": 0,
+    "min_y_m": 0.0,
+    "max_y_m": 40.0
+  }
+}

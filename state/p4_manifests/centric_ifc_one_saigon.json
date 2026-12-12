@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_37_IFCONE",
+  "landmark_id": "centric_ifc_one_saigon",
+  "name": "IFC One Saigon — 34A Tôn Đức Thắng (195.0m)",
+  "worker_id": "p3B3_7e1b",
+  "calibrated_at_utc": "2026-12-09T08:57:35Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "centric_ifc_one_saigon_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers",
+  "reference_id": "osm_306578560",
+  "world_anchor_xz": [
+    717.93,
+    1065.372
+  ],
+  "previous_registry_anchor_xz": [
+    704.7,
+    1060.9
+  ],
+  "anchor_correction_m": 13.97,
+  "ground_y_m": 1.655,
+  "height_m": 195.0,
+  "triangles": 16520,
+  "draw_calls": 8,
+  "uv_pct": 0.0,
+  "pbr_textures": 0,
+  "normal_maps": 0,
+  "size_bytes": 1594056,
+  "sha256": "446a143113c2d468e9c8174fade73c4077c44932745e45e2366d953b2ceb574c",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 38.56,
+    "iou_at_osm_pct": 40.81,
+    "road_overlap_at_reg_pct": 0.586,
+    "road_overlap_at_osm_pct": 4.753,
+    "mrr_m": [
+      84.0,
+      76.0
+    ],
+    "heading_deg": 0.0,
+    "heading_diff_deg": 2.23,
+    "max_y_m": 195.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 83.72,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      64.06,
+      41.34
+    ],
+    "osm_target_mrr_m": [
+      70.9,
+      45.93
+    ],
+    "heading_deg": 1.88,
+    "heading_diff_deg": 0.36,
+    "applied_rotation_deg": 1.73,
+    "applied_axis_scales": [
+      0.7597,
+      0.5439
+    ],
+    "nan_inf": 0,
+    "min_y_m": 0.0,
+    "max_y_m": 195.0
+  }
+}

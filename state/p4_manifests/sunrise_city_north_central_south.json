@@ -1,0 +1,72 @@
+{
+  "schema": "HCMC_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH24",
+  "worker_id": "p3B3_8f2b",
+  "audited_at_utc": "2026-12-10T09:00:54Z",
+  "landmark_id": "sunrise_city_north_central_south",
+  "title": "Tổ hợp Sunrise City (North–Central–South)",
+  "address": "23–27 Nguyễn Hữu Thọ, Tân Hưng, Q.7",
+  "tile_id": "T_E00_S02",
+  "osm_reference_ids": [
+    "osm_1155368250",
+    "osm_1155368252",
+    "osm_1155368253"
+  ],
+  "architectural_notes": "Relocated ~290m WNW across Nguyen Huu Tho from erroneous collision on top of Lotte Mart Q.7 onto actual Sunrise City North Towers podium & X1/X2 compound (osm_1155368250/52/53, 27 Nguyen Huu Tho) aligned at Az 100.0deg; calibrated 35-floor height 132.0m -> 122.0m (35F x 3.3m + podium/crown), 0.00% road & water overlap.",
+  "before": {
+    "x": 391.89,
+    "z": 4310.33,
+    "ground_y": 4.417,
+    "rotation_y_rad": 1.3963,
+    "scale_xz": 1.0,
+    "world_span_xz_m": [
+      76.18,
+      199.75
+    ],
+    "height_m": 132.0,
+    "spatial_qa": {
+      "road_overlap_pct": 0.0,
+      "water_overlap_pct": 0.0,
+      "road_clearance_m": 10.96,
+      "water_clearance_m": 159.56,
+      "osm_iou_pct": 0.0,
+      "osm_cov_pct": 0.0
+    },
+    "source_glb_sha256": "737311224b777560d074d754103ff5ede5485081bf7ad2ab6b64733b066613b5"
+  },
+  "after": {
+    "x": 219.4,
+    "z": 4065.28,
+    "ground_y": 3.709,
+    "plinth_offset_m": -0.5,
+    "rotation_y_rad": -0.1745,
+    "azimuth_deg": 100.0,
+    "scale_xz": 1.0,
+    "world_span_xz_m": [
+      68.0,
+      98.0
+    ],
+    "height_m": 122.0,
+    "shift_from_before_m": 299.67,
+    "spatial_qa": {
+      "road_overlap_pct": 0.0,
+      "water_overlap_pct": 0.0,
+      "road_clearance_m": 12.55,
+      "water_clearance_m": 170.15,
+      "osm_iou_pct": 61.51,
+      "osm_cov_pct": 90.82
+    },
+    "glb_filename": "sunrise_city_north_central_south_p4_1to1.glb",
+    "glb_size_bytes": 5926640,
+    "glb_sha256": "b319f906b2651e14a4a0eb0be1fb2631d016de1c1ac77e1031afd7f30b71a3d7",
+    "geometry": {
+      "vertices": 101040,
+      "triangles": 67280,
+      "materials": 4,
+      "textures": 13,
+      "nan_inf_count": 0
+    },
+    "texture_compression": "JPEG Q82 512px (13 PBR textures preserved, 67,280 tris lossless)"
+  },
+  "qa_passed": true
+}

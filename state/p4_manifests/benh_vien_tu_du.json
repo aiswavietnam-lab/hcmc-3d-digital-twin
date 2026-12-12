@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_42_TUDU",
+  "landmark_id": "benh_vien_tu_du",
+  "name": "Bệnh viện Từ Dũ — 284 Cống Quỳnh (48.0m)",
+  "worker_id": "p3B3_4f8a",
+  "calibrated_at_utc": "2026-12-09T11:44:08Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "benh_vien_tu_du_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "reference_id": "ms_80501",
+  "world_anchor_xz": [
+    -1714.034,
+    1294.47
+  ],
+  "previous_registry_anchor_xz": [
+    -1702.9,
+    1318.96
+  ],
+  "anchor_correction_m": 26.9,
+  "ground_y_m": 10.705,
+  "height_m": 48.0,
+  "triangles": 32768,
+  "draw_calls": 8,
+  "uv_pct": 100.0,
+  "pbr_textures": 17,
+  "normal_maps": 0,
+  "size_bytes": 3319068,
+  "sha256": "d35ab3fd686df1aa15813514522e70dfd23252c4b17796de1ed8f4de0cf1e90c",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 40.89,
+    "iou_at_osm_pct": 52.03,
+    "road_overlap_at_reg_pct": 4.441,
+    "road_overlap_at_osm_pct": 7.368,
+    "mrr_m": [
+      75.93,
+      72.0
+    ],
+    "heading_deg": 0.0,
+    "heading_diff_deg": 30.85,
+    "max_y_m": 48.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 33.32,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      58.81,
+      45.36
+    ],
+    "osm_target_mrr_m": [
+      118.89,
+      80.56
+    ],
+    "heading_deg": 31.3,
+    "heading_diff_deg": 0.45,
+    "applied_rotation_deg": 31.35,
+    "applied_axis_scales": [
+      0.7728,
+      0.63
+    ],
+    "nan_inf": 0,
+    "min_y_m": 0.0,
+    "max_y_m": 48.0
+  }
+}

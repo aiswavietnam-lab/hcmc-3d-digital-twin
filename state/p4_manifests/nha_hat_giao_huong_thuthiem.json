@@ -1,0 +1,80 @@
+{
+  "schema": "HCMC_3D_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH31",
+  "worker_id": "p3B3_8c4e",
+  "timestamp_utc": "2026-12-11T05:54:00Z",
+  "landmark_id": "nha_hat_giao_huong_thuthiem",
+  "title": "Nhà hát Giao hưởng, Nhạc và Vũ kịch Thủ Thiêm (Ô 1.21, 10–12F, 42 m)",
+  "address": "Ô 1.21, Khu chức năng 1, Đường Nguyễn Thiện Thành (Chân cầu Ba Son), P. Thủ Thiêm, TP. Thủ Đức",
+  "tile_id": "T_E01_S00",
+  "osm_ground_truth_ids": [],
+  "before": {
+    "x": 1504.67,
+    "z": -23.58,
+    "ground_y": 3.204,
+    "rotation_y_rad": 1.0716,
+    "span_m": [
+      106.72,
+      88.32
+    ],
+    "height_m": 45.54,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 3.8,
+    "water_clearance_m": 107.61,
+    "osm_iou_pct": 0.0,
+    "osm_cov_pct": 0.0
+  },
+  "after": {
+    "x": 1501.67,
+    "z": -24.58,
+    "ground_y": 3.172,
+    "plinth_offset": -0.5,
+    "rotation_y_rad": 0.9076,
+    "azimuth_deg": 128.0,
+    "span_m": [
+      108.0,
+      86.0
+    ],
+    "height_m": 42.0,
+    "relocation_m": 3.16,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 15.14,
+    "water_clearance_m": 97.99,
+    "osm_iou_pct": 0.0,
+    "osm_cov_pct": 0.0
+  },
+  "glb_output": {
+    "filename": "nha_hat_giao_huong_thuthiem_p4_1to1.glb",
+    "raw_span_m": [
+      106.72,
+      46.34,
+      88.32
+    ],
+    "new_span_m": [
+      108.0,
+      42.5,
+      86.0
+    ],
+    "new_y_bounds_m": [
+      -0.5,
+      42.0
+    ],
+    "scale_xyz": [
+      1.012,
+      0.9171,
+      0.9737
+    ],
+    "tris": 30206,
+    "uv_pct": 100.0,
+    "images_count": 10,
+    "draw_calls": 4,
+    "nan_inf_count": 0,
+    "textures_compressed": false,
+    "size_bytes": 4238804,
+    "sha256": "8b8c578fa10cf206f1b1fe03ad4366cd85794c0d482717d619892ec070be17a4"
+  },
+  "qa_status": "PASS",
+  "architectural_notes": "Refined 1:1 placement inside planned Lot 1-21 riverside parcel (10,031 m2, bounded by Nguyen Thien Thanh, D6, N11) with maximized road clearance and 0.00% road/water overlap; calibrated height 45.54m -> 42.0m (10-12F symphony hall spec) with plinth_offset -0.5m."
+}

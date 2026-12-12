@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_22_UAH",
+  "landmark_id": "dh_kien_truc_tphcm",
+  "name": "ĐH Kiến trúc TP.HCM — 196 Pasteur (29.0m)",
+  "worker_id": "p3B3_8e7a",
+  "calibrated_at_utc": "2026-12-08T18:02:03Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "dh_kien_truc_tphcm_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "reference_id": "osm_1169331594",
+  "world_anchor_xz": [
+    -493.435,
+    -296.628
+  ],
+  "previous_registry_anchor_xz": [
+    -450.2,
+    -329.4
+  ],
+  "anchor_correction_m": 54.25,
+  "ground_y_m": 12.0,
+  "height_m": 28.96,
+  "triangles": 76870,
+  "draw_calls": 4,
+  "uv_pct": 100.0,
+  "pbr_textures": 13,
+  "normal_maps": 4,
+  "size_bytes": 6889636,
+  "sha256": "fee45551a0c5ea196d76f46e3177e85f478825867b3913969c773bd2c6c08bdc",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 3.18,
+    "iou_at_osm_pct": 29.43,
+    "road_overlap_at_reg_pct": 0.0,
+    "road_overlap_at_osm_pct": 0.107,
+    "mrr_m": [
+      59.67,
+      52.83
+    ],
+    "heading_deg": 0.0,
+    "heading_diff_deg": 43.0,
+    "max_y_m": 28.96
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 51.0,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      71.6,
+      57.06
+    ],
+    "osm_target_mrr_m": [
+      73.43,
+      63.71
+    ],
+    "heading_deg": 42.44,
+    "heading_diff_deg": 0.56,
+    "applied_rotation_deg": 42.5,
+    "applied_axis_scales": [
+      1.2,
+      1.08
+    ],
+    "nan_inf": 0,
+    "min_y_m": -0.8,
+    "max_y_m": 28.96
+  }
+}

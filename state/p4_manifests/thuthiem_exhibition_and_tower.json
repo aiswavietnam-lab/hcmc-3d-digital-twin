@@ -1,0 +1,82 @@
+{
+  "schema": "HCMC_3D_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH31",
+  "worker_id": "p3B3_8c4e",
+  "timestamp_utc": "2026-12-11T05:54:00Z",
+  "landmark_id": "thuthiem_exhibition_and_tower",
+  "title": "Trung tâm Triển lãm Quy hoạch TP.HCM & Tháp Điểm Nhấn Thủ Thiêm (5F+Tower, 168 m)",
+  "address": "Đường Ven sông Sài Gòn & Đại lộ Vòng Cung, KĐT mới Thủ Thiêm, P. An Khánh, TP. Thủ Đức",
+  "tile_id": "T_E01_S00",
+  "osm_ground_truth_ids": [
+    "osm_732223036"
+  ],
+  "before": {
+    "x": 1553.0,
+    "z": 615.29,
+    "ground_y": 3.242,
+    "rotation_y_rad": 0.3054,
+    "span_m": [
+      157.81,
+      132.53
+    ],
+    "height_m": 171.2,
+    "road_overlap_pct": 0.0718,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 0.0,
+    "water_clearance_m": 137.17,
+    "osm_iou_pct": 0.0,
+    "osm_cov_pct": 0.0
+  },
+  "after": {
+    "x": 1409.5,
+    "z": 423.9,
+    "ground_y": 3.393,
+    "plinth_offset": -0.5,
+    "rotation_y_rad": 2.9671,
+    "azimuth_deg": 10.0,
+    "span_m": [
+      80.0,
+      45.0
+    ],
+    "height_m": 168.0,
+    "relocation_m": 239.21,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 15.5,
+    "water_clearance_m": 68.12,
+    "osm_iou_pct": 88.49,
+    "osm_cov_pct": 100.0
+  },
+  "glb_output": {
+    "filename": "thuthiem_exhibition_and_tower_p4_1to1.glb",
+    "raw_span_m": [
+      157.81,
+      172.0,
+      132.53
+    ],
+    "new_span_m": [
+      80.0,
+      168.5,
+      45.0
+    ],
+    "new_y_bounds_m": [
+      -0.5,
+      168.0
+    ],
+    "scale_xyz": [
+      0.5069,
+      0.9797,
+      0.3396
+    ],
+    "tris": 73040,
+    "uv_pct": 100.0,
+    "images_count": 13,
+    "draw_calls": 4,
+    "nan_inf_count": 0,
+    "textures_compressed": true,
+    "size_bytes": 6381412,
+    "sha256": "980a40d724888c3105801d31138e33132d7309f1234d4b3cb69724cbee6c8d30"
+  },
+  "qa_status": "PASS",
+  "architectural_notes": "Relocated ~240m NW directly onto exact named OSM footprint of HCMC Planning Exhibition Center (osm_732223036, 3,186 m2, 85.0x55.6m); eliminated 0.07% road overlap to 0.00%, calibrated ensemble height 171.2m -> 168.0m with plinth_offset -0.5m and JPEG Q82 512px texture compression."
+}

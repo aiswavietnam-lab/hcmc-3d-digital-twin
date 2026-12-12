@@ -1,0 +1,63 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_18_CHUNGTICH",
+  "landmark_id": "bao_tang_chung_tich",
+  "name": "Bảo tàng Chứng tích Chiến tranh (19.8m)",
+  "worker_id": "p3B3_a72d",
+  "calibrated_at_utc": "2026-12-08T12:02:52Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "bao_tang_chung_tich_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "world_anchor_xz": [
+    -751.656,
+    30.883
+  ],
+  "previous_registry_anchor_xz": [
+    -754.5,
+    37.4
+  ],
+  "anchor_correction_m": 7.11,
+  "ground_y_m": 11.714,
+  "height_m": 19.76,
+  "triangles": 23750,
+  "draw_calls": 4,
+  "uv_pct": 100.0,
+  "pbr_textures": 13,
+  "normal_maps": 4,
+  "size_bytes": 4305504,
+  "sha256": "0870687f90f546494ca46fe592dbe956d96b77e487667bbd8dc91a0c52334c95",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 38.54,
+    "iou_at_osm_pct": 38.54,
+    "road_overlap_at_reg_pct": 0.0,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      86.08,
+      71.75
+    ],
+    "heading_deg": 37.11,
+    "heading_diff_deg": 3.26
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 68.41,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      54.74,
+      36.96
+    ],
+    "osm_target_mrr_m": [
+      59.23,
+      45.85
+    ],
+    "heading_deg": 43.62,
+    "heading_diff_deg": 3.24,
+    "applied_rotation_deg": 7.36,
+    "applied_axis_scales": [
+      0.6511,
+      0.5146
+    ],
+    "nan_inf": 0,
+    "min_y_m": -0.8,
+    "max_y_m": 19.76
+  }
+}

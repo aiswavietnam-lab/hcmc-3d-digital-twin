@@ -1,0 +1,69 @@
+{
+  "schema": "HCMC_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH24",
+  "worker_id": "p3B3_8f2b",
+  "audited_at_utc": "2026-12-10T09:00:54Z",
+  "landmark_id": "sc_vivocity_q7",
+  "title": "TTTM SC VivoCity Quận 7",
+  "address": "1058 Nguyễn Văn Linh, Tân Phong, Q.7",
+  "tile_id": "T_E00_S03",
+  "osm_reference_ids": [
+    "osm_362000989"
+  ],
+  "architectural_notes": "Aligned with SC VivoCity OSM footprint (osm_362000989, 1058 Nguyen Van Linh) at Az 168.9deg (rot_y +11.1deg); calibrated footprint 134.0x97.6m -> 202x76m and 5-floor + rooftop Skypark height 34.2m -> 25.0m, eliminating 2.69% road overlap to 0.00%.",
+  "before": {
+    "x": 534.29,
+    "z": 5504.19,
+    "ground_y": 3.177,
+    "rotation_y_rad": 0.0,
+    "scale_xz": 1.0,
+    "world_span_xz_m": [
+      134.0,
+      97.6
+    ],
+    "height_m": 34.24,
+    "spatial_qa": {
+      "road_overlap_pct": 2.6855,
+      "water_overlap_pct": 0.0,
+      "road_clearance_m": 0.0,
+      "water_clearance_m": 54.6,
+      "osm_iou_pct": 51.15,
+      "osm_cov_pct": 63.34
+    },
+    "source_glb_sha256": "998bc513b816090dacc9729540d0619a136564908a08a1fdc7acb13b5e7012b4"
+  },
+  "after": {
+    "x": 507.58,
+    "z": 5510.88,
+    "ground_y": 3.184,
+    "plinth_offset_m": -0.5,
+    "rotation_y_rad": 0.1937,
+    "azimuth_deg": 168.9,
+    "scale_xz": 1.0,
+    "world_span_xz_m": [
+      202.0,
+      72.0
+    ],
+    "height_m": 25.0,
+    "shift_from_before_m": 27.53,
+    "spatial_qa": {
+      "road_overlap_pct": 0.0,
+      "water_overlap_pct": 0.0,
+      "road_clearance_m": 3.01,
+      "water_clearance_m": 42.44,
+      "osm_iou_pct": 79.19,
+      "osm_cov_pct": 87.03
+    },
+    "glb_filename": "sc_vivocity_q7_p4_1to1.glb",
+    "glb_size_bytes": 5848104,
+    "glb_sha256": "ae8ad971d7e0b2f4ba1ee2e9fb73e6ae49064c096d78e1ef32404e23c6e3ef10",
+    "geometry": {
+      "vertices": 63300,
+      "triangles": 41580,
+      "materials": 4,
+      "textures": 13,
+      "nan_inf_count": 0
+    }
+  },
+  "qa_passed": true
+}

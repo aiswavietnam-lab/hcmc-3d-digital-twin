@@ -1,0 +1,62 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "HERO_LOD3_07_NHAHATTP",
+  "landmark_id": "nha_hat_thanh_pho",
+  "name": "Nhà hát Thành phố Hồ Chí Minh (28.0m)",
+  "worker_id": "p3B3_9f2a",
+  "calibrated_at_utc": "2026-12-07T11:48:39Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "nha_hat_thanh_pho_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "world_anchor_xz": [
+    462.408,
+    340.086
+  ],
+  "previous_registry_anchor_xz": [
+    356.61,
+    389.27
+  ],
+  "anchor_correction_m": 116.67,
+  "ground_y_m": 7.906,
+  "height_m": 28.0,
+  "triangles": 55715,
+  "draw_calls": 5,
+  "uv_pct": 100.0,
+  "pbr_textures": 18,
+  "normal_maps": 5,
+  "size_bytes": 6965764,
+  "sha256": "2461fd1344e8016c7ad4047fd943b43439238e5f7da8c52828041aeb6b6e6508",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 0.0,
+    "iou_at_osm_pct": 64.91,
+    "road_overlap_at_osm_pct": 3.097,
+    "mrr_m": [
+      45.94,
+      29.15
+    ],
+    "heading_deg": 132.1,
+    "heading_diff_deg": 0.03
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 68.41,
+    "road_overlap_at_osm_pct": 1.035,
+    "mrr_m": [
+      55.93,
+      26.07
+    ],
+    "osm_target_mrr_m": [
+      64.92,
+      32.34
+    ],
+    "heading_deg": 132.49,
+    "heading_diff_deg": 0.37,
+    "applied_rotation_deg": 0.53,
+    "applied_axis_scales": [
+      1.2154,
+      0.8944
+    ],
+    "nan_inf": 0,
+    "min_y_m": -0.35,
+    "max_y_m": 28.0
+  }
+}

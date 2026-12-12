@@ -1,0 +1,111 @@
+{
+  "id": "quang_truong_trung_tam_thuthiem",
+  "name": "Quảng trường Trung tâm Thủ Thiêm",
+  "phase": "PHASE_4_HERO_1TO1_PRECISION_AUDIT",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH32",
+  "worker_id": "p3B3_cab6",
+  "tile_id": "T_E01_S00",
+  "lod_tier": "LOD3_HERO",
+  "source_glb_drive_id": "1Ou-VbMESDWcQWYrbPJjXE93iN8Ef5eNj",
+  "calibrated_glb_filename": "quang_truong_trung_tam_thuthiem_p4_1to1.glb",
+  "world_anchor_xz": [
+    1807.9,
+    586.2
+  ],
+  "ground_y": 2.4,
+  "plinth_offset": -0.5,
+  "azimuth_deg": 15.0,
+  "span_xz_m": [
+    170.0,
+    180.0
+  ],
+  "height_m": 16.0,
+  "relocation_m": 10.0,
+  "before_state": {
+    "anchor_xz": [
+      1807.9,
+      576.2
+    ],
+    "azimuth_deg": 0.0,
+    "bbox": {
+      "min": [
+        -87.6,
+        -0.8,
+        -90.16
+      ],
+      "max": [
+        82.6,
+        17.426,
+        90.16
+      ],
+      "span": [
+        170.2,
+        18.23,
+        180.32
+      ],
+      "center_offset_xz": [
+        -2.5,
+        0.0
+      ]
+    },
+    "spatial_qa": {
+      "road_ov_pct": 0.11,
+      "water_ov_pct": 0.0,
+      "bldg_ov_pct": 0.0,
+      "road_clr_m": 0.0,
+      "water_clr_m": 61.84,
+      "bldg_clr_m": 42.77
+    }
+  },
+  "after_state": {
+    "anchor_xz": [
+      1807.9,
+      586.2
+    ],
+    "azimuth_deg": 15.0,
+    "bbox": {
+      "min": [
+        -85.0,
+        -0.5,
+        -90.0
+      ],
+      "max": [
+        85.0,
+        16.0,
+        90.0
+      ],
+      "span": [
+        170.0,
+        16.5,
+        180.0
+      ]
+    },
+    "spatial_qa": {
+      "road_ov_pct": 0.0,
+      "water_ov_pct": 0.0,
+      "bldg_ov_pct": 0.0,
+      "road_clr_m": 14.61,
+      "water_clr_m": 76.41,
+      "bldg_clr_m": 55.95
+    }
+  },
+  "geometry_pbr_qa": {
+    "triangles": 72776,
+    "draw_calls": 4,
+    "uv_pct": 100.0,
+    "embedded_images": 10,
+    "normal_maps": 3,
+    "emissive_maps": 2,
+    "nan_inf_count": 0,
+    "size_bytes": 6870432,
+    "size_mb": 6.87,
+    "sha256": "f92f0d80818b988ff8f9505d37b8aef275b8a63f3ed19ea098eb51b3189705e7",
+    "qa_passed": true,
+    "texture_compression": "1024px JPEG Q85 PBR re-pack (100% geometry/UV/map-count preserved)"
+  },
+  "architectural_notes": "Quy hoạch lõi Quảng trường Trung tâm Thủ Thiêm 20,13–20,72 ha (pavilion cao 16 m, trục xoay 15° khớp lưới đường N12/D10/D1, dịch 10 m Nam thoát hoàn toàn Đường D1 & N12).",
+  "verified_sources": [
+    "https://www.dqmcorp.vn/quang-truong-trung-tam-va-cong-vien-bo-song",
+    "https://tienphong.vn/quang-truong-thu-thiem-bieu-tuong-van-hoa-cua-tp-hcm-post1065039.tpo"
+  ]
+}

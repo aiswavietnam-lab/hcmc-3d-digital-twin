@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_36_ABTOWER",
+  "landmark_id": "ab_tower_le_lai",
+  "name": "A&B Tower — 76A Lê Lai (114.0m)",
+  "worker_id": "p3B3_2c5d",
+  "calibrated_at_utc": "2026-12-09T06:04:08Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "ab_tower_le_lai_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers",
+  "reference_id": "osm_165395844",
+  "world_anchor_xz": [
+    -497.729,
+    1028.324
+  ],
+  "previous_registry_anchor_xz": [
+    -450.64,
+    1001.26
+  ],
+  "anchor_correction_m": 54.31,
+  "ground_y_m": 7.609,
+  "height_m": 114.0,
+  "triangles": 10372,
+  "draw_calls": 8,
+  "uv_pct": 0.0,
+  "pbr_textures": 0,
+  "normal_maps": 0,
+  "size_bytes": 1149468,
+  "sha256": "203dd3f1c84409a577b0e7dba783b9aff51959f467d3a0f0a157c04f34b99384",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 0.0,
+    "iou_at_osm_pct": 42.08,
+    "road_overlap_at_reg_pct": 0.957,
+    "road_overlap_at_osm_pct": 9.424,
+    "mrr_m": [
+      56.0,
+      46.0
+    ],
+    "heading_deg": 0.0,
+    "heading_diff_deg": 22.5,
+    "max_y_m": 114.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 93.79,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      39.9,
+      28.21
+    ],
+    "osm_target_mrr_m": [
+      39.83,
+      28.21
+    ],
+    "heading_deg": 157.07,
+    "heading_diff_deg": 0.43,
+    "applied_rotation_deg": -23.0,
+    "applied_axis_scales": [
+      0.7112,
+      0.6132
+    ],
+    "nan_inf": 0,
+    "min_y_m": 0.0,
+    "max_y_m": 114.0
+  }
+}

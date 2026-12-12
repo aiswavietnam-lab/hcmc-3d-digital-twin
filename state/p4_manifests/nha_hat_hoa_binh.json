@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_24_HOABINH",
+  "landmark_id": "nha_hat_hoa_binh",
+  "name": "Nhà hát Hòa Bình — 240 Đường 3/2 (29.0m)",
+  "worker_id": "p3B3_8e7a",
+  "calibrated_at_utc": "2026-12-08T18:02:29Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "nha_hat_hoa_binh_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "reference_id": "ms_30813",
+  "world_anchor_xz": [
+    -2209.249,
+    863.694
+  ],
+  "previous_registry_anchor_xz": [
+    -2190.07,
+    882.98
+  ],
+  "anchor_correction_m": 27.2,
+  "ground_y_m": 12.0,
+  "height_m": 28.96,
+  "triangles": 26950,
+  "draw_calls": 4,
+  "uv_pct": 100.0,
+  "pbr_textures": 13,
+  "normal_maps": 4,
+  "size_bytes": 4574812,
+  "sha256": "2de4d2e076860f705f8d7a7999020dee0b5c38db9103ea5ba93d41ce7d0959d9",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 24.72,
+    "iou_at_osm_pct": 32.67,
+    "road_overlap_at_reg_pct": 0.0,
+    "road_overlap_at_osm_pct": 19.493,
+    "mrr_m": [
+      99.0,
+      86.4
+    ],
+    "heading_deg": 148.0,
+    "heading_diff_deg": 79.36,
+    "max_y_m": 28.96
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 54.17,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      69.41,
+      48.29
+    ],
+    "osm_target_mrr_m": [
+      94.01,
+      63.53
+    ],
+    "heading_deg": 47.76,
+    "heading_diff_deg": 0.4,
+    "applied_rotation_deg": 79.86,
+    "applied_axis_scales": [
+      0.6992,
+      0.5589
+    ],
+    "nan_inf": 0,
+    "min_y_m": -0.8,
+    "max_y_m": 28.96
+  }
+}

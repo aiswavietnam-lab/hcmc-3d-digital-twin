@@ -1,0 +1,57 @@
+{
+  "id": "d_edge_thao_dien",
+  "name": "d'Edge Thảo Điền (207 Nguyễn Văn Hưởng — 2 Tháp Aire & Breze 22 tầng)",
+  "folder": "vinhomes_binhthanh",
+  "tile_id": "T_E02_N01",
+  "world_anchor_xz_before": [
+    3694.1,
+    -2676.1
+  ],
+  "world_anchor_xz": [
+    3697.1,
+    -2675.1
+  ],
+  "rotation_y_rad_before": 0.3491,
+  "rotation_y_rad": 0.18326,
+  "height_m_before": 92.0,
+  "height_m": 88.0,
+  "span_m_before": [
+    87.874,
+    66.586
+  ],
+  "span_m_after": [
+    66.0,
+    48.0
+  ],
+  "shift_m": 3.16,
+  "angle_delta_deg": 9.5,
+  "road_overlap_pct_before": 3.816,
+  "road_overlap_pct_after": 0.0,
+  "road_clearance_m_after": 9.92,
+  "ground_truth_ref": "Real 1:1 spec (8,000 m2 plot × 40% = 3,168 m2 podium 66×48m, 22F 88.0m) + T_E02_N01 OSM road grid (Xuân Thủy / Ngô Quang Huy)",
+  "glb_audit": {
+    "size_bytes": 5314272,
+    "sha256": "1e7f121679d957e4a197fab9c6bfa8fbc97fee78a45970902219b67812a7cc9a",
+    "triangles": 35900,
+    "draw_calls": 4,
+    "uv_primitives": "4/4",
+    "images": 13,
+    "materials": 4,
+    "nan_inf_count": 0,
+    "bbox_min": [
+      -33.0,
+      -0.765,
+      -24.0
+    ],
+    "bbox_max": [
+      33.0,
+      87.235,
+      24.0
+    ],
+    "span_m": [
+      66.0,
+      88.0,
+      48.0
+    ]
+  }
+}

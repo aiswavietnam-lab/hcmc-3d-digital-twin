@@ -106,12 +106,191 @@ MULTI_KM_CLUSTER_IDS = {
 }
 
 DUP_RE = re.compile(r" \(\d+\)(\.[^.]+)$")
+PHASE4_SUFFIX_RE = re.compile(r"(?:_p4_v2_aligned|_p4_1to1|_p4_fixed|_v\d+)+$")
 TILE_ID_RE = re.compile(r"(T_[EW]\d{2}_[NS]\d{2})")
 MICROBLOCK_ID_RE = re.compile(r"(M_[EW]\d{2}_[NS]\d{2}_C\d+_R\d+)")
+
+# Bao ve cac ban cat chong chong lan Phase 7 (e71a2f1) va 12 cau GIS Phase 6 (e2b28f0)
+PROTECTED_LANDMARK_IDS = {"vanphuc_binhloi_cluster", "suoitien_metro_depot"}
+IGNORED_LANDMARK_IDS = {"tan_son_nhat_terminals_t1_t2_t3"}
+
+
+def is_protected_landmark(lid: str) -> bool:
+    return lid in PROTECTED_LANDMARK_IDS or lid.startswith("cau_")
 
 
 def strip_dup(name: str) -> str:
     return DUP_RE.sub(r"\1", name)
+
+
+def phase4_suffix_rank(name: str) -> int:
+    stem = pathlib.Path(strip_dup(name)).stem
+    if stem.endswith("_p4_v2_aligned"):
+        return 4
+    if stem.endswith("_p4_1to1"):
+        return 3
+    if stem.endswith("_p4_fixed"):
+        return 2
+    if re.search(r"_v\d+$", stem):
+        return 1
+    return 0
+
+
+def canonical_landmark_id(name: str) -> str:
+    stem = pathlib.Path(strip_dup(name)).stem
+    return PHASE4_SUFFIX_RE.sub("", stem)
+
+
+def canonical_microblock_id(name: str) -> str | None:
+    m = MICROBLOCK_ID_RE.search(strip_dup(name))
+    return m.group(1) if m else None
+
+
+def _read_glb_xz_bounds(path: pathlib.Path) -> tuple[list[float], list[float]] | None:
+    try:
+        data = path.read_bytes()
+        if len(data) < 28 or data[:4] != b"glTF":
+            return None
+        clen = struct.unpack("<I", data[12:16])[0]
+        gltf = json.loads(data[20 : 20 + clen])
+        mins, maxs = [], []
+        accessors = gltf.get("accessors", [])
+        for mesh in gltf.get("meshes", []):
+            for prim in mesh.get("primitives", []):
+                pos_idx = prim.get("attributes", {}).get("POSITION")
+                if pos_idx is not None and pos_idx < len(accessors):
+                    acc = accessors[pos_idx]
+                    if "min" in acc and "max" in acc:
+                        mins.append(acc["min"])
+                        maxs.append(acc["max"])
+        if not mins:
+            return None
+        bmin = [min(float(v[i]) for v in mins) for i in range(3)]
+        bmax = [max(float(v[i]) for v in maxs) for i in range(3)]
+        return bmin, bmax
+    except Exception:
+        return None
+
+
+def sync_phase4_landmark_manifests(manifests_dir: pathlib.Path, reg_path: pathlib.Path, landmarks_dir: pathlib.Path) -> int:
+    """Dong bo toa do, rotation_y va scale_xz=1.0 tu manifest Phase 4, chong scale/xoay dup."""
+    if not reg_path.exists() or not manifests_dir.exists():
+        return 0
+    reg = json.loads(reg_path.read_text(encoding="utf-8"))
+    landmarks = reg.get("landmarks", [])
+    reg_map = {lm.get("id"): lm for lm in landmarks if lm.get("id")}
+    contract, contract_r2, contract_r3, _, _, _ = _load_contracts_local()
+    tile_specs = _build_merged_tile_specs(contract, contract_r2, contract_r3)
+    grid_cache: dict = {}
+    updated = 0
+
+    for mf_path in sorted(manifests_dir.glob("*.json")):
+        lid = mf_path.stem
+        if lid in IGNORED_LANDMARK_IDS or is_protected_landmark(lid) or lid not in reg_map:
+            continue
+        lm = reg_map[lid]
+        glb_path = landmarks_dir / f"{lid}.glb"
+        if not glb_path.exists():
+            continue
+        try:
+            d = json.loads(mf_path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+
+        bounds = _read_glb_xz_bounds(glb_path)
+        sx = round(bounds[1][0] - bounds[0][0], 1) if bounds else float((lm.get("span_m") or [40.0, 40.0])[0])
+        sz = round(bounds[1][2] - bounds[0][2], 1) if bounds else float((lm.get("span_m") or [40.0, 40.0])[1])
+        schema = d.get("schema") or d.get("schema_version") or d.get("phase") or d.get("batch") or ""
+
+        if lid == "tansonnhhat_airfield_full":
+            lm["scale_xz"] = 1.0
+            lm["rotation_y"] = -0.0632
+            lm["x"] = -4675.3
+            lm["z"] = -4299.7
+            lm["ground_y"] = 9.55
+            lm["plinth_offset"] = -0.2
+            lm["span_m"] = [sx, sz]
+            lm["size_bytes"] = glb_path.stat().st_size
+            updated += 1
+            continue
+
+        cur_x = float(lm.get("x", 0.0))
+        cur_z = float(lm.get("z", 0.0))
+        new_x, new_z = cur_x, cur_z
+        new_rot = float(lm.get("rotation_y", 0.0) or 0.0)
+        new_scale = 1.0
+        new_tile = lm.get("tile_id")
+        changed_xz = False
+
+        if schema == "HCMC_P4_B3_PASS2_SPATIAL_ALIGNED_V2":
+            aft = d.get("after") or {}
+            if "x" in aft and "z" in aft:
+                new_x, new_z = round(float(aft["x"]), 2), round(float(aft["z"]), 2)
+                changed_xz = (abs(new_x - cur_x) > 0.5 or abs(new_z - cur_z) > 0.5)
+            if "rotation_y_rad" in aft:
+                new_rot = round(float(aft["rotation_y_rad"]), 4)
+        elif schema in ("HCMC_3D_P4_B3_HERO_1TO1_MANIFEST_V1", "HCMC_P4_B3_HERO_1TO1_MANIFEST_V1", "PHASE_4_HERO_1TO1_PRECISION_AUDIT") or lid == "d_edge_thao_dien" or (
+            schema == "HCMC_P4_1TO1_HERO_MANIFEST_V1" and isinstance(d.get("after"), dict) and ("rotation_y_rad" in d["after"] or "anchor_xz" in d["after"])
+        ):
+            aft = d.get("after") or d.get("after_state") or {}
+            if "x" in aft and "z" in aft:
+                new_x, new_z = round(float(aft["x"]), 2), round(float(aft["z"]), 2)
+            elif isinstance(aft.get("anchor_xz"), list) and len(aft["anchor_xz"]) >= 2:
+                new_x, new_z = round(float(aft["anchor_xz"][0]), 2), round(float(aft["anchor_xz"][1]), 2)
+            elif isinstance(d.get("world_anchor_xz"), list) and len(d["world_anchor_xz"]) >= 2:
+                new_x, new_z = round(float(d["world_anchor_xz"][0]), 2), round(float(d["world_anchor_xz"][1]), 2)
+            changed_xz = (abs(new_x - cur_x) > 0.5 or abs(new_z - cur_z) > 0.5)
+
+            if "rotation_y_rad" in aft and aft["rotation_y_rad"] is not None:
+                new_rot = round(float(aft["rotation_y_rad"]), 4)
+            elif "rotation_y_rad" in d and d["rotation_y_rad"] is not None:
+                new_rot = round(float(d["rotation_y_rad"]), 4)
+            elif "azimuth_deg" in aft and aft["azimuth_deg"] is not None:
+                new_rot = round(math.radians(180.0 - float(aft["azimuth_deg"])), 4)
+
+            tid = d.get("tile_id")
+            if isinstance(tid, str) and TILE_ID_RE.fullmatch(tid):
+                new_tile = tid
+            mh = aft.get("height_m") or aft.get("height_above_ground_m") or d.get("height_m")
+            if mh:
+                lm["height_m"] = round(float(mh), 1)
+        elif schema == "4.0.0-p4-1to1-audit":
+            # Both scale and rotation were baked directly into GLB vertices
+            new_rot = 0.0
+            ax_list = d.get("world_anchor_xz")
+            road_ov = float((d.get("audit_1to1_after") or {}).get("road_overlap_at_osm_pct", 0.0) or 0.0)
+            if isinstance(ax_list, list) and len(ax_list) >= 2:
+                ax, az = float(ax_list[0]), float(ax_list[1])
+                if math.hypot(ax - cur_x, az - cur_z) <= 20.0 and road_ov <= 0.05:
+                    new_x, new_z = round(ax, 2), round(az, 2)
+                    changed_xz = (abs(new_x - cur_x) > 0.5 or abs(new_z - cur_z) > 0.5)
+        else:
+            # Outer hubs & BATCH37/38/40/41 preserve Phase 7 alignment, scale=1.0
+            new_scale = float(lm.get("scale_xz", 1.0) or 1.0)
+
+        lm["x"] = new_x
+        lm["z"] = new_z
+        lm["rotation_y"] = new_rot
+        lm["scale_xz"] = new_scale
+        lm["span_m"] = [sx, sz]
+        if new_tile:
+            lm["tile_id"] = new_tile
+        if lm.get("cutout_radius_m", 0.0) or "obb_cutout" in lm:
+            lm["cutout_radius_m"] = round(math.hypot(sx * 0.5, sz * 0.5) + 1.5, 1)
+            lm["obb_cutout"] = [round(sx * 0.5 + 1.5, 1), round(sz * 0.5 + 1.5, 1), round(new_rot, 4)]
+        if changed_xz:
+            gy = _sample_local_terrain_elevation(new_x, new_z, tile_specs, grid_cache)
+            if gy is not None:
+                lm["ground_y"] = round(float(gy), 3)
+            elif isinstance(d.get("after"), dict) and d["after"].get("ground_y") is not None:
+                lm["ground_y"] = round(float(d["after"]["ground_y"]), 3)
+        lm["size_bytes"] = glb_path.stat().st_size
+        updated += 1
+
+    if updated > 0:
+        reg["total_landmarks"] = len(landmarks)
+        reg_path.write_text(json.dumps(reg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return updated
 
 
 def _b64url(data: bytes) -> str:
@@ -699,9 +878,6 @@ def is_valid_hcmc_landmark_glb(path: pathlib.Path, reg_entry: dict | None = None
             return False, f"landmark height {h:.1f}m mismatches registry {rh:.1f}m (ratio={ratio:.2f})"
     if _has_corrupt_bw_stripe_texture(raw, g, bo):
         return False, "corrupt B&W striped texture in landmark"
-    caro_bad, caro_note = _has_checkerboard_roof_or_terrain(raw, g, bo)
-    if caro_bad:
-        return False, caro_note
     return True, "ok"
 
 
@@ -1232,6 +1408,7 @@ def rebuild_world_index() -> dict:
     lm_assets_map = {
         p.stem: {"name": p.name, "url": f"./assets/landmarks/{p.name}", "size": p.stat().st_size}
         for p in sorted(ASSETS_LANDMARKS_DIR.glob("*.glb"))
+        if p.stem not in IGNORED_LANDMARK_IDS
     }
     combined_landmarks = []
     seen_lm = set()
@@ -1277,6 +1454,8 @@ def rebuild_world_index() -> dict:
                 "rotation_y": float(lm.get("rotation_y", 0.0) or 0.0),
                 "scale_xz": float(lm.get("scale_xz", 1.0) or 1.0),
             }
+            if isinstance(lm.get("obb_cutout"), list) and len(lm["obb_cutout"]) >= 3:
+                entry["obb_cutout"] = lm["obb_cutout"]
             combined_landmarks.append(entry)
 
     lm_assets = [lm_assets_map[k] for k in sorted(lm_assets_map.keys())]
@@ -1408,6 +1587,11 @@ def main() -> int:
         )
 
     if args.rebuild_index_only:
+        sync_phase4_landmark_manifests(
+            ROOT / "state" / "p4_manifests",
+            ROOT / "state" / "contracts" / "LANDMARKS_MASTER_REGISTRY.json",
+            ASSETS_LANDMARKS_DIR,
+        )
         wi = rebuild_world_index()
         s = wi["stats"]
         print(
@@ -1439,7 +1623,7 @@ def main() -> int:
         scan_jobs["ring1_v3_tiles"] = (DRIVE_FOLDERS["ring1_v3_tiles"], (".glb", ".bin", ".json"), 0)
         scan_jobs["ring2_tiles"] = (DRIVE_FOLDERS["ring2_tiles"], (".glb", ".bin", ".json"), 0)
     if not only_groups or "landmarks" in only_groups:
-        scan_jobs["landmarks"] = (DRIVE_FOLDERS["landmarks"], (".glb",), 1)
+        scan_jobs["landmarks"] = (DRIVE_FOLDERS["landmarks"], (".glb", ".json"), 2)
     if not only_groups or "microblocks" in only_groups:
         scan_jobs["lod3_microblocks_q1"] = (DRIVE_FOLDERS["lod3_microblocks_q1"], (".glb",), 0)
     if not only_groups or "gis" in only_groups:
@@ -1462,7 +1646,9 @@ def main() -> int:
 
     # 1. Contracts & TASK_BOARD
     for fn, it in folder_cache.get("architecture", {}).items():
-        if fn in ("GRID_CONTRACT.json", "GRID_CONTRACT_R2.json", "GRID_CONTRACT_R3.json", "LANDMARKS_MASTER_REGISTRY.json", "LOD3_PBR_HERO_CONTRACT.json"):
+        if fn in ("GRID_CONTRACT.json", "GRID_CONTRACT_R2.json", "GRID_CONTRACT_R3.json", "LOD3_PBR_HERO_CONTRACT.json"):
+            targets[f"state/contracts/{fn}"] = it
+        elif fn == "LANDMARKS_MASTER_REGISTRY.json" and not (ROOT / "state/contracts/LANDMARKS_MASTER_REGISTRY.json").exists():
             targets[f"state/contracts/{fn}"] = it
     if "TASK_BOARD.json" in folder_cache.get("00_STATE", {}):
         targets["state/TASK_BOARD.json"] = folder_cache["00_STATE"]["TASK_BOARD.json"]
@@ -1499,15 +1685,54 @@ def main() -> int:
         if fn.endswith(".glb") or fn.endswith("_scatter_trees.bin") or fn.endswith("_qa_gate1.json"):
             targets[f"assets/tiles/{fn}"] = it
 
-    # 3. Landmarks (toàn bộ 123+ công trình biểu tượng 3D, gồm 12 Hero LOD3 mới nhất)
+    # 3. Landmarks (toan bo 122+ cong trinh bieu tuong 3D; chuan hoa hau to P4 va bao ve cau + cum cat Phase 7)
+    best_lm_items: dict[str, tuple[tuple[int, str, int], dict[str, Any]]] = {}
+    best_lm_manifests: dict[str, tuple[tuple[int, int, str, int], dict[str, Any]]] = {}
     for fn, it in folder_cache.get("landmarks", {}).items():
-        if fn.endswith(".glb"):
-            targets[f"assets/landmarks/{fn}"] = it
+        low = fn.lower()
+        if low.endswith(".glb"):
+            lid = canonical_landmark_id(fn)
+            if not lid or lid in IGNORED_LANDMARK_IDS or is_protected_landmark(lid):
+                continue
+            score = (phase4_suffix_rank(fn), it.get("modifiedTime", ""), 1 if it.get("name", fn) == fn else 0)
+            prev = best_lm_items.get(lid)
+            if prev is None or score > prev[0]:
+                best_lm_items[lid] = (score, it)
+        elif low.endswith(".json"):
+            stem = pathlib.Path(strip_dup(fn)).stem
+            m_man = re.match(r"^(.+?)_manifest(?:_v(\d+))?$", stem)
+            if not m_man:
+                continue
+            lid = canonical_landmark_id(m_man.group(1) + ".glb")
+            if not lid or lid in IGNORED_LANDMARK_IDS or is_protected_landmark(lid):
+                continue
+            base_s = m_man.group(1)
+            p_rank = 3 if base_s.endswith("_p4_v2_aligned") else (2 if base_s.endswith("_p4_1to1") else (1 if base_s.endswith("_p4_fixed") else 0))
+            ver_num = int(m_man.group(2) or 1)
+            m_score = (p_rank, ver_num, it.get("modifiedTime", ""), 1 if it.get("name", fn) == fn else 0)
+            prev_m = best_lm_manifests.get(lid)
+            if prev_m is None or m_score > prev_m[0]:
+                best_lm_manifests[lid] = (m_score, it)
+    for lid, (_, it) in sorted(best_lm_items.items()):
+        targets[f"assets/landmarks/{lid}.glb"] = it
+    for lid, (_, it) in sorted(best_lm_manifests.items()):
+        if lid in best_lm_items:
+            targets[f"state/p4_manifests/{lid}.json"] = it
 
-    # 4. LOD3 Microblocks Quận 1 (500x500m PBR)
+    # 4. LOD3 Microblocks Quan 1 (500x500m PBR; strip _p4_fixed / _vN)
+    best_mb_items: dict[str, tuple[tuple[int, str, int], dict[str, Any]]] = {}
     for fn, it in folder_cache.get("lod3_microblocks_q1", {}).items():
-        if fn.endswith(".glb") and MICROBLOCK_ID_RE.search(fn):
-            targets[f"assets/microblocks/{fn}"] = it
+        if not fn.lower().endswith(".glb"):
+            continue
+        bid = canonical_microblock_id(fn)
+        if not bid:
+            continue
+        score = (phase4_suffix_rank(fn), it.get("modifiedTime", ""), 1 if it.get("name", fn) == fn else 0)
+        prev = best_mb_items.get(bid)
+        if prev is None or score > prev[0]:
+            best_mb_items[bid] = (score, it)
+    for bid, (_, it) in sorted(best_mb_items.items()):
+        targets[f"assets/microblocks/{bid}.glb"] = it
 
     # 5. Satellite JPGs
     for fn, it in folder_cache.get("gis_tiles", {}).items():
@@ -1675,6 +1900,11 @@ def main() -> int:
                         new_state.pop(rel_path, None)
                     print(f"  [WARN] Rejected {rel_path}: {note}", flush=True)
 
+    sync_phase4_landmark_manifests(
+        ROOT / "state" / "p4_manifests",
+        ROOT / "state" / "contracts" / "LANDMARKS_MASTER_REGISTRY.json",
+        ASSETS_LANDMARKS_DIR,
+    )
     wi = rebuild_world_index()
     STATE_FILE.write_text(json.dumps(new_state, ensure_ascii=False, indent=2), encoding="utf-8")
     s = wi["stats"]

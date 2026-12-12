@@ -1,0 +1,36 @@
+{
+  "landmark_id": "viettel_complex_cmt8_q10",
+  "name": "Viettel Complex (285 CMT8, Q.10)",
+  "folder": "cbd_skyscrapers",
+  "tile_id": "T_W01_S00",
+  "world_anchor_xz": [
+    -2234.3,
+    152.36
+  ],
+  "lod_tier": "LOD3_HERO_P4_1TO1",
+  "worker_id": "p3B3_8c2f",
+  "batch": "P4_B3_HERO_1TO1_AUDIT_BATCH41",
+  "height_m": 130.0,
+  "min_y_m": -0.5,
+  "span_xyz_m": [
+    88.35,
+    130.5,
+    75.675
+  ],
+  "triangles": 40666,
+  "vertices": 61758,
+  "draw_calls": 4,
+  "uv_pct": 100.0,
+  "pbr_images": 10,
+  "normal_maps": 4,
+  "seated_base_verts": 12,
+  "scale_y_applied": 0.98634,
+  "size_bytes": 5074552,
+  "sha256": "4e70eb4911ff827950c5fead737ba9ffe5f0e13ffed509e960815293e4b36b5c",
+  "nan_inf": 0,
+  "qa_pass": true,
+  "sources": [
+    "https://www.officesaigon.vn/viettel-complex-building.html",
+    "https://maisonoffice.vn/cho-thue-van-phong-tphcm/quan-10/viettel-complex-building/"
+  ]
+}

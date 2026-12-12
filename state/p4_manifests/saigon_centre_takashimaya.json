@@ -1,0 +1,62 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "HERO_LOD3_11_SAIGONCENTRE",
+  "landmark_id": "saigon_centre_takashimaya",
+  "name": "Saigon Centre Tower 1 & 2 / Takashimaya (193.0m)",
+  "worker_id": "p3B3_4c7d",
+  "calibrated_at_utc": "2026-12-07T15:01:00Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "saigon_centre_takashimaya_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers",
+  "world_anchor_xz": [
+    208.616,
+    728.684
+  ],
+  "previous_registry_anchor_xz": [
+    199.9,
+    747.98
+  ],
+  "anchor_correction_m": 21.17,
+  "ground_y_m": 7.001,
+  "height_m": 193.0,
+  "triangles": 64107,
+  "draw_calls": 6,
+  "uv_pct": 100.0,
+  "pbr_textures": 22,
+  "normal_maps": 6,
+  "size_bytes": 6946956,
+  "sha256": "4e4ec2d7c47ea028effeec47fec4ac7182514919f76e0363e469a3865fc9a76b",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 80.03,
+    "iou_at_osm_pct": 55.9,
+    "road_overlap_at_osm_pct": 10.272,
+    "mrr_m": [
+      109.99,
+      94.24
+    ],
+    "heading_deg": 66.27,
+    "heading_diff_deg": 0.63
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 93.52,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      120.0,
+      111.26
+    ],
+    "osm_target_mrr_m": [
+      119.79,
+      111.24
+    ],
+    "heading_deg": 67.44,
+    "heading_diff_deg": 0.54,
+    "applied_rotation_deg": 1.15,
+    "applied_axis_scales": [
+      1.0908,
+      1.1806
+    ],
+    "nan_inf": 0,
+    "min_y_m": -0.35,
+    "max_y_m": 193.0
+  }
+}

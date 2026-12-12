@@ -1,0 +1,76 @@
+{
+  "id": "cangio_mangrove_biosphere",
+  "title": "Rừng Sác Cần Giờ – Vàm Sát & Cầu Dân Xây",
+  "batch": "P4_B3_HERO_1TO1_AUDIT_BATCH37",
+  "worker": "p3B3_5c8a",
+  "tile_id": "T_E10_S20",
+  "anchor_xz": [
+    19492.8,
+    40243.0
+  ],
+  "wgs84": [
+    10.415,
+    106.875
+  ],
+  "real_world_1to1_reference": "KDL sinh thái Vàm Sát 2.000 ha (vùng đệm Rừng ngập mặn Cần Giờ), Tháp Tang Bồng 26-28 m + cột thu lôi/đỉnh 38 m",
+  "source_glb": "cangio_mangrove_biosphere.glb",
+  "calibrated_glb": "cangio_mangrove_biosphere_p4_1to1.glb",
+  "before": {
+    "size_bytes": 3434560,
+    "size_mb": 3.435,
+    "vertices": 79666,
+    "triangles": 46520,
+    "uv_coverage_pct": 0.0,
+    "images": 0,
+    "normal_maps": 0,
+    "bbox_min": [
+      -1320.0,
+      0.0,
+      -1050.0
+    ],
+    "bbox_max": [
+      1320.0,
+      38.0,
+      1050.0
+    ],
+    "span_xyz": [
+      2640.0,
+      38.0,
+      2100.0
+    ]
+  },
+  "after": {
+    "size_bytes": 4601320,
+    "size_mb": 4.601,
+    "sha256": "0deca7991c92fe8a16cba6b51829c4fa5ebb0361c982e0d34cf7381d03b91dad",
+    "vertices": 79666,
+    "triangles": 46520,
+    "uv_coverage_pct": 100.0,
+    "images": 2,
+    "normal_maps": 7,
+    "plinth_verts_seated": 378,
+    "nan_inf": 0,
+    "bbox_min": [
+      -1320.0,
+      -0.5,
+      -1050.0
+    ],
+    "bbox_max": [
+      1320.0,
+      38.0,
+      1050.0
+    ],
+    "span_xyz": [
+      2640.0,
+      38.5,
+      2100.0
+    ],
+    "qa_pass": true
+  },
+  "fixes_applied": [
+    "Seated 378 base vertices (y <= 0.05 m) to plinth_offset = -0.50 m",
+    "Synthesized metric box-projection TEXCOORD_0 (scale 12.0 m) recovering UV 0.0% -> 100.0%",
+    "Embedded 512x512 neutral micro-grain Albedo + 512x512 tangent-space Normal Map across 7 architectural/terrain PBR materials",
+    "Verified 1:1 footprint, height, anchor alignment, 0 NaN/Inf, and <= 6.8 MB Drive payload budget"
+  ]
+}

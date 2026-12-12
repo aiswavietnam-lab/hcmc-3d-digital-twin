@@ -1,0 +1,62 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "HERO_LOD3_09_VIETCOMBANK",
+  "landmark_id": "vietcombank_tower",
+  "name": "Vietcombank Tower (35 tầng — 206.0m)",
+  "worker_id": "p3B3_9f2a",
+  "calibrated_at_utc": "2026-12-07T11:48:59Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "vietcombank_tower_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers",
+  "world_anchor_xz": [
+    717.558,
+    452.813
+  ],
+  "previous_registry_anchor_xz": [
+    718.0,
+    448.16
+  ],
+  "anchor_correction_m": 4.67,
+  "ground_y_m": 5.459,
+  "height_m": 206.0,
+  "triangles": 40063,
+  "draw_calls": 6,
+  "uv_pct": 100.0,
+  "pbr_textures": 21,
+  "normal_maps": 6,
+  "size_bytes": 4304852,
+  "sha256": "963d35fef4c44aad76e2909fd13dc279d3e275d9e6f94252a70c6c38fbeb575c",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 91.1,
+    "iou_at_osm_pct": 76.1,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      53.0,
+      51.54
+    ],
+    "heading_deg": 129.15,
+    "heading_diff_deg": 0.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 98.19,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      50.72,
+      49.01
+    ],
+    "osm_target_mrr_m": [
+      51.75,
+      50.01
+    ],
+    "heading_deg": 129.15,
+    "heading_diff_deg": 0.0,
+    "applied_rotation_deg": -0.0,
+    "applied_axis_scales": [
+      0.957,
+      0.951
+    ],
+    "nan_inf": 0,
+    "min_y_m": -0.5,
+    "max_y_m": 206.0
+  }
+}

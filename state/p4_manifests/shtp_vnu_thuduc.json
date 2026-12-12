@@ -1,0 +1,81 @@
+{
+  "schema": "HCMC_P4_1TO1_HERO_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH35",
+  "worker_id": "p3B3_a41c",
+  "landmark_id": "shtp_vnu_thuduc",
+  "source_drive_id": "13q5qLazNQStdyMEWHCrHjnJH_UUEu1VP",
+  "tile_id": "T_E06_N05",
+  "anchor_xz": [
+    11060.73,
+    -10627.8
+  ],
+  "calibration": {
+    "before_min": [
+      -2378.35,
+      -0.8,
+      -841.07
+    ],
+    "before_max": [
+      1973.93,
+      58.6,
+      2931.4
+    ],
+    "before_span": [
+      4352.28,
+      59.4,
+      3772.48
+    ],
+    "after_min": [
+      -2365.59,
+      -0.5,
+      -816.15
+    ],
+    "after_max": [
+      1905.11,
+      57.1,
+      2898.93
+    ],
+    "after_span": [
+      4270.7,
+      57.6,
+      3715.07
+    ],
+    "scale_factors": [
+      0.9813,
+      0.9697,
+      0.9848
+    ]
+  },
+  "qa": {
+    "file_size_mb": 4.87,
+    "sha256": "af7df1d4f244806f9b26281bc80e26612314d22abb0cc5a826b34b2133fc1f0c",
+    "sha256_short": "af7df1d4f244",
+    "triangles": 31150,
+    "vertices": 50730,
+    "uv_pct": 100.0,
+    "images": 13,
+    "normal_maps": 4,
+    "emissive_maps": 1,
+    "nan_inf": 0,
+    "min_xyz": [
+      -2365.587,
+      -0.5,
+      -816.146
+    ],
+    "max_xyz": [
+      1905.115,
+      57.1,
+      2898.929
+    ],
+    "span_xyz": [
+      4270.7,
+      57.6,
+      3715.07
+    ],
+    "qa_pass": true
+  },
+  "references": [
+    "https://tuoitre.vn/phunuonline/ben-xe-ngan-ti-van-vang-khach-sau-4-nam-hoat-dong-1101527820.htm",
+    "https://blog.vexere.com/ben-xe-mien-dong-moi-o-dau/"
+  ]
+}

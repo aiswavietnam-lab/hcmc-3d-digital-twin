@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_28_DEUTSCHESHAUS",
+  "landmark_id": "deutsches_haus_hcmc",
+  "name": "Deutsches Haus — 33 Lê Duẩn (107.0m)",
+  "worker_id": "p3B3_6f2c",
+  "calibrated_at_utc": "2026-12-08T23:56:16Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "deutsches_haus_hcmc_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers",
+  "reference_id": "osm_648992244",
+  "world_anchor_xz": [
+    179.331,
+    -220.091
+  ],
+  "previous_registry_anchor_xz": [
+    216.3,
+    -270.26
+  ],
+  "anchor_correction_m": 62.32,
+  "ground_y_m": 12.0,
+  "height_m": 107.0,
+  "triangles": 11520,
+  "draw_calls": 8,
+  "uv_pct": 100.0,
+  "pbr_textures": 8,
+  "normal_maps": 0,
+  "size_bytes": 1656524,
+  "sha256": "65befd10c6181152c5b36c75697d2e99a432f020946aa01b356f7910aa517c90",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 0.0,
+    "iou_at_osm_pct": 59.98,
+    "road_overlap_at_reg_pct": 4.21,
+    "road_overlap_at_osm_pct": 3.096,
+    "mrr_m": [
+      56.0,
+      54.0
+    ],
+    "heading_deg": 90.0,
+    "heading_diff_deg": 48.11,
+    "max_y_m": 107.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 95.43,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      63.7,
+      33.16
+    ],
+    "osm_target_mrr_m": [
+      63.32,
+      33.16
+    ],
+    "heading_deg": 41.61,
+    "heading_diff_deg": 0.27,
+    "applied_rotation_deg": -48.61,
+    "applied_axis_scales": [
+      1.1307,
+      0.6141
+    ],
+    "nan_inf": 0,
+    "min_y_m": 0.0,
+    "max_y_m": 107.0
+  }
+}

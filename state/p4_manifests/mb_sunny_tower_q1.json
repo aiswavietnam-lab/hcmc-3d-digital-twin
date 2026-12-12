@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_38_MBSUNNY",
+  "landmark_id": "mb_sunny_tower_q1",
+  "name": "MB Sunny Tower — 259 Trần Hưng Đạo (92.0m)",
+  "worker_id": "p3B3_7e1b",
+  "calibrated_at_utc": "2026-12-09T08:57:48Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "mb_sunny_tower_q1_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers",
+  "reference_id": "osm_465392426",
+  "world_anchor_xz": [
+    -724.516,
+    1773.062
+  ],
+  "previous_registry_anchor_xz": [
+    -975.03,
+    2086.88
+  ],
+  "anchor_correction_m": 401.55,
+  "ground_y_m": 7.83,
+  "height_m": 92.0,
+  "triangles": 15048,
+  "draw_calls": 8,
+  "uv_pct": 0.0,
+  "pbr_textures": 0,
+  "normal_maps": 0,
+  "size_bytes": 1452688,
+  "sha256": "d909e978c2631034d134422e0f422247769ddbea666fd2eebb2c28db4a38a257",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 0.0,
+    "iou_at_osm_pct": 29.21,
+    "road_overlap_at_reg_pct": 0.0,
+    "road_overlap_at_osm_pct": 2.856,
+    "mrr_m": [
+      67.76,
+      51.38
+    ],
+    "heading_deg": 175.99,
+    "heading_diff_deg": 57.22,
+    "max_y_m": 92.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 65.9,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      61.56,
+      14.78
+    ],
+    "osm_target_mrr_m": [
+      58.32,
+      16.26
+    ],
+    "heading_deg": 50.11,
+    "heading_diff_deg": 3.1,
+    "applied_rotation_deg": 52.7,
+    "applied_axis_scales": [
+      0.9567,
+      0.2904
+    ],
+    "nan_inf": 0,
+    "min_y_m": 0.0,
+    "max_y_m": 92.0
+  }
+}

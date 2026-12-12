@@ -1,0 +1,72 @@
+{
+  "id": "cangio_superport",
+  "title": "Siêu Cảng Trung chuyển Quốc tế Cần Giờ (7,2 km)",
+  "batch": "P4_B3_HERO_1TO1_AUDIT_BATCH38",
+  "worker": "p3B3_7e4d",
+  "tile_id": "T_E14_S16",
+  "anchor_xz": [
+    27878.3,
+    32614.1
+  ],
+  "real_world_1to1_reference": "Cảng Trung chuyển Quốc tế Cần Giờ tại Cù lao Con Chó (571 ha, cầu cảng chính 7-7,2 km, tàu 250.000 DWT / 24.000 TEU)",
+  "source_glb": "cangio_superport.glb",
+  "calibrated_glb": "cangio_superport_p4_1to1.glb",
+  "before": {
+    "size_bytes": 3449172,
+    "size_mb": 3.449,
+    "vertices": 81588,
+    "triangles": 41984,
+    "uv_coverage_pct": 0.0,
+    "images": 0,
+    "normal_maps": 0,
+    "bbox_min": [
+      -3710.0,
+      0.0,
+      -855.0
+    ],
+    "bbox_max": [
+      3780.0,
+      118.0,
+      850.0
+    ],
+    "span_xyz": [
+      7490.0,
+      118.0,
+      1705.0
+    ]
+  },
+  "after": {
+    "size_bytes": 4631760,
+    "size_mb": 4.632,
+    "sha256": "dae3b928d1b50a11b5d4f631d1a63116d3c814ba5b7c9b1603834a99ce135d07",
+    "vertices": 81588,
+    "triangles": 41984,
+    "uv_coverage_pct": 100.0,
+    "images": 2,
+    "normal_maps": 7,
+    "plinth_verts_seated": 12,
+    "nan_inf": 0,
+    "bbox_min": [
+      -3710.0,
+      -0.5,
+      -855.0
+    ],
+    "bbox_max": [
+      3780.0,
+      118.0,
+      850.0
+    ],
+    "span_xyz": [
+      7490.0,
+      118.5,
+      1705.0
+    ],
+    "qa_pass": true
+  },
+  "fixes_applied": [
+    "Seated 12 base vertices (y <= 0.05 m) to plinth_offset = -0.50 m",
+    "Synthesized metric box-projection TEXCOORD_0 (scale 12.0 m) recovering UV 0.0% -> 100.0%",
+    "Embedded 512x512 neutral micro-grain Albedo + 512x512 tangent-space Normal Map across 7 architectural/terrain PBR materials",
+    "Verified 1:1 footprint, height, anchor alignment, 0 NaN/Inf, and <= 6.8 MB Drive payload budget"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "HCMC_P4_1TO1_HERO_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH35",
+  "worker_id": "p3B3_a41c",
+  "landmark_id": "damsen_aeon_west",
+  "source_drive_id": "1DWO4AAl7-WRwkEi6cHKPuYX3pUEdTwnS",
+  "tile_id": "T_W03_S00",
+  "anchor_xz": [
+    -5894.6,
+    560.2
+  ],
+  "calibration": {
+    "before_min": [
+      -123.89,
+      -0.8,
+      -98.95
+    ],
+    "before_max": [
+      123.89,
+      62.18,
+      98.95
+    ],
+    "before_span": [
+      247.77,
+      62.98,
+      197.9
+    ],
+    "after_min": [
+      -118.0,
+      -0.5,
+      -95.0
+    ],
+    "after_max": [
+      118.0,
+      60.0,
+      95.0
+    ],
+    "after_span": [
+      236.0,
+      60.5,
+      190.0
+    ],
+    "scale_factors": [
+      0.9525,
+      0.9606,
+      0.9601
+    ]
+  },
+  "qa": {
+    "file_size_mb": 5.58,
+    "sha256": "7fe0b4ba6af046f86f89cdfe7d8a87b6ff772c6c5fbdafa891a5c9ca70efe68f",
+    "sha256_short": "7fe0b4ba6af0",
+    "triangles": 41640,
+    "vertices": 63480,
+    "uv_pct": 100.0,
+    "images": 13,
+    "normal_maps": 4,
+    "emissive_maps": 1,
+    "nan_inf": 0,
+    "min_xyz": [
+      -118.0,
+      -0.5,
+      -95.0
+    ],
+    "max_xyz": [
+      118.0,
+      60.0,
+      95.0
+    ],
+    "span_xyz": [
+      236.0,
+      60.5,
+      190.0
+    ],
+    "qa_pass": true
+  },
+  "references": [
+    "https://www.scribd.com/presentation/839823428/NHOM-5-NHA-THI-%C4%90%E1%BA%A4U-PHU-TH%E1%BB%8C",
+    "https://tdtt.gov.vn/hoi-nghi-quan-chuc-cap-cao/id/95936/dau-an-di-san-tu-dai-hoi-the-thao-toan-quoc-lan-thu-x-nam-2026"
+  ]
+}

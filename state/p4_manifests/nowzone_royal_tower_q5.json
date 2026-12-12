@@ -1,0 +1,36 @@
+{
+  "landmark_id": "nowzone_royal_tower_q5",
+  "name": "Nowzone & Royal Centre Tower (235 Nguyễn Văn Cừ)",
+  "folder": "cbd_skyscrapers",
+  "tile_id": "T_W01_S01",
+  "world_anchor_xz": [
+    -1760.8,
+    1770.96
+  ],
+  "lod_tier": "LOD3_HERO_P4_1TO1",
+  "worker_id": "p3B3_8c2f",
+  "batch": "P4_B3_HERO_1TO1_AUDIT_BATCH41",
+  "height_m": 88.0,
+  "min_y_m": -0.5,
+  "span_xyz_m": [
+    69.621,
+    88.5,
+    92.557
+  ],
+  "triangles": 33830,
+  "vertices": 51330,
+  "draw_calls": 4,
+  "uv_pct": 100.0,
+  "pbr_images": 10,
+  "normal_maps": 4,
+  "seated_base_verts": 12,
+  "scale_y_applied": 0.99548,
+  "size_bytes": 4496816,
+  "sha256": "1daa1af6c89260468bb07e155ab68606ab22e8b859538e183f508a069b1986e4",
+  "nan_inf": 0,
+  "qa_pass": true,
+  "sources": [
+    "https://www.officesaigon.vn/toa-nha-royal-centre-tower.html",
+    "https://niceoffice.com.vn/toa-nha/royal-tower/"
+  ]
+}

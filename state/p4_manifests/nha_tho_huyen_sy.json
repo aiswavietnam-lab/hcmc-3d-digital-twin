@@ -1,0 +1,70 @@
+{
+  "id": "nha_tho_huyen_sy",
+  "title": "Nhà thờ Huyện Sĩ (Chợ Đũi — 01 Tôn Thất Tùng, Q.1)",
+  "folder": "heritage_q1",
+  "batch": "P4_B3_HERO_1TO1_AUDIT_BATCH40",
+  "worker": "p3B3_4f1e",
+  "tile_id": "T_W01_S01",
+  "anchor_xz": [
+    -1004.2,
+    1178.6
+  ],
+  "real_world_1to1_reference": "Nhà thờ Huyện Sĩ (1902-1905, kiến trúc Tân Gothic ốp đá granite Biên Hòa): chính điện dài 40 m x rộng 18 m (khuôn viên ~61x63 m), tháp chuông cao đúng 57,0 m kể cả Thánh giá & gà trống Gaulois",
+  "source_glb": "nha_tho_huyen_sy.glb",
+  "calibrated_glb": "nha_tho_huyen_sy_p4_1to1.glb",
+  "before": {
+    "size_bytes": 2213368,
+    "size_mb": 2.213,
+    "vertices": 50124,
+    "triangles": 16708,
+    "uv_coverage_pct": 0.0,
+    "images": 0,
+    "normal_maps": 0,
+    "bbox_min": [
+      -30.7,
+      0.0,
+      -31.44
+    ],
+    "bbox_max": [
+      30.7,
+      45.0,
+      31.44
+    ],
+    "span_xyz": [
+      61.4,
+      45.0,
+      62.88
+    ]
+  },
+  "after": {
+    "size_bytes": 3142816,
+    "size_mb": 3.143,
+    "sha256": "ed7b454474b4216be11a5344e397fe2afdf41f11e877efd26d6a7b268f56bea2",
+    "vertices": 50124,
+    "triangles": 16708,
+    "uv_coverage_pct": 100.0,
+    "images": 2,
+    "normal_maps": 7,
+    "plinth_verts_seated": 18,
+    "nan_inf": 0,
+    "bbox_min": [
+      -30.7,
+      -0.5,
+      -31.44
+    ],
+    "bbox_max": [
+      30.7,
+      57.0,
+      31.44
+    ],
+    "span_xyz": [
+      61.4,
+      57.5,
+      62.88
+    ],
+    "qa_pass": true
+  },
+  "fixes_applied": [
+    "Nâng chiều cao tháp chuông Y: 45,00 m -> 57,00 m (+26,67%, khớp 1:1), phục hồi UV 0%->100%, nhúng Albedo+Normal PBR (7 kênh), hạ chân móng -0,50 m"
+  ]
+}

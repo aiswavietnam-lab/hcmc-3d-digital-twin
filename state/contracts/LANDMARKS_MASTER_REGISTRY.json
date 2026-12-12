@@ -9,22 +9,22 @@
       "name": "AB Tower (76A Lê Lai)",
       "ring": "RING_1",
       "tile_id": "T_E00_S01",
-      "x": -497.7,
-      "z": 1018.3,
-      "ground_y": 7.188,
+      "x": -497.73,
+      "z": 1028.32,
+      "ground_y": 7.065,
       "plinth_offset": -0.5,
       "height_m": 114.0,
       "glb_name": "ab_tower_le_lai.glb",
       "glb_rel": "cbd_skyscrapers/ab_tower_le_lai.glb",
-      "size_bytes": 1149304,
+      "size_bytes": 36508,
       "triangles": 10372,
       "is_world_baked": false,
-      "cutout_radius_m": 38.3,
+      "cutout_radius_m": 33.1,
       "span_m": [
-        56.0,
-        46.0
+        47.7,
+        41.5
       ],
-      "rotation_y": -1.1968,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -35,9 +35,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        29.5,
-        24.5,
-        -1.1968
+        25.4,
+        22.2,
+        0.0
       ]
     },
     {
@@ -45,22 +45,22 @@
       "name": "LM Bảo tàng Chứng tích Chiến tranh",
       "ring": "WAVE_2",
       "tile_id": "T_E00_S00",
-      "x": -755.6,
-      "z": 35.2,
-      "ground_y": 11.699,
+      "x": -751.66,
+      "z": 30.88,
+      "ground_y": 11.7,
       "plinth_offset": -0.5,
       "height_m": 18.0,
       "glb_name": "bao_tang_chung_tich.glb",
       "glb_rel": "heritage_q1/bao_tang_chung_tich.glb",
-      "size_bytes": 206696,
+      "size_bytes": 2207028,
       "triangles": 1658,
       "is_world_baked": false,
-      "cutout_radius_m": 79.5,
+      "cutout_radius_m": 47.5,
       "span_m": [
-        109.7,
-        109.2
+        65.7,
+        64.5
       ],
-      "rotation_y": 1.4429,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -71,9 +71,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        56.3,
-        56.1,
-        1.4429
+        34.4,
+        33.8,
+        0.0
       ]
     },
     {
@@ -88,15 +88,15 @@
       "height_m": 22.0,
       "glb_name": "bao_tang_lich_su_tcv.glb",
       "glb_rel": "heritage_q1/bao_tang_lich_su_tcv.glb",
-      "size_bytes": 418172,
+      "size_bytes": 2206028,
       "triangles": 3420,
       "is_world_baked": false,
-      "cutout_radius_m": 75.9,
+      "cutout_radius_m": 57.4,
       "span_m": [
-        104.4,
-        104.4
+        78.6,
+        79.6
       ],
-      "rotation_y": -1.5314,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -107,9 +107,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        53.7,
-        53.7,
-        -1.5314
+        40.8,
+        41.3,
+        0.0
       ]
     },
     {
@@ -124,15 +124,15 @@
       "height_m": 20.0,
       "glb_name": "bao_tang_my_thuat.glb",
       "glb_rel": "heritage_q1/bao_tang_my_thuat.glb",
-      "size_bytes": 840092,
+      "size_bytes": 2199156,
       "triangles": 6936,
       "is_world_baked": false,
-      "cutout_radius_m": 60.4,
+      "cutout_radius_m": 47.7,
       "span_m": [
-        78.5,
-        86.2
+        47.9,
+        78.9
       ],
-      "rotation_y": -0.8692,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -143,9 +143,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        40.8,
-        44.6,
-        -0.8692
+        25.4,
+        41.0,
+        0.0
       ]
     },
     {
@@ -153,22 +153,22 @@
       "name": "LM Bảo tàng TP.HCM (Dinh Gia Long)",
       "ring": "WAVE_2",
       "tile_id": "T_E00_S00",
-      "x": 73.9,
-      "z": 427.4,
+      "x": 73.94,
+      "z": 427.38,
       "ground_y": 9.623,
       "plinth_offset": -0.5,
       "height_m": 22.0,
       "glb_name": "bao_tang_tphcm_gia_long.glb",
       "glb_rel": "heritage_q1/bao_tang_tphcm_gia_long.glb",
-      "size_bytes": 1223916,
+      "size_bytes": 52580,
       "triangles": 10134,
       "is_world_baked": false,
-      "cutout_radius_m": 87.5,
+      "cutout_radius_m": 55.3,
       "span_m": [
-        122.4,
-        119.0
+        74.7,
+        77.4
       ],
-      "rotation_y": 1.5132,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -179,9 +179,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        62.7,
-        61.0,
-        1.5132
+        38.9,
+        40.2,
+        0.0
       ]
     },
     {
@@ -196,13 +196,13 @@
       "height_m": 18.5,
       "glb_name": "ben_nha_rong.glb",
       "glb_rel": "heritage_q1/ben_nha_rong.glb",
-      "size_bytes": 748656,
+      "size_bytes": 2329048,
       "triangles": 6182,
       "is_world_baked": false,
-      "cutout_radius_m": 26.6,
+      "cutout_radius_m": 32.9,
       "span_m": [
-        42.3,
-        50.4
+        45.5,
+        43.2
       ],
       "rotation_y": 0.0,
       "scale_xz": 1.0,
@@ -212,30 +212,35 @@
         "road_overlap_pct": 0.0,
         "water_overlap_pct": 0.0,
         "shift_m": 0.0
-      }
+      },
+      "obb_cutout": [
+        24.2,
+        23.1,
+        0.0
+      ]
     },
     {
       "id": "benh_vien_fv_tam_duc",
       "name": "Bệnh viện FV Pháp – Việt & Bệnh viện Tim Tâm Đức (4–6 Nguyễn Lương Bằng,",
       "ring": "RING_1",
       "tile_id": "T_E01_S03",
-      "x": 3022.4,
-      "z": 6281.8,
-      "ground_y": 1.35,
+      "x": 2144.29,
+      "z": 5307.59,
+      "ground_y": 4.005,
       "plinth_offset": -0.5,
-      "height_m": 36.0,
+      "height_m": 28.0,
       "glb_name": "benh_vien_fv_tam_duc.glb",
       "glb_rel": "south_and_aviation/benh_vien_fv_tam_duc.glb",
-      "size_bytes": 863548,
+      "size_bytes": 2218976,
       "triangles": 8912,
       "is_world_baked": false,
-      "cutout_radius_m": 62.7,
+      "cutout_radius_m": 44.4,
       "span_m": [
-        106.2,
-        82.8
+        76.0,
+        40.0
       ],
-      "rotation_y": 0.7823,
-      "scale_xz": 0.9,
+      "rotation_y": -2.5936,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -245,9 +250,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        49.3,
-        38.8,
-        0.7823
+        39.5,
+        21.5,
+        -2.5936
       ]
     },
     {
@@ -262,15 +267,15 @@
       "height_m": 20.0,
       "glb_name": "benh_vien_nhi_dong_2.glb",
       "glb_rel": "heritage_q1/benh_vien_nhi_dong_2.glb",
-      "size_bytes": 3063424,
+      "size_bytes": 128304,
       "triangles": 23148,
       "is_world_baked": false,
-      "cutout_radius_m": 61.1,
+      "cutout_radius_m": 60.4,
       "span_m": [
         83.5,
         83.1
       ],
-      "rotation_y": 0.1187,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -281,9 +286,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        43.3,
-        43.1,
-        0.1187
+        43.2,
+        43.0,
+        0.0
       ]
     },
     {
@@ -298,16 +303,16 @@
       "height_m": 48.0,
       "glb_name": "benh_vien_tu_du.glb",
       "glb_rel": "heritage_q1/benh_vien_tu_du.glb",
-      "size_bytes": 3318992,
+      "size_bytes": 875044,
       "triangles": 32768,
       "is_world_baked": false,
-      "cutout_radius_m": 40.2,
+      "cutout_radius_m": 52.1,
       "span_m": [
-        76.0,
-        72.8
+        73.9,
+        69.2
       ],
-      "rotation_y": 0.733,
-      "scale_xz": 0.72,
+      "rotation_y": 0.0,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -317,9 +322,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        28.9,
-        28.0,
-        0.733
+        38.5,
+        36.1,
+        0.0
       ]
     },
     {
@@ -327,22 +332,22 @@
       "name": "Bitexco Financial Tower",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": 599.4,
-      "z": 875.4,
+      "x": 599.38,
+      "z": 875.44,
       "ground_y": 7.728,
       "plinth_offset": -0.5,
       "height_m": 262.5,
       "glb_name": "bitexco_financial_tower.glb",
       "glb_rel": "cbd_skyscrapers/bitexco_financial_tower.glb",
-      "size_bytes": 818892,
+      "size_bytes": 1989304,
       "triangles": 6760,
       "is_world_baked": false,
-      "cutout_radius_m": 46.4,
+      "cutout_radius_m": 51.9,
       "span_m": [
-        60.1,
-        58.4
+        75.2,
+        67.2
       ],
-      "rotation_y": 1.4478,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -353,9 +358,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        32.2,
-        33.4,
-        1.4478
+        39.1,
+        35.1,
+        0.0
       ]
     },
     {
@@ -370,15 +375,15 @@
       "height_m": 21.0,
       "glb_name": "buu_dien_trung_tam.glb",
       "glb_rel": "heritage_q1/buu_dien_trung_tam.glb",
-      "size_bytes": 424336,
+      "size_bytes": 1569336,
       "triangles": 3472,
       "is_world_baked": false,
-      "cutout_radius_m": 62.9,
+      "cutout_radius_m": 57.2,
       "span_m": [
         78.7,
         78.9
       ],
-      "rotation_y": -0.0147,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -389,9 +394,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        44.7,
-        44.2,
-        -0.0147
+        40.9,
+        41.0,
+        0.0
       ]
     },
     {
@@ -406,7 +411,7 @@
       "height_m": 38.0,
       "glb_name": "cangio_mangrove_biosphere.glb",
       "glb_rel": "ring2_outer/cangio_mangrove_biosphere.glb",
-      "size_bytes": 3434560,
+      "size_bytes": 1109588,
       "triangles": 46520,
       "is_world_baked": false,
       "cutout_radius_m": 0.0,
@@ -436,7 +441,7 @@
       "height_m": 118.0,
       "glb_name": "cangio_superport.glb",
       "glb_rel": "ring2_outer/cangio_superport.glb",
-      "size_bytes": 3449172,
+      "size_bytes": 1264232,
       "triangles": 41984,
       "is_world_baked": false,
       "cutout_radius_m": 0.0,
@@ -466,13 +471,13 @@
       "height_m": 113.2,
       "glb_name": "catlai_port_south.glb",
       "glb_rel": "ring2_outer/catlai_port_south.glb",
-      "size_bytes": 836664,
+      "size_bytes": 710328,
       "triangles": 10920,
       "is_world_baked": false,
       "cutout_radius_m": 0.0,
       "span_m": [
-        3795.7,
-        3494.9
+        3771.0,
+        3413.8
       ],
       "rotation_y": 0.0,
       "scale_xz": 1.0,
@@ -837,22 +842,22 @@
       "name": "Centec Tower (72–74 Nguyễn Thị Minh Khai, Phường Võ Thị Sáu, Quận 3, TP.",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": -176.73,
-      "z": -317.43,
+      "x": -173.89,
+      "z": -314.59,
       "ground_y": 12.0,
       "plinth_offset": -0.5,
       "height_m": 96.0,
       "glb_name": "centec_tower_ntmk.glb",
       "glb_rel": "cbd_skyscrapers/centec_tower_ntmk.glb",
-      "size_bytes": 326788,
+      "size_bytes": 1676624,
       "triangles": 3996,
       "is_world_baked": false,
-      "cutout_radius_m": 50.9,
+      "cutout_radius_m": 39.2,
       "span_m": [
-        69.6,
-        66.4
+        53.5,
+        53.0
       ],
-      "rotation_y": -0.7243,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -863,9 +868,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        36.6,
-        35.4,
-        -0.7243
+        28.2,
+        28.0,
+        0.0
       ]
     },
     {
@@ -873,22 +878,22 @@
       "name": "IFC One Saigon (Saigon One Tower — 34A Tôn Đức Thắng, góc Hàm Nghi – Võ ",
       "ring": "RING_1",
       "tile_id": "T_E00_S01",
-      "x": 708.9,
-      "z": 1062.4,
-      "ground_y": 1.545,
+      "x": 717.93,
+      "z": 1065.37,
+      "ground_y": 1.368,
       "plinth_offset": -0.5,
       "height_m": 195.0,
       "glb_name": "centric_ifc_one_saigon.glb",
       "glb_rel": "cbd_skyscrapers/centric_ifc_one_saigon.glb",
-      "size_bytes": 1593768,
+      "size_bytes": 145944,
       "triangles": 16520,
       "is_world_baked": false,
-      "cutout_radius_m": 58.8,
+      "cutout_radius_m": 40.5,
       "span_m": [
-        84.0,
-        76.0
+        64.9,
+        43.4
       ],
-      "rotation_y": -0.1799,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -899,9 +904,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        43.5,
-        39.5,
-        -0.1799
+        34.0,
+        23.2,
+        0.0
       ]
     },
     {
@@ -910,21 +915,21 @@
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
       "x": -103.3,
-      "z": 804.8,
-      "ground_y": 6.324,
+      "z": 800.82,
+      "ground_y": 6.381,
       "plinth_offset": -0.5,
       "height_m": 28.5,
       "glb_name": "cho_ben_thanh.glb",
       "glb_rel": "heritage_q1/cho_ben_thanh.glb",
-      "size_bytes": 425280,
+      "size_bytes": 4136336,
       "triangles": 3488,
       "is_world_baked": false,
-      "cutout_radius_m": 118.1,
+      "cutout_radius_m": 110.4,
       "span_m": [
-        143.9,
-        156.9
+        147.4,
+        160.3
       ],
-      "rotation_y": 0.0028,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -935,9 +940,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        75.3,
-        91.0,
-        0.0028
+        75.2,
+        81.7,
+        0.0
       ]
     },
     {
@@ -952,13 +957,13 @@
       "height_m": 118.0,
       "glb_name": "cholon_heritage_cluster.glb",
       "glb_rel": "ring2_outer/cholon_heritage_cluster.glb",
-      "size_bytes": 2327124,
+      "size_bytes": 578004,
       "triangles": 19446,
       "is_world_baked": false,
-      "cutout_radius_m": 106.9,
+      "cutout_radius_m": 121.9,
       "span_m": [
-        222.7,
-        146.1
+        210.0,
+        118.0
       ],
       "rotation_y": 0.0,
       "scale_xz": 1.0,
@@ -970,8 +975,8 @@
         "shift_m": 0.0
       },
       "obb_cutout": [
-        113.3,
-        75.1,
+        106.5,
+        60.5,
         0.0
       ]
     },
@@ -980,22 +985,22 @@
       "name": "Chùa Ngọc Hoàng (Phước Hải Tự — Điện Ngọc Hoàng, 73 Mai Thị Lựu, Phường ",
       "ring": "RING_1",
       "tile_id": "T_E00_N01",
-      "x": -145.0,
-      "z": -1296.0,
-      "ground_y": 9.775,
+      "x": -150.81,
+      "z": -1296.5,
+      "ground_y": 9.831,
       "plinth_offset": -0.5,
       "height_m": 14.0,
       "glb_name": "chua_ngoc_hoang.glb",
       "glb_rel": "heritage_q1/chua_ngoc_hoang.glb",
-      "size_bytes": 4822668,
+      "size_bytes": 306360,
       "triangles": 54136,
       "is_world_baked": false,
-      "cutout_radius_m": 35.6,
+      "cutout_radius_m": 19.6,
       "span_m": [
-        36.5,
-        55.3
+        24.8,
+        26.5
       ],
-      "rotation_y": -0.6723,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -1006,9 +1011,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        19.8,
-        29.6,
-        -0.6723
+        13.9,
+        14.8,
+        0.0
       ]
     },
     {
@@ -1023,15 +1028,15 @@
       "height_m": 40.0,
       "glb_name": "chua_vinh_nghiem.glb",
       "glb_rel": "heritage_q1/chua_vinh_nghiem.glb",
-      "size_bytes": 1922440,
+      "size_bytes": 91828,
       "triangles": 14504,
       "is_world_baked": false,
-      "cutout_radius_m": 52.8,
+      "cutout_radius_m": 52.2,
       "span_m": [
         73.7,
         69.6
       ],
-      "rotation_y": -1.0821,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -1044,7 +1049,7 @@
       "obb_cutout": [
         38.4,
         36.3,
-        -1.0821
+        0.0
       ]
     },
     {
@@ -1052,22 +1057,22 @@
       "name": "Chùa Xá Lợi (Chùa Phật học Xá Lợi — 89 Bà Huyện Thanh Quan, Phường Xuân ",
       "ring": "RING_1",
       "tile_id": "T_W01_S00",
-      "x": -1361.49,
-      "z": 442.11,
-      "ground_y": 10.443,
+      "x": -1361.62,
+      "z": 437.45,
+      "ground_y": 10.422,
       "plinth_offset": -0.5,
       "height_m": 32.0,
       "glb_name": "chua_xa_loi.glb",
       "glb_rel": "heritage_q1/chua_xa_loi.glb",
-      "size_bytes": 4733432,
+      "size_bytes": 1353808,
       "triangles": 43016,
       "is_world_baked": false,
-      "cutout_radius_m": 44.6,
+      "cutout_radius_m": 47.6,
       "span_m": [
-        46.9,
-        62.1
+        64.7,
+        65.6
       ],
-      "rotation_y": -0.9287,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -1078,9 +1083,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        25.3,
-        36.7,
-        -0.9287
+        33.9,
+        34.3,
+        0.0
       ]
     },
     {
@@ -1095,15 +1100,15 @@
       "height_m": 108.0,
       "glb_name": "city_garden_binh_thanh.glb",
       "glb_rel": "vinhomes_binhthanh/city_garden_binh_thanh.glb",
-      "size_bytes": 3002232,
+      "size_bytes": 532260,
       "triangles": 27668,
       "is_world_baked": false,
-      "cutout_radius_m": 108.6,
+      "cutout_radius_m": 120.7,
       "span_m": [
-        164.0,
-        136.0
+        175.1,
+        161.8
       ],
-      "rotation_y": -0.4887,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -1114,9 +1119,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        83.5,
-        69.5,
-        -0.4887
+        89.0,
+        82.4,
+        0.0
       ]
     },
     {
@@ -1131,15 +1136,15 @@
       "height_m": 15.0,
       "glb_name": "cong_vien_tao_dan_dinh_thap.glb",
       "glb_rel": "heritage_q1/cong_vien_tao_dan_dinh_thap.glb",
-      "size_bytes": 2244588,
+      "size_bytes": 434960,
       "triangles": 15456,
       "is_world_baked": false,
-      "cutout_radius_m": 50.3,
+      "cutout_radius_m": 18.9,
       "span_m": [
-        64.0,
-        72.0
+        24.3,
+        24.9
       ],
-      "rotation_y": 0.7854,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -1150,9 +1155,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        33.5,
-        37.5,
-        0.7854
+        13.7,
+        13.9,
+        0.0
       ]
     },
     {
@@ -1160,23 +1165,23 @@
       "name": "Tổ hợp Thương mại Vòng cung Crescent Mall & Trung tâm Hội chợ Triển lãm SECC Phú Mỹ Hưng",
       "ring": "RING_1",
       "tile_id": "T_E01_S03",
-      "x": 2194.1,
-      "z": 5611.0,
-      "ground_y": 2.151,
+      "x": 2212.13,
+      "z": 5605.95,
+      "ground_y": 2.44,
       "plinth_offset": -0.5,
-      "height_m": 68.0,
+      "height_m": 30.0,
       "glb_name": "crescent_mall_secc_pmh.glb",
       "glb_rel": "south_and_aviation/crescent_mall_secc_pmh.glb",
-      "size_bytes": 184044,
+      "size_bytes": 2277968,
       "triangles": 1470,
       "is_world_baked": false,
-      "cutout_radius_m": 127.6,
+      "cutout_radius_m": 99.4,
       "span_m": [
-        243.7,
-        249.3
+        176.0,
+        86.0
       ],
-      "rotation_y": -1.5067,
-      "scale_xz": 0.72,
+      "rotation_y": 0.548,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -1186,9 +1191,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        89.2,
-        91.2,
-        -1.5067
+        89.5,
+        44.5,
+        0.548
       ]
     },
     {
@@ -1203,7 +1208,7 @@
       "height_m": 85.0,
       "glb_name": "cuchi_northwest_iz.glb",
       "glb_rel": "ring2_outer/cuchi_northwest_iz.glb",
-      "size_bytes": 2607148,
+      "size_bytes": 884256,
       "triangles": 27076,
       "is_world_baked": false,
       "cutout_radius_m": 0.0,
@@ -1233,10 +1238,10 @@
       "height_m": 39.0,
       "glb_name": "cuchi_tunnels_benduoc.glb",
       "glb_rel": "ring2_outer/cuchi_tunnels_benduoc.glb",
-      "size_bytes": 5177708,
+      "size_bytes": 915404,
       "triangles": 53852,
       "is_world_baked": false,
-      "cutout_radius_m": 130.0,
+      "cutout_radius_m": 197.5,
       "span_m": [
         316.0,
         232.0
@@ -1251,8 +1256,8 @@
         "shift_m": 0.0
       },
       "obb_cutout": [
-        170.0,
-        118.0,
+        159.5,
+        117.5,
         0.0
       ]
     },
@@ -1261,22 +1266,22 @@
       "name": "LM d'Edge Thảo Điền (2 Tháp Aire & Breze 22 tầng nối Cầu kính Hồ bơi Vô ",
       "ring": "WAVE_2",
       "tile_id": "T_E02_N01",
-      "x": 3691.59,
-      "z": -2785.99,
-      "ground_y": 4.994,
+      "x": 3697.1,
+      "z": -2675.1,
+      "ground_y": 4.776,
       "plinth_offset": -0.5,
       "height_m": 88.0,
       "glb_name": "d_edge_thao_dien.glb",
       "glb_rel": "vinhomes_binhthanh/d_edge_thao_dien.glb",
-      "size_bytes": 542224,
+      "size_bytes": 2231612,
       "triangles": 11344,
       "is_world_baked": false,
-      "cutout_radius_m": 57.2,
+      "cutout_radius_m": 42.3,
       "span_m": [
-        87.9,
-        66.6
+        66.0,
+        48.0
       ],
-      "rotation_y": 0.68,
+      "rotation_y": 0.1833,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -1287,9 +1292,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        45.4,
-        34.8,
-        0.68
+        34.5,
+        25.5,
+        0.1833
       ]
     },
     {
@@ -1304,13 +1309,13 @@
       "height_m": 60.0,
       "glb_name": "damsen_aeon_west.glb",
       "glb_rel": "ring2_outer/damsen_aeon_west.glb",
-      "size_bytes": 979884,
+      "size_bytes": 2267304,
       "triangles": 6730,
       "is_world_baked": false,
-      "cutout_radius_m": 124.8,
+      "cutout_radius_m": 153.0,
       "span_m": [
-        247.8,
-        197.9
+        236.0,
+        190.0
       ],
       "rotation_y": 0.0,
       "scale_xz": 1.0,
@@ -1322,8 +1327,8 @@
         "shift_m": 0.0
       },
       "obb_cutout": [
-        125.9,
-        101.0,
+        119.5,
+        96.5,
         0.0
       ]
     },
@@ -1332,23 +1337,23 @@
       "name": "Ngôi nhà Đức TP.HCM (Deutsches Haus Ho Chi Minh City — 33 Lê Duẩn, Phườn",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": 183.0,
-      "z": -238.0,
-      "ground_y": 11.97,
+      "x": 179.33,
+      "z": -220.09,
+      "ground_y": 11.929,
       "plinth_offset": -0.5,
       "height_m": 107.0,
       "glb_name": "deutsches_haus_hcmc.glb",
       "glb_rel": "cbd_skyscrapers/deutsches_haus_hcmc.glb",
-      "size_bytes": 1656468,
+      "size_bytes": 304164,
       "triangles": 11520,
       "is_world_baked": false,
-      "cutout_radius_m": 20.8,
+      "cutout_radius_m": 49.7,
       "span_m": [
-        54.0,
-        56.0
+        69.1,
+        67.1
       ],
-      "rotation_y": 0.9219,
-      "scale_xz": 0.48,
+      "rotation_y": 0.0,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -1358,9 +1363,9 @@
         "moved_from_prev_m": 48.9
       },
       "obb_cutout": [
-        14.5,
-        14.9,
-        0.9219
+        36.0,
+        35.0,
+        0.0
       ]
     },
     {
@@ -1375,15 +1380,15 @@
       "height_m": 42.0,
       "glb_name": "dh_khoa_hoc_tu_nhien_q5.glb",
       "glb_rel": "heritage_q1/dh_khoa_hoc_tu_nhien_q5.glb",
-      "size_bytes": 1017616,
+      "size_bytes": 2198364,
       "triangles": 11760,
       "is_world_baked": false,
-      "cutout_radius_m": 48.6,
+      "cutout_radius_m": 81.8,
       "span_m": [
-        70.2,
-        60.0
+        109.5,
+        117.4
       ],
-      "rotation_y": -1.1868,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -1394,9 +1399,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        36.6,
-        31.9,
-        -1.1868
+        56.2,
+        60.2,
+        0.0
       ]
     },
     {
@@ -1411,15 +1416,15 @@
       "height_m": 28.0,
       "glb_name": "dh_kien_truc_tphcm.glb",
       "glb_rel": "heritage_q1/dh_kien_truc_tphcm.glb",
-      "size_bytes": 783680,
+      "size_bytes": 879540,
       "triangles": 8568,
       "is_world_baked": false,
-      "cutout_radius_m": 42.8,
+      "cutout_radius_m": 66.7,
       "span_m": [
-        61.2,
-        52.8
+        92.6,
+        91.8
       ],
-      "rotation_y": 0.7854,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -1430,9 +1435,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        32.1,
-        28.3,
-        0.7854
+        47.8,
+        47.4,
+        0.0
       ]
     },
     {
@@ -1440,22 +1445,22 @@
       "name": "LM Đại học RMIT Nam Sài Gòn (702 Nguyễn Văn Linh)",
       "ring": "WAVE_2",
       "tile_id": "T_E00_S03",
-      "x": -527.0,
-      "z": 5589.1,
-      "ground_y": 4.409,
+      "x": -393.31,
+      "z": 5587.04,
+      "ground_y": 4.157,
       "plinth_offset": -0.5,
-      "height_m": 30.0,
+      "height_m": 22.0,
       "glb_name": "dh_rmit_nam_sai_gon.glb",
       "glb_rel": "south_and_aviation/dh_rmit_nam_sai_gon.glb",
-      "size_bytes": 343636,
+      "size_bytes": 2230796,
       "triangles": 2926,
       "is_world_baked": false,
-      "cutout_radius_m": 84.6,
+      "cutout_radius_m": 61.0,
       "span_m": [
-        129.7,
-        102.1
+        108.0,
+        50.0
       ],
-      "rotation_y": 0.1773,
+      "rotation_y": -0.0349,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -1466,9 +1471,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        66.3,
-        52.5,
-        0.1773
+        55.5,
+        26.5,
+        -0.0349
       ]
     },
     {
@@ -1476,22 +1481,22 @@
       "name": "Trường Đại học Sư phạm TP. Hồ Chí Minh (HCMUE — 280 An Dương Vương, Phườ",
       "ring": "RING_1",
       "tile_id": "T_W01_S01",
-      "x": -1824.0,
-      "z": 2058.7,
-      "ground_y": 7.868,
+      "x": -1827.94,
+      "z": 2042.51,
+      "ground_y": 7.862,
       "plinth_offset": -0.5,
       "height_m": 36.0,
       "glb_name": "dh_su_pham_tphcm.glb",
       "glb_rel": "heritage_q1/dh_su_pham_tphcm.glb",
-      "size_bytes": 916008,
+      "size_bytes": 891284,
       "triangles": 6880,
       "is_world_baked": false,
-      "cutout_radius_m": 51.3,
+      "cutout_radius_m": 87.7,
       "span_m": [
-        71.4,
-        67.5
+        127.4,
+        116.2
       ],
-      "rotation_y": 0.2618,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -1502,9 +1507,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        37.2,
-        35.3,
-        0.2618
+        65.2,
+        59.6,
+        0.0
       ]
     },
     {
@@ -1512,22 +1517,22 @@
       "name": "Diamond Plaza Saigon (34 Lê Duẩn)",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": -62.6,
-      "z": -150.3,
+      "x": -62.61,
+      "z": -150.32,
       "ground_y": 12.0,
       "plinth_offset": -0.5,
       "height_m": 82.0,
       "glb_name": "diamond_plaza.glb",
       "glb_rel": "cbd_skyscrapers/diamond_plaza.glb",
-      "size_bytes": 1426196,
+      "size_bytes": 61932,
       "triangles": 11820,
       "is_world_baked": false,
-      "cutout_radius_m": 62.3,
+      "cutout_radius_m": 56.2,
       "span_m": [
-        88.1,
-        81.8
+        76.4,
+        78.4
       ],
-      "rotation_y": 1.4017,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -1538,9 +1543,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        45.6,
-        42.4,
-        1.4017
+        39.7,
+        40.7,
+        0.0
       ]
     },
     {
@@ -1555,15 +1560,15 @@
       "height_m": 26.0,
       "glb_name": "dinh_doc_lap.glb",
       "glb_rel": "heritage_q1/dinh_doc_lap.glb",
-      "size_bytes": 971288,
+      "size_bytes": 2905532,
       "triangles": 8030,
       "is_world_baked": false,
-      "cutout_radius_m": 78.0,
+      "cutout_radius_m": 60.2,
       "span_m": [
-        104.3,
-        107.4
+        81.6,
+        84.3
       ],
-      "rotation_y": 0.0063,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -1574,9 +1579,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        54.0,
-        56.3,
-        0.0063
+        42.3,
+        43.6,
+        0.0
       ]
     },
     {
@@ -1584,23 +1589,23 @@
       "name": "LM Empire City & Tháp Quan sát 88 Tầng (Tương lai)",
       "ring": "RING_1",
       "tile_id": "T_E01_S01",
-      "x": 1510.76,
-      "z": 1186.14,
-      "ground_y": 3.122,
+      "x": 1499.02,
+      "z": 1169.3,
+      "ground_y": 3.093,
       "plinth_offset": -0.5,
       "height_m": 333.0,
       "glb_name": "empire_city_mua_88.glb",
       "glb_rel": "metro_thuthiem/empire_city_mua_88.glb",
-      "size_bytes": 846560,
+      "size_bytes": 700860,
       "triangles": 12040,
       "is_world_baked": false,
-      "cutout_radius_m": 80.1,
+      "cutout_radius_m": 67.5,
       "span_m": [
-        212.3,
-        180.2
+        55.0,
+        120.0
       ],
-      "rotation_y": -1.2734,
-      "scale_xz": 0.56,
+      "rotation_y": 0.3142,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -1610,9 +1615,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        60.9,
-        52.0,
-        -1.2734
+        29.0,
+        61.5,
+        0.3142
       ]
     },
     {
@@ -1620,22 +1625,22 @@
       "name": "Friendship Tower (31 Lê Duẩn)",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": 216.9,
-      "z": -287.2,
+      "x": 216.86,
+      "z": -287.18,
       "ground_y": 12.0,
       "plinth_offset": -0.5,
       "height_m": 92.0,
       "glb_name": "friendship_tower_le_duan.glb",
       "glb_rel": "cbd_skyscrapers/friendship_tower_le_duan.glb",
-      "size_bytes": 949004,
+      "size_bytes": 1603624,
       "triangles": 10008,
       "is_world_baked": false,
-      "cutout_radius_m": 35.3,
+      "cutout_radius_m": 30.7,
       "span_m": [
-        45.2,
-        45.1
+        41.5,
+        41.1
       ],
-      "rotation_y": -0.7165,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -1646,9 +1651,9 @@
         "moved_from_prev_m": 10.4
       },
       "obb_cutout": [
-        24.1,
-        25.8,
-        -0.7165
+        22.2,
+        22.1,
+        0.0
       ]
     },
     {
@@ -1656,23 +1661,23 @@
       "name": "Giếng trời Hoa Sen Ga Metro Bến Thành",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": -179.07,
-      "z": 839.93,
-      "ground_y": 6.502,
+      "x": -112.0,
+      "z": 940.0,
+      "ground_y": 5.592,
       "plinth_offset": -0.5,
-      "height_m": 6.5,
+      "height_m": 6.0,
       "glb_name": "ga_ben_thanh_skylight.glb",
       "glb_rel": "metro_thuthiem/ga_ben_thanh_skylight.glb",
-      "size_bytes": 359148,
+      "size_bytes": 1244812,
       "triangles": 2944,
       "is_world_baked": false,
-      "cutout_radius_m": 26.6,
+      "cutout_radius_m": 16.8,
       "span_m": [
-        54.1,
-        54.1
+        21.6,
+        21.6
       ],
-      "rotation_y": -0.4365,
-      "scale_xz": 0.64,
+      "rotation_y": 2.1293,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -1682,9 +1687,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        18.8,
-        18.8,
-        -0.4365
+        12.3,
+        12.3,
+        2.1293
       ]
     },
     {
@@ -1692,22 +1697,22 @@
       "name": "LM Ga Ngầm Metro Nhà hát Thành phố & Ba Son",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": 791.4,
-      "z": 163.6,
-      "ground_y": 5.561,
+      "x": 685.38,
+      "z": 164.66,
+      "ground_y": 7.992,
       "plinth_offset": -0.5,
       "height_m": 12.0,
       "glb_name": "ga_metro_ba_son_va_nha_hat.glb",
       "glb_rel": "metro_thuthiem/ga_metro_ba_son_va_nha_hat.glb",
-      "size_bytes": 1522612,
+      "size_bytes": 435552,
       "triangles": 13244,
       "is_world_baked": false,
-      "cutout_radius_m": 78.0,
+      "cutout_radius_m": 32.4,
       "span_m": [
-        136.0,
-        68.0
+        56.0,
+        26.0
       ],
-      "rotation_y": -0.7254,
+      "rotation_y": 0.8447,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -1718,9 +1723,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        69.5,
-        35.5,
-        -0.7254
+        29.5,
+        14.5,
+        0.8447
       ]
     },
     {
@@ -1728,22 +1733,22 @@
       "name": "Nhà ga Hành khách Sài Gòn (Ga Hòa Hưng — Số 1 Nguyễn Thông, Phường Nhiêu",
       "ring": "RING_1",
       "tile_id": "T_W01_S00",
-      "x": -2385.0,
-      "z": -275.0,
-      "ground_y": 6.417,
+      "x": -2389.13,
+      "z": -277.06,
+      "ground_y": 6.415,
       "plinth_offset": -0.5,
       "height_m": 20.0,
       "glb_name": "ga_sai_gon.glb",
       "glb_rel": "heritage_q1/ga_sai_gon.glb",
-      "size_bytes": 2725208,
+      "size_bytes": 499708,
       "triangles": 20472,
       "is_world_baked": false,
-      "cutout_radius_m": 63.3,
+      "cutout_radius_m": 50.6,
       "span_m": [
-        96.0,
-        76.0
+        77.6,
+        60.3
       ],
-      "rotation_y": -0.3663,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -1754,33 +1759,33 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        49.5,
-        39.5,
-        -0.3663
+        40.3,
+        31.6,
+        0.0
       ]
     },
     {
       "id": "gateway_thao_dien",
       "name": "LM Gateway Thảo Điền & Estella Heights",
       "ring": "RING_1",
-      "tile_id": "T_E02_N01",
-      "x": 5130.89,
-      "z": -2643.49,
-      "ground_y": 3.45,
+      "tile_id": "T_E03_N01",
+      "x": 5141.13,
+      "z": -2645.62,
+      "ground_y": 3.47,
       "plinth_offset": -0.5,
-      "height_m": 145.0,
+      "height_m": 140.0,
       "glb_name": "gateway_thao_dien.glb",
       "glb_rel": "vinhomes_binhthanh/gateway_thao_dien.glb",
-      "size_bytes": 449408,
+      "size_bytes": 1713796,
       "triangles": 4800,
       "is_world_baked": false,
-      "cutout_radius_m": 59.7,
+      "cutout_radius_m": 54.5,
       "span_m": [
-        99.2,
-        77.7
+        74.0,
+        76.0
       ],
-      "rotation_y": -1.3877,
-      "scale_xz": 0.9,
+      "rotation_y": 0.2269,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -1790,9 +1795,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        46.1,
-        37.9,
-        -1.3877
+        38.5,
+        39.5,
+        0.2269
       ]
     },
     {
@@ -1807,16 +1812,16 @@
       "height_m": 48.0,
       "glb_name": "grand_hotel_saigon.glb",
       "glb_rel": "heritage_q1/grand_hotel_saigon.glb",
-      "size_bytes": 2302916,
+      "size_bytes": 87772,
       "triangles": 19126,
       "is_world_baked": false,
-      "cutout_radius_m": 51.3,
+      "cutout_radius_m": 39.8,
       "span_m": [
-        87.7,
-        86.3
+        54.0,
+        54.2
       ],
-      "rotation_y": -0.9512,
-      "scale_xz": 0.8,
+      "rotation_y": 0.0,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -1826,9 +1831,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        36.6,
-        36.0,
-        -0.9512
+        28.5,
+        28.6,
+        0.0
       ]
     },
     {
@@ -1843,15 +1848,15 @@
       "height_m": 20.0,
       "glb_name": "hai_quan_tphcm_1887.glb",
       "glb_rel": "heritage_q1/hai_quan_tphcm_1887.glb",
-      "size_bytes": 524036,
+      "size_bytes": 2195956,
       "triangles": 4302,
       "is_world_baked": false,
-      "cutout_radius_m": 67.9,
+      "cutout_radius_m": 34.8,
       "span_m": [
-        96.2,
-        89.9
+        50.5,
+        43.5
       ],
-      "rotation_y": -1.3059,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -1862,9 +1867,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        49.6,
-        46.4,
-        -1.3059
+        26.8,
+        23.2,
+        0.0
       ]
     },
     {
@@ -1872,22 +1877,22 @@
       "name": "LM Cửa Hầm Thủ Thiêm / Đường hầm sông Sài Gòn (Đầu Quận 1 & Đầu Thủ Thiê",
       "ring": "WAVE_2",
       "tile_id": "T_E01_S00",
-      "x": 1514.1,
-      "z": 854.4,
-      "ground_y": 3.15,
+      "x": 1492.0,
+      "z": 944.0,
+      "ground_y": 3.049,
       "plinth_offset": -0.5,
       "height_m": 18.0,
       "glb_name": "ham_thu_thiem_portal_q1_tt.glb",
       "glb_rel": "metro_thuthiem/ham_thu_thiem_portal_q1_tt.glb",
-      "size_bytes": 390472,
+      "size_bytes": 2217636,
       "triangles": 7252,
       "is_world_baked": false,
-      "cutout_radius_m": 96.1,
+      "cutout_radius_m": 65.6,
       "span_m": [
-        164.1,
-        84.1
+        120.0,
+        45.0
       ],
-      "rotation_y": 0.0,
+      "rotation_y": 0.1815,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "MEGA_CLUSTER",
@@ -1895,7 +1900,12 @@
         "road_overlap_pct": 0.0,
         "water_overlap_pct": 0.0,
         "shift_m": 0.0
-      }
+      },
+      "obb_cutout": [
+        61.5,
+        24.0,
+        0.1815
+      ]
     },
     {
       "id": "hiep_phuoc_port_iz",
@@ -1909,7 +1919,7 @@
       "height_m": 86.0,
       "glb_name": "hiep_phuoc_port_iz.glb",
       "glb_rel": "ring2_outer/hiep_phuoc_port_iz.glb",
-      "size_bytes": 1996976,
+      "size_bytes": 902580,
       "triangles": 24844,
       "is_world_baked": false,
       "cutout_radius_m": 0.0,
@@ -1932,23 +1942,23 @@
       "name": "Hilton Saigon (11 Công trường Mê Linh, Phường Bến Nghé, Quận 1, TP.HCM)",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": 726.1,
-      "z": 520.7,
-      "ground_y": 5.105,
+      "x": 736.12,
+      "z": 520.68,
+      "ground_y": 4.692,
       "plinth_offset": -0.5,
       "height_m": 140.0,
       "glb_name": "hilton_saigon_melinh.glb",
       "glb_rel": "cbd_skyscrapers/hilton_saigon_melinh.glb",
-      "size_bytes": 933468,
+      "size_bytes": 1683968,
       "triangles": 9640,
       "is_world_baked": false,
-      "cutout_radius_m": 42.4,
+      "cutout_radius_m": 26.9,
       "span_m": [
-        66.7,
-        65.6
+        26.6,
+        43.2
       ],
-      "rotation_y": -1.2453,
-      "scale_xz": 0.8,
+      "rotation_y": 0.0,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -1958,9 +1968,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        29.6,
-        30.4,
-        -1.2453
+        14.8,
+        23.1,
+        0.0
       ]
     },
     {
@@ -1975,10 +1985,10 @@
       "height_m": 16.0,
       "glb_name": "ho_con_rua_q3.glb",
       "glb_rel": "heritage_q1/ho_con_rua_q3.glb",
-      "size_bytes": 1290104,
+      "size_bytes": 83976,
       "triangles": 15334,
       "is_world_baked": false,
-      "cutout_radius_m": 50.2,
+      "cutout_radius_m": 49.6,
       "span_m": [
         68.0,
         68.0
@@ -2011,7 +2021,7 @@
       "height_m": 78.0,
       "glb_name": "hocmon_binhdien_hub.glb",
       "glb_rel": "ring2_outer/hocmon_binhdien_hub.glb",
-      "size_bytes": 1520768,
+      "size_bytes": 494840,
       "triangles": 12524,
       "is_world_baked": false,
       "cutout_radius_m": 0.0,
@@ -2041,16 +2051,16 @@
       "height_m": 21.0,
       "glb_name": "hotel_continental_saigon.glb",
       "glb_rel": "heritage_q1/hotel_continental_saigon.glb",
-      "size_bytes": 1208272,
+      "size_bytes": 56372,
       "triangles": 10004,
       "is_world_baked": false,
-      "cutout_radius_m": 51.6,
+      "cutout_radius_m": 45.4,
       "span_m": [
-        88.0,
-        87.1
+        60.4,
+        63.6
       ],
-      "rotation_y": -0.0215,
-      "scale_xz": 0.8,
+      "rotation_y": 0.0,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -2060,9 +2070,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        36.7,
-        36.3,
-        -0.0215
+        31.7,
+        33.3,
+        0.0
       ]
     },
     {
@@ -2071,21 +2081,21 @@
       "ring": "WAVE_2",
       "tile_id": "T_E00_S00",
       "x": 774.0,
-      "z": 755.8,
+      "z": 755.85,
       "ground_y": 2.816,
       "plinth_offset": -0.5,
       "height_m": 30.0,
       "glb_name": "hotel_majestic_saigon.glb",
       "glb_rel": "heritage_q1/hotel_majestic_saigon.glb",
-      "size_bytes": 1012668,
+      "size_bytes": 1287940,
       "triangles": 8374,
       "is_world_baked": false,
-      "cutout_radius_m": 55.5,
+      "cutout_radius_m": 52.3,
       "span_m": [
-        77.0,
-        74.0
+        67.1,
+        76.2
       ],
-      "rotation_y": -1.2329,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -2096,32 +2106,32 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        40.0,
-        38.5,
-        -1.2329
+        35.0,
+        39.6,
+        0.0
       ]
     },
     {
       "id": "kcx_tan_thuan_hub",
       "name": "LM Tòa nhà Điều hành KCX Tân Thuận & Cảng Bến Nghé",
       "ring": "WAVE_2",
-      "tile_id": "T_E02_S01",
-      "x": 4282.6,
-      "z": 2995.9,
-      "ground_y": 4.635,
+      "tile_id": "T_E02_S02",
+      "x": 4311.68,
+      "z": 3003.97,
+      "ground_y": 4.554,
       "plinth_offset": -0.5,
-      "height_m": 48.0,
+      "height_m": 34.0,
       "glb_name": "kcx_tan_thuan_hub.glb",
       "glb_rel": "south_and_aviation/kcx_tan_thuan_hub.glb",
-      "size_bytes": 380544,
+      "size_bytes": 2221672,
       "triangles": 3460,
       "is_world_baked": false,
-      "cutout_radius_m": 69.8,
+      "cutout_radius_m": 63.3,
       "span_m": [
-        130.8,
-        93.6
+        114.0,
+        48.0
       ],
-      "rotation_y": 0.0,
+      "rotation_y": 0.0454,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "MEGA_CLUSTER",
@@ -2129,29 +2139,34 @@
         "road_overlap_pct": 0.0,
         "water_overlap_pct": 0.0,
         "shift_m": 0.0
-      }
+      },
+      "obb_cutout": [
+        58.5,
+        25.5,
+        0.0454
+      ]
     },
     {
       "id": "landmark_81",
       "name": "Landmark 81 Vinhomes Central Park",
       "ring": "RING_1",
       "tile_id": "T_E01_N01",
-      "x": 2479.2,
-      "z": -1677.6,
+      "x": 2479.24,
+      "z": -1677.59,
       "ground_y": 3.383,
       "plinth_offset": -0.5,
       "height_m": 461.2,
       "glb_name": "landmark_81.glb",
       "glb_rel": "vinhomes_binhthanh/landmark_81.glb",
-      "size_bytes": 576396,
+      "size_bytes": 2523520,
       "triangles": 4740,
       "is_world_baked": false,
-      "cutout_radius_m": 72.8,
+      "cutout_radius_m": 72.3,
       "span_m": [
         98.2,
         101.9
       ],
-      "rotation_y": 0.8964,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -2163,8 +2178,8 @@
       },
       "obb_cutout": [
         50.6,
-        52.4,
-        0.8964
+        52.5,
+        0.0
       ]
     },
     {
@@ -2179,16 +2194,16 @@
       "height_m": 98.0,
       "glb_name": "le_meridien_saigon.glb",
       "glb_rel": "cbd_skyscrapers/le_meridien_saigon.glb",
-      "size_bytes": 975976,
+      "size_bytes": 1618920,
       "triangles": 8068,
       "is_world_baked": false,
-      "cutout_radius_m": 39.7,
+      "cutout_radius_m": 47.8,
       "span_m": [
-        61.1,
-        56.8
+        59.9,
+        70.6
       ],
-      "rotation_y": 1.2399,
-      "scale_xz": 0.9,
+      "rotation_y": 0.0,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -2198,9 +2213,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        29.0,
-        27.1,
-        1.2399
+        31.4,
+        36.8,
+        0.0
       ]
     },
     {
@@ -2208,22 +2223,22 @@
       "name": "LIM Tower 1 (9-11 Tôn Đức Thắng)",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": 788.3,
-      "z": -222.4,
-      "ground_y": 7.733,
+      "x": 788.32,
+      "z": -226.36,
+      "ground_y": 7.761,
       "plinth_offset": -0.5,
       "height_m": 140.0,
       "glb_name": "lim_tower_1_ton_duc_thang.glb",
       "glb_rel": "cbd_skyscrapers/lim_tower_1_ton_duc_thang.glb",
-      "size_bytes": 697056,
+      "size_bytes": 1607456,
       "triangles": 5744,
       "is_world_baked": false,
-      "cutout_radius_m": 37.1,
+      "cutout_radius_m": 30.5,
       "span_m": [
-        49.2,
-        49.7
+        42.1,
+        40.0
       ],
-      "rotation_y": -0.0623,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -2234,9 +2249,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        26.1,
-        26.3,
-        -0.0623
+        22.6,
+        21.5,
+        0.0
       ]
     },
     {
@@ -2244,23 +2259,23 @@
       "name": "LM Lotte Mart Quận 7 & Kenton Node",
       "ring": "RING_1",
       "tile_id": "T_E00_S02",
-      "x": 357.6,
-      "z": 4308.3,
-      "ground_y": 4.21,
+      "x": 364.64,
+      "z": 4306.34,
+      "ground_y": 4.245,
       "plinth_offset": -0.5,
-      "height_m": 45.0,
+      "height_m": 18.0,
       "glb_name": "lotter_mart_q7_nam_sai_gon.glb",
       "glb_rel": "south_and_aviation/lotter_mart_q7_nam_sai_gon.glb",
-      "size_bytes": 227128,
+      "size_bytes": 2267760,
       "triangles": 3200,
       "is_world_baked": false,
-      "cutout_radius_m": 100.5,
+      "cutout_radius_m": 70.9,
       "span_m": [
-        189.9,
-        156.3
+        92.0,
+        104.0
       ],
-      "rotation_y": -0.0639,
-      "scale_xz": 0.8,
+      "rotation_y": 1.4015,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -2270,9 +2285,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        77.5,
-        64.0,
-        -0.0639
+        47.5,
+        53.5,
+        1.4015
       ]
     },
     {
@@ -2287,16 +2302,16 @@
       "height_m": 128.0,
       "glb_name": "m_plaza_saigon.glb",
       "glb_rel": "cbd_skyscrapers/m_plaza_saigon.glb",
-      "size_bytes": 509192,
+      "size_bytes": 1751080,
       "triangles": 6196,
       "is_world_baked": false,
-      "cutout_radius_m": 67.3,
+      "cutout_radius_m": 103.3,
       "span_m": [
-        106.7,
-        94.5
+        144.7,
+        143.2
       ],
-      "rotation_y": 0.8145,
-      "scale_xz": 0.9,
+      "rotation_y": 0.0,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -2306,9 +2321,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        49.6,
-        45.5,
-        0.8145
+        73.8,
+        73.1,
+        0.0
       ]
     },
     {
@@ -2323,16 +2338,16 @@
       "height_m": 165.0,
       "glb_name": "marriott_ba_son_grand_marina.glb",
       "glb_rel": "cbd_skyscrapers/marriott_ba_son_grand_marina.glb",
-      "size_bytes": 1336892,
+      "size_bytes": 259824,
       "triangles": 11852,
       "is_world_baked": false,
-      "cutout_radius_m": 91.8,
+      "cutout_radius_m": 105.0,
       "span_m": [
-        156.0,
-        124.0
+        147.4,
+        145.2
       ],
-      "rotation_y": -0.5899,
-      "scale_xz": 0.9,
+      "rotation_y": 0.0,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -2342,9 +2357,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        71.7,
-        57.3,
-        -0.5899
+        75.2,
+        74.1,
+        0.0
       ]
     },
     {
@@ -2352,22 +2367,22 @@
       "name": "Masteri An Phú & Lumière Riverside (179 & 259 Xa lộ Hà Nội / Võ Nguyên G",
       "ring": "RING_1",
       "tile_id": "T_E03_N01",
-      "x": 5271.91,
-      "z": -2667.41,
-      "ground_y": 3.7,
+      "x": 5254.37,
+      "z": -2671.54,
+      "ground_y": 3.687,
       "plinth_offset": -0.5,
-      "height_m": 155.0,
+      "height_m": 142.0,
       "glb_name": "masteri_an_phu.glb",
       "glb_rel": "vinhomes_binhthanh/masteri_an_phu.glb",
-      "size_bytes": 2310204,
+      "size_bytes": 144560,
       "triangles": 23980,
       "is_world_baked": false,
-      "cutout_radius_m": 68.8,
+      "cutout_radius_m": 63.2,
       "span_m": [
-        102.0,
-        86.0
+        110.0,
+        56.0
       ],
-      "rotation_y": 0.1833,
+      "rotation_y": 0.1745,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -2378,9 +2393,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        52.5,
-        44.5,
-        0.1833
+        56.5,
+        29.5,
+        0.1745
       ]
     },
     {
@@ -2395,15 +2410,15 @@
       "height_m": 92.0,
       "glb_name": "mb_sunny_tower_q1.glb",
       "glb_rel": "cbd_skyscrapers/mb_sunny_tower_q1.glb",
-      "size_bytes": 1452628,
+      "size_bytes": 91792,
       "triangles": 15048,
       "is_world_baked": false,
-      "cutout_radius_m": 44.6,
+      "cutout_radius_m": 40.0,
       "span_m": [
-        64.0,
-        56.0
+        49.5,
+        59.0
       ],
-      "rotation_y": 0.9402,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -2414,9 +2429,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        33.5,
-        29.5,
-        0.9402
+        26.2,
+        31.0,
+        0.0
       ]
     },
     {
@@ -2424,22 +2439,22 @@
       "name": "Mê Linh Point Tower",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": 744.8,
-      "z": 581.4,
-      "ground_y": 4.378,
+      "x": 752.78,
+      "z": 581.43,
+      "ground_y": 4.039,
       "plinth_offset": -0.5,
       "height_m": 95.0,
       "glb_name": "me_linh_point_tower.glb",
       "glb_rel": "cbd_skyscrapers/me_linh_point_tower.glb",
-      "size_bytes": 999596,
+      "size_bytes": 1606876,
       "triangles": 9688,
       "is_world_baked": false,
-      "cutout_radius_m": 37.6,
+      "cutout_radius_m": 39.1,
       "span_m": [
-        48.8,
-        47.3
+        52.7,
+        53.6
       ],
-      "rotation_y": 0.9137,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -2450,9 +2465,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        25.9,
-        27.2,
-        0.9137
+        27.9,
+        28.3,
+        0.0
       ]
     },
     {
@@ -2460,23 +2475,23 @@
       "name": "Cụm Ga Trên Cao Văn Thánh – Tân Cảng – Thảo Điền & Dầm Cầu Cạn Chữ U Metro Số 1",
       "ring": "RING_1",
       "tile_id": "T_E01_N01",
-      "x": 2639.33,
-      "z": -2093.05,
-      "ground_y": 3.811,
+      "x": 2452.63,
+      "z": -1891.69,
+      "ground_y": 3.626,
       "plinth_offset": -0.5,
-      "height_m": 28.5,
+      "height_m": 32.0,
       "glb_name": "metro_line1_elevated_stations_viaduct.glb",
       "glb_rel": "metro_thuthiem/metro_line1_elevated_stations_viaduct.glb",
-      "size_bytes": 304484,
+      "size_bytes": 2214168,
       "triangles": 2480,
       "is_world_baked": false,
-      "cutout_radius_m": 94.9,
+      "cutout_radius_m": 59.4,
       "span_m": [
-        201.1,
-        161.0
+        110.0,
+        36.0
       ],
-      "rotation_y": 0.7943,
-      "scale_xz": 0.72,
+      "rotation_y": 2.063,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -2486,9 +2501,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        73.9,
-        59.5,
-        0.7943
+        56.5,
+        19.5,
+        2.063
       ]
     },
     {
@@ -2496,23 +2511,23 @@
       "name": "LM Khách sạn New World Saigon",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": -447.21,
-      "z": 995.09,
-      "ground_y": 7.713,
+      "x": -455.68,
+      "z": 986.63,
+      "ground_y": 7.798,
       "plinth_offset": -0.5,
       "height_m": 56.0,
       "glb_name": "new_world_saigon_hotel.glb",
       "glb_rel": "cbd_skyscrapers/new_world_saigon_hotel.glb",
-      "size_bytes": 1496048,
+      "size_bytes": 282468,
       "triangles": 13724,
       "is_world_baked": false,
-      "cutout_radius_m": 48.2,
+      "cutout_radius_m": 78.3,
       "span_m": [
-        108.0,
-        91.5
+        134.8,
+        73.7
       ],
-      "rotation_y": 0.2217,
-      "scale_xz": 0.64,
+      "rotation_y": 0.0,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -2522,9 +2537,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        36.1,
-        31.9,
-        0.2217
+        68.9,
+        38.4,
+        0.0
       ]
     },
     {
@@ -2532,22 +2547,22 @@
       "name": "The Nexus Tower (Ba Son Nam — 3A–3B Tôn Đức Thắng & 13 Nguyễn Siêu, Phườ",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": 831.6,
-      "z": 21.2,
-      "ground_y": 5.561,
+      "x": 831.59,
+      "z": 20.25,
+      "ground_y": 5.569,
       "plinth_offset": -0.5,
       "height_m": 145.0,
       "glb_name": "nexus_tower_ton_duc_thang.glb",
       "glb_rel": "cbd_skyscrapers/nexus_tower_ton_duc_thang.glb",
-      "size_bytes": 1666168,
+      "size_bytes": 307788,
       "triangles": 11368,
       "is_world_baked": false,
-      "cutout_radius_m": 55.1,
+      "cutout_radius_m": 38.8,
       "span_m": [
-        86.0,
-        62.0
+        53.3,
+        52.3
       ],
-      "rotation_y": 0.9613,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -2558,9 +2573,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        44.5,
-        32.5,
-        0.9613
+        28.1,
+        27.6,
+        0.0
       ]
     },
     {
@@ -2575,15 +2590,15 @@
       "height_m": 24.0,
       "glb_name": "ngan_hang_nha_nuoc_tphcm.glb",
       "glb_rel": "heritage_q1/ngan_hang_nha_nuoc_tphcm.glb",
-      "size_bytes": 661072,
+      "size_bytes": 714808,
       "triangles": 5444,
       "is_world_baked": false,
-      "cutout_radius_m": 64.3,
+      "cutout_radius_m": 51.1,
       "span_m": [
-        91.6,
-        84.1
+        66.1,
+        74.1
       ],
-      "rotation_y": 1.5181,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -2594,9 +2609,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        47.3,
-        43.6,
-        1.5181
+        34.5,
+        38.5,
+        0.0
       ]
     },
     {
@@ -2604,22 +2619,22 @@
       "name": "LM Nhà hát Giao hưởng Nhạc Vũ Kịch Thủ Thiêm",
       "ring": "RING_1",
       "tile_id": "T_E01_S00",
-      "x": 1502.0,
-      "z": -26.0,
-      "ground_y": 3.167,
+      "x": 1501.67,
+      "z": -24.58,
+      "ground_y": 3.172,
       "plinth_offset": -0.5,
       "height_m": 42.0,
       "glb_name": "nha_hat_giao_huong_thuthiem.glb",
       "glb_rel": "metro_thuthiem/nha_hat_giao_huong_thuthiem.glb",
-      "size_bytes": 251016,
+      "size_bytes": 1611808,
       "triangles": 2644,
       "is_world_baked": false,
-      "cutout_radius_m": 71.4,
+      "cutout_radius_m": 70.5,
       "span_m": [
-        106.7,
-        88.3
+        108.0,
+        86.0
       ],
-      "rotation_y": 0.8941,
+      "rotation_y": 0.9076,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -2630,9 +2645,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        54.9,
-        45.7,
-        0.8941
+        55.5,
+        44.5,
+        0.9076
       ]
     },
     {
@@ -2647,15 +2662,15 @@
       "height_m": 28.0,
       "glb_name": "nha_hat_hoa_binh.glb",
       "glb_rel": "heritage_q1/nha_hat_hoa_binh.glb",
-      "size_bytes": 276316,
+      "size_bytes": 2231280,
       "triangles": 2238,
       "is_world_baked": false,
-      "cutout_radius_m": 92.5,
+      "cutout_radius_m": 60.2,
       "span_m": [
-        129.7,
-        125.7
+        82.4,
+        83.6
       ],
-      "rotation_y": -1.5675,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -2666,9 +2681,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        66.4,
-        64.4,
-        -1.5675
+        42.7,
+        43.3,
+        0.0
       ]
     },
     {
@@ -2683,15 +2698,15 @@
       "height_m": 28.0,
       "glb_name": "nha_hat_thanh_pho.glb",
       "glb_rel": "heritage_q1/nha_hat_thanh_pho.glb",
-      "size_bytes": 356436,
+      "size_bytes": 3499060,
       "triangles": 2914,
       "is_world_baked": false,
-      "cutout_radius_m": 40.9,
+      "cutout_radius_m": 40.8,
       "span_m": [
-        49.8,
-        51.2
+        54.4,
+        56.6
       ],
-      "rotation_y": -0.0003,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -2702,9 +2717,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        28.6,
-        29.3,
-        -0.0003
+        28.7,
+        29.8,
+        0.0
       ]
     },
     {
@@ -2713,21 +2728,21 @@
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
       "x": 3.3,
-      "z": 5.1,
+      "z": 5.07,
       "ground_y": 12.0,
       "plinth_offset": -0.5,
       "height_m": 57.6,
       "glb_name": "nha_tho_duc_ba.glb",
       "glb_rel": "heritage_q1/nha_tho_duc_ba.glb",
-      "size_bytes": 588236,
+      "size_bytes": 3626024,
       "triangles": 4838,
       "is_world_baked": false,
-      "cutout_radius_m": 55.3,
+      "cutout_radius_m": 50.6,
       "span_m": [
-        75.2,
-        72.6
+        70.7,
+        68.2
       ],
-      "rotation_y": -0.0044,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -2738,9 +2753,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        39.6,
-        38.6,
-        -0.0044
+        36.9,
+        35.6,
+        0.0
       ]
     },
     {
@@ -2755,10 +2770,10 @@
       "height_m": 45.0,
       "glb_name": "nha_tho_huyen_sy.glb",
       "glb_rel": "heritage_q1/nha_tho_huyen_sy.glb",
-      "size_bytes": 2213368,
+      "size_bytes": 722224,
       "triangles": 16708,
       "is_world_baked": false,
-      "cutout_radius_m": 46.0,
+      "cutout_radius_m": 45.4,
       "span_m": [
         61.4,
         62.9
@@ -2775,7 +2790,7 @@
       },
       "obb_cutout": [
         32.2,
-        32.9,
+        33.0,
         1.5329
       ]
     },
@@ -2791,15 +2806,15 @@
       "height_m": 52.0,
       "glb_name": "nha_tho_tan_dinh.glb",
       "glb_rel": "heritage_q1/nha_tho_tan_dinh.glb",
-      "size_bytes": 293800,
+      "size_bytes": 2297284,
       "triangles": 3258,
       "is_world_baked": false,
-      "cutout_radius_m": 47.0,
+      "cutout_radius_m": 47.6,
       "span_m": [
-        58.4,
-        68.1
+        59.2,
+        70.6
       ],
-      "rotation_y": 1.4917,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -2810,9 +2825,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        30.7,
-        35.6,
-        1.4917
+        31.1,
+        36.8,
+        0.0
       ]
     },
     {
@@ -2827,10 +2842,10 @@
       "height_m": 88.0,
       "glb_name": "nowzone_royal_tower_q5.glb",
       "glb_rel": "cbd_skyscrapers/nowzone_royal_tower_q5.glb",
-      "size_bytes": 883200,
+      "size_bytes": 1677736,
       "triangles": 21144,
       "is_world_baked": false,
-      "cutout_radius_m": 60.0,
+      "cutout_radius_m": 59.4,
       "span_m": [
         69.6,
         92.6
@@ -2856,23 +2871,23 @@
       "name": "Tổ hợp Pearl Plaza — 561A Điện Biên Phủ, Quận Bình Thạnh (Tháp Văn phòng",
       "ring": "RING_1",
       "tile_id": "T_E01_N01",
-      "x": 2128.5,
-      "z": -2250.4,
-      "ground_y": 3.986,
+      "x": 2129.02,
+      "z": -2258.37,
+      "ground_y": 4.003,
       "plinth_offset": -0.5,
-      "height_m": 132.0,
+      "height_m": 125.0,
       "glb_name": "pearl_plaza_dien_bien_phu.glb",
       "glb_rel": "vinhomes_binhthanh/pearl_plaza_dien_bien_phu.glb",
-      "size_bytes": 850220,
+      "size_bytes": 1718980,
       "triangles": 7412,
       "is_world_baked": false,
-      "cutout_radius_m": 63.0,
+      "cutout_radius_m": 45.4,
       "span_m": [
-        102.8,
-        84.7
+        76.0,
+        44.0
       ],
-      "rotation_y": -0.528,
-      "scale_xz": 0.9,
+      "rotation_y": -0.5027,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -2882,9 +2897,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        47.7,
-        41.2,
-        -0.528
+        39.5,
+        23.5,
+        -0.5027
       ]
     },
     {
@@ -2892,22 +2907,22 @@
       "name": "President Place & Sailing Tower (Nguyễn Du – Pasteur)",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": -61.7,
-      "z": 319.2,
-      "ground_y": 11.703,
+      "x": -69.72,
+      "z": 319.16,
+      "ground_y": 11.765,
       "plinth_offset": -0.5,
       "height_m": 90.0,
       "glb_name": "president_place_q1.glb",
       "glb_rel": "cbd_skyscrapers/president_place_q1.glb",
-      "size_bytes": 978316,
+      "size_bytes": 1641488,
       "triangles": 8088,
       "is_world_baked": false,
-      "cutout_radius_m": 55.3,
+      "cutout_radius_m": 30.7,
       "span_m": [
-        77.6,
-        72.5
+        40.7,
+        41.8
       ],
-      "rotation_y": 1.4724,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -2918,9 +2933,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        40.3,
-        37.8,
-        1.4724
+        21.9,
+        22.4,
+        0.0
       ]
     },
     {
@@ -2929,21 +2944,21 @@
       "ring": "RING_1",
       "tile_id": "T_E01_S00",
       "x": 1807.9,
-      "z": 576.2,
-      "ground_y": 2.4,
+      "z": 586.2,
+      "ground_y": 2.398,
       "plinth_offset": -0.5,
       "height_m": 16.0,
       "glb_name": "quang_truong_trung_tam_thuthiem.glb",
       "glb_rel": "metro_thuthiem/quang_truong_trung_tam_thuthiem.glb",
-      "size_bytes": 241812,
+      "size_bytes": 1069180,
       "triangles": 2544,
       "is_world_baked": false,
-      "cutout_radius_m": 94.1,
+      "cutout_radius_m": 125.3,
       "span_m": [
-        170.2,
-        180.3
+        170.0,
+        180.0
       ],
-      "rotation_y": 0.0,
+      "rotation_y": 2.8798,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "MEGA_CLUSTER",
@@ -2951,29 +2966,34 @@
         "road_overlap_pct": 0.0,
         "water_overlap_pct": 0.0,
         "shift_m": 0.0
-      }
+      },
+      "obb_cutout": [
+        86.5,
+        91.5,
+        2.8798
+      ]
     },
     {
       "id": "rex_hotel_saigon",
       "name": "LM Khách sạn Rex Sài Gòn",
       "ring": "WAVE_2",
       "tile_id": "T_E00_S00",
-      "x": 230.7,
-      "z": 468.7,
-      "ground_y": 8.034,
+      "x": 235.74,
+      "z": 468.66,
+      "ground_y": 8.003,
       "plinth_offset": -0.5,
       "height_m": 26.0,
       "glb_name": "rex_hotel_saigon.glb",
       "glb_rel": "heritage_q1/rex_hotel_saigon.glb",
-      "size_bytes": 1363064,
+      "size_bytes": 651156,
       "triangles": 11294,
       "is_world_baked": false,
-      "cutout_radius_m": 64.6,
+      "cutout_radius_m": 61.5,
       "span_m": [
-        89.3,
-        87.6
+        91.1,
+        78.2
       ],
-      "rotation_y": -0.0857,
+      "rotation_y": -0.7334,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -2984,9 +3004,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        46.1,
-        45.3,
-        -0.0857
+        47.0,
+        40.6,
+        -0.7334
       ]
     },
     {
@@ -3001,7 +3021,7 @@
       "height_m": 86.0,
       "glb_name": "ring3_nhontrach_interchange.glb",
       "glb_rel": "ring2_outer/ring3_nhontrach_interchange.glb",
-      "size_bytes": 2493100,
+      "size_bytes": 621860,
       "triangles": 25888,
       "is_world_baked": false,
       "cutout_radius_m": 0.0,
@@ -3023,23 +3043,23 @@
       "id": "riviera_point_phu_my_hung",
       "name": "Riviera Point & The Infiniti (Ven sông Cả Cấm, Phường Tân Phú, Quận 7, T",
       "ring": "RING_1",
-      "tile_id": "T_E02_S02",
-      "x": 3437.67,
-      "z": 4980.87,
-      "ground_y": 4.498,
+      "tile_id": "T_E02_S03",
+      "x": 3342.94,
+      "z": 5259.71,
+      "ground_y": 2.49,
       "plinth_offset": -0.5,
-      "height_m": 142.0,
+      "height_m": 136.0,
       "glb_name": "riviera_point_phu_my_hung.glb",
       "glb_rel": "south_and_aviation/riviera_point_phu_my_hung.glb",
-      "size_bytes": 794944,
+      "size_bytes": 486032,
       "triangles": 9700,
       "is_world_baked": false,
-      "cutout_radius_m": 71.9,
+      "cutout_radius_m": 94.3,
       "span_m": [
-        121.3,
-        69.6
+        184.0,
+        24.0
       ],
-      "rotation_y": 0.2618,
+      "rotation_y": -1.3701,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -3050,9 +3070,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        62.1,
-        36.3,
-        0.2618
+        93.5,
+        13.5,
+        -1.3701
       ]
     },
     {
@@ -3060,20 +3080,20 @@
       "name": "Saigon Centre (Takashimaya)",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": 202.94,
-      "z": 734.36,
-      "ground_y": 7.053,
+      "x": 208.62,
+      "z": 728.68,
+      "ground_y": 7.083,
       "plinth_offset": -0.5,
       "height_m": 193.0,
       "glb_name": "saigon_centre_takashimaya.glb",
       "glb_rel": "cbd_skyscrapers/saigon_centre_takashimaya.glb",
-      "size_bytes": 250116,
+      "size_bytes": 3444660,
       "triangles": 2028,
       "is_world_baked": false,
-      "cutout_radius_m": 115.7,
+      "cutout_radius_m": 96.4,
       "span_m": [
-        112.7,
-        125.1
+        129.7,
+        138.6
       ],
       "rotation_y": 0.0,
       "scale_xz": 1.0,
@@ -3086,8 +3106,8 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        72.0,
-        90.6,
+        66.3,
+        70.8,
         0.0
       ]
     },
@@ -3103,15 +3123,15 @@
       "height_m": 240.0,
       "glb_name": "saigon_marina_ifc.glb",
       "glb_rel": "cbd_skyscrapers/saigon_marina_ifc.glb",
-      "size_bytes": 208124,
+      "size_bytes": 1768652,
       "triangles": 1678,
       "is_world_baked": false,
-      "cutout_radius_m": 53.3,
+      "cutout_radius_m": 54.7,
       "span_m": [
-        71.5,
-        73.2
+        75.9,
+        74.6
       ],
-      "rotation_y": -0.0159,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -3122,9 +3142,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        37.3,
-        38.1,
-        -0.0159
+        39.5,
+        38.8,
+        0.0
       ]
     },
     {
@@ -3132,22 +3152,22 @@
       "name": "LM Tổ hợp Saigon Pearl (Ruby 1-2, Topaz 1-2, Sapphire 1-2 & Opal Tower 4",
       "ring": "WAVE_2",
       "tile_id": "T_E01_N01",
-      "x": 2187.33,
-      "z": -1247.17,
-      "ground_y": 4.182,
+      "x": 2181.48,
+      "z": -1250.05,
+      "ground_y": 4.176,
       "plinth_offset": -0.5,
-      "height_m": 145.0,
+      "height_m": 135.0,
       "glb_name": "saigon_pearl_towers.glb",
       "glb_rel": "vinhomes_binhthanh/saigon_pearl_towers.glb",
-      "size_bytes": 832768,
+      "size_bytes": 630008,
       "triangles": 18104,
       "is_world_baked": false,
-      "cutout_radius_m": 96.8,
+      "cutout_radius_m": 55.6,
       "span_m": [
-        120.4,
-        146.1
+        36.0,
+        102.0
       ],
-      "rotation_y": 0.9215,
+      "rotation_y": 1.501,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -3158,9 +3178,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        61.7,
-        74.6,
-        0.9215
+        19.5,
+        52.5,
+        1.501
       ]
     },
     {
@@ -3168,23 +3188,23 @@
       "name": "Khách sạn Caravelle Saigon (19-23 Công trường Lam Sơn) & Sheraton Saigon",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": 521.07,
-      "z": 400.17,
-      "ground_y": 8.811,
+      "x": 532.04,
+      "z": 420.52,
+      "ground_y": 8.883,
       "plinth_offset": -0.5,
       "height_m": 96.0,
       "glb_name": "saigon_prince_caravelle.glb",
       "glb_rel": "cbd_skyscrapers/saigon_prince_caravelle.glb",
-      "size_bytes": 1313836,
+      "size_bytes": 259528,
       "triangles": 11244,
       "is_world_baked": false,
-      "cutout_radius_m": 57.4,
+      "cutout_radius_m": 65.8,
       "span_m": [
-        118.0,
-        98.0
+        101.5,
+        79.1
       ],
-      "rotation_y": 0.5976,
-      "scale_xz": 0.72,
+      "rotation_y": -0.7641,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -3194,9 +3214,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        44.0,
-        36.8,
-        0.5976
+        52.2,
+        41.0,
+        -0.7641
       ]
     },
     {
@@ -3204,22 +3224,22 @@
       "name": "Saigon Trade Center (37 Tôn Đức Thắng)",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": 500.7,
-      "z": -471.7,
+      "x": 500.72,
+      "z": -471.75,
       "ground_y": 12.0,
       "plinth_offset": -0.5,
       "height_m": 145.0,
       "glb_name": "saigon_trade_center.glb",
       "glb_rel": "cbd_skyscrapers/saigon_trade_center.glb",
-      "size_bytes": 878000,
+      "size_bytes": 1624952,
       "triangles": 7252,
       "is_world_baked": false,
-      "cutout_radius_m": 49.4,
+      "cutout_radius_m": 49.8,
       "span_m": [
-        66.8,
-        66.8
+        68.3,
+        68.4
       ],
-      "rotation_y": -1.5081,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -3230,9 +3250,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        34.9,
-        34.9,
-        -1.5081
+        35.6,
+        35.7,
+        0.0
       ]
     },
     {
@@ -3240,22 +3260,22 @@
       "name": "LM KĐT Sala Thủ Thiêm (Quần thể Sadora 22-25 tầng, Sarimi 12 tầng, Sarin",
       "ring": "WAVE_2",
       "tile_id": "T_E01_S00",
-      "x": 2513.4,
-      "z": 843.6,
-      "ground_y": 2.752,
+      "x": 2750.2,
+      "z": 893.1,
+      "ground_y": 2.429,
       "plinth_offset": -0.5,
       "height_m": 76.0,
       "glb_name": "sala_sarimi_sarina_thuthiem.glb",
       "glb_rel": "metro_thuthiem/sala_sarimi_sarina_thuthiem.glb",
-      "size_bytes": 494788,
+      "size_bytes": 481028,
       "triangles": 10376,
       "is_world_baked": false,
-      "cutout_radius_m": 108.2,
+      "cutout_radius_m": 75.0,
       "span_m": [
-        156.7,
-        142.9
+        45.0,
+        140.0
       ],
-      "rotation_y": 0.1388,
+      "rotation_y": 0.4363,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -3266,9 +3286,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        79.8,
-        73.0,
-        0.1388
+        24.0,
+        71.5,
+        0.4363
       ]
     },
     {
@@ -3276,22 +3296,22 @@
       "name": "LM Trung tâm Thương mại SC VivoCity Quận 7 (1058 Nguyễn Văn Linh — Khối ",
       "ring": "WAVE_2",
       "tile_id": "T_E00_S03",
-      "x": 510.6,
-      "z": 5516.9,
-      "ground_y": 3.194,
+      "x": 507.58,
+      "z": 5510.88,
+      "ground_y": 3.184,
       "plinth_offset": -0.5,
-      "height_m": 32.0,
+      "height_m": 25.0,
       "glb_name": "sc_vivocity_q7.glb",
       "glb_rel": "south_and_aviation/sc_vivocity_q7.glb",
-      "size_bytes": 281424,
+      "size_bytes": 2281792,
       "triangles": 6172,
       "is_world_baked": false,
-      "cutout_radius_m": 85.0,
+      "cutout_radius_m": 108.7,
       "span_m": [
-        134.0,
-        97.6
+        202.0,
+        72.0
       ],
-      "rotation_y": 0.0209,
+      "rotation_y": 0.1937,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -3302,9 +3322,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        68.5,
-        50.3,
-        0.0209
+        102.5,
+        37.5,
+        0.1937
       ]
     },
     {
@@ -3319,13 +3339,13 @@
       "height_m": 57.1,
       "glb_name": "shtp_vnu_thuduc.glb",
       "glb_rel": "ring2_outer/shtp_vnu_thuduc.glb",
-      "size_bytes": 479716,
+      "size_bytes": 2269504,
       "triangles": 6258,
       "is_world_baked": false,
       "cutout_radius_m": 0.0,
       "span_m": [
-        4352.3,
-        3772.5
+        4270.7,
+        3715.1
       ],
       "rotation_y": 0.0,
       "scale_xz": 1.0,
@@ -3342,23 +3362,23 @@
       "name": "Soho Riverview & Cantavil Hoàn Cầu (Ven rạch Văn Thánh, Quận Bình Thạnh,",
       "ring": "RING_1",
       "tile_id": "T_E01_N01",
-      "x": 1921.82,
-      "z": -1863.18,
-      "ground_y": 3.769,
+      "x": 2023.69,
+      "z": -2063.95,
+      "ground_y": 3.7,
       "plinth_offset": -0.5,
-      "height_m": 78.0,
+      "height_m": 62.0,
       "glb_name": "soho_riverview_binh_thanh.glb",
       "glb_rel": "vinhomes_binhthanh/soho_riverview_binh_thanh.glb",
-      "size_bytes": 369360,
+      "size_bytes": 2209936,
       "triangles": 4660,
       "is_world_baked": false,
-      "cutout_radius_m": 35.4,
+      "cutout_radius_m": 28.1,
       "span_m": [
-        84.1,
-        61.3
+        50.0,
+        18.0
       ],
-      "rotation_y": 0.6688,
-      "scale_xz": 0.64,
+      "rotation_y": 1.2217,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -3368,9 +3388,9 @@
         "moved_from_prev_m": 143.7
       },
       "obb_cutout": [
-        28.4,
-        21.1,
-        0.6688
+        26.5,
+        10.5,
+        1.2217
       ]
     },
     {
@@ -3378,23 +3398,23 @@
       "name": "LM Tổ hợp Sunrise City (12 Tháp Nguyễn Hữu Thọ)",
       "ring": "RING_1",
       "tile_id": "T_E00_S02",
-      "x": 141.13,
-      "z": 4420.17,
-      "ground_y": 3.156,
+      "x": 219.4,
+      "z": 4065.28,
+      "ground_y": 3.709,
       "plinth_offset": -0.5,
-      "height_m": 128.0,
+      "height_m": 122.0,
       "glb_name": "sunrise_city_north_central_south.glb",
       "glb_rel": "south_and_aviation/sunrise_city_north_central_south.glb",
-      "size_bytes": 538932,
+      "size_bytes": 610468,
       "triangles": 5772,
       "is_world_baked": false,
-      "cutout_radius_m": 70.3,
+      "cutout_radius_m": 61.1,
       "span_m": [
-        76.2,
-        199.8
+        68.0,
+        98.0
       ],
-      "rotation_y": -0.185,
-      "scale_xz": 0.64,
+      "rotation_y": -0.1745,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -3404,9 +3424,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        25.9,
-        65.4,
-        -0.185
+        35.5,
+        50.5,
+        -0.1745
       ]
     },
     {
@@ -3414,22 +3434,22 @@
       "name": "LM Sunwah Pearl (White House, Silver House, Golden House)",
       "ring": "RING_1",
       "tile_id": "T_E01_N01",
-      "x": 2044.2,
-      "z": -961.4,
-      "ground_y": 2.244,
+      "x": 2047.01,
+      "z": -1072.9,
+      "ground_y": 3.503,
       "plinth_offset": -0.5,
-      "height_m": 165.0,
+      "height_m": 164.7,
       "glb_name": "sunwah_pearl_binh_thanh.glb",
       "glb_rel": "vinhomes_binhthanh/sunwah_pearl_binh_thanh.glb",
-      "size_bytes": 598412,
+      "size_bytes": 528588,
       "triangles": 6420,
       "is_world_baked": false,
-      "cutout_radius_m": 59.7,
+      "cutout_radius_m": 39.1,
       "span_m": [
-        88.3,
-        70.9
+        68.0,
+        32.0
       ],
-      "rotation_y": -1.1257,
+      "rotation_y": -1.0123,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -3440,9 +3460,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        45.7,
-        38.4,
-        -1.1257
+        35.5,
+        17.5,
+        -1.0123
       ]
     },
     {
@@ -3450,20 +3470,20 @@
       "name": "Cao ốc Sun Wah Tower (115 Nguyễn Huệ, Phường Bến Nghé, Quận 1)",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": 518.3,
-      "z": 571.2,
-      "ground_y": 8.72,
+      "x": 497.93,
+      "z": 530.81,
+      "ground_y": 8.547,
       "plinth_offset": -0.5,
       "height_m": 92.0,
       "glb_name": "sunwah_tower.glb",
       "glb_rel": "cbd_skyscrapers/sunwah_tower.glb",
-      "size_bytes": 1816644,
+      "size_bytes": 871264,
       "triangles": 15924,
       "is_world_baked": false,
-      "cutout_radius_m": 36.2,
+      "cutout_radius_m": 36.1,
       "span_m": [
-        49.6,
-        46.4
+        50.5,
+        47.3
       ],
       "rotation_y": -0.7486,
       "scale_xz": 1.0,
@@ -3476,8 +3496,8 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        26.3,
-        24.9,
+        26.8,
+        25.1,
         -0.7486
       ]
     },
@@ -3523,7 +3543,7 @@
       "height_m": 56.4,
       "glb_name": "tansonnhhat_airfield_full.glb",
       "glb_rel": "ring2_outer/tansonnhhat_airfield_full.glb",
-      "size_bytes": 1446340,
+      "size_bytes": 486616,
       "triangles": 19072,
       "is_world_baked": false,
       "cutout_radius_m": 0.0,
@@ -3546,23 +3566,23 @@
       "name": "LM Masteri Thảo Điền (4 Tháp Đôi T1–T4 41-45 tầng, TTTM Vincom Mega Mall",
       "ring": "WAVE_2",
       "tile_id": "T_E02_N01",
-      "x": 4720.9,
-      "z": -2553.9,
-      "ground_y": 3.253,
+      "x": 4563.06,
+      "z": -2521.84,
+      "ground_y": 3.214,
       "plinth_offset": -0.5,
-      "height_m": 152.0,
+      "height_m": 146.9,
       "glb_name": "thao_dien_masteri_complex.glb",
       "glb_rel": "vinhomes_binhthanh/thao_dien_masteri_complex.glb",
-      "size_bytes": 696700,
+      "size_bytes": 624828,
       "triangles": 15696,
       "is_world_baked": false,
-      "cutout_radius_m": 75.8,
+      "cutout_radius_m": 98.1,
       "span_m": [
-        150.9,
-        132.8
+        185.0,
+        56.0
       ],
-      "rotation_y": -0.1965,
-      "scale_xz": 0.72,
+      "rotation_y": 0.2094,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -3572,9 +3592,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        56.3,
-        50.7,
-        -0.1965
+        94.0,
+        29.5,
+        0.2094
       ]
     },
     {
@@ -3582,22 +3602,22 @@
       "name": "The Lancaster & Miss Áo Dài Building",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": 595.3,
-      "z": -112.3,
-      "ground_y": 11.103,
+      "x": 605.26,
+      "z": -112.34,
+      "ground_y": 10.933,
       "plinth_offset": -0.5,
       "height_m": 90.0,
       "glb_name": "the_lancaster_le_thanh_ton.glb",
       "glb_rel": "cbd_skyscrapers/the_lancaster_le_thanh_ton.glb",
-      "size_bytes": 794300,
+      "size_bytes": 1633996,
       "triangles": 8028,
       "is_world_baked": false,
-      "cutout_radius_m": 42.5,
+      "cutout_radius_m": 26.5,
       "span_m": [
-        63.2,
-        46.9
+        35.0,
+        35.6
       ],
-      "rotation_y": -0.6906,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -3608,9 +3628,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        33.1,
-        26.7,
-        -0.6906
+        19.0,
+        19.3,
+        0.0
       ]
     },
     {
@@ -3618,22 +3638,22 @@
       "name": "The Manor 1 & 2 Officetel (89–91 Nguyễn Hữu Cảnh, Phường 22, Quận Bình T",
       "ring": "RING_1",
       "tile_id": "T_E01_N01",
-      "x": 2193.7,
-      "z": -1414.9,
-      "ground_y": 4.093,
+      "x": 1998.52,
+      "z": -1578.38,
+      "ground_y": 4.491,
       "plinth_offset": -0.5,
-      "height_m": 110.0,
+      "height_m": 103.0,
       "glb_name": "the_manor_officetel.glb",
       "glb_rel": "vinhomes_binhthanh/the_manor_officetel.glb",
-      "size_bytes": 1901888,
+      "size_bytes": 99384,
       "triangles": 19728,
       "is_world_baked": false,
-      "cutout_radius_m": 62.9,
+      "cutout_radius_m": 39.1,
       "span_m": [
-        88.0,
-        84.0
+        68.0,
+        32.0
       ],
-      "rotation_y": -0.6109,
+      "rotation_y": 0.2932,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -3644,9 +3664,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        45.5,
-        43.5,
-        -0.6109
+        35.5,
+        17.5,
+        0.2932
       ]
     },
     {
@@ -3654,22 +3674,22 @@
       "name": "The Metropole Thủ Thiêm (The Galleria, The Crest, The Opera & The Hallma",
       "ring": "RING_1",
       "tile_id": "T_E01_S00",
-      "x": 1469.3,
-      "z": 248.7,
+      "x": 1469.27,
+      "z": 248.73,
       "ground_y": 3.474,
       "plinth_offset": -0.5,
-      "height_m": 118.0,
+      "height_m": 90.0,
       "glb_name": "the_metropole_thuthiem.glb",
       "glb_rel": "metro_thuthiem/the_metropole_thuthiem.glb",
-      "size_bytes": 1731052,
+      "size_bytes": 99356,
       "triangles": 17948,
       "is_world_baked": false,
-      "cutout_radius_m": 74.4,
+      "cutout_radius_m": 79.7,
       "span_m": [
-        108.0,
-        96.0
+        128.0,
+        90.0
       ],
-      "rotation_y": 1.3427,
+      "rotation_y": 1.117,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -3680,9 +3700,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        55.5,
-        49.5,
-        1.3427
+        65.5,
+        46.5,
+        1.117
       ]
     },
     {
@@ -3690,23 +3710,23 @@
       "name": "LM The Nassim & Q2 Thao Dien",
       "ring": "RING_1",
       "tile_id": "T_E02_N01",
-      "x": 4910.0,
-      "z": -2804.0,
-      "ground_y": 4.68,
+      "x": 4907.04,
+      "z": -2803.36,
+      "ground_y": 4.678,
       "plinth_offset": -0.5,
-      "height_m": 132.0,
+      "height_m": 102.0,
       "glb_name": "the_nassim_thao_dien.glb",
       "glb_rel": "vinhomes_binhthanh/the_nassim_thao_dien.glb",
-      "size_bytes": 2677672,
+      "size_bytes": 469300,
       "triangles": 24664,
       "is_world_baked": false,
-      "cutout_radius_m": 50.7,
+      "cutout_radius_m": 44.8,
       "span_m": [
-        160.0,
-        124.0
+        66.0,
+        56.0
       ],
-      "rotation_y": 0.1517,
-      "scale_xz": 0.48,
+      "rotation_y": 0.2094,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -3716,9 +3736,9 @@
         "moved_from_prev_m": 18.2
       },
       "obb_cutout": [
-        39.9,
-        31.3,
-        0.1517
+        34.5,
+        29.5,
+        0.2094
       ]
     },
     {
@@ -3726,23 +3746,23 @@
       "name": "LM Phú Mỹ Hưng Midtown (The Grande, Symphony, Signature, Peak)",
       "ring": "RING_1",
       "tile_id": "T_E02_S03",
-      "x": 3164.06,
-      "z": 6174.06,
-      "ground_y": 2.768,
+      "x": 3226.58,
+      "z": 6127.35,
+      "ground_y": 3.201,
       "plinth_offset": -0.5,
-      "height_m": 96.0,
+      "height_m": 112.0,
       "glb_name": "the_peak_midtown_pmh.glb",
       "glb_rel": "south_and_aviation/the_peak_midtown_pmh.glb",
-      "size_bytes": 1535356,
+      "size_bytes": 302472,
       "triangles": 13012,
       "is_world_baked": false,
-      "cutout_radius_m": 98.6,
+      "cutout_radius_m": 62.2,
       "span_m": [
-        216.0,
-        108.0
+        102.0,
+        66.0
       ],
-      "rotation_y": 0.635,
-      "scale_xz": 0.8,
+      "rotation_y": -1.021,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -3752,9 +3772,9 @@
         "moved_from_prev_m": 6.8
       },
       "obb_cutout": [
-        87.9,
-        44.7,
-        0.635
+        52.5,
+        34.5,
+        -1.021
       ]
     },
     {
@@ -3762,22 +3782,22 @@
       "name": "The River Thủ Thiêm & Thủ Thiêm Zeit River (Đại lộ Vòng Cung, KĐT Thủ Th",
       "ring": "RING_1",
       "tile_id": "T_E01_S00",
-      "x": 2027.7,
-      "z": -201.6,
-      "ground_y": 3.058,
+      "x": 2225.78,
+      "z": -323.64,
+      "ground_y": 3.162,
       "plinth_offset": -0.5,
       "height_m": 115.0,
       "glb_name": "the_river_thuthiem_zeit.glb",
       "glb_rel": "metro_thuthiem/the_river_thuthiem_zeit.glb",
-      "size_bytes": 493192,
+      "size_bytes": 464396,
       "triangles": 6132,
       "is_world_baked": false,
-      "cutout_radius_m": 63.0,
+      "cutout_radius_m": 98.8,
       "span_m": [
-        100.1,
-        69.6
+        85.0,
+        175.0
       ],
-      "rotation_y": -1.0823,
+      "rotation_y": 0.5585,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -3788,9 +3808,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        51.5,
-        36.3,
-        -1.0823
+        44.0,
+        89.0,
+        0.5585
       ]
     },
     {
@@ -3798,22 +3818,22 @@
       "name": "Tổ hợp The Vista An Phú & Vista Verde — 628C Võ Nguyên Giáp (Xa lộ Hà Nộ",
       "ring": "RING_1",
       "tile_id": "T_E03_N01",
-      "x": 5761.6,
-      "z": -2094.6,
-      "ground_y": 2.624,
+      "x": 5723.74,
+      "z": -2880.11,
+      "ground_y": 3.875,
       "plinth_offset": -0.5,
-      "height_m": 130.0,
+      "height_m": 102.0,
       "glb_name": "the_vista_an_phu.glb",
       "glb_rel": "vinhomes_binhthanh/the_vista_an_phu.glb",
-      "size_bytes": 802056,
+      "size_bytes": 584608,
       "triangles": 6844,
       "is_world_baked": false,
-      "cutout_radius_m": 94.1,
+      "cutout_radius_m": 87.7,
       "span_m": [
-        145.6,
-        112.6
+        150.0,
+        85.0
       ],
-      "rotation_y": 1.3615,
+      "rotation_y": 0.6981,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -3824,9 +3844,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        74.3,
-        57.8,
-        1.3615
+        76.5,
+        44.0,
+        0.6981
       ]
     },
     {
@@ -3834,22 +3854,22 @@
       "name": "Trung tâm Triển lãm Quy hoạch & Tháp Điểm Nhấn Khu Đô Thị Mới Thủ Thiêm",
       "ring": "RING_1",
       "tile_id": "T_E01_S00",
-      "x": 1552.1,
-      "z": 606.4,
-      "ground_y": 3.253,
+      "x": 1409.5,
+      "z": 423.9,
+      "ground_y": 3.393,
       "plinth_offset": -0.5,
       "height_m": 168.0,
       "glb_name": "thuthiem_exhibition_and_tower.glb",
       "glb_rel": "metro_thuthiem/thuthiem_exhibition_and_tower.glb",
-      "size_bytes": 417220,
+      "size_bytes": 635624,
       "triangles": 3428,
       "is_world_baked": false,
-      "cutout_radius_m": 105.2,
+      "cutout_radius_m": 47.4,
       "span_m": [
-        157.8,
-        132.5
+        80.0,
+        45.0
       ],
-      "rotation_y": 0.0667,
+      "rotation_y": 2.9671,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -3860,9 +3880,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        80.4,
-        67.8,
-        0.0667
+        41.5,
+        24.0,
+        2.9671
       ]
     },
     {
@@ -3870,22 +3890,22 @@
       "name": "Times Square Nguyễn Huệ",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": 633.8,
-      "z": 643.9,
+      "x": 633.77,
+      "z": 643.93,
       "ground_y": 8.341,
       "plinth_offset": -0.5,
       "height_m": 164.9,
       "glb_name": "times_square_nguyen_hue.glb",
       "glb_rel": "cbd_skyscrapers/times_square_nguyen_hue.glb",
-      "size_bytes": 209300,
+      "size_bytes": 1803652,
       "triangles": 1680,
       "is_world_baked": false,
-      "cutout_radius_m": 63.5,
+      "cutout_radius_m": 60.8,
       "span_m": [
-        89.8,
-        83.9
+        83.4,
+        84.2
       ],
-      "rotation_y": 0.5189,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -3896,9 +3916,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        46.4,
-        43.4,
-        0.5189
+        43.2,
+        43.6,
+        0.0
       ]
     },
     {
@@ -3907,21 +3927,21 @@
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
       "x": 216.3,
-      "z": 353.3,
+      "z": 353.34,
       "ground_y": 8.781,
       "plinth_offset": -0.5,
       "height_m": 32.0,
       "glb_name": "ubnd_tphcm.glb",
       "glb_rel": "heritage_q1/ubnd_tphcm.glb",
-      "size_bytes": 382844,
+      "size_bytes": 2886524,
       "triangles": 3134,
       "is_world_baked": false,
-      "cutout_radius_m": 77.0,
+      "cutout_radius_m": 81.2,
       "span_m": [
-        96.4,
-        105.4
+        108.6,
+        116.8
       ],
-      "rotation_y": -0.0094,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -3932,9 +3952,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        50.5,
-        58.1,
-        -0.0094
+        55.8,
+        59.9,
+        0.0
       ]
     },
     {
@@ -3972,22 +3992,22 @@
       "name": "Vietcombank Tower",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": 717.6,
-      "z": 448.8,
-      "ground_y": 5.474,
+      "x": 717.56,
+      "z": 452.81,
+      "ground_y": 5.47,
       "plinth_offset": -0.5,
       "height_m": 206.0,
       "glb_name": "vietcombank_tower.glb",
       "glb_rel": "cbd_skyscrapers/vietcombank_tower.glb",
-      "size_bytes": 134872,
+      "size_bytes": 1961256,
       "triangles": 1068,
       "is_world_baked": false,
-      "cutout_radius_m": 43.3,
+      "cutout_radius_m": 41.6,
       "span_m": [
         61.1,
         52.0
       ],
-      "rotation_y": -0.1068,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -3998,9 +4018,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        32.6,
-        28.5,
-        -0.1068
+        32.0,
+        27.5,
+        0.0
       ]
     },
     {
@@ -4015,10 +4035,10 @@
       "height_m": 130.0,
       "glb_name": "viettel_complex_cmt8_q10.glb",
       "glb_rel": "cbd_skyscrapers/viettel_complex_cmt8_q10.glb",
-      "size_bytes": 558004,
+      "size_bytes": 1698896,
       "triangles": 6948,
       "is_world_baked": false,
-      "cutout_radius_m": 61.5,
+      "cutout_radius_m": 59.7,
       "span_m": [
         88.3,
         75.7
@@ -4034,8 +4054,8 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        45.7,
-        41.1,
+        45.6,
+        39.4,
         1.1238
       ]
     },
@@ -4044,22 +4064,22 @@
       "name": "Vincom Center Đồng Khởi",
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
-      "x": 317.4,
-      "z": 180.0,
+      "x": 317.42,
+      "z": 180.03,
       "ground_y": 10.246,
       "plinth_offset": -0.5,
       "height_m": 105.0,
       "glb_name": "vincom_center_dong_khoi.glb",
       "glb_rel": "cbd_skyscrapers/vincom_center_dong_khoi.glb",
-      "size_bytes": 1026708,
+      "size_bytes": 1691944,
       "triangles": 9784,
       "is_world_baked": false,
-      "cutout_radius_m": 54.4,
+      "cutout_radius_m": 69.6,
       "span_m": [
-        77.6,
-        66.7
+        96.9,
+        95.8
       ],
-      "rotation_y": -0.7329,
+      "rotation_y": 0.0,
       "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
@@ -4070,9 +4090,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        40.3,
-        36.6,
-        -0.7329
+        50.0,
+        49.4,
+        0.0
       ]
     },
     {
@@ -4087,7 +4107,7 @@
       "height_m": 540.0,
       "glb_name": "vinhomes_cangio_green_paradise.glb",
       "glb_rel": "ring2_outer/vinhomes_cangio_green_paradise.glb",
-      "size_bytes": 3044976,
+      "size_bytes": 947056,
       "triangles": 31636,
       "is_world_baked": false,
       "cutout_radius_m": 0.0,
@@ -4110,23 +4130,23 @@
       "name": "Cụm Tháp & Cầu Vượt Bộ Hành Vinhomes Central Park",
       "ring": "RING_1",
       "tile_id": "T_E01_N01",
-      "x": 2498.31,
-      "z": -1449.99,
-      "ground_y": 3.285,
+      "x": 2522.89,
+      "z": -1433.0,
+      "ground_y": 3.287,
       "plinth_offset": -0.5,
-      "height_m": 185.0,
+      "height_m": 184.0,
       "glb_name": "vinhomes_central_park_cluster.glb",
       "glb_rel": "vinhomes_binhthanh/vinhomes_central_park_cluster.glb",
-      "size_bytes": 481040,
+      "size_bytes": 637380,
       "triangles": 3944,
       "is_world_baked": false,
-      "cutout_radius_m": 111.5,
+      "cutout_radius_m": 99.1,
       "span_m": [
-        210.1,
-        219.6
+        125.0,
+        150.0
       ],
-      "rotation_y": 0.8449,
-      "scale_xz": 0.72,
+      "rotation_y": 0.1745,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -4136,9 +4156,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        77.1,
-        80.5,
-        0.8449
+        64.0,
+        76.5,
+        0.1745
       ]
     },
     {
@@ -4153,13 +4173,13 @@
       "height_m": 114.9,
       "glb_name": "vinhomes_grandpark.glb",
       "glb_rel": "ring2_outer/vinhomes_grandpark.glb",
-      "size_bytes": 1341252,
+      "size_bytes": 387496,
       "triangles": 9898,
       "is_world_baked": false,
-      "cutout_radius_m": 130.0,
+      "cutout_radius_m": 179.5,
       "span_m": [
-        303.9,
-        236.0
+        280.0,
+        220.0
       ],
       "rotation_y": 0.0,
       "scale_xz": 1.0,
@@ -4171,8 +4191,8 @@
         "shift_m": 0.0
       },
       "obb_cutout": [
-        165.9,
-        125.0,
+        141.5,
+        111.5,
         0.0
       ]
     },
@@ -4182,22 +4202,22 @@
       "ring": "RING_1",
       "tile_id": "T_E00_S00",
       "x": 885.7,
-      "z": 47.8,
+      "z": 47.78,
       "ground_y": 3.596,
       "plinth_offset": -0.5,
       "height_m": 118.0,
       "glb_name": "vpbank_saigon_tower.glb",
       "glb_rel": "cbd_skyscrapers/vpbank_saigon_tower.glb",
-      "size_bytes": 346584,
+      "size_bytes": 1695020,
       "triangles": 4228,
       "is_world_baked": false,
-      "cutout_radius_m": 43.1,
+      "cutout_radius_m": 37.0,
       "span_m": [
-        71.7,
-        68.5
+        51.8,
+        48.6
       ],
-      "rotation_y": 1.2963,
-      "scale_xz": 0.8,
+      "rotation_y": 0.0,
+      "scale_xz": 1.0,
       "spatial_qa": {
         "category": "BUILDING",
         "passed": true,
@@ -4207,9 +4227,9 @@
         "moved_from_prev_m": 0.0
       },
       "obb_cutout": [
-        30.7,
-        30.3,
-        1.2963
+        27.4,
+        25.8,
+        0.0
       ]
     }
   ],

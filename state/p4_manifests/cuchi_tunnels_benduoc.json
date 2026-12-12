@@ -1,0 +1,72 @@
+{
+  "id": "cuchi_tunnels_benduoc",
+  "title": "Địa đạo Củ Chi & Đền Tưởng niệm Liệt sĩ Bến Dược",
+  "batch": "P4_B3_HERO_1TO1_AUDIT_BATCH38",
+  "worker": "p3B3_7e4d",
+  "tile_id": "T_W13_N20",
+  "anchor_xz": [
+    -26026.8,
+    -40071.2
+  ],
+  "real_world_1to1_reference": "Quần thể Đền Tưởng niệm Liệt sĩ Bến Dược 7 ha (KTS Khương Văn Mười, khánh thành 19/12/1995) với Tháp 9 tầng cao đúng 39,0 m",
+  "source_glb": "cuchi_tunnels_benduoc.glb",
+  "calibrated_glb": "cuchi_tunnels_benduoc_p4_1to1.glb",
+  "before": {
+    "size_bytes": 5177708,
+    "size_mb": 5.178,
+    "vertices": 161556,
+    "triangles": 53852,
+    "uv_coverage_pct": 0.0,
+    "images": 0,
+    "normal_maps": 0,
+    "bbox_min": [
+      -148.0,
+      0.0,
+      -116.0
+    ],
+    "bbox_max": [
+      168.0,
+      39.0,
+      116.0
+    ],
+    "span_xyz": [
+      316.0,
+      39.0,
+      232.0
+    ]
+  },
+  "after": {
+    "size_bytes": 6607344,
+    "size_mb": 6.607,
+    "sha256": "f87a4450ebb3a87fb459be98df9e6b0935b10bdca82ff13fd6e039cffb46f4ae",
+    "vertices": 161556,
+    "triangles": 53852,
+    "uv_coverage_pct": 100.0,
+    "images": 2,
+    "normal_maps": 7,
+    "plinth_verts_seated": 72,
+    "nan_inf": 0,
+    "bbox_min": [
+      -148.0,
+      -0.5,
+      -116.0
+    ],
+    "bbox_max": [
+      168.0,
+      39.0,
+      116.0
+    ],
+    "span_xyz": [
+      316.0,
+      39.5,
+      232.0
+    ],
+    "qa_pass": true
+  },
+  "fixes_applied": [
+    "Seated 72 base vertices (y <= 0.05 m) to plinth_offset = -0.50 m",
+    "Synthesized metric box-projection TEXCOORD_0 (scale 6.0 m) recovering UV 0.0% -> 100.0%",
+    "Embedded 256x256 neutral micro-grain Albedo + 256x256 tangent-space Normal Map across 7 architectural/terrain PBR materials",
+    "Verified 1:1 footprint, height, anchor alignment, 0 NaN/Inf, and <= 6.8 MB Drive payload budget"
+  ]
+}

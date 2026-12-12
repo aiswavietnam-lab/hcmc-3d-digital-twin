@@ -1,0 +1,111 @@
+{
+  "id": "ga_ben_thanh_skylight",
+  "name": "Giếng trời Hoa Sen Ga Metro Bến Thành",
+  "phase": "PHASE_4_HERO_1TO1_PRECISION_AUDIT",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH32",
+  "worker_id": "p3B3_cab6",
+  "tile_id": "T_E00_S00",
+  "lod_tier": "LOD3_HERO",
+  "source_glb_drive_id": "1YzVE-2tnuRYpL5y_fPli5gJk9dgPCS6a",
+  "calibrated_glb_filename": "ga_ben_thanh_skylight_p4_1to1.glb",
+  "world_anchor_xz": [
+    -112.0,
+    940.0
+  ],
+  "ground_y": 6.789,
+  "plinth_offset": -0.5,
+  "azimuth_deg": 58.0,
+  "span_xz_m": [
+    21.6,
+    21.6
+  ],
+  "height_m": 6.0,
+  "relocation_m": 133.84,
+  "before_state": {
+    "anchor_xz": [
+      -195.0,
+      835.0
+    ],
+    "azimuth_deg": 0.0,
+    "bbox": {
+      "min": [
+        -27.036,
+        -0.8,
+        -27.036
+      ],
+      "max": [
+        27.036,
+        7.03,
+        27.036
+      ],
+      "span": [
+        54.07,
+        7.83,
+        54.07
+      ],
+      "center_offset_xz": [
+        0.0,
+        0.0
+      ]
+    },
+    "spatial_qa": {
+      "road_ov_pct": 7.31,
+      "water_ov_pct": 0.0,
+      "bldg_ov_pct": 67.77,
+      "road_clr_m": 0.0,
+      "water_clr_m": 743.94,
+      "bldg_clr_m": 0.0
+    }
+  },
+  "after_state": {
+    "anchor_xz": [
+      -112.0,
+      940.0
+    ],
+    "azimuth_deg": 58.0,
+    "bbox": {
+      "min": [
+        -10.8,
+        -0.5,
+        -10.8
+      ],
+      "max": [
+        10.8,
+        6.0,
+        10.8
+      ],
+      "span": [
+        21.6,
+        6.5,
+        21.6
+      ]
+    },
+    "spatial_qa": {
+      "road_ov_pct": 0.0,
+      "water_ov_pct": 0.0,
+      "bldg_ov_pct": 0.0,
+      "road_clr_m": 3.32,
+      "water_clr_m": 637.26,
+      "bldg_clr_m": 32.07
+    }
+  },
+  "geometry_pbr_qa": {
+    "triangles": 64992,
+    "draw_calls": 3,
+    "uv_pct": 100.0,
+    "embedded_images": 13,
+    "normal_maps": 4,
+    "emissive_maps": 1,
+    "nan_inf_count": 0,
+    "size_bytes": 6402044,
+    "size_mb": 6.4,
+    "sha256": "8d31020c30e20c33acc1822bce3fce86d2d82f923791228cb570aac5623e7a33",
+    "qa_passed": true,
+    "texture_compression": "1024px JPEG Q85 PBR re-pack (100% geometry/UV/map-count preserved)"
+  },
+  "architectural_notes": "Giếng trời lấy sáng hình hoa sen Ga ngầm Bến Thành (Metro số 1): đường kính chuẩn 21,6 m × cao 6,0 m (thu gọn từ khối phóng đại 2,5× 54,07 m), di dời 133,8 m từ dãy nhà phố Nguyễn An Ninh về đúng Công trường Quách Thị Trang trước Chợ Bến Thành.",
+  "verified_sources": [
+    "https://tienphong.vn/can-canh-2-ga-ngam-sieu-hien-dai-thuoc-tuyen-metro-so-1-post1634491.tpo",
+    "https://cafef.vn/can-canh-ga-ngam-lon-nhat-tuyen-metro-so-1-cung-gieng-troi-hinh-hoa-sen-cao-6m-188241205072311909.chn"
+  ]
+}

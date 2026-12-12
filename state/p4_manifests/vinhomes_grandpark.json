@@ -1,0 +1,134 @@
+{
+  "schema": "HCMC_P4_1TO1_HERO_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH34",
+  "worker_id": "p3B3_8e4f",
+  "landmark_id": "vinhomes_grandpark",
+  "source_drive_id": "18NTC3Z2i_UvD-95pJQrvzgVBrNePk1AI",
+  "tile_id": "T_E07_N03",
+  "anchor_xz": [
+    15397.655,
+    -6784.638
+  ],
+  "before": {
+    "min_y_m": 0.0,
+    "normal_maps": 0,
+    "images": 3,
+    "sub_landmarks": {
+      "LM_R2_05A_LIGHT_PARK_36HA": [
+        280.0,
+        28.46,
+        220.0
+      ],
+      "LM_R2_05B_ARTIFICIAL_BEACH_LAGOON": [
+        303.9,
+        26.75,
+        236.0
+      ],
+      "LM_R2_05C_THE_RAINBOW_CLUSTER": [
+        240.0,
+        114.9,
+        190.0
+      ],
+      "LM_R2_05D_THE_ORIGAMI_CLUSTER": [
+        245.0,
+        114.9,
+        195.0
+      ]
+    }
+  },
+  "after": {
+    "plinth_offset_m": -0.5,
+    "normal_maps": 1,
+    "images": 4,
+    "sub_landmarks": {
+      "LM_R2_05A_LIGHT_PARK_36HA": {
+        "before_span": [
+          280.0,
+          28.46,
+          220.0
+        ],
+        "after_span": [
+          280.0,
+          29.6,
+          220.0
+        ],
+        "after_top_y": 29.1,
+        "after_min_y": -0.5
+      },
+      "LM_R2_05B_ARTIFICIAL_BEACH_LAGOON": {
+        "before_span": [
+          303.9,
+          26.75,
+          236.0
+        ],
+        "after_span": [
+          280.0,
+          27.3,
+          190.0
+        ],
+        "after_top_y": 26.8,
+        "after_min_y": -0.5
+      },
+      "LM_R2_05C_THE_RAINBOW_CLUSTER": {
+        "before_span": [
+          240.0,
+          114.9,
+          190.0
+        ],
+        "after_span": [
+          240.0,
+          115.4,
+          190.0
+        ],
+        "after_top_y": 114.9,
+        "after_min_y": -0.5
+      },
+      "LM_R2_05D_THE_ORIGAMI_CLUSTER": {
+        "before_span": [
+          245.0,
+          114.9,
+          195.0
+        ],
+        "after_span": [
+          245.0,
+          115.4,
+          195.0
+        ],
+        "after_top_y": 114.9,
+        "after_min_y": -0.5
+      }
+    }
+  },
+  "qa": {
+    "file_size_mb": 1.4,
+    "sha256": "0b697a5eaca609512fc3679ef835534d6db9590bbc64717daff3023f2af248c5",
+    "sha256_short": "0b697a5eaca6",
+    "triangles": 9898,
+    "vertices": 21360,
+    "uv_pct": 100.0,
+    "images": 4,
+    "normal_maps": 1,
+    "emissive_maps": 2,
+    "nan_inf": 0,
+    "min_xyz": [
+      -769.645,
+      -0.5,
+      -447.042
+    ],
+    "max_xyz": [
+      693.665,
+      114.9,
+      326.738
+    ],
+    "span_xyz": [
+      1463.31,
+      115.4,
+      773.78
+    ],
+    "qa_pass": true
+  },
+  "references": [
+    "https://vinhomes.vn/vi/mat-bang-vinhomes-grand-park",
+    "https://vinhomes-grandpark.com.vn/"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_39_NGOCHOANG",
+  "landmark_id": "chua_ngoc_hoang",
+  "name": "Chùa Ngọc Hoàng — 73 Mai Thị Lựu (14.0m)",
+  "worker_id": "p3B3_7e1b",
+  "calibrated_at_utc": "2026-12-09T08:57:59Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "chua_ngoc_hoang_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "reference_id": "osm_1272651080",
+  "world_anchor_xz": [
+    -150.81,
+    -1296.5
+  ],
+  "previous_registry_anchor_xz": [
+    -50.63,
+    -1254.51
+  ],
+  "anchor_correction_m": 108.62,
+  "ground_y_m": 10.154,
+  "height_m": 14.0,
+  "triangles": 54136,
+  "draw_calls": 8,
+  "uv_pct": 0.0,
+  "pbr_textures": 0,
+  "normal_maps": 0,
+  "size_bytes": 4822684,
+  "sha256": "2a5e1d441c398dceaed538ad3c3fb052a6db9a8b7e7a011dd7e0c13312e6678b",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 0.0,
+    "iou_at_osm_pct": 13.18,
+    "road_overlap_at_reg_pct": 11.563,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      55.3,
+      36.54
+    ],
+    "heading_deg": 90.0,
+    "heading_diff_deg": 40.98,
+    "max_y_m": 14.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 98.57,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      26.98,
+      9.82
+    ],
+    "osm_target_mrr_m": [
+      26.88,
+      9.82
+    ],
+    "heading_deg": 130.98,
+    "heading_diff_deg": 0.0,
+    "applied_rotation_deg": 40.98,
+    "applied_axis_scales": [
+      0.4879,
+      0.2688
+    ],
+    "nan_inf": 0,
+    "min_y_m": 0.0,
+    "max_y_m": 14.0
+  }
+}

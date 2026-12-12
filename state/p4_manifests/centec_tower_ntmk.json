@@ -1,0 +1,66 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_19_CENTEC",
+  "landmark_id": "centec_tower_ntmk",
+  "name": "Centec Tower — 72–74 Nguyễn Thị Minh Khai (96.4m)",
+  "worker_id": "p3B3_c41e",
+  "calibrated_at_utc": "2026-12-08T15:05:05Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "centec_tower_ntmk_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers",
+  "reference_id": "osm_165479616",
+  "world_anchor_xz": [
+    -173.888,
+    -314.589
+  ],
+  "previous_registry_anchor_xz": [
+    -286.64,
+    -207.9
+  ],
+  "anchor_correction_m": 155.23,
+  "ground_y_m": 12.0,
+  "height_m": 96.4,
+  "triangles": 33830,
+  "draw_calls": 4,
+  "uv_pct": 100.0,
+  "pbr_textures": 10,
+  "normal_maps": 3,
+  "size_bytes": 4496164,
+  "sha256": "eaa7d5623291f335396e24a0d4ee7772413a73eb1b6327d1b50ac2615030bd9e",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 0.0,
+    "iou_at_osm_pct": 29.94,
+    "road_overlap_at_reg_pct": 4.456,
+    "road_overlap_at_osm_pct": 8.118,
+    "mrr_m": [
+      69.47,
+      66.27
+    ],
+    "heading_deg": 179.82,
+    "heading_diff_deg": 42.07,
+    "max_y_m": 96.4
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 70.73,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      42.19,
+      37.46
+    ],
+    "osm_target_mrr_m": [
+      45.82,
+      40.72
+    ],
+    "heading_deg": 42.36,
+    "heading_diff_deg": 0.47,
+    "applied_rotation_deg": 42.57,
+    "applied_axis_scales": [
+      0.6069,
+      0.5652
+    ],
+    "applied_y_scale": 1.0,
+    "nan_inf": 0,
+    "min_y_m": -0.9,
+    "max_y_m": 96.4
+  }
+}

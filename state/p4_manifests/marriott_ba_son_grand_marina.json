@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_32_GRANDMARINA",
+  "landmark_id": "marriott_ba_son_grand_marina",
+  "name": "Grand Marina Saigon (Marriott Ba Son — 165.0m)",
+  "worker_id": "p3B3_9a4e",
+  "calibrated_at_utc": "2026-12-09T03:08:03Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "marriott_ba_son_grand_marina_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers",
+  "reference_id": "SITE_ENVELOPE_BASON_GM",
+  "world_anchor_xz": [
+    972.0,
+    -668.0
+  ],
+  "previous_registry_anchor_xz": [
+    964.83,
+    -660.09
+  ],
+  "anchor_correction_m": 10.68,
+  "ground_y_m": 5.739,
+  "height_m": 165.0,
+  "triangles": 11852,
+  "draw_calls": 8,
+  "uv_pct": 100.0,
+  "pbr_textures": 8,
+  "normal_maps": 0,
+  "size_bytes": 1337400,
+  "sha256": "320fe6538f9b738f5f815ed8a06eb42df023872e242b6ffbe0c7b1d93a0707e8",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 50.22,
+    "iou_at_osm_pct": 51.24,
+    "road_overlap_at_reg_pct": 1.448,
+    "road_overlap_at_osm_pct": 0.195,
+    "mrr_m": [
+      156.0,
+      124.0
+    ],
+    "heading_deg": 0.0,
+    "heading_diff_deg": 42.8,
+    "max_y_m": 165.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 98.3,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      125.27,
+      82.0
+    ],
+    "osm_target_mrr_m": [
+      125.0,
+      82.0
+    ],
+    "heading_deg": 43.21,
+    "heading_diff_deg": 0.41,
+    "applied_rotation_deg": 43.3,
+    "applied_axis_scales": [
+      0.8013,
+      0.6613
+    ],
+    "nan_inf": 0,
+    "min_y_m": 0.0,
+    "max_y_m": 165.0
+  }
+}

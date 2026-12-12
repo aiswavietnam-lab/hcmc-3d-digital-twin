@@ -1,0 +1,76 @@
+{
+  "id": "hiep_phuoc_port_iz",
+  "title": "Cảng Quốc tế Hiệp Phước – SPCT & Sông Soài Rạp",
+  "batch": "P4_B3_HERO_1TO1_AUDIT_BATCH37",
+  "worker": "p3B3_5c8a",
+  "tile_id": "T_E03_S08",
+  "anchor_xz": [
+    6437.3,
+    16424.0
+  ],
+  "wgs84": [
+    10.631,
+    106.757
+  ],
+  "real_world_1to1_reference": "Cảng SPCT & KCN Hiệp Phước trên luồng sông Soài Rạp (dài 54-65 km, sâu -9,5 m, rộng 120 m, tàu 50.000-54.020 tấn)",
+  "source_glb": "hiep_phuoc_port_iz.glb",
+  "calibrated_glb": "hiep_phuoc_port_iz_p4_1to1.glb",
+  "before": {
+    "size_bytes": 1996976,
+    "size_mb": 1.997,
+    "vertices": 46962,
+    "triangles": 24844,
+    "uv_coverage_pct": 0.0,
+    "images": 0,
+    "normal_maps": 0,
+    "bbox_min": [
+      -1330.0,
+      0.0,
+      -1450.0
+    ],
+    "bbox_max": [
+      880.0,
+      86.0,
+      1450.0
+    ],
+    "span_xyz": [
+      2210.0,
+      86.0,
+      2900.0
+    ]
+  },
+  "after": {
+    "size_bytes": 2901968,
+    "size_mb": 2.902,
+    "sha256": "bf92ed891c9e1335a92fc9f150e5f16ea0a986b39021c97203ac91c78e2988d9",
+    "vertices": 46962,
+    "triangles": 24844,
+    "uv_coverage_pct": 100.0,
+    "images": 2,
+    "normal_maps": 7,
+    "plinth_verts_seated": 25,
+    "nan_inf": 0,
+    "bbox_min": [
+      -1330.0,
+      -0.5,
+      -1450.0
+    ],
+    "bbox_max": [
+      880.0,
+      86.0,
+      1450.0
+    ],
+    "span_xyz": [
+      2210.0,
+      86.5,
+      2900.0
+    ],
+    "qa_pass": true
+  },
+  "fixes_applied": [
+    "Seated 25 base vertices (y <= 0.05 m) to plinth_offset = -0.50 m",
+    "Synthesized metric box-projection TEXCOORD_0 (scale 10.0 m) recovering UV 0.0% -> 100.0%",
+    "Embedded 512x512 neutral micro-grain Albedo + 512x512 tangent-space Normal Map across 7 architectural/terrain PBR materials",
+    "Verified 1:1 footprint, height, anchor alignment, 0 NaN/Inf, and <= 6.8 MB Drive payload budget"
+  ]
+}

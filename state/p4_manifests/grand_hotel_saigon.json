@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_29_GRANDHOTEL",
+  "landmark_id": "grand_hotel_saigon",
+  "name": "Hotel Grand Saigon 1930 — 8 Đồng Khởi (48.0m)",
+  "worker_id": "p3B3_6f2c",
+  "calibrated_at_utc": "2026-12-08T23:56:28Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "grand_hotel_saigon_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "reference_id": "ms_11374",
+  "world_anchor_xz": [
+    667.307,
+    578.919
+  ],
+  "previous_registry_anchor_xz": [
+    659.5,
+    565.6
+  ],
+  "anchor_correction_m": 15.44,
+  "ground_y_m": 7.647,
+  "height_m": 48.0,
+  "triangles": 19126,
+  "draw_calls": 8,
+  "uv_pct": 0.0,
+  "pbr_textures": 0,
+  "normal_maps": 0,
+  "size_bytes": 2302924,
+  "sha256": "ab30637ec0496862bd4091dfea89dc38532490d2fed6b299e754d970c1487694",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 33.79,
+    "iou_at_osm_pct": 39.71,
+    "road_overlap_at_reg_pct": 3.336,
+    "road_overlap_at_osm_pct": 17.634,
+    "mrr_m": [
+      61.7,
+      58.0
+    ],
+    "heading_deg": 38.0,
+    "heading_diff_deg": 85.12,
+    "max_y_m": 48.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 75.61,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      38.13,
+      35.71
+    ],
+    "osm_target_mrr_m": [
+      42.93,
+      37.59
+    ],
+    "heading_deg": 133.38,
+    "heading_diff_deg": 0.5,
+    "applied_rotation_deg": -84.62,
+    "applied_axis_scales": [
+      0.6179,
+      0.6156
+    ],
+    "nan_inf": 0,
+    "min_y_m": 0.0,
+    "max_y_m": 48.0
+  }
+}

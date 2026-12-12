@@ -1,0 +1,62 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "HERO_LOD3_05_DINHDOCLAP",
+  "landmark_id": "dinh_doc_lap",
+  "name": "Dinh Độc Lập — Hội trường Thống Nhất (26.0m)",
+  "worker_id": "p3B3_4c7d",
+  "calibrated_at_utc": "2026-12-07T15:00:52Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "dinh_doc_lap_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "world_anchor_xz": [
+    -395.102,
+    312.101
+  ],
+  "previous_registry_anchor_xz": [
+    -428.0,
+    232.0
+  ],
+  "anchor_correction_m": 86.59,
+  "ground_y_m": 12.0,
+  "height_m": 26.0,
+  "triangles": 62056,
+  "draw_calls": 6,
+  "uv_pct": 100.0,
+  "pbr_textures": 22,
+  "normal_maps": 6,
+  "size_bytes": 7006588,
+  "sha256": "f203f32f2fc145fd718579437d816c0840a04922b6e0856e507f99db905f2de7",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 0.43,
+    "iou_at_osm_pct": 46.28,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      104.94,
+      101.48
+    ],
+    "heading_deg": 171.58,
+    "heading_diff_deg": 50.53
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 56.65,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      95.01,
+      67.77
+    ],
+    "osm_target_mrr_m": [
+      85.77,
+      76.29
+    ],
+    "heading_deg": 132.4,
+    "heading_diff_deg": 89.71,
+    "applied_rotation_deg": 0,
+    "applied_axis_scales": [
+      0.7525,
+      0.8001
+    ],
+    "nan_inf": 0,
+    "min_y_m": -0.35,
+    "max_y_m": 26.0
+  }
+}

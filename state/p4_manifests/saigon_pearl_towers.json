@@ -1,0 +1,79 @@
+{
+  "schema": "HCMC_3D_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH27",
+  "worker_id": "p3B3_9e3a",
+  "timestamp_utc": "2026-12-10T17:44:39Z",
+  "landmark_id": "saigon_pearl_towers",
+  "title": "Saigon Pearl Towers (38F, 92 Nguyễn Hữu Cảnh)",
+  "address": "92 Nguyễn Hữu Cảnh, P.22, Q. Bình Thạnh",
+  "tile_id": "T_E01_N01",
+  "osm_ground_truth_ids": [
+    "osm_193288949"
+  ],
+  "before": {
+    "x": 2184.57,
+    "z": -1246.07,
+    "ground_y": 4.177,
+    "rotation_y_rad": 0.9983,
+    "span_m": [
+      93.92,
+      113.97
+    ],
+    "height_m": 149.0,
+    "road_overlap_pct": 13.5777,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 0.0,
+    "water_clearance_m": 263.56,
+    "osm_iou_pct": 31.9,
+    "osm_cov_pct": 99.97
+  },
+  "after": {
+    "x": 2181.48,
+    "z": -1250.05,
+    "ground_y": 4.176,
+    "plinth_offset": -0.5,
+    "rotation_y_rad": 1.501,
+    "azimuth_deg": 94.0,
+    "span_m": [
+      36.0,
+      102.0
+    ],
+    "height_m": 135.0,
+    "relocation_m": 5.04,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 3.92,
+    "water_clearance_m": 286.23,
+    "osm_iou_pct": 85.42,
+    "osm_cov_pct": 95.59
+  },
+  "glb_output": {
+    "filename": "saigon_pearl_towers_p4_1to1.glb",
+    "raw_span_m": [
+      120.41,
+      149.0,
+      146.12
+    ],
+    "new_span_m": [
+      36.0,
+      135.5,
+      102.0
+    ],
+    "new_y_bounds_m": [
+      -0.5,
+      135.0
+    ],
+    "scale_xyz": [
+      0.299,
+      0.9094,
+      0.6981
+    ],
+    "tris": 71120,
+    "nan_inf_count": 0,
+    "textures_compressed": true,
+    "size_bytes": 6201084,
+    "sha256": "b24aacd2209b4bcd10089bd1b6dd94188be3d1353352d3ba4961618c658d491d"
+  },
+  "qa_status": "PASS",
+  "architectural_notes": "Eliminated severe 13.58% road collision (RoadOv 13.58% -> 0.00%) by re-orienting & fitting cleanly onto named OSM Saigon Pearl footprint (osm_193288949, 109.1x40.7m, Az 94.9deg); calibrated 38-floor Ruby/Sapphire/Topaz height 149.0m -> 135.0m with JPEG Q82 512px texture compression."
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "HCMC_P4_B3_PASS2_SPATIAL_ALIGNED_V2",
+  "batch_id": "P4_B3_HERO_SPATIAL_OVERLAP_PASS2_BATCH01",
+  "worker_id": "p3B3_2d9a",
+  "landmark_id": "sunwah_tower",
+  "title": "Sunwah Tower (115 Nguyễn Huệ)",
+  "folder": "cbd_skyscrapers",
+  "tile_id": "T_E00_S00",
+  "osm_target_ids": [
+    "ms_82368"
+  ],
+  "osm_forbid_neighbor_ids": [
+    "osm_138673259"
+  ],
+  "before": {
+    "x": 517.4,
+    "z": 571.5,
+    "rotation_y_rad": -0.761,
+    "span_xz_m": [
+      49.6,
+      46.4
+    ],
+    "road_overlap_pct": 2.56,
+    "neighbor_intrusion_m2": 835.8,
+    "osm_iou_pct": 20.45
+  },
+  "after": {
+    "x": 497.93,
+    "z": 530.81,
+    "rotation_y_rad": -0.7486,
+    "azimuth_deg": -42.89,
+    "span_xz_m": [
+      50.59,
+      47.33
+    ],
+    "scale_xz_applied": [
+      1.02,
+      1.02
+    ],
+    "shift_m": 45.11,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 12.8,
+    "neighbor_intrusion_m2": 2.08,
+    "osm_iou_pct": 36.99
+  },
+  "glb_output": {
+    "filename": "sunwah_tower_p4_v2_aligned.glb",
+    "bytes": 2238700,
+    "mb": 2.239,
+    "sha256": "b8930fe4b28f01db14d772d973cc197d7fc58d1c337b9a9a2d975e628378e6c8",
+    "tris": 15924,
+    "mats": 8,
+    "imgs": 18,
+    "normal_maps": 8,
+    "nan_inf": 0,
+    "bbox_min": [
+      -25.268,
+      -0.5,
+      -23.46
+    ],
+    "bbox_max": [
+      25.28,
+      92.0,
+      23.843
+    ],
+    "span_xyz": [
+      50.548,
+      92.5,
+      47.303
+    ]
+  },
+  "qa_pass": true
+}

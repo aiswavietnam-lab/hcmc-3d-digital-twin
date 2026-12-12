@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_41_GASAIGON",
+  "landmark_id": "ga_sai_gon",
+  "name": "Ga Sài Gòn — Số 1 Nguyễn Thông (20.0m)",
+  "worker_id": "p3B3_4f8a",
+  "calibrated_at_utc": "2026-12-09T11:43:55Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "ga_sai_gon_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "reference_id": "osm_255284647",
+  "world_anchor_xz": [
+    -2389.127,
+    -277.063
+  ],
+  "previous_registry_anchor_xz": [
+    -2363.8,
+    -252.4
+  ],
+  "anchor_correction_m": 35.35,
+  "ground_y_m": 6.501,
+  "height_m": 20.0,
+  "triangles": 20472,
+  "draw_calls": 8,
+  "uv_pct": 100.0,
+  "pbr_textures": 8,
+  "normal_maps": 0,
+  "size_bytes": 2725340,
+  "sha256": "7a9ecb4637c0f738689b90ea002c3bf7dcd43347ac5534dceb0f5c355a2f3daf",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 19.26,
+    "iou_at_osm_pct": 26.38,
+    "road_overlap_at_reg_pct": 0.0,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      96.0,
+      76.0
+    ],
+    "heading_deg": 0.0,
+    "heading_diff_deg": 29.58,
+    "max_y_m": 20.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 92.29,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      73.6,
+      27.59
+    ],
+    "osm_target_mrr_m": [
+      73.6,
+      27.37
+    ],
+    "heading_deg": 29.58,
+    "heading_diff_deg": 0.0,
+    "applied_rotation_deg": 29.58,
+    "applied_axis_scales": [
+      0.7667,
+      0.363
+    ],
+    "nan_inf": 0,
+    "min_y_m": 0.0,
+    "max_y_m": 20.0
+  }
+}

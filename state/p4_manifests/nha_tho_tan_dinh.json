@@ -1,0 +1,66 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_20_TANDINH",
+  "landmark_id": "nha_tho_tan_dinh",
+  "name": "Nhà thờ Tân Định — 289 Hai Bà Trưng (52.0m)",
+  "worker_id": "p3B3_c41e",
+  "calibrated_at_utc": "2026-12-08T15:05:11Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "nha_tho_tan_dinh_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "reference_id": "osm_60118189",
+  "world_anchor_xz": [
+    -919.069,
+    -938.501
+  ],
+  "previous_registry_anchor_xz": [
+    -860.3,
+    -1010.6
+  ],
+  "anchor_correction_m": 93.02,
+  "ground_y_m": 10.098,
+  "height_m": 52.0,
+  "triangles": 51528,
+  "draw_calls": 4,
+  "uv_pct": 100.0,
+  "pbr_textures": 13,
+  "normal_maps": 4,
+  "size_bytes": 6661096,
+  "sha256": "a6d8bb9efc99448080135a7801c690de3cd401dfe6a3ab9cbc32ee58aa3754ae",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 0.0,
+    "iou_at_osm_pct": 73.82,
+    "road_overlap_at_reg_pct": 0.0,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      58.27,
+      22.96
+    ],
+    "heading_deg": 128.01,
+    "heading_diff_deg": 1.23,
+    "max_y_m": 52.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 78.01,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      51.36,
+      30.55
+    ],
+    "osm_target_mrr_m": [
+      51.04,
+      30.59
+    ],
+    "heading_deg": 123.89,
+    "heading_diff_deg": 2.89,
+    "applied_rotation_deg": -1.73,
+    "applied_axis_scales": [
+      0.9001,
+      1.3069
+    ],
+    "applied_y_scale": 1.0,
+    "nan_inf": 0,
+    "min_y_m": -0.8,
+    "max_y_m": 52.0
+  }
+}

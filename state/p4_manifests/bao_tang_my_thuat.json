@@ -1,0 +1,63 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_06_BAOTANGMYTHUAT",
+  "landmark_id": "bao_tang_my_thuat",
+  "name": "Bảo tàng Mỹ thuật TP.HCM (1934 — 20.0m)",
+  "worker_id": "p3B3_2b8e",
+  "calibrated_at_utc": "2026-12-07T23:50:48Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "bao_tang_my_thuat_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "world_anchor_xz": [
+    8.35,
+    1124.925
+  ],
+  "previous_registry_anchor_xz": [
+    21.0,
+    1112.32
+  ],
+  "anchor_correction_m": 17.86,
+  "ground_y_m": 8.014,
+  "height_m": 20.0,
+  "triangles": 23428,
+  "draw_calls": 4,
+  "uv_pct": 100.0,
+  "pbr_textures": 13,
+  "normal_maps": 4,
+  "size_bytes": 4277072,
+  "sha256": "493da7c991e23205a6f179bfbf887d4a345f82902282a92223b467d45f7a7a73",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 38.14,
+    "iou_at_osm_pct": 55.34,
+    "road_overlap_at_reg_pct": 0.3,
+    "road_overlap_at_osm_pct": 0.141,
+    "mrr_m": [
+      82.14,
+      62.63
+    ],
+    "heading_deg": 102.14,
+    "heading_diff_deg": 12.08
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 64.89,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      80.91,
+      43.54
+    ],
+    "osm_target_mrr_m": [
+      95.18,
+      53.98
+    ],
+    "heading_deg": 92.56,
+    "heading_diff_deg": 2.5,
+    "applied_rotation_deg": -8.44,
+    "applied_axis_scales": [
+      1.012,
+      0.6944
+    ],
+    "nan_inf": 0,
+    "min_y_m": -0.8,
+    "max_y_m": 20.0
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_35_TAODAN",
+  "landmark_id": "cong_vien_tao_dan_dinh_thap",
+  "name": "Đền Tưởng niệm các Vua Hùng — CV Tao Đàn (15.0m)",
+  "worker_id": "p3B3_2c5d",
+  "calibrated_at_utc": "2026-12-09T06:03:54Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "cong_vien_tao_dan_dinh_thap_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "reference_id": "osm_469354901",
+  "world_anchor_xz": [
+    -731.128,
+    682.212
+  ],
+  "previous_registry_anchor_xz": [
+    -718.6,
+    590.3
+  ],
+  "anchor_correction_m": 92.76,
+  "ground_y_m": 9.97,
+  "height_m": 15.0,
+  "triangles": 15456,
+  "draw_calls": 8,
+  "uv_pct": 100.0,
+  "pbr_textures": 8,
+  "normal_maps": 0,
+  "size_bytes": 2244636,
+  "sha256": "c4a346080a19d68b576d8e4d7181d2a542b1173b291ff55e0204e9f1a22add0e",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 0.0,
+    "iou_at_osm_pct": 6.26,
+    "road_overlap_at_reg_pct": 0.0,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      71.07,
+      64.0
+    ],
+    "heading_deg": 90.0,
+    "heading_diff_deg": 42.24,
+    "max_y_m": 15.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 98.5,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      21.24,
+      13.31
+    ],
+    "osm_target_mrr_m": [
+      21.34,
+      13.19
+    ],
+    "heading_deg": 131.8,
+    "heading_diff_deg": 0.44,
+    "applied_rotation_deg": 41.93,
+    "applied_axis_scales": [
+      0.2989,
+      0.208
+    ],
+    "nan_inf": 0,
+    "min_y_m": 0.0,
+    "max_y_m": 15.0
+  }
+}

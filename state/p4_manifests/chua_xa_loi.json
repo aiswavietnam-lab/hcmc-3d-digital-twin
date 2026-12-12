@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_40_XALOI",
+  "landmark_id": "chua_xa_loi",
+  "name": "Chùa Xá Lợi — 89 Bà Huyện Thanh Quan (32.0m)",
+  "worker_id": "p3B3_4f8a",
+  "calibrated_at_utc": "2026-12-09T11:43:43Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "chua_xa_loi_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "reference_id": "OSM_COMPOUND_CHUA_XA_LOI_1086980064",
+  "world_anchor_xz": [
+    -1361.624,
+    437.449
+  ],
+  "previous_registry_anchor_xz": [
+    -1367.0,
+    438.7
+  ],
+  "anchor_correction_m": 5.52,
+  "ground_y_m": 10.417,
+  "height_m": 32.0,
+  "triangles": 43016,
+  "draw_calls": 8,
+  "uv_pct": 100.0,
+  "pbr_textures": 17,
+  "normal_maps": 0,
+  "size_bytes": 4733468,
+  "sha256": "168ea4a1bc11e626c391802a763f87523a860deb201d60b5d798b23ea16199c3",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 65.41,
+    "iou_at_osm_pct": 67.89,
+    "road_overlap_at_reg_pct": 0.146,
+    "road_overlap_at_osm_pct": 1.089,
+    "mrr_m": [
+      62.1,
+      46.88
+    ],
+    "heading_deg": 90.0,
+    "heading_diff_deg": 41.94,
+    "max_y_m": 32.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 90.31,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      61.98,
+      40.9
+    ],
+    "osm_target_mrr_m": [
+      61.99,
+      40.72
+    ],
+    "heading_deg": 132.38,
+    "heading_diff_deg": 0.44,
+    "applied_rotation_deg": 42.44,
+    "applied_axis_scales": [
+      0.9982,
+      0.8723
+    ],
+    "nan_inf": 0,
+    "min_y_m": 0.0,
+    "max_y_m": 32.0
+  }
+}

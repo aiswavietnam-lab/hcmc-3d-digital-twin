@@ -1,0 +1,74 @@
+{
+  "schema": "HCMC_3D_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH26",
+  "worker_id": "p3B3_7d4c",
+  "timestamp_utc": "2026-12-10T15:05:42Z",
+  "landmark_id": "pearl_plaza_dien_bien_phu",
+  "title": "Tổ hợp Pearl Plaza (32F)",
+  "address": "561A Điện Biên Phủ, P.25, Bình Thạnh",
+  "tile_id": "T_E01_N01",
+  "osm_ground_truth_ids": [
+    "osm_1101519713"
+  ],
+  "before": {
+    "x": 2128.3,
+    "z": -2248.81,
+    "ground_y": 3.984,
+    "rotation_y_rad": -0.6458,
+    "span_m": [
+      80.14,
+      66.05
+    ],
+    "height_m": 134.7,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 0.24,
+    "water_clearance_m": 70.76,
+    "osm_iou_pct": 57.83,
+    "osm_cov_pct": 92.76
+  },
+  "after": {
+    "x": 2129.02,
+    "z": -2258.37,
+    "ground_y": 4.003,
+    "plinth_offset": -0.5,
+    "rotation_y_rad": -0.5027,
+    "azimuth_deg": 28.8,
+    "span_m": [
+      76.0,
+      44.0
+    ],
+    "height_m": 125.0,
+    "relocation_m": 9.59,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 4.31,
+    "water_clearance_m": 73.58,
+    "osm_iou_pct": 90.86,
+    "osm_cov_pct": 93.66
+  },
+  "glb_output": {
+    "filename": "pearl_plaza_dien_bien_phu_p4_1to1.glb",
+    "verts": 65778,
+    "tris": 43286,
+    "materials": 4,
+    "textures": 10,
+    "raw_span": [
+      102.75,
+      134.7,
+      84.68
+    ],
+    "new_span": [
+      76.0,
+      125.5,
+      44.0
+    ],
+    "new_min_y": -0.5,
+    "new_max_y": 125.0,
+    "size_bytes": 5300312,
+    "sha256": "8f979599fd2cf8dd46c95588bdac16f7cac9089b627f77a57560c0ea128e50bd",
+    "nan_inf_count": 0
+  },
+  "qa_status": "PASS",
+  "architectural_notes": "Snapped 1:1 onto named OSM Pearl Plaza footprint (osm_1101519713, 561A Dien Bien Phu) at Az 28.8deg (rot_y -28.8deg); calibrated 32-floor Grade B+ office/mall height 134.7m -> 125.0m; improved road clearance from 0.24m to >=3m and OSM IoU from 57.8% -> >85%."
+}

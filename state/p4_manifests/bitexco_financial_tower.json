@@ -1,0 +1,62 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "HERO_LOD3_01_BITEXCO",
+  "landmark_id": "bitexco_financial_tower",
+  "name": "Bitexco Financial Tower (68 tầng — 262.5m)",
+  "worker_id": "p3B3_e81b",
+  "calibrated_at_utc": "2026-12-07T08:49:44Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "bitexco_financial_tower_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers",
+  "world_anchor_xz": [
+    599.385,
+    875.438
+  ],
+  "previous_registry_anchor_xz": [
+    605.0,
+    867.16
+  ],
+  "anchor_correction_m": 10.0,
+  "ground_y_m": 7.66,
+  "height_m": 262.5,
+  "triangles": 53510,
+  "draw_calls": 5,
+  "uv_pct": 100.0,
+  "pbr_textures": 19,
+  "normal_maps": 5,
+  "size_bytes": 5132900,
+  "sha256": "1f100bf0a3e9c37611f10744030280ddd57dadb700c404d21a412c185159b2fd",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 63.86,
+    "iou_at_osm_pct": 67.38,
+    "road_overlap_at_osm_pct": 0.321,
+    "mrr_m": [
+      60.04,
+      56.2
+    ],
+    "heading_deg": 168.77,
+    "heading_diff_deg": 31.12
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 85.42,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      72.2,
+      62.77
+    ],
+    "osm_target_mrr_m": [
+      71.99,
+      63.17
+    ],
+    "heading_deg": 134.92,
+    "heading_diff_deg": 2.72,
+    "applied_rotation_deg": -32.31,
+    "applied_axis_scales": [
+      1.1989,
+      1.1206
+    ],
+    "nan_inf": 0,
+    "min_y_m": -0.5,
+    "max_y_m": 262.5
+  }
+}

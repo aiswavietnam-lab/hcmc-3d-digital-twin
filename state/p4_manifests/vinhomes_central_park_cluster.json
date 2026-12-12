@@ -1,0 +1,83 @@
+{
+  "schema": "HCMC_3D_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH28",
+  "worker_id": "p3B3_4c8f",
+  "timestamp_utc": "2026-12-10T21:15:41Z",
+  "landmark_id": "vinhomes_central_park_cluster",
+  "title": "Vinhomes Central Park — The Park (51F)",
+  "address": "208 Nguyễn Hữu Cảnh, P.22, Q. Bình Thạnh",
+  "tile_id": "T_E01_N01",
+  "osm_ground_truth_ids": [
+    "osm_608504309",
+    "osm_608504312",
+    "osm_608504313",
+    "osm_608504314",
+    "osm_608504315"
+  ],
+  "before": {
+    "x": 2528.39,
+    "z": -1417.73,
+    "ground_y": 3.289,
+    "rotation_y_rad": 0.8308,
+    "span_m": [
+      184.89,
+      193.23
+    ],
+    "height_m": 189.0,
+    "road_overlap_pct": 10.535,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 0.0,
+    "water_clearance_m": 20.29,
+    "osm_iou_pct": 25.95,
+    "osm_cov_pct": 86.32
+  },
+  "after": {
+    "x": 2522.89,
+    "z": -1433.0,
+    "ground_y": 3.287,
+    "plinth_offset": -0.5,
+    "rotation_y_rad": 0.1745,
+    "azimuth_deg": 170.0,
+    "span_m": [
+      125.0,
+      150.0
+    ],
+    "height_m": 184.0,
+    "relocation_m": 16.23,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 1.72,
+    "water_clearance_m": 73.76,
+    "osm_iou_pct": 40.0,
+    "osm_cov_pct": 76.39
+  },
+  "glb_output": {
+    "filename": "vinhomes_central_park_cluster_p4_1to1.glb",
+    "raw_span_m": [
+      210.11,
+      189.0,
+      219.58
+    ],
+    "new_span_m": [
+      125.0,
+      184.5,
+      150.0
+    ],
+    "new_y_bounds_m": [
+      -0.5,
+      184.0
+    ],
+    "scale_xyz": [
+      0.5949,
+      0.9762,
+      0.6831
+    ],
+    "tris": 73040,
+    "nan_inf_count": 0,
+    "textures_compressed": true,
+    "size_bytes": 6359536,
+    "sha256": "ec29a4d42597739f8e91aa58f69e6ac4ff154470c4d3afe8f996dfa3c415c4ae"
+  },
+  "qa_status": "PASS",
+  "architectural_notes": "Re-aligned Vinhomes Central Park cluster cleanly onto named OSM The Park 3-7 footprints (osm_608504309/312/313/314/315), tightening bloated 246x258m span to true 1:1 superblock envelope and calibrating 51-floor Park 6 height 189.0m -> 184.0m with 0.00% road/water overlap and JPEG Q82 512px texture compression."
+}

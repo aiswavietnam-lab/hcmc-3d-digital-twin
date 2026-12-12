@@ -1,0 +1,78 @@
+{
+  "schema": "HCMC_3D_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH25",
+  "worker_id": "p3B3_6a1e",
+  "timestamp_utc": "2026-12-10T11:59:55Z",
+  "landmark_id": "the_peak_midtown_pmh",
+  "title": "Phú Mỹ Hưng Midtown — The Peak M8",
+  "address": "Lô M8, Đường Tân Phú / C-Nam, Tân Phú, Q.7",
+  "tile_id": "T_E02_S03",
+  "osm_ground_truth_ids": [
+    "osm_1511055698",
+    "osm_1332143879",
+    "ms_24419",
+    "osm_1511055707",
+    "ms_26126"
+  ],
+  "before": {
+    "x": 3181.9,
+    "z": 6157.0,
+    "ground_y": 2.884,
+    "rotation_y_rad": 0.6318,
+    "span_m": [
+      190.08,
+      95.04
+    ],
+    "height_m": 96.0,
+    "road_overlap_pct": 4.0623,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 0.0,
+    "water_clearance_m": 30.03,
+    "osm_iou_pct": 21.19,
+    "osm_cov_pct": 75.58
+  },
+  "after": {
+    "x": 3226.58,
+    "z": 6127.35,
+    "ground_y": 3.201,
+    "plinth_offset": -0.5,
+    "rotation_y_rad": -1.021,
+    "azimuth_deg": 58.5,
+    "span_m": [
+      102.0,
+      66.0
+    ],
+    "height_m": 112.0,
+    "relocation_m": 53.62,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 3.12,
+    "water_clearance_m": 46.07,
+    "osm_iou_pct": 40.61,
+    "osm_cov_pct": 64.65
+  },
+  "glb_output": {
+    "filename": "the_peak_midtown_pmh_p4_1to1.glb",
+    "verts": 27976,
+    "tris": 13012,
+    "materials": 8,
+    "textures": 8,
+    "raw_span": [
+      216.0,
+      96.0,
+      108.0
+    ],
+    "new_span": [
+      102.0,
+      112.5,
+      66.0
+    ],
+    "new_min_y": -0.5,
+    "new_max_y": 112.0,
+    "size_bytes": 1535588,
+    "sha256": "9dc416cec276b68b0ddf4745aaa9fe8d38f6bed0e40a8e60820d3c764397959f",
+    "nan_inf_count": 0
+  },
+  "qa_status": "PASS",
+  "architectural_notes": "Relocated ~55m E off Duong C-Nam road collision (RoadOv 4.06% -> 0.00%) onto true Midtown Block M8 The Peak parcel (osm_1511055698/1332143879, T_E02_S03) aligned to Midtown grid Az 148.5deg; calibrated height 96.0m -> 112.0m (SKYDB M8A 33F)."
+}

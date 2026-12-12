@@ -1,0 +1,79 @@
+{
+  "schema": "HCMC_3D_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH30",
+  "worker_id": "p3B3_2f9a",
+  "timestamp_utc": "2026-12-11T03:04:56Z",
+  "landmark_id": "the_metropole_thuthiem",
+  "title": "The Metropole Thủ Thiêm — The Opera Residence (24F)",
+  "address": "Khu chức năng 1, Chân Cầu Ba Son, P. Thủ Thiêm, TP. Thủ Đức",
+  "tile_id": "T_E01_S00",
+  "osm_ground_truth_ids": [
+    "osm_1082491359"
+  ],
+  "before": {
+    "x": 1453.8,
+    "z": 234.1,
+    "ground_y": 3.426,
+    "rotation_y_rad": 1.3456,
+    "span_m": [
+      108.0,
+      96.0
+    ],
+    "height_m": 118.0,
+    "road_overlap_pct": 0.0828,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 0.0,
+    "water_clearance_m": 161.28,
+    "osm_iou_pct": 55.55,
+    "osm_cov_pct": 68.4
+  },
+  "after": {
+    "x": 1469.27,
+    "z": 248.73,
+    "ground_y": 3.474,
+    "plinth_offset": -0.5,
+    "rotation_y_rad": 1.117,
+    "azimuth_deg": 116.0,
+    "span_m": [
+      128.0,
+      90.0
+    ],
+    "height_m": 90.0,
+    "relocation_m": 21.29,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 2.25,
+    "water_clearance_m": 180.39,
+    "osm_iou_pct": 94.92,
+    "osm_cov_pct": 98.23
+  },
+  "glb_output": {
+    "filename": "the_metropole_thuthiem_p4_1to1.glb",
+    "raw_span_m": [
+      108.0,
+      118.0,
+      96.0
+    ],
+    "new_span_m": [
+      128.0,
+      90.5,
+      90.0
+    ],
+    "new_y_bounds_m": [
+      -0.5,
+      90.0
+    ],
+    "scale_xyz": [
+      1.1852,
+      0.7669,
+      0.9375
+    ],
+    "tris": 17948,
+    "nan_inf_count": 0,
+    "textures_compressed": false,
+    "size_bytes": 1730776,
+    "sha256": "7afd5470944d427b56ad4cce11f15768fda0b2b4823d06e158829c0e0356d230"
+  },
+  "qa_status": "PASS",
+  "architectural_notes": "Snapped 1:1 onto exact named OSM The Opera Residence footprint (osm_1082491359, 11,326m2, 133.2x91.4m); calibrated 24-floor Opera/Crest height 118.0m -> 90.0m, added plinth_offset -0.5m, 0.00% road/water overlap."
+}

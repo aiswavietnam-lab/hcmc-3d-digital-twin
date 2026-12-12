@@ -1,0 +1,64 @@
+{
+  "schema": "HCMC_P4_1TO1_HERO_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH34",
+  "worker_id": "p3B3_8e4f",
+  "landmark_id": "tansonnhhat_airfield_full",
+  "source_drive_id": "1Dk2UtLxTnOvVO08TfOQ-aaTG9Tex9eFk",
+  "tile_id": "T_W02_N02",
+  "anchor_xz": [
+    -4198.71,
+    -4485.18
+  ],
+  "runway_azimuth_deg": 69.0,
+  "before": {
+    "min_y_m": 0.0,
+    "max_y_m": 56.4,
+    "normal_maps": 0,
+    "images": 3
+  },
+  "after": {
+    "plinth_offset_m": -0.5,
+    "max_y_m": 56.4,
+    "seated_base_vertices": 4616,
+    "normal_maps": 5,
+    "images": 4
+  },
+  "verified_1to1_specs": {
+    "RWY_25L_07R_m": "3800 x 45.72",
+    "RWY_25R_07L_m": "3048 x 45.72",
+    "runway_sep_m": 365.0,
+    "atc_tower_m": 56.4
+  },
+  "qa": {
+    "file_size_mb": 1.5,
+    "sha256": "2a55aaa594cda831ce7673e86b6364ca642c46f94b9b6aee0a900a803c4858d7",
+    "sha256_short": "2a55aaa594cd",
+    "triangles": 19072,
+    "vertices": 37704,
+    "uv_pct": 100.0,
+    "images": 4,
+    "normal_maps": 5,
+    "emissive_maps": 3,
+    "nan_inf": 0,
+    "min_xyz": [
+      -2440.104,
+      -0.5,
+      -1407.871
+    ],
+    "max_xyz": [
+      2352.224,
+      56.4,
+      1848.64
+    ],
+    "span_xyz": [
+      4792.33,
+      56.9,
+      3256.51
+    ],
+    "qa_pass": true
+  },
+  "references": [
+    "https://vnpayapp.vn/blog/san-bay-tan-son-nhat",
+    "https://www.studocu.vn/vn/document/vietnam-aviation-academy/cac-hoat-dong-khai-thac-tai-cang-hang-khong/co-so-ha-tang-cang-hang-khong-quoc-te-tan-son-nhat/98230681"
+  ]
+}

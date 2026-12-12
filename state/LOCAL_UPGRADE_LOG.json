@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-09T04:31:34Z",
-  "current_publish_size_mb": 965.43,
+  "last_updated_utc": "2026-12-12T18:32:00Z",
+  "current_publish_size_mb": 968.96,
   "in_progress": null,
   "completed": [
     {
@@ -898,6 +898,51 @@
         "assets/pbr/hero_*.jpg"
       ],
       "commit_hash": "pending_push_3.16",
+      "push_status": "ready_to_push"
+    },
+    {
+      "cycle_id": "3.17",
+      "phase": "PHASE_4_SYNC_DRACO_AND_WEBGL_SMOOTHNESS",
+      "title": "Đồng bộ đầy đủ tài sản Phase 4 từ Google Drive (strip hậu tố _p4_*, chống scale đúp _p4_v2_aligned, bảo vệ bản cắt Phase 7 & 12 cầu GIS Phase 6), nén Draco 174 GLB mới giữ tổng dung lượng 968.96 MB < 980 MB; tối ưu mượt WebGL (Frame-Budgeted Commit Queue 1 item/frame, Static Matrix Freeze, Interaction-Aware Adaptive DPR 0.72 + Shadow Freeze + settle ~180ms về 1.0, Adaptive LOD Culling theo EMA FPS, giới hạn VRAM texture địa danh và nhận diện software GPU); nâng cấp Fresnel/phản xạ đêm mặt nước sông Sài Gòn, 12 cầu biểu tượng và cân sáng nắng TP.HCM (?v=20261212a)",
+      "completed_at_utc": "2026-12-12T18:32:00Z",
+      "size_before_mb": 965.43,
+      "size_after_mb": 968.96,
+      "saved_mb": -3.53,
+      "qa_metrics": {
+        "overall_ok": true,
+        "console_errors": 0,
+        "page_errors": 0,
+        "http_errors": 0,
+        "shader_errors": 0,
+        "missing_urls": 0,
+        "pbr_fft_audit": "PASS",
+        "tiles_count": 143,
+        "landmarks_count": 122,
+        "microblocks_count": 341,
+        "draco_compressed_new_glbs": 174,
+        "max_file_mb": 3.94,
+        "cache_ver": "20261212a",
+        "bench_baseline_static_fps": 0.36,
+        "bench_baseline_orbit_fps": 0.16,
+        "bench_after_static_fps": 0.13,
+        "bench_after_steady_static_fps": 3.08,
+        "bench_after_orbit_fps": 0.13,
+        "bench_after_settle_dpr": 1.0
+      },
+      "files": [
+        "index.html",
+        "js/hcmc_viewer.js",
+        "js/pbr_studio_engine.js",
+        "scripts/sync_from_drive.py",
+        "scripts/drive_state.json",
+        "state/contracts/LANDMARKS_MASTER_REGISTRY.json",
+        "state/p4_manifests/*.json",
+        "state/LOCAL_UPGRADE_LOG.json",
+        "api/world-index.json",
+        "assets/landmarks/*.glb",
+        "assets/microblocks/*.glb"
+      ],
+      "commit_hash": "pending_push_3.17",
       "push_status": "ready_to_push"
     }
   ],

@@ -1,0 +1,117 @@
+{
+  "schema": "HCMC_P4_1TO1_HERO_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH33",
+  "worker_id": "p3B3_3b1d",
+  "landmark_id": "cholon_heritage_cluster",
+  "source_drive_id": "1z8-Y2QEUi4t4kVC5_dS9VPT9_NdjVbb_",
+  "tile_id": "T_W02_S01",
+  "gis_coverage": "OUTSIDE_RING1_GIS_TILES_1TO1_ARCH_AUDIT",
+  "anchor_xz": [
+    -4562.275,
+    2917.3
+  ],
+  "before": {
+    "min_y_m": 0.0,
+    "normal_maps": 0,
+    "images": 3,
+    "sub_landmarks": {
+      "LM_R2_02A_CHO_BINH_TAY": [
+        164.937,
+        29.2,
+        146.117
+      ],
+      "LM_R2_02B_CHUA_BA_THIEN_HAU": [
+        38.211,
+        16.9,
+        65.217
+      ],
+      "LM_R2_02C_BV_CHO_RAY": [
+        172.658,
+        53.7,
+        126.57
+      ],
+      "LM_R2_02D_THE_GARDEN_MALL": [
+        222.688,
+        118.0,
+        86.501
+      ]
+    }
+  },
+  "after": {
+    "plinth_offset_m": -0.5,
+    "normal_maps": 1,
+    "images": 4,
+    "sub_landmarks": {
+      "LM_R2_02A_CHO_BINH_TAY": {
+        "span_xyz_m": [
+          144.0,
+          29.7,
+          118.0
+        ],
+        "top_y_m": 29.2,
+        "min_y_m": -0.5
+      },
+      "LM_R2_02B_CHUA_BA_THIEN_HAU": {
+        "span_xyz_m": [
+          36.0,
+          17.4,
+          64.0
+        ],
+        "top_y_m": 16.9,
+        "min_y_m": -0.5
+      },
+      "LM_R2_02C_BV_CHO_RAY": {
+        "span_xyz_m": [
+          156.0,
+          54.2,
+          96.0
+        ],
+        "top_y_m": 53.7,
+        "min_y_m": -0.5
+      },
+      "LM_R2_02D_THE_GARDEN_MALL": {
+        "span_xyz_m": [
+          210.0,
+          118.5,
+          48.0
+        ],
+        "top_y_m": 118.0,
+        "min_y_m": -0.5
+      }
+    }
+  },
+  "qa": {
+    "file_size_mb": 2.34,
+    "sha256": "54441b7bf7671299179d9280500f6086c314f85553d24f097bed2173a066943c",
+    "sha256_short": "54441b7bf767",
+    "triangles": 19446,
+    "vertices": 39512,
+    "uv_pct": 100.0,
+    "images": 4,
+    "normal_maps": 1,
+    "emissive_maps": 1,
+    "nan_inf": 0,
+    "min_xyz": [
+      -691.925,
+      -0.5,
+      -454.2
+    ],
+    "max_xyz": [
+      415.275,
+      118.0,
+      541.5
+    ],
+    "span_xyz": [
+      1107.2,
+      118.5,
+      995.7
+    ],
+    "qa_pass": true
+  },
+  "references": [
+    "https://en.wikipedia.org/wiki/B%C3%ACnh_T%C3%A2y_Market",
+    "https://en.wikipedia.org/wiki/Thien_Hau_Temple_(Cholon)",
+    "https://en.wikipedia.org/wiki/Cho_Ray_Hospital",
+    "https://vi.wikipedia.org/wiki/Thu%E1%BA%ADn_Ki%E1%BB%81u_Plaza"
+  ]
+}

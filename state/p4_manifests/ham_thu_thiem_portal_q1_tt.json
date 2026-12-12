@@ -1,0 +1,110 @@
+{
+  "id": "ham_thu_thiem_portal_q1_tt",
+  "name": "Cửa Hầm & Nhà Điều hành Hầm Thủ Thiêm",
+  "phase": "PHASE_4_HERO_1TO1_PRECISION_AUDIT",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH32",
+  "worker_id": "p3B3_cab6",
+  "tile_id": "T_E01_S00",
+  "lod_tier": "LOD3_HERO",
+  "source_glb_drive_id": "14yyg7ZlJaoPjU8XarxB3d0exD4NKePbK",
+  "calibrated_glb_filename": "ham_thu_thiem_portal_q1_tt_p4_1to1.glb",
+  "world_anchor_xz": [
+    1492.0,
+    944.0
+  ],
+  "ground_y": 3.15,
+  "plinth_offset": -0.5,
+  "azimuth_deg": 169.6,
+  "span_xz_m": [
+    120.0,
+    45.0
+  ],
+  "height_m": 18.0,
+  "relocation_m": 92.29,
+  "before_state": {
+    "anchor_xz": [
+      1514.1,
+      854.4
+    ],
+    "azimuth_deg": 0.0,
+    "bbox": {
+      "min": [
+        -82.069,
+        -0.8,
+        -42.05
+      ],
+      "max": [
+        82.069,
+        18.593,
+        42.05
+      ],
+      "span": [
+        164.14,
+        19.39,
+        84.1
+      ],
+      "center_offset_xz": [
+        0.0,
+        0.0
+      ]
+    },
+    "spatial_qa": {
+      "road_ov_pct": 20.49,
+      "water_ov_pct": 14.69,
+      "bldg_ov_pct": 0.63,
+      "road_clr_m": 0.0,
+      "water_clr_m": 0.0,
+      "bldg_clr_m": 0.0
+    }
+  },
+  "after_state": {
+    "anchor_xz": [
+      1492.0,
+      944.0
+    ],
+    "azimuth_deg": 169.6,
+    "bbox": {
+      "min": [
+        -60.0,
+        -0.5,
+        -22.5
+      ],
+      "max": [
+        60.0,
+        18.0,
+        22.5
+      ],
+      "span": [
+        120.0,
+        18.5,
+        45.0
+      ]
+    },
+    "spatial_qa": {
+      "road_ov_pct": 0.0,
+      "water_ov_pct": 0.0,
+      "bldg_ov_pct": 0.0,
+      "road_clr_m": 13.45,
+      "water_clr_m": 16.56,
+      "bldg_clr_m": 50.7
+    }
+  },
+  "geometry_pbr_qa": {
+    "triangles": 33548,
+    "draw_calls": 4,
+    "uv_pct": 100.0,
+    "embedded_images": 13,
+    "normal_maps": 4,
+    "emissive_maps": 1,
+    "nan_inf_count": 0,
+    "size_bytes": 5169180,
+    "size_mb": 5.17,
+    "sha256": "b1666de6776e0b769821aac40897a521ebe8ce9192905fdae22f27f1c456c654",
+    "qa_passed": true
+  },
+  "architectural_notes": "Hầm sông Sài Gòn (rộng 33,3 m, cao 8,9 m, tháp thông gió ~18 m): dịch 92,3 m Nam-Tây Nam thoát 14,69% lòng sông & 20,49% Trần Bạch Đằng, xoay 169,6° song song tuyệt đối trục Hầm Thủ Thiêm – Mai Chí Thọ.",
+  "verified_sources": [
+    "https://vi.wikipedia.org/wiki/%C4%90%C6%B0%E1%BB%9Dng_h%E1%BA%A7m_s%C3%B4ng_S%C3%A0i_G%C3%B2n",
+    "https://vnexpress.net/thong-ham-vuot-song-hien-dai-nhat-dong-nam-a-2175626-p2.html"
+  ]
+}

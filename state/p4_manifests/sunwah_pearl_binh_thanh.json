@@ -1,0 +1,80 @@
+{
+  "schema": "HCMC_3D_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH27",
+  "worker_id": "p3B3_9e3a",
+  "timestamp_utc": "2026-12-10T17:44:39Z",
+  "landmark_id": "sunwah_pearl_binh_thanh",
+  "title": "Sunwah Pearl (50F, 90 Nguyễn Hữu Cảnh)",
+  "address": "90 Nguyễn Hữu Cảnh, P.22, Q. Bình Thạnh",
+  "tile_id": "T_E01_N01",
+  "osm_ground_truth_ids": [
+    "osm_502984598",
+    "osm_503146854"
+  ],
+  "before": {
+    "x": 2025.6,
+    "z": -1049.0,
+    "ground_y": 3.421,
+    "rotation_y_rad": 0.4835,
+    "span_m": [
+      88.35,
+      70.95
+    ],
+    "height_m": 167.7,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 0.5,
+    "water_clearance_m": 276.74,
+    "osm_iou_pct": 34.81,
+    "osm_cov_pct": 97.7
+  },
+  "after": {
+    "x": 2047.01,
+    "z": -1072.9,
+    "ground_y": 3.503,
+    "plinth_offset": -0.5,
+    "rotation_y_rad": -1.0123,
+    "azimuth_deg": 58.0,
+    "span_m": [
+      68.0,
+      32.0
+    ],
+    "height_m": 164.7,
+    "relocation_m": 32.09,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 9.74,
+    "water_clearance_m": 312.62,
+    "osm_iou_pct": 52.22,
+    "osm_cov_pct": 67.46
+  },
+  "glb_output": {
+    "filename": "sunwah_pearl_binh_thanh_p4_1to1.glb",
+    "raw_span_m": [
+      88.35,
+      167.7,
+      70.95
+    ],
+    "new_span_m": [
+      68.0,
+      165.2,
+      32.0
+    ],
+    "new_y_bounds_m": [
+      -0.5,
+      164.7
+    ],
+    "scale_xyz": [
+      0.7697,
+      0.9851,
+      0.451
+    ],
+    "tris": 52676,
+    "nan_inf_count": 0,
+    "textures_compressed": true,
+    "size_bytes": 4628848,
+    "sha256": "fa635b28a381cea64e81355253030580ea87f848312e840acaef2cbef36c72d7"
+  },
+  "qa_status": "PASS",
+  "architectural_notes": "Snapped onto Sunwah Pearl 90 Nguyen Huu Canh dual-tower OSM parcel (osm_502984598 'Chung Cu Riverside 90' + osm_503146854); calibrated 50-floor Golden/White House height 167.7m -> 164.7m with 0.00% road/water overlap and JPEG Q82 512px texture compression."
+}

@@ -89,7 +89,8 @@
     lastDprChangeAt: 0,
     emaFrameMs: 16.6,
     isInteracting: false,
-    interactiveSettleMs: 240,
+    interactiveSettleMs: 180,
+    adaptiveLodScale: 1.0,
   };
 
   function getTargetBaseDpr() {
@@ -103,12 +104,45 @@
   function getInteractiveDpr(baseDpr) {
     if (!qualityState.adaptiveDpr) return baseDpr;
     if (qualityState.tier === 'mobile' || (qualityState.tier === 'auto' && deviceProfile.isMobile)) {
-      return Math.min(baseDpr, 0.85);
+      return Math.min(baseDpr, 0.70);
     }
     if (qualityState.tier === 'ultra') {
-      return Math.min(1.20, Math.max(0.95, baseDpr * 0.72));
+      return Math.min(1.05, Math.max(0.78, baseDpr * 0.62));
     }
-    return Math.min(1.05, Math.max(0.80, baseDpr * 0.65));
+    return Math.min(0.95, Math.max(0.72, baseDpr * 0.65));
+  }
+
+  function freezeStaticObject(obj) {
+    if (!obj) return;
+    obj.updateMatrix();
+    obj.matrixAutoUpdate = false;
+  }
+
+  function freezeStaticHierarchy(root) {
+    if (!root) return;
+    root.updateMatrixWorld(true);
+    root.traverse(o => {
+      o.updateMatrix();
+      o.matrixAutoUpdate = false;
+    });
+  }
+
+  function getAdaptiveLodScale() {
+    if (qaPaused) {
+      qualityState.adaptiveLodScale = 1.0;
+      return 1.0;
+    }
+    const ema = qualityState.emaFrameMs || 16.6;
+    let scale = 1.0;
+    if (ema > 120) scale = 0.45;
+    else if (ema > 60) scale = 0.60;
+    else if (ema > 34) scale = 0.78;
+    else if (ema > 22) scale = 0.90;
+    if (qualityState.isInteracting) {
+      scale = Math.min(scale, 0.72);
+    }
+    qualityState.adaptiveLodScale = scale;
+    return scale;
   }
 
   const renderer = new THREE.WebGLRenderer({
@@ -122,7 +156,7 @@
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.96;
+  renderer.toneMappingExposure = 0.95;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -149,10 +183,10 @@
   const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 2.5, 45000);
 
   // Studio Lighting (Full 2048x2048 Soft Shadows + Coarse Texel-Snapped Grid -> Zero Shadow Swimming!)
-  const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x334155, 0.72);
+  const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x4b5563, 0.78);
   scene.add(hemiLight);
 
-  const sunLight = new THREE.DirectionalLight(0xffedd5, 1.85);
+  const sunLight = new THREE.DirectionalLight(0xffedd5, 1.72);
   sunLight.castShadow = true;
   const initShadowRes = deviceProfile.isMobile ? 1024 : 2048;
   sunLight.shadow.mapSize.set(initShadowRes, initShadowRes);
@@ -174,13 +208,14 @@
   let lastShadowSnapZ = Infinity;
   let lastShadowUpdateAt = 0;
   let shadowPendingSettle = false;
+  let isShadowFrozen = false;
   const _shadowForward = new THREE.Vector3();
   const _shadowRight = new THREE.Vector3();
   const _shadowUp = new THREE.Vector3();
   const _shadowWorldUp = new THREE.Vector3(0, 1, 0);
 
   function markShadowDirty(immediate) {
-    if (immediate || qaPaused) {
+    if ((immediate && !qualityState.isInteracting) || qaPaused) {
       renderer.shadowMap.needsUpdate = true;
       lastShadowUpdateAt = performance.now();
       shadowPendingSettle = false;
@@ -190,6 +225,14 @@
   }
 
   function updateSmartSunShadow(force, isMoving) {
+    // Dong bang cap nhat bong khi dang Orbit/Pan/Zoom de giu FPS muot, tu khoi phuc sau ~180ms dung tay
+    if (isMoving && !force && !qaPaused) {
+      isShadowFrozen = true;
+      shadowPendingSettle = true;
+      return;
+    }
+    isShadowFrozen = false;
+
     // Dynamic Shadow Frustum Tightening (~3x sharper close-up shadows) + Coarse Texel Snapping (Zero Swimming!)
     const targetExtent = camState.dist < 1300 ? 1150 : (camState.dist < 2400 ? 2100 : 3200);
     let extentChanged = false;
@@ -220,13 +263,8 @@
     const snapZ = _shadowRight.z * projR + _shadowUp.z * projU;
 
     const movedGrid = Math.abs(snapX - lastShadowSnapX) > 0.5 || Math.abs(snapZ - lastShadowSnapZ) > 0.5;
-    const farSnapJump = Math.hypot(snapX - lastShadowSnapX, snapZ - lastShadowSnapZ) > shadowHalfExtent * 0.45;
     const now = performance.now();
-    const canRefreshNow =
-      force ||
-      qaPaused ||
-      (!isMoving && (movedGrid || shadowPendingSettle)) ||
-      (farSnapJump && (now - lastShadowUpdateAt > 600));
+    const canRefreshNow = force || qaPaused || (!isMoving && (movedGrid || shadowPendingSettle));
 
     if (canRefreshNow && (force || movedGrid || shadowPendingSettle || extentChanged)) {
       lastShadowSnapX = snapX;
@@ -253,7 +291,11 @@
     satFloor: new THREE.Group(),
     grid: new THREE.Group(),
   };
-  Object.values(groups).forEach(g => scene.add(g));
+  Object.values(groups).forEach(g => {
+    g.updateMatrix();
+    g.matrixAutoUpdate = false;
+    scene.add(g);
+  });
 
   const layerVisible = {
     terrain: true,
@@ -293,15 +335,24 @@
   let lastCompassDeg = NaN;
   let lastIs2D = false;
 
-  function noteUserInput() {
+  let interactSettleTimer = null;
+
+  function noteUserInput(enterInteractive = false) {
     const now = performance.now();
     lastInputAt = now;
     lastMotionAt = now;
     lastInteractMotionAt = now;
+    if (enterInteractive && !qaPaused) setInteractiveState(true);
+    clearTimeout(interactSettleTimer);
+    interactSettleTimer = setTimeout(() => {
+      if (!qaPaused && !isPointerDragging && (performance.now() - lastInputAt >= qualityState.interactiveSettleMs - 5)) {
+        setInteractiveState(false);
+      }
+    }, qualityState.interactiveSettleMs + 5);
   }
 
   function isUserActivelyDragging() {
-    return !qaPaused && (isPointerDragging || (performance.now() - lastInputAt < 180));
+    return !qaPaused && (isPointerDragging || (performance.now() - lastInputAt < qualityState.interactiveSettleMs));
   }
 
   function setInteractiveState(active) {
@@ -311,9 +362,14 @@
     document.body.classList.toggle('is-interacting', next);
     const baseDpr = getTargetBaseDpr();
     if (next) {
+      isShadowFrozen = true;
       setRendererDprIfNeeded(getInteractiveDpr(baseDpr), true);
     } else {
+      isShadowFrozen = false;
       setRendererDprIfNeeded(baseDpr, true);
+      if (shadowPendingSettle) {
+        updateSmartSunShadow(true, false);
+      }
       lastLabelCamKey = '';
       pumpTileQueue();
       pumpMicroblockQueue();
@@ -712,7 +768,7 @@
     if (!mouseMode) return;
     clearTimeout(singleClickTimer);
     cancelFlyAnim();
-    noteUserInput();
+    noteUserInput(true);
     isPointerDragging = true;
     camState.velYaw = 0;
     camState.velPitch = 0;
@@ -788,6 +844,7 @@
 
   dom.addEventListener('wheel', e => {
     e.preventDefault();
+    noteUserInput(true);
     const isPinch = e.ctrlKey;
     const delta = e.deltaMode === 1 ? e.deltaY * 18 : e.deltaY;
     const sensitivity = isPinch ? 0.0072 : 0.0011;
@@ -1097,8 +1154,8 @@
   let commitPumpScheduled = false;
   let lastCommitAt = 0;
 
-  function enqueueSceneCommit(priority, fn) {
-    commitQueue.push({ priority, fn });
+  function enqueueSceneCommit(priority, fn, kind) {
+    commitQueue.push({ priority, fn, kind: kind || 'other' });
     scheduleCommitPump();
   }
 
@@ -1113,25 +1170,33 @@
     if (commitQueue.length === 0) return;
 
     const now = performance.now();
-    // During active mouse/touch drag in live mode, defer heavy CPU ingestion briefly (max 380ms) for 60fps butter feel!
-    if (!qaPaused && (isPointerDragging || now - lastInputAt < 180) && (now - lastCommitAt < 380)) {
+    // During active mouse/touch drag in live mode, defer heavy CPU ingestion so Orbit/Zoom stays stutter-free!
+    if (!qaPaused && (isPointerDragging || now - lastInputAt < qualityState.interactiveSettleMs) && (now - lastCommitAt < 900)) {
       scheduleCommitPump();
       return;
     }
 
-    // Sort highest priority (lowest number) first: landmarks/microblocks/tiles near view
+    // Sort highest priority (lowest number) first: landmarks/tiles/microblocks near view
     if (commitQueue.length > 1) {
       commitQueue.sort((a, b) => a.priority - b.priority);
     }
 
-    const maxItems = qaPaused ? 8 : 2;
-    const budgetMs = qaPaused ? 45.0 : 6.0;
+    const maxItems = qaPaused ? 8 : 1;
+    const budgetMs = qaPaused ? 45.0 : 4.5;
     const startT = performance.now();
     let done = 0;
+    let committedTileOrMb = 0;
     while (commitQueue.length > 0 && done < maxItems) {
+      const nextKind = commitQueue[0].kind;
+      if (!qaPaused && (nextKind === 'tile' || nextKind === 'microblock') && committedTileOrMb >= 1) {
+        break;
+      }
       const task = commitQueue.shift();
       try { task.fn(); } catch (_) {}
       done++;
+      if (task.kind === 'tile' || task.kind === 'microblock') {
+        committedTileOrMb++;
+      }
       if ((performance.now() - startT) >= budgetMs) break;
     }
     lastCommitAt = performance.now();
@@ -1162,7 +1227,7 @@
   let totalTreesCount = 0;
   let labelItems = [];
 
-  const ASSET_CACHE_VER = '20261209c';
+  const ASSET_CACHE_VER = '20261212a';
   function withAssetVer(url) {
     if (!url) return url;
     return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + ASSET_CACHE_VER;
@@ -1211,15 +1276,17 @@
     const isUltra = tier === 'ultra';
     const zoomExpand = Math.min(2200, Math.max(0, (camState.goalDist - 3500) * 0.24));
     const farOverview = camState.goalDist > 2600;
+    const lodScale = getAdaptiveLodScale();
+    const radiusScale = 0.55 + 0.45 * lodScale;
 
     if (isLight) {
       return {
         maxActiveTiles: 16,
-        maxActiveMicroblocks: 14,
-        maxActiveTrafficTiles: 8,
-        mbStreamRadiusM: 1650,
+        maxActiveMicroblocks: Math.max(4, Math.round(14 * lodScale)),
+        maxActiveTrafficTiles: Math.max(4, Math.round(8 * lodScale)),
+        mbStreamRadiusM: Math.round(1650 * radiusScale),
         mbUnloadRadiusM: 2550,
-        trfStreamRadiusM: 2400,
+        trfStreamRadiusM: Math.round(2400 * radiusScale),
         trfUnloadRadiusM: 3600,
         streamRadiusM: 5400 + zoomExpand * 0.45,
         unloadRadiusM: 7600 + zoomExpand * 0.75,
@@ -1230,11 +1297,11 @@
     if (isUltra) {
       return {
         maxActiveTiles: 28,
-        maxActiveMicroblocks: 34,
-        maxActiveTrafficTiles: 22,
-        mbStreamRadiusM: 2550,
+        maxActiveMicroblocks: Math.max(8, Math.round(34 * lodScale)),
+        maxActiveTrafficTiles: Math.max(6, Math.round(22 * lodScale)),
+        mbStreamRadiusM: Math.round(2550 * radiusScale),
         mbUnloadRadiusM: 3750,
-        trfStreamRadiusM: 3900,
+        trfStreamRadiusM: Math.round(3900 * radiusScale),
         trfUnloadRadiusM: 5400,
         streamRadiusM: 7600 + zoomExpand * 0.5,
         unloadRadiusM: 10400 + zoomExpand * 0.8,
@@ -1244,11 +1311,11 @@
     }
     return {
       maxActiveTiles: 24,
-      maxActiveMicroblocks: farOverview ? 16 : 24,
-      maxActiveTrafficTiles: farOverview ? 12 : 18,
-      mbStreamRadiusM: farOverview ? 1850 : 2300,
+      maxActiveMicroblocks: Math.max(6, Math.round((farOverview ? 16 : 24) * lodScale)),
+      maxActiveTrafficTiles: Math.max(4, Math.round((farOverview ? 12 : 18) * lodScale)),
+      mbStreamRadiusM: Math.round((farOverview ? 1850 : 2300) * radiusScale),
       mbUnloadRadiusM: 3350,
-      trfStreamRadiusM: farOverview ? 2600 : 3600,
+      trfStreamRadiusM: Math.round((farOverview ? 2600 : 3600) * radiusScale),
       trfUnloadRadiusM: 5000,
       streamRadiusM: 6900 + zoomExpand * 0.5,
       unloadRadiusM: 9600 + zoomExpand * 0.8,
@@ -1450,9 +1517,9 @@
 
     desired.forEach(({ t }) => enqueueTileLoad(t));
     pumpTileQueue();
+    queueNearbyLandmarks(budget.lmRadiusM);
     queueNearbyMicroblocks(budget.mbStreamRadiusM);
     queueNearbyTrafficTiles(budget.trfStreamRadiusM);
-    queueNearbyLandmarks(budget.lmRadiusM);
     if (pbrStudio && pbrStudio.refreshUltraHdSatellite) {
       pbrStudio.refreshUltraHdSatellite(camState.goalTarget, loadedTiles, loadedMicroblocks, false);
     }
@@ -1479,29 +1546,35 @@
   const _treeDummy = new THREE.Object3D();
 
   function chooseTreeLodForDistance(dCam) {
+    const lodScale = Math.max(0.42, getAdaptiveLodScale());
+    const effD = dCam / lodScale;
     const isSmooth = qualityState.tier === 'mobile' || (qualityState.tier === 'auto' && deviceProfile.isMobile);
     if (isSmooth) {
-      return dCam < 1450 ? 1 : 2;
+      return effD < 1450 ? 1 : 2;
     }
     if (qualityState.tier === 'ultra') {
-      if (dCam < 1800) return 0;
-      if (dCam < 3800) return 1;
+      if (effD < 1800) return 0;
+      if (effD < 3800) return 1;
       return 2;
     }
-    if (dCam < 1200) return 0;
-    if (dCam < 2700) return 1;
+    if (effD < 1200) return 0;
+    if (effD < 2700) return 1;
     return 2;
   }
 
   function chooseTreeDensityRatio(dCam) {
+    const lodScale = getAdaptiveLodScale();
+    const adaptiveMult = qaPaused ? 1.0 : (0.40 + 0.60 * lodScale);
     const isSmooth = qualityState.tier === 'mobile';
+    let base = 1.0;
     if (qualityState.tier === 'ultra') {
-      return dCam < 2800 ? 1.0 : (dCam < 4800 ? 0.72 : 0.45);
+      base = dCam < 2800 ? 1.0 : (dCam < 4800 ? 0.72 : 0.45);
+    } else if (isSmooth) {
+      base = dCam < 1300 ? 0.85 : (dCam < 2700 ? 0.48 : 0.24);
+    } else {
+      base = dCam < 1850 ? 1.0 : (dCam < 3300 ? 0.60 : 0.28);
     }
-    if (isSmooth) {
-      return dCam < 1300 ? 0.85 : (dCam < 2700 ? 0.48 : 0.24);
-    }
-    return dCam < 1850 ? 1.0 : (dCam < 3300 ? 0.60 : 0.28);
+    return Math.max(0.15, Math.min(1.0, base * adaptiveMult));
   }
 
   function rebuildTileTreesFromData(liveEntry, forcedLod) {
@@ -1581,6 +1654,7 @@
       liveEntry.treeFallback = true;
     }
 
+    freezeStaticHierarchy(tileTreeGroup);
     groups.trees.add(tileTreeGroup);
     liveEntry.treeGroup = tileTreeGroup;
     liveEntry.treeMeshes = treeMeshes;
@@ -1610,12 +1684,17 @@
   function updateTreeFrustumAndLods(now) {
     _projScreenMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     _camFrustum.setFromProjectionMatrix(_projScreenMatrix);
+    const lodScale = getAdaptiveLodScale();
 
-    // Tile-level Frustum Culling cho LOD3 Microblocks
+    // Tile-level Frustum & Adaptive Distance Culling cho LOD3 Microblocks
     if (loadedMicroblocks.size > 0) {
+      const maxMbVisDist = qaPaused ? 1e9 : 2350 * (0.50 + 0.50 * lodScale);
       loadedMicroblocks.forEach(entry => {
         if (!entry || !entry.sphere || !entry.meshes || !entry.meshes.length) return;
-        const inView = _camFrustum.intersectsSphere(entry.sphere);
+        const dx = (entry.mb ? entry.mb.center_x : entry.sphere.center.x) - camera.position.x;
+        const dz = (entry.mb ? entry.mb.center_z : entry.sphere.center.z) - camera.position.z;
+        const distOk = qaPaused || (dx * dx + dz * dz) <= maxMbVisDist * maxMbVisDist;
+        const inView = distOk && _camFrustum.intersectsSphere(entry.sphere);
         if (entry.visible !== inView) {
           entry.visible = inView;
           for (let i = 0; i < entry.meshes.length; i++) {
@@ -1638,6 +1717,28 @@
           }
         }
       });
+    }
+
+    // Frustum & Adaptive Distance Culling cho Landmarks (giu cau & thap cao tang trong tam nhin)
+    if (loadedLandmarkEntries.length > 0) {
+      const maxLmDist = qaPaused ? 1e9 : 3400 * (0.55 + 0.45 * lodScale);
+      const maxLmDistSq = maxLmDist * maxLmDist;
+      for (let i = 0; i < loadedLandmarkEntries.length; i++) {
+        const le = loadedLandmarkEntries[i];
+        const a = le.anchor;
+        const isSkylineOrBridge = !a || (a.height_m >= 140) || (typeof a.id === 'string' && a.id.startsWith('cau_'));
+        let distOk = true;
+        if (!qaPaused && !isSkylineOrBridge && a) {
+          const dx = a.x - camera.position.x;
+          const dz = a.z - camera.position.z;
+          distOk = (dx * dx + dz * dz) <= maxLmDistSq;
+        }
+        const inView = distOk && _camFrustum.intersectsSphere(le.sphere);
+        if (le.visible !== inView) {
+          le.visible = inView;
+          le.scene.visible = inView;
+        }
+      }
     }
 
     if (!layerVisible.trees || loadedTiles.size === 0) return;
@@ -1735,7 +1836,7 @@
           if (!liveEntry || liveEntry.disposed) return;
           liveEntry.treeData = { bySpecies, count: keptCount };
           rebuildTileTreesFromData(liveEntry);
-        });
+        }, 'trees');
       })
       .catch(() => {});
   }
@@ -1848,12 +1949,14 @@
             for (let i = 0; i < upgraded.length; i++) {
               const um = upgraded[i];
               um.userData.layer = 'buildings';
+              freezeStaticObject(um);
               groups.buildings.add(um);
               entry.meshes.push(um);
             }
           } else {
             rawBuildings.forEach(mesh => {
               mesh.userData.layer = 'buildings';
+              freezeStaticObject(mesh);
               groups.buildings.add(mesh);
               entry.meshes.push(mesh);
             });
@@ -1867,6 +1970,7 @@
               mesh.updateWorldMatrix(true, false);
               pbrStudio.upgradeWaterMesh(mesh);
               mesh.userData.layer = 'water';
+              freezeStaticObject(mesh);
               groups.water.add(mesh);
               entry.meshes.push(mesh);
               waterMeshes.push(mesh);
@@ -1875,6 +1979,7 @@
               pbrStudio.upgradeRoadMesh(mesh);
               if (coveredBoxes.length) pbrStudio.syncMeshBoxFilter(mesh, coveredBoxes, null);
               mesh.userData.layer = 'roads';
+              freezeStaticObject(mesh);
               groups.roads.add(mesh);
               entry.meshes.push(mesh);
               roadMeshes.push(mesh);
@@ -1893,6 +1998,7 @@
                 });
               }
               mesh.userData.layer = layer;
+              freezeStaticObject(mesh);
               groups[layer].add(mesh);
               entry.meshes.push(mesh);
               if (layer === 'terrain') terrainMeshes.push(mesh);
@@ -1936,7 +2042,7 @@
           updateStatsUI();
           updateMinimapHighlight();
           pumpTileQueue();
-        });
+        }, 'tile');
       },
       undefined,
       () => {
@@ -2113,6 +2219,7 @@
                 pbrStudio.carveRoadMeshOverWater(mesh, mb.parent_tile_id);
               }
               mesh.userData.layer = layer;
+              freezeStaticObject(mesh);
               groups[layer].add(mesh);
               entry.meshes.push(mesh);
             });
@@ -2127,6 +2234,7 @@
                 }
               }
               mesh.userData.layer = 'buildings';
+              freezeStaticObject(mesh);
               groups.buildings.add(mesh);
               entry.meshes.push(mesh);
             });
@@ -2140,7 +2248,7 @@
             updateStatsUI();
             updateStreamBanner();
             pumpMicroblockQueue();
-          });
+          }, 'microblock');
         },
         undefined,
         () => {
@@ -2266,13 +2374,14 @@
             rawMeshes.forEach(obj => {
               obj.updateWorldMatrix(true, false);
               if (pbrStudio && pbrStudio.enhanceTrafficTileMesh) pbrStudio.enhanceTrafficTileMesh(obj);
+              freezeStaticObject(obj);
               groups.trafficDetail.add(obj);
               entry.meshes.push(obj);
             });
             loadedTrafficTiles.set(tile.tile_id, entry);
             updateStatsUI();
             pumpTrafficTileQueue();
-          });
+          }, 'traffic');
         },
         undefined,
         () => {
@@ -2288,11 +2397,11 @@
   const EXTRA_LANDMARK_ANCHORS = {
     saigon_centre_takashimaya: { id: 'saigon_centre_takashimaya', name: 'Saigon Centre (Takashimaya)', tile_id: 'T_E00_S00', x: 202.94, z: 734.36, ground_y: 7.053, plinth_offset: -0.5, rotation_y: 0.0, scale_xz: 1.0, height_m: 193.0 },
     times_square_nguyen_hue: { id: 'times_square_nguyen_hue', name: 'Times Square Nguyễn Huệ', tile_id: 'T_E00_S00', x: 633.8, z: 643.9, ground_y: 8.341, plinth_offset: -0.5, rotation_y: 0.5189, scale_xz: 1.0, height_m: 164.9 },
-    vinhomes_central_park_cluster: { id: 'vinhomes_central_park_cluster', name: 'Quần thể Vinhomes Central Park', tile_id: 'T_E01_N01', x: 2498.31, z: -1449.99, ground_y: 3.285, plinth_offset: -0.5, rotation_y: 0.8449, scale_xz: 0.72, height_m: 185.0 },
+    vinhomes_central_park_cluster: { id: 'vinhomes_central_park_cluster', name: 'Quần thể Vinhomes Central Park', tile_id: 'T_E01_N01', x: 2522.89, z: -1433.0, ground_y: 3.287, plinth_offset: -0.5, rotation_y: 0.1745, scale_xz: 1.0, height_m: 184.0 },
     cau_mong_heritage: { id: 'cau_mong_heritage', name: 'Cầu Móng Lịch sử', tile_id: 'T_E00_S01', x: 533.897, z: 1293.659, ground_y: 0.0, plinth_offset: 0.0, rotation_y: 0.0, scale_xz: 1.0, height_m: 14.5 },
-    metro_line1_elevated_stations_viaduct: { id: 'metro_line1_elevated_stations_viaduct', name: 'Ga Trên Cao Tuyến Metro Số 1', tile_id: 'T_E01_N01', x: 2639.33, z: -2093.05, ground_y: 3.811, plinth_offset: -0.5, rotation_y: 0.7943, scale_xz: 0.72, height_m: 28.5 },
-    thuthiem_exhibition_and_tower: { id: 'thuthiem_exhibition_and_tower', name: 'Trung tâm Triển lãm & Tháp Thủ Thiêm', tile_id: 'T_E01_S00', x: 1552.1, z: 606.4, ground_y: 3.253, plinth_offset: -0.5, rotation_y: 0.0667, scale_xz: 1.0, height_m: 168.0 },
-    crescent_mall_secc_pmh: { id: 'crescent_mall_secc_pmh', name: 'Crescent Mall & SECC Phú Mỹ Hưng', tile_id: 'T_E01_S03', x: 2194.1, z: 5611.0, ground_y: 2.151, plinth_offset: -0.5, rotation_y: -1.5067, scale_xz: 0.72, height_m: 68.0 },
+    metro_line1_elevated_stations_viaduct: { id: 'metro_line1_elevated_stations_viaduct', name: 'Ga Trên Cao Tuyến Metro Số 1', tile_id: 'T_E01_N01', x: 2452.63, z: -1891.69, ground_y: 3.811, plinth_offset: -0.5, rotation_y: 2.063, scale_xz: 1.0, height_m: 32.0 },
+    thuthiem_exhibition_and_tower: { id: 'thuthiem_exhibition_and_tower', name: 'Trung tâm Triển lãm & Tháp Thủ Thiêm', tile_id: 'T_E01_S00', x: 1409.5, z: 423.9, ground_y: 3.253, plinth_offset: -0.5, rotation_y: 2.9671, scale_xz: 1.0, height_m: 168.0 },
+    crescent_mall_secc_pmh: { id: 'crescent_mall_secc_pmh', name: 'Crescent Mall & SECC Phú Mỹ Hưng', tile_id: 'T_E01_S03', x: 2212.13, z: 5605.95, ground_y: 2.151, plinth_offset: -0.5, rotation_y: 0.548, scale_xz: 1.0, height_m: 68.0 },
     tansonnhhat_airfield_full: { id: 'tansonnhhat_airfield_full', name: 'Cảng Hàng không Quốc tế Tân Sơn Nhất (T1/T2/T3)', tile_id: 'T_W02_N02', x: -4675.3, z: -4299.7, ground_y: 9.55, plinth_offset: -0.2, rotation_y: -0.0632, scale_xz: 1.0, height_m: 56.4 },
     cholon_heritage_cluster: { id: 'cholon_heritage_cluster', name: 'Quần thể Di sản Chợ Lớn – Chợ Bình Tây', tile_id: 'T_W02_S01', x: -4562.3, z: 2917.3, ground_y: 9.306, plinth_offset: -0.5, rotation_y: 0.0, scale_xz: 1.0, height_m: 118.0 },
     vanphuc_binhloi_cluster: { id: 'vanphuc_binhloi_cluster', name: 'KĐT Vạn Phúc City – Cầu Bình Lợi – Cầu SG 2', tile_id: 'T_E01_N02', x: 1098.6, z: -4995.0, ground_y: 0.8, plinth_offset: -0.2, rotation_y: 0.0, scale_xz: 1.0, height_m: 50.3 },
@@ -2304,6 +2413,7 @@
   };
 
   const loadedLandmarks = new Set();
+  const loadedLandmarkEntries = [];
   const queuedLandmarks = new Set();
   const landmarkQueue = [];
   let activeLmLoads = 0;
@@ -2332,13 +2442,14 @@
     'bitexco_financial_tower', 'landmark_81', 'nha_tho_duc_ba', 'cho_ben_thanh',
     'dinh_doc_lap', 'ubnd_tphcm', 'nha_hat_thanh_pho', 'buu_dien_trung_tam',
     'vietcombank_tower', 'saigon_marina_ifc', 'saigon_centre_takashimaya', 'cau_ba_son',
+    'rex_hotel_saigon', 'sunwah_tower', 'saigon_prince_caravelle',
   ]);
 
   function pumpLandmarkQueue() {
     if (isUserActivelyDragging()) return;
     while (
       activeLmLoads < MAX_CONCURRENT_LM_LOADS &&
-      getTotalActiveLoads() < MAX_TOTAL_CONCURRENT_LOADS &&
+      getTotalActiveLoads() < MAX_TOTAL_CONCURRENT_LOADS + (activeLmLoads === 0 ? 1 : 0) &&
       landmarkQueue.length > 0
     ) {
       landmarkQueue.sort((a, b) => {
@@ -2378,11 +2489,24 @@
                 }
               });
             }
+            freezeStaticHierarchy(gltf.scene);
+            const lmSphere = new THREE.Box3().setFromObject(gltf.scene).getBoundingSphere(new THREE.Sphere());
+            if (!isFinite(lmSphere.radius) || lmSphere.radius < 20) {
+              lmSphere.center.set(anchor.x, gy + (anchor.height_m || 40) * 0.5, anchor.z);
+              lmSphere.radius = 220;
+            }
+            loadedLandmarkEntries.push({
+              id: anchor.id,
+              scene: gltf.scene,
+              sphere: lmSphere,
+              anchor,
+              visible: true,
+            });
             groups.buildings.add(gltf.scene);
             markShadowDirty(false);
             updateStatsUI();
             pumpLandmarkQueue();
-          });
+          }, 'landmark');
         },
         undefined,
         () => {
@@ -2889,14 +3013,16 @@
     scene.background.copy(_nightSky).lerp(_tmpSky, Math.pow(dayFactor, 0.8));
     scene.fog.color.copy(scene.background);
 
-    sunLight.intensity = 0.18 + dayFactor * 2.10;
+    sunLight.intensity = 0.16 + dayFactor * 1.72;
     const prevCastShadow = sunLight.castShadow;
     sunLight.castShadow = dayFactor >= 0.05;
     if (sunLight.castShadow !== prevCastShadow) markShadowDirty(true);
-    hemiLight.intensity = 0.20 + dayFactor * 0.34;
-    hemiLight.groundColor.setHex(dayFactor > 0.3 ? 0x2a3644 : 0x0b1220);
-    sunLight.color.setHSL(0.08 + dayFactor * 0.04, 0.58 - dayFactor * 0.44, 0.72 + dayFactor * 0.24);
-    renderer.toneMappingExposure = 0.90 + (1.0 - dayFactor) * 0.16 + goldenBlend * 0.06;
+    hemiLight.intensity = 0.28 + dayFactor * 0.56;
+    _tmpSky.setHex(0xe0f2fe);
+    hemiLight.color.setHex(goldenBlend > 0.25 ? 0xfde68a : 0xe0f2fe).lerp(_tmpSky, 1.0 - goldenBlend * 0.45);
+    hemiLight.groundColor.setHex(dayFactor > 0.3 ? 0x4b5563 : 0x0f172a);
+    sunLight.color.setHSL(0.08 + dayFactor * 0.04, 0.54 - dayFactor * 0.42, 0.72 + dayFactor * 0.23);
+    renderer.toneMappingExposure = 0.94 + (1.0 - dayFactor) * 0.12 + goldenBlend * 0.05;
 
     sunDirOffset.set(
       sunAzim * 2250,
@@ -3042,7 +3168,8 @@
     const baseDpr = getTargetBaseDpr();
     setRendererDprIfNeeded(qualityState.isInteracting ? getInteractiveDpr(baseDpr) : baseDpr, true);
 
-    const nextShadow = (tier === 'mobile' || (tier === 'auto' && deviceProfile.isMobile)) ? 1024 : 2048;
+    const isSwGpu = Boolean(pbrStudio && pbrStudio.isSoftwareGpu);
+    const nextShadow = (tier === 'mobile' || (tier === 'auto' && (deviceProfile.isMobile || isSwGpu))) ? 1024 : 2048;
     if (sunLight.shadow.mapSize.width !== nextShadow) {
       sunLight.shadow.mapSize.set(nextShadow, nextShadow);
       if (sunLight.shadow.map) {
@@ -3437,7 +3564,7 @@
     lastTime = now;
 
     if (rawMs > 2) {
-      const clampedMs = Math.min(250, rawMs);
+      const clampedMs = Math.min(450, rawMs);
       qualityState.emaFrameMs = qualityState.emaFrameMs * 0.86 + clampedMs * 0.14;
     }
 
@@ -3562,17 +3689,17 @@
     const activeInteract =
       isPointerDragging ||
       isSignificantlyMoving ||
-      (now - lastInputAt < 200) ||
-      (now - lastInteractMotionAt < 200);
+      (now - lastInputAt < qualityState.interactiveSettleMs) ||
+      (now - lastInteractMotionAt < qualityState.interactiveSettleMs);
+
+    // Chuyển 2 mức DPR ổn định: mượt tay khi thao tác, khôi phục 100% độ nét ngay sau ~180ms dừng tay
+    setInteractiveState(activeInteract);
 
     // On severely constrained / software GPUs when stationary, yield breathing room between ambient frames
     // so UI clicks, panels, sliders, search, and GLB commits stay 100% instant (fast GPUs run uncapped 60/120Hz!)
     if (!activeInteract && !timelapseOn && qualityState.emaFrameMs > 75 && (now - lastRenderedAt) < 120) {
       return;
     }
-
-    // Chuyển 2 mức DPR ổn định: mượt tay khi thao tác, khôi phục 100% độ nét ngay khi dừng
-    setInteractiveState(activeInteract);
 
     applyCameraTransform(activeInteract);
     updateTreeFrustumAndLods(now);
@@ -3664,6 +3791,11 @@
         drawCalls: renderer.info.render.calls,
         triangles: renderer.info.render.triangles,
         dpr: qualityState.appliedDpr,
+        emaFrameMs: +qualityState.emaFrameMs.toFixed(1),
+        adaptiveLodScale: qualityState.adaptiveLodScale,
+        shadowFrozen: isShadowFrozen,
+        isInteracting: qualityState.isInteracting,
+        commitQueueLen: commitQueue.length,
         satUltraEnabled: satSt.satUltraEnabled,
         satProvider: satSt.satProvider,
         satUltra4kCount: satSt.satUltra4kCount,
@@ -3674,6 +3806,7 @@
     },
   };
 
+  if (pbrStudio && pbrStudio.isSoftwareGpu) applyQualityTier(qualityState.tier);
   applyTimeOfDay(1000, false);
   syncWorldIndex(true);
   setInterval(() => syncWorldIndex(true), 60000);

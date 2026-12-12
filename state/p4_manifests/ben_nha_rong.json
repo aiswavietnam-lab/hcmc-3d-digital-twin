@@ -1,0 +1,63 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_10_BENNHARONG",
+  "landmark_id": "ben_nha_rong",
+  "name": "Bến Nhà Rồng — Bảo tàng Hồ Chí Minh (18.5m)",
+  "worker_id": "p3B3_8c4f",
+  "calibrated_at_utc": "2026-12-08T05:58:57Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "ben_nha_rong_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "world_anchor_xz": [
+    854.666,
+    1292.617
+  ],
+  "previous_registry_anchor_xz": [
+    815.0,
+    1280.0
+  ],
+  "anchor_correction_m": 41.62,
+  "ground_y_m": 1.35,
+  "height_m": 18.5,
+  "triangles": 51268,
+  "draw_calls": 4,
+  "uv_pct": 100.0,
+  "pbr_textures": 13,
+  "normal_maps": 4,
+  "size_bytes": 6614116,
+  "sha256": "546759ac9e4730c2f19aac2c5e431fba3eef9ee90c340ba2117668f2c8026743",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 0.0,
+    "iou_at_osm_pct": 48.18,
+    "road_overlap_at_reg_pct": 0.0,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      42.79,
+      23.38
+    ],
+    "heading_deg": 67.13,
+    "heading_diff_deg": 87.5
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 81.48,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      34.65,
+      28.29
+    ],
+    "osm_target_mrr_m": [
+      34.65,
+      27.5
+    ],
+    "heading_deg": 154.98,
+    "heading_diff_deg": 0.35,
+    "applied_rotation_deg": 90.13,
+    "applied_axis_scales": [
+      0.8211,
+      1.18
+    ],
+    "nan_inf": 0,
+    "min_y_m": -0.8,
+    "max_y_m": 18.5
+  }
+}

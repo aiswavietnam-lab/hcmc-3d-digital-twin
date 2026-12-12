@@ -1,0 +1,69 @@
+{
+  "schema": "HCMC_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH24",
+  "worker_id": "p3B3_8f2b",
+  "audited_at_utc": "2026-12-10T09:00:54Z",
+  "landmark_id": "lotter_mart_q7_nam_sai_gon",
+  "title": "Lotte Mart Quận 7 Nam Sài Gòn",
+  "address": "469 Nguyễn Hữu Thọ, Tân Hưng, Q.7",
+  "tile_id": "T_E00_S02",
+  "osm_reference_ids": [
+    "osm_57727327"
+  ],
+  "architectural_notes": "Relocated +116.9m South onto actual LOTTE Mart Q.7 OSM footprint (osm_57727327, 469 Nguyen Huu Tho) at Az -80.3deg; deflated oversized 47.6m height to realistic 3-story hypermarket 18.0m (Znews/MIA 34,000 m2 GFA across 3 floors), eliminating 1.18% road overlap to 0.00%.",
+  "before": {
+    "x": 377.17,
+    "z": 4178.61,
+    "ground_y": 4.092,
+    "rotation_y_rad": 0.0,
+    "scale_xz": 0.78,
+    "world_span_xz_m": [
+      148.14,
+      121.9
+    ],
+    "height_m": 47.59,
+    "spatial_qa": {
+      "road_overlap_pct": 1.1765,
+      "water_overlap_pct": 0.0,
+      "road_clearance_m": 0.0,
+      "water_clearance_m": 166.82,
+      "osm_iou_pct": 1.8,
+      "osm_cov_pct": 4.53
+    },
+    "source_glb_sha256": "b603dcd4ac189ec99f9abf1370d1baa1b0d779ab5e41ec444e129c0fabc4a2c6"
+  },
+  "after": {
+    "x": 364.64,
+    "z": 4306.34,
+    "ground_y": 4.245,
+    "plinth_offset_m": -0.5,
+    "rotation_y_rad": 1.4015,
+    "azimuth_deg": -80.3,
+    "scale_xz": 1.0,
+    "world_span_xz_m": [
+      92.0,
+      104.0
+    ],
+    "height_m": 18.0,
+    "shift_from_before_m": 128.35,
+    "spatial_qa": {
+      "road_overlap_pct": 0.0,
+      "water_overlap_pct": 0.0,
+      "road_clearance_m": 4.08,
+      "water_clearance_m": 182.59,
+      "osm_iou_pct": 74.21,
+      "osm_cov_pct": 77.75
+    },
+    "glb_filename": "lotter_mart_q7_nam_sai_gon_p4_1to1.glb",
+    "glb_size_bytes": 5851152,
+    "glb_sha256": "272a9ba07f980122a6356a3c629232aaeae82503a9358a207f4844d45c80bf8f",
+    "geometry": {
+      "vertices": 63480,
+      "triangles": 41640,
+      "materials": 4,
+      "textures": 13,
+      "nan_inf_count": 0
+    }
+  },
+  "qa_passed": true
+}

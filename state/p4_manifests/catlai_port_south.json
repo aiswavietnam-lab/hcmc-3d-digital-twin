@@ -1,0 +1,58 @@
+{
+  "schema": "HCMC_P4_1TO1_HERO_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH36",
+  "worker_id": "p3B3_f29b",
+  "landmark_id": "catlai_port_south",
+  "source_drive_id": "1SX03iqJ5Nwph7XTIlvZBd75uUssaAW9Y",
+  "tile_id": "T_E05_S01",
+  "anchor_xz": [
+    10021.59,
+    2354.49
+  ],
+  "calibration": {
+    "before_span": [
+      3795.68,
+      115.45,
+      3494.91
+    ],
+    "after_span": [
+      3771.03,
+      113.65,
+      3413.84
+    ],
+    "before_max_y": 114.65,
+    "after_max_y": 113.15
+  },
+  "size_optimization_mb": "7.61 -> 5.65",
+  "qa": {
+    "file_size_mb": 5.65,
+    "sha256": "983416278b9cd8657981bc1d9529fc37ddc4f3afaca4ae246a773bce9e59766f",
+    "sha256_short": "983416278b9c",
+    "triangles": 63000,
+    "vertices": 102600,
+    "uv_pct": 100.0,
+    "images": 13,
+    "normal_maps": 4,
+    "emissive_maps": 1,
+    "nan_inf": 0,
+    "min_xyz": [
+      -2489.244,
+      -0.5,
+      -1217.026
+    ],
+    "max_xyz": [
+      1281.789,
+      113.15,
+      2196.815
+    ],
+    "span_xyz": [
+      3771.03,
+      113.65,
+      3413.84
+    ],
+    "qa_pass": true
+  },
+  "references": [
+    "https://saigonnewport.com.vn/cang-cong-ty/cang-tan-cang-cat-lai-tccl"
+  ]
+}

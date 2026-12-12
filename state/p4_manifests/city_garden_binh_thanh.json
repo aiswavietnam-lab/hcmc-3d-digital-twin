@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_45_CITYGARDEN",
+  "landmark_id": "city_garden_binh_thanh",
+  "name": "City Garden — 59 Ngô Tất Tố, Bình Thạnh (108.0m)",
+  "worker_id": "p3B3_8c3d",
+  "calibrated_at_utc": "2026-12-09T17:56:35Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "city_garden_binh_thanh_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/vinhomes_binhthanh",
+  "reference_id": "OSM_COMPLEX_CITY_GARDEN_744233633",
+  "world_anchor_xz": [
+    1383.202,
+    -1544.878
+  ],
+  "previous_registry_anchor_xz": [
+    1293.12,
+    -1358.47
+  ],
+  "anchor_correction_m": 207.03,
+  "ground_y_m": 6.963,
+  "height_m": 108.0,
+  "triangles": 27668,
+  "draw_calls": 8,
+  "uv_pct": 100.0,
+  "pbr_textures": 5,
+  "normal_maps": 0,
+  "size_bytes": 3002740,
+  "sha256": "8cbca1e235f3a7153b0e27b41340fe49ec09d7e57bc1b9b28d2a86922d3963cf",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 0.0,
+    "iou_at_osm_pct": 78.74,
+    "road_overlap_at_reg_pct": 7.227,
+    "road_overlap_at_osm_pct": 0.192,
+    "mrr_m": [
+      164.0,
+      136.0
+    ],
+    "heading_deg": 0.0,
+    "heading_diff_deg": 13.33,
+    "max_y_m": 108.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 83.26,
+    "road_overlap_at_osm_pct": 0.002,
+    "mrr_m": [
+      147.57,
+      127.83
+    ],
+    "osm_target_mrr_m": [
+      161.43,
+      139.96
+    ],
+    "heading_deg": 15.08,
+    "heading_diff_deg": 1.75,
+    "applied_rotation_deg": 15.0,
+    "applied_axis_scales": [
+      0.8977,
+      0.94
+    ],
+    "nan_inf": 0,
+    "min_y_m": 0.0,
+    "max_y_m": 108.0
+  }
+}

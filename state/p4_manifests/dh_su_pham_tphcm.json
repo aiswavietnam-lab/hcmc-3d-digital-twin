@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_23_HCMUE",
+  "landmark_id": "dh_su_pham_tphcm",
+  "name": "ĐH Sư phạm TP.HCM — 280 An Dương Vương (36.3m)",
+  "worker_id": "p3B3_8e7a",
+  "calibrated_at_utc": "2026-12-08T18:02:16Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "dh_su_pham_tphcm_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "reference_id": "osm_330262019+330262017+1085632346",
+  "world_anchor_xz": [
+    -1827.942,
+    2042.508
+  ],
+  "previous_registry_anchor_xz": [
+    -1815.2,
+    2056.4
+  ],
+  "anchor_correction_m": 18.85,
+  "ground_y_m": 7.831,
+  "height_m": 36.32,
+  "triangles": 76870,
+  "draw_calls": 4,
+  "uv_pct": 100.0,
+  "pbr_textures": 13,
+  "normal_maps": 4,
+  "size_bytes": 6900632,
+  "sha256": "3ec72ff18e50fb81e2fdab90c5236f55d70c8f1402457d2bf2197a182f00b722",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 22.32,
+    "iou_at_osm_pct": 24.36,
+    "road_overlap_at_reg_pct": 0.0,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      63.09,
+      49.64
+    ],
+    "heading_deg": 169.07,
+    "heading_diff_deg": 11.9,
+    "max_y_m": 36.32
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 62.58,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      108.71,
+      76.12
+    ],
+    "osm_target_mrr_m": [
+      144.08,
+      82.74
+    ],
+    "heading_deg": 161.18,
+    "heading_diff_deg": 4.01,
+    "applied_rotation_deg": -7.33,
+    "applied_axis_scales": [
+      1.75,
+      1.5322
+    ],
+    "nan_inf": 0,
+    "min_y_m": -0.8,
+    "max_y_m": 36.32
+  }
+}

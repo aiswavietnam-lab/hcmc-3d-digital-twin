@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_27_DIAMONDPLAZA",
+  "landmark_id": "diamond_plaza",
+  "name": "Diamond Plaza — 34 Lê Duẩn (82.0m)",
+  "worker_id": "p3B3_4d9b",
+  "calibrated_at_utc": "2026-12-08T20:44:37Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "diamond_plaza_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers",
+  "reference_id": "osm_821823138",
+  "world_anchor_xz": [
+    -62.608,
+    -150.319
+  ],
+  "previous_registry_anchor_xz": [
+    -50.3,
+    -170.3
+  ],
+  "anchor_correction_m": 23.47,
+  "ground_y_m": 12.0,
+  "height_m": 82.0,
+  "triangles": 11820,
+  "draw_calls": 8,
+  "uv_pct": 0.0,
+  "pbr_textures": 0,
+  "normal_maps": 0,
+  "size_bytes": 1426188,
+  "sha256": "6c71625b638cac919528a25910e9389a20bd993def2f548240619d4b5f402125",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 24.51,
+    "iou_at_osm_pct": 41.21,
+    "road_overlap_at_reg_pct": 10.848,
+    "road_overlap_at_osm_pct": 16.07,
+    "mrr_m": [
+      75.3,
+      48.9
+    ],
+    "heading_deg": 35.0,
+    "heading_diff_deg": 82.59,
+    "max_y_m": 82.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 69.26,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      70.61,
+      40.97
+    ],
+    "osm_target_mrr_m": [
+      83.06,
+      48.2
+    ],
+    "heading_deg": 131.97,
+    "heading_diff_deg": 0.45,
+    "applied_rotation_deg": -83.09,
+    "applied_axis_scales": [
+      0.9376,
+      0.8379
+    ],
+    "nan_inf": 0,
+    "min_y_m": 0.0,
+    "max_y_m": 82.0
+  }
+}

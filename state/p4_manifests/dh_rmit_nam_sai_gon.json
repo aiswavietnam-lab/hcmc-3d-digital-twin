@@ -1,0 +1,67 @@
+{
+  "schema": "HCMC_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH23",
+  "worker_id": "p3B3_4c7a",
+  "audited_at_utc": "2026-12-10T05:55:30Z",
+  "landmark_id": "dh_rmit_nam_sai_gon",
+  "title": "Đại học RMIT Nam Sài Gòn",
+  "address": "702 Nguyễn Văn Linh, Tân Hưng, Q.7",
+  "tile_id": "T_E00_S03",
+  "osm_reference_id": "osm_289941960",
+  "architectural_notes": "Snapped onto RMIT Academic Building 1 (osm_289941960, 702 Nguyen Van Linh) along Az 2.0deg; calibrated oversized courtyard massing 129.7x102.1m H=31.6m -> 1:1 academic block H=22.0m (4-5F + atrium sun-shading roof), eliminating 0.22% campus road clip to 0.00%.",
+  "before": {
+    "x": -530.0,
+    "z": 5579.1,
+    "ground_y": 4.422,
+    "rotation_y_rad": 0.0,
+    "scale_xz": 1.0,
+    "world_span_xz_m": [
+      129.67,
+      102.09
+    ],
+    "height_m": 31.6,
+    "spatial_qa": {
+      "road_overlap_pct": 0.2239,
+      "water_overlap_pct": 0.0,
+      "road_clearance_m": 0.0,
+      "water_clearance_m": 146.64,
+      "osm_iou_pct": 0.0,
+      "osm_cov_pct": 0.0
+    },
+    "source_glb_sha256": "1cd9a757d3727044f2bb26f06ca118b847492950cd31b4f14e49c077c7478c9d"
+  },
+  "after": {
+    "x": -393.31,
+    "z": 5587.04,
+    "ground_y": 4.157,
+    "plinth_offset_m": -0.5,
+    "rotation_y_rad": -0.0349,
+    "azimuth_deg": 2.0,
+    "scale_xz": 1.0,
+    "world_span_xz_m": [
+      108.0,
+      50.0
+    ],
+    "height_m": 22.0,
+    "shift_from_before_m": 136.92,
+    "spatial_qa": {
+      "road_overlap_pct": 0.0,
+      "water_overlap_pct": 0.0,
+      "road_clearance_m": 4.67,
+      "water_clearance_m": 54.2,
+      "osm_iou_pct": 60.41,
+      "osm_cov_pct": 88.18
+    },
+    "glb_filename": "dh_rmit_nam_sai_gon_p4_1to1.glb",
+    "glb_size_bytes": 4574380,
+    "glb_sha256": "a4569773e7e7cd03eb4fcd9be4534e52171a102247e7fa671368646fbc2b2ee8",
+    "geometry": {
+      "vertices": 40530,
+      "triangles": 26950,
+      "materials": 4,
+      "textures": 13,
+      "nan_inf_count": 0
+    }
+  },
+  "qa_passed": true
+}

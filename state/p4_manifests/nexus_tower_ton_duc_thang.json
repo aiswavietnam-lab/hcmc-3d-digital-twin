@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_31_NEXUS",
+  "landmark_id": "nexus_tower_ton_duc_thang",
+  "name": "The Nexus Tower — 3A–3B Tôn Đức Thắng (145.0m)",
+  "worker_id": "p3B3_9a4e",
+  "calibrated_at_utc": "2026-12-09T03:07:49Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "nexus_tower_ton_duc_thang_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers",
+  "reference_id": "osm_1116582924",
+  "world_anchor_xz": [
+    831.589,
+    20.246
+  ],
+  "previous_registry_anchor_xz": [
+    877.83,
+    -23.31
+  ],
+  "anchor_correction_m": 63.52,
+  "ground_y_m": 4.566,
+  "height_m": 145.0,
+  "triangles": 11368,
+  "draw_calls": 8,
+  "uv_pct": 100.0,
+  "pbr_textures": 8,
+  "normal_maps": 0,
+  "size_bytes": 1666248,
+  "sha256": "242411bf13585ce80735e69409ceccaca880dd322e33e2b321def058db0289b4",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 0.9,
+    "iou_at_osm_pct": 25.65,
+    "road_overlap_at_reg_pct": 2.757,
+    "road_overlap_at_osm_pct": 4.553,
+    "mrr_m": [
+      86.0,
+      62.0
+    ],
+    "heading_deg": 0.0,
+    "heading_diff_deg": 27.26,
+    "max_y_m": 145.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 88.97,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      40.31,
+      38.1
+    ],
+    "osm_target_mrr_m": [
+      40.31,
+      38.1
+    ],
+    "heading_deg": 27.26,
+    "heading_diff_deg": 0.0,
+    "applied_rotation_deg": 27.26,
+    "applied_axis_scales": [
+      0.4687,
+      0.6145
+    ],
+    "nan_inf": 0,
+    "min_y_m": 0.0,
+    "max_y_m": 145.0
+  }
+}

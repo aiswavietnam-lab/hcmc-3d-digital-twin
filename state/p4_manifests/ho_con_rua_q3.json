@@ -1,0 +1,65 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_34_HOCONRUA",
+  "landmark_id": "ho_con_rua_q3",
+  "name": "Hồ Con Rùa — Công trường Quốc tế (16.0m)",
+  "worker_id": "p3B3_2c5d",
+  "calibrated_at_utc": "2026-12-09T06:03:42Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "ho_con_rua_q3_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "reference_id": "ROUNDABOUT_ISLAND_CONG_TRUONG_QUOC_TE",
+  "world_anchor_xz": [
+    -337.25,
+    -308.98
+  ],
+  "previous_registry_anchor_xz": [
+    -362.7,
+    -318.8
+  ],
+  "anchor_correction_m": 27.28,
+  "ground_y_m": 12.0,
+  "height_m": 16.0,
+  "triangles": 15334,
+  "draw_calls": 8,
+  "uv_pct": 0.0,
+  "pbr_textures": 0,
+  "normal_maps": 0,
+  "size_bytes": 1290104,
+  "sha256": "c8651231fc2fdca09b0af085fb5e8912c485daf0d027f69f116d8bbb7a1238f1",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 33.89,
+    "iou_at_osm_pct": 97.94,
+    "road_overlap_at_reg_pct": 33.342,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      67.67,
+      67.47
+    ],
+    "heading_deg": 61.87,
+    "heading_diff_deg": 68.91,
+    "max_y_m": 16.0
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 97.94,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      67.67,
+      67.47
+    ],
+    "osm_target_mrr_m": [
+      68.38,
+      68.38
+    ],
+    "heading_deg": 61.87,
+    "heading_diff_deg": 68.91,
+    "applied_rotation_deg": 0.0,
+    "applied_axis_scales": [
+      1.0,
+      1.0
+    ],
+    "nan_inf": 0,
+    "min_y_m": 0.0,
+    "max_y_m": 16.0
+  }
+}

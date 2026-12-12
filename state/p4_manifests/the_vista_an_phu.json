@@ -1,0 +1,83 @@
+{
+  "schema": "HCMC_3D_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH29",
+  "worker_id": "p3B3_7b2d",
+  "timestamp_utc": "2026-12-11T00:00:59Z",
+  "landmark_id": "the_vista_an_phu",
+  "title": "The Vista An Phú (28F, 628C Võ Nguyên Giáp)",
+  "address": "628C Võ Nguyên Giáp, P. An Phú, TP. Thủ Đức",
+  "tile_id": "T_E03_N01",
+  "osm_ground_truth_ids": [
+    "osm_552015766",
+    "osm_552015767",
+    "osm_552015768",
+    "osm_552015769",
+    "osm_552015770"
+  ],
+  "before": {
+    "x": 5758.47,
+    "z": -2084.08,
+    "ground_y": 2.618,
+    "rotation_y_rad": 1.3369,
+    "span_m": [
+      128.11,
+      99.1
+    ],
+    "height_m": 134.0,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 9.72,
+    "water_clearance_m": 272.48,
+    "osm_iou_pct": 0.0,
+    "osm_cov_pct": 0.0
+  },
+  "after": {
+    "x": 5723.74,
+    "z": -2880.11,
+    "ground_y": 3.875,
+    "plinth_offset": -0.5,
+    "rotation_y_rad": 0.6981,
+    "azimuth_deg": 140.0,
+    "span_m": [
+      150.0,
+      85.0
+    ],
+    "height_m": 102.0,
+    "relocation_m": 796.78,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 11.34,
+    "water_clearance_m": 348.55,
+    "osm_iou_pct": 57.41,
+    "osm_cov_pct": 78.45
+  },
+  "glb_output": {
+    "filename": "the_vista_an_phu_p4_1to1.glb",
+    "raw_span_m": [
+      145.58,
+      134.0,
+      112.61
+    ],
+    "new_span_m": [
+      150.0,
+      102.5,
+      85.0
+    ],
+    "new_y_bounds_m": [
+      -0.5,
+      102.0
+    ],
+    "scale_xyz": [
+      1.0304,
+      0.7649,
+      0.7548
+    ],
+    "tris": 67920,
+    "nan_inf_count": 0,
+    "textures_compressed": true,
+    "size_bytes": 5927760,
+    "sha256": "7b6df3b2ca2ef45f05aa5292769544e2623a49e50338f29e440554e6a23648a8"
+  },
+  "qa_status": "PASS",
+  "architectural_notes": "Relocated ~790m North from misplaced Imperia An Phu area onto exact CapitaLand The Vista An Phu OSM superblock (Somerset Vista osm_552015770, T1 osm_552015769, T2 osm_552015768, podiums osm_552015766/767); calibrated 28-floor height 134.0m -> 102.0m with JPEG Q82 512px texture compression and 0.00% road/water overlap."
+}

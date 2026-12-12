@@ -1,0 +1,82 @@
+{
+  "schema": "HCMC_3D_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH30",
+  "worker_id": "p3B3_2f9a",
+  "timestamp_utc": "2026-12-11T03:04:56Z",
+  "landmark_id": "empire_city_mua_88",
+  "title": "Empire City Thủ Thiêm — Empire 88 (88F, 333 m)",
+  "address": "Khu chức năng 2B, Đại lộ Mai Chí Thọ, P. Thủ Thiêm, TP. Thủ Đức",
+  "tile_id": "T_E01_S01",
+  "osm_ground_truth_ids": [
+    "osm_1101415098",
+    "osm_1101415099",
+    "osm_1101415100",
+    "osm_1101415101"
+  ],
+  "before": {
+    "x": 1551.99,
+    "z": 1170.19,
+    "ground_y": 3.114,
+    "rotation_y_rad": 0.6021,
+    "span_m": [
+      165.58,
+      140.58
+    ],
+    "height_m": 335.7,
+    "road_overlap_pct": 4.8192,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 0.0,
+    "water_clearance_m": 172.08,
+    "osm_iou_pct": 19.68,
+    "osm_cov_pct": 87.55
+  },
+  "after": {
+    "x": 1499.02,
+    "z": 1169.3,
+    "ground_y": 3.093,
+    "plinth_offset": -0.5,
+    "rotation_y_rad": 0.3142,
+    "azimuth_deg": 162.0,
+    "span_m": [
+      55.0,
+      120.0
+    ],
+    "height_m": 333.0,
+    "relocation_m": 52.98,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 5.28,
+    "water_clearance_m": 146.68,
+    "osm_iou_pct": 31.1,
+    "osm_cov_pct": 52.81
+  },
+  "glb_output": {
+    "filename": "empire_city_mua_88_p4_1to1.glb",
+    "raw_span_m": [
+      212.28,
+      335.7,
+      180.23
+    ],
+    "new_span_m": [
+      55.0,
+      333.5,
+      120.0
+    ],
+    "new_y_bounds_m": [
+      -0.5,
+      333.0
+    ],
+    "scale_xyz": [
+      0.2591,
+      0.9934,
+      0.6658
+    ],
+    "tris": 71466,
+    "nan_inf_count": 0,
+    "textures_compressed": true,
+    "size_bytes": 6216544,
+    "sha256": "a6a6b2d57e9dcedd50add29de83c10cc3da703789555c6d913979f9063f39f1e"
+  },
+  "qa_status": "PASS",
+  "architectural_notes": "Aligned Empire City MU4/MU7/MU88 superblock cleanly onto 4-tower OSM podium (osm_1101415098..101); calibrated iconic Empire 88 Tower height 335.7m -> 333.0m (Buro Ole Scheeren spec) with JPEG Q82 512px texture compression and 0.00% road/water overlap."
+}

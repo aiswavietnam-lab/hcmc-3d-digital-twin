@@ -1,0 +1,62 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "HERO_LOD3_02_LANDMARK81",
+  "landmark_id": "landmark_81",
+  "name": "Vincom Landmark 81 (81 tầng — 461.2m)",
+  "worker_id": "p3B3_c61f",
+  "calibrated_at_utc": "2026-12-07T17:57:19Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "landmark_81_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/vinhomes_binhthanh",
+  "world_anchor_xz": [
+    2479.238,
+    -1677.59
+  ],
+  "previous_registry_anchor_xz": [
+    2492.0,
+    -1682.0
+  ],
+  "anchor_correction_m": 13.5,
+  "ground_y_m": 3.376,
+  "height_m": 461.2,
+  "triangles": 51400,
+  "draw_calls": 6,
+  "uv_pct": 100.0,
+  "pbr_textures": 8,
+  "normal_maps": 6,
+  "size_bytes": 5591156,
+  "sha256": "5af4bbe651bba8a0009061233454c1c0deb8e65a1761ba21f35ef4b80fef6de1",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 64.68,
+    "iou_at_osm_pct": 77.34,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      97.64,
+      96.85
+    ],
+    "heading_deg": 97.25,
+    "heading_diff_deg": 86.56
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 79.38,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      109.88,
+      105.4
+    ],
+    "osm_target_mrr_m": [
+      122.99,
+      118.31
+    ],
+    "heading_deg": 13.99,
+    "heading_diff_deg": 3.3,
+    "applied_rotation_deg": 3.94,
+    "applied_axis_scales": [
+      1.116,
+      1.098
+    ],
+    "nan_inf": 0,
+    "min_y_m": -0.5,
+    "max_y_m": 461.2
+  }
+}

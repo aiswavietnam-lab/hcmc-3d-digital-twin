@@ -1,0 +1,82 @@
+{
+  "schema": "HCMC_3D_P4_B3_HERO_1TO1_MANIFEST_V1",
+  "batch_id": "P4_B3_HERO_1TO1_AUDIT_BATCH28",
+  "worker_id": "p3B3_4c8f",
+  "timestamp_utc": "2026-12-10T21:15:41Z",
+  "landmark_id": "gateway_thao_dien",
+  "title": "Gateway Thảo Điền (42F, 2 Lê Thước)",
+  "address": "2 Lê Thước, P. Thảo Điền, TP. Thủ Đức",
+  "tile_id": "T_E03_N01",
+  "osm_ground_truth_ids": [
+    "osm_723057672",
+    "osm_723057671",
+    "osm_1228346567",
+    "osm_723057670"
+  ],
+  "before": {
+    "x": 4975.3,
+    "z": -2619.99,
+    "ground_y": 3.344,
+    "rotation_y_rad": 0.1955,
+    "span_m": [
+      99.15,
+      77.7
+    ],
+    "height_m": 147.7,
+    "road_overlap_pct": 2.4745,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 0.0,
+    "water_clearance_m": 136.3,
+    "osm_iou_pct": 0.0,
+    "osm_cov_pct": 0.0
+  },
+  "after": {
+    "x": 5141.13,
+    "z": -2645.62,
+    "ground_y": 3.47,
+    "plinth_offset": -0.5,
+    "rotation_y_rad": 0.2269,
+    "azimuth_deg": 167.0,
+    "span_m": [
+      74.0,
+      76.0
+    ],
+    "height_m": 140.0,
+    "relocation_m": 167.8,
+    "road_overlap_pct": 0.0,
+    "water_overlap_pct": 0.0,
+    "road_clearance_m": 3.97,
+    "water_clearance_m": 233.6,
+    "osm_iou_pct": 35.57,
+    "osm_cov_pct": 70.82
+  },
+  "glb_output": {
+    "filename": "gateway_thao_dien_p4_1to1.glb",
+    "raw_span_m": [
+      99.15,
+      147.7,
+      77.7
+    ],
+    "new_span_m": [
+      74.0,
+      140.5,
+      76.0
+    ],
+    "new_y_bounds_m": [
+      -0.5,
+      140.0
+    ],
+    "scale_xyz": [
+      0.7463,
+      0.9513,
+      0.9781
+    ],
+    "tris": 42466,
+    "nan_inf_count": 0,
+    "textures_compressed": false,
+    "size_bytes": 5234164,
+    "sha256": "09ba08bd2b3f5eb3013d61ed5d80cf8000687a1ed080c1c09111392271c4f060"
+  },
+  "qa_status": "PASS",
+  "architectural_notes": "Relocated ~168m East across T_E02_N01/T_E03_N01 boundary off road collision (RoadOv -> 0.00%) directly onto all 4 named OSM Gateway Thao Dien towers (Madison osm_723057672, Aspen osm_723057671, Albany osm_1228346567, Berkeley osm_723057670); calibrated 42-floor Aspen height 147.7m -> 140.0m."
+}

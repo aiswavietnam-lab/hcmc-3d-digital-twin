@@ -1,0 +1,63 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_09_SBVTPHCM",
+  "landmark_id": "ngan_hang_nha_nuoc_tphcm",
+  "name": "Ngân hàng Nhà nước TP.HCM (1930 — 24.0m)",
+  "worker_id": "p3B3_5d9a",
+  "calibrated_at_utc": "2026-12-08T03:03:26Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "ngan_hang_nha_nuoc_tphcm_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/heritage_q1",
+  "world_anchor_xz": [
+    620.482,
+    1096.0
+  ],
+  "previous_registry_anchor_xz": [
+    615.3,
+    1103.4
+  ],
+  "anchor_correction_m": 9.03,
+  "ground_y_m": 2.257,
+  "height_m": 24.0,
+  "triangles": 86468,
+  "draw_calls": 4,
+  "uv_pct": 100.0,
+  "pbr_textures": 13,
+  "normal_maps": 4,
+  "size_bytes": 7496864,
+  "sha256": "1988bf5293377000a085a0a8be0369b8570b2414d1fa25cfc5bc84498ef5e4b4",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 35.4,
+    "iou_at_osm_pct": 37.21,
+    "road_overlap_at_reg_pct": 0.43,
+    "road_overlap_at_osm_pct": 10.11,
+    "mrr_m": [
+      73.47,
+      39.26
+    ],
+    "heading_deg": 156.3,
+    "heading_diff_deg": 89.91
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 64.17,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      60.29,
+      29.59
+    ],
+    "osm_target_mrr_m": [
+      69.08,
+      43.74
+    ],
+    "heading_deg": 64.78,
+    "heading_diff_deg": 1.61,
+    "applied_rotation_deg": 88.34,
+    "applied_axis_scales": [
+      0.8188,
+      0.7536
+    ],
+    "nan_inf": 0,
+    "min_y_m": -0.8,
+    "max_y_m": 24.0
+  }
+}

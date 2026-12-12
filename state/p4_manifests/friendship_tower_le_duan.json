@@ -1,0 +1,63 @@
+{
+  "schema_version": "4.0.0-p4-1to1-audit",
+  "task_id": "P4_HERO_EXT_14_FRIENDSHIP",
+  "landmark_id": "friendship_tower_le_duan",
+  "name": "Friendship Tower — 31 Lê Duẩn (92.4m)",
+  "worker_id": "p3B3_f13b",
+  "calibrated_at_utc": "2026-12-08T08:58:46Z",
+  "lod_tier": "LOD3_HERO_P4_CALIBRATED",
+  "glb_filename": "friendship_tower_le_duan_p4_1to1.glb",
+  "drive_folder_rel": "02_ASSETS_3D/landmarks/cbd_skyscrapers",
+  "world_anchor_xz": [
+    216.858,
+    -287.176
+  ],
+  "previous_registry_anchor_xz": [
+    371.4,
+    -305.5
+  ],
+  "anchor_correction_m": 155.62,
+  "ground_y_m": 12.0,
+  "height_m": 92.4,
+  "triangles": 24250,
+  "draw_calls": 4,
+  "uv_pct": 100.0,
+  "pbr_textures": 10,
+  "normal_maps": 3,
+  "size_bytes": 3680300,
+  "sha256": "0afcbdd014743e5f7ffcf22e9072851042251e81fc0391da65a58d04e5ca14ce",
+  "audit_1to1_before": {
+    "iou_at_registry_pct": 0.0,
+    "iou_at_osm_pct": 42.02,
+    "road_overlap_at_reg_pct": 0.0,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      45.15,
+      45.07
+    ],
+    "heading_deg": 0.0,
+    "heading_diff_deg": 42.55
+  },
+  "audit_1to1_after": {
+    "iou_at_osm_pct": 77.11,
+    "road_overlap_at_osm_pct": 0.0,
+    "mrr_m": [
+      34.78,
+      28.12
+    ],
+    "osm_target_mrr_m": [
+      36.23,
+      29.29
+    ],
+    "heading_deg": 42.55,
+    "heading_diff_deg": 0.0,
+    "applied_rotation_deg": 42.55,
+    "applied_axis_scales": [
+      0.7704,
+      0.6239
+    ],
+    "nan_inf": 0,
+    "min_y_m": -0.9,
+    "max_y_m": 92.4
+  }
+}
