@@ -3,8 +3,8 @@
   "repo_url": "https://github.com/aiswavietnam-lab/hcmc-3d-digital-twin.git",
   "live_url": "https://aiswavietnam-lab.github.io/hcmc-3d-digital-twin/",
   "size_budget_hard_limit_mb": 995.0,
-  "last_updated_utc": "2026-12-12T18:32:00Z",
-  "current_publish_size_mb": 968.96,
+  "last_updated_utc": "2026-12-15T16:00:52Z",
+  "current_publish_size_mb": 884.59,
   "in_progress": null,
   "completed": [
     {
@@ -897,8 +897,8 @@
         "scripts/generate_hero_pbr_materials.py",
         "assets/pbr/hero_*.jpg"
       ],
-      "commit_hash": "pending_push_3.16",
-      "push_status": "ready_to_push"
+      "commit_hash": "1de01207e9e83f0c22dd26188a70c921108887ed",
+      "push_status": "pushed_to_main"
     },
     {
       "cycle_id": "3.17",
@@ -942,7 +942,74 @@
         "assets/landmarks/*.glb",
         "assets/microblocks/*.glb"
       ],
-      "commit_hash": "pending_push_3.17",
+      "commit_hash": "0787e66f7683b1415b381d5126e5573f77d221e7",
+      "push_status": "pushed_to_main"
+    },
+    {
+      "cycle_id": "3.18",
+      "phase": "PHASE_9_P4_V2_DATA_GEOM_GRAPHICS_UI_375PX",
+      "title": "Gộp sạch dữ liệu Phase 4 v2 (120 tiểu khu LOD3 + 110 công trình phi-cầu, giữ nguyên 12 cầu chuẩn 3.14 & góc xoay 0787e66), sửa 64 tuyến TF_*.glb & 30 đoạn đường lọt sông, nâng cấp shader mặt nước đêm/ngày hcmc-saigon-water-v5 + đường đêm v4 + khử mây Tân Sơn Nhất 64x64 + vá khe nước x=1000/bờ Thủ Thiêm/gai Q4, và hoàn thiện UI/UX Mobile 375px + Inspect GPS (?v=20261215a)",
+      "completed_at_utc": "2026-12-15T16:00:52Z",
+      "size_before_mb": 968.96,
+      "size_after_mb": 884.59,
+      "saved_mb": 84.37,
+      "qa_metrics": {
+        "overall_ok": true,
+        "page_errors": 0,
+        "console_errors": 0,
+        "local_http_errors": 0,
+        "ext_sat_errors_count": 0,
+        "cau_bridges_untouched": true,
+        "pbr_fft_audit": "PASS",
+        "hero_pbr_files": 31,
+        "hero_fft_max_snr": 3.07,
+        "qa_views_captured": 14,
+        "qa_ui_captured": 4,
+        "ux_tests": {
+          "s_keeps_panel_collapsed": true,
+          "b_toggles_panel": true,
+          "n_align_north_transform": "rotate(0deg)",
+          "g_toggle_2d_3d": true,
+          "g_toggle_labels": [
+            "2D",
+            "3D"
+          ],
+          "k_measure_ok": true,
+          "measure_text": "Ngang: 138.9 m · Chênh cao ΔH: -85.2 m · Dài 3D: 163.0 m",
+          "single_click_inspect_ok": true,
+          "inspect_sample": "LM Khách sạn Rex Sài Gòn | 10.7751°N, 106.7012°E · Cao độ 7.7 m",
+          "inspect_copy_gps_ok": true,
+          "sat_live_status_text": "\n            \n            4K: 4 ô · 2K: 8 ô · Nguồn: Esri 4K\n          ",
+          "sat_provider_switch_ok": true,
+          "mobile_375_ok": true,
+          "mobile_metrics": {
+            "docW": 375,
+            "winW": 375,
+            "overflowX": false,
+            "dockSingleRow": true,
+            "searchFs": 16,
+            "selFs": 16,
+            "placesFs": 16,
+            "overflowXOpen": false
+          }
+        },
+        "cache_ver": "20261215a"
+      },
+      "files": [
+        "assets/microblocks/*.glb (120 P4)",
+        "assets/landmarks/*.glb (110 phi-cau)",
+        "assets/traffic/TF_*.glb (64)",
+        "assets/gis/city_life_corridors.json",
+        "index.html",
+        "css/style.css",
+        "js/pbr_studio_engine.js",
+        "js/hcmc_viewer.js",
+        "api/world-index.json",
+        "scripts/sync_p4_drive_curated.py",
+        "scripts/audit_and_fix_3d_geom_317.py",
+        "state/LOCAL_UPGRADE_LOG.json"
+      ],
+      "commit_hash": "pending_push_3.18",
       "push_status": "ready_to_push"
     }
   ],
@@ -1246,11 +1313,11 @@
   "release_packaged": {
     "packaged_at_utc": "2026-12-04T13:36:01Z",
     "package_dir": "D:\\MAA\\HCMC_3D_DIGITAL_TWIN\\OUTPUT\\01_SAN_PHAM_TRUC_QUAN\\GOI_SAN_PHAM_HCMC_3D_DIGITAL_TWIN",
-    "total_cycles_completed": 25,
+    "total_cycles_completed": 32,
     "microblocks_count": 341,
-    "landmarks_count": 123,
+    "landmarks_count": 122,
     "tiles_count": 143,
-    "publish_size_mb": 966.91,
+    "publish_size_mb": 884.59,
     "qa_overall_ok": true
   }
 }

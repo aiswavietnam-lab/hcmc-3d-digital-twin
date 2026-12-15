@@ -1,7 +1,7 @@
 {
   "project": "HCMC_3D_DIGITAL_TWIN",
   "viewer_engine_version": "5.0.0-pbr-lod3-verified",
-  "generated_at_utc": "2026-12-12T17:17:10.823712+00:00",
+  "generated_at_utc": "2026-12-15T15:56:38.593952+00:00",
   "origin": {
     "origin_name": "Tâm Quận 1 TP.HCM (Nhà thờ Đức Bà / Bưu điện Trung tâm)",
     "origin_wgs84": {
@@ -2241,17 +2241,17 @@
     {
       "name": "ab_tower_le_lai.glb",
       "url": "./assets/landmarks/ab_tower_le_lai.glb",
-      "size": 36508
+      "size": 164540
     },
     {
       "name": "bao_tang_chung_tich.glb",
       "url": "./assets/landmarks/bao_tang_chung_tich.glb",
-      "size": 2207028
+      "size": 2023112
     },
     {
       "name": "bao_tang_lich_su_tcv.glb",
       "url": "./assets/landmarks/bao_tang_lich_su_tcv.glb",
-      "size": 2206028
+      "size": 2021788
     },
     {
       "name": "bao_tang_my_thuat.glb",
@@ -2261,22 +2261,22 @@
     {
       "name": "bao_tang_tphcm_gia_long.glb",
       "url": "./assets/landmarks/bao_tang_tphcm_gia_long.glb",
-      "size": 52580
+      "size": 134608
     },
     {
       "name": "ben_nha_rong.glb",
       "url": "./assets/landmarks/ben_nha_rong.glb",
-      "size": 2329048
+      "size": 2145184
     },
     {
       "name": "benh_vien_fv_tam_duc.glb",
       "url": "./assets/landmarks/benh_vien_fv_tam_duc.glb",
-      "size": 2218976
+      "size": 2034912
     },
     {
       "name": "benh_vien_nhi_dong_2.glb",
       "url": "./assets/landmarks/benh_vien_nhi_dong_2.glb",
-      "size": 128304
+      "size": 129872
     },
     {
       "name": "benh_vien_tu_du.glb",
@@ -2291,7 +2291,7 @@
     {
       "name": "buu_dien_trung_tam.glb",
       "url": "./assets/landmarks/buu_dien_trung_tam.glb",
-      "size": 1569336
+      "size": 1574236
     },
     {
       "name": "cangio_mangrove_biosphere.glb",
@@ -2371,17 +2371,17 @@
     {
       "name": "centec_tower_ntmk.glb",
       "url": "./assets/landmarks/centec_tower_ntmk.glb",
-      "size": 1676624
+      "size": 1675272
     },
     {
       "name": "centric_ifc_one_saigon.glb",
       "url": "./assets/landmarks/centric_ifc_one_saigon.glb",
-      "size": 145944
+      "size": 420132
     },
     {
       "name": "cho_ben_thanh.glb",
       "url": "./assets/landmarks/cho_ben_thanh.glb",
-      "size": 4136336
+      "size": 1248568
     },
     {
       "name": "cholon_heritage_cluster.glb",
@@ -2396,7 +2396,7 @@
     {
       "name": "chua_vinh_nghiem.glb",
       "url": "./assets/landmarks/chua_vinh_nghiem.glb",
-      "size": 91828
+      "size": 91728
     },
     {
       "name": "chua_xa_loi.glb",
@@ -2406,7 +2406,7 @@
     {
       "name": "city_garden_binh_thanh.glb",
       "url": "./assets/landmarks/city_garden_binh_thanh.glb",
-      "size": 532260
+      "size": 532312
     },
     {
       "name": "cong_vien_tao_dan_dinh_thap.glb",
@@ -2416,7 +2416,7 @@
     {
       "name": "crescent_mall_secc_pmh.glb",
       "url": "./assets/landmarks/crescent_mall_secc_pmh.glb",
-      "size": 2277968
+      "size": 2093428
     },
     {
       "name": "cuchi_northwest_iz.glb",
@@ -2431,17 +2431,17 @@
     {
       "name": "d_edge_thao_dien.glb",
       "url": "./assets/landmarks/d_edge_thao_dien.glb",
-      "size": 2231612
+      "size": 2083204
     },
     {
       "name": "damsen_aeon_west.glb",
       "url": "./assets/landmarks/damsen_aeon_west.glb",
-      "size": 2267304
+      "size": 2083072
     },
     {
       "name": "deutsches_haus_hcmc.glb",
       "url": "./assets/landmarks/deutsches_haus_hcmc.glb",
-      "size": 304164
+      "size": 306664
     },
     {
       "name": "dh_khoa_hoc_tu_nhien_q5.glb",
@@ -2451,27 +2451,27 @@
     {
       "name": "dh_kien_truc_tphcm.glb",
       "url": "./assets/landmarks/dh_kien_truc_tphcm.glb",
-      "size": 879540
+      "size": 677464
     },
     {
       "name": "dh_rmit_nam_sai_gon.glb",
       "url": "./assets/landmarks/dh_rmit_nam_sai_gon.glb",
-      "size": 2230796
+      "size": 2045860
     },
     {
       "name": "dh_su_pham_tphcm.glb",
       "url": "./assets/landmarks/dh_su_pham_tphcm.glb",
-      "size": 891284
+      "size": 684880
     },
     {
       "name": "diamond_plaza.glb",
       "url": "./assets/landmarks/diamond_plaza.glb",
-      "size": 61932
+      "size": 235452
     },
     {
       "name": "dinh_doc_lap.glb",
       "url": "./assets/landmarks/dinh_doc_lap.glb",
-      "size": 2905532
+      "size": 1597412
     },
     {
       "name": "empire_city_mua_88.glb",
@@ -2481,17 +2481,17 @@
     {
       "name": "friendship_tower_le_duan.glb",
       "url": "./assets/landmarks/friendship_tower_le_duan.glb",
-      "size": 1603624
+      "size": 1602380
     },
     {
       "name": "ga_ben_thanh_skylight.glb",
       "url": "./assets/landmarks/ga_ben_thanh_skylight.glb",
-      "size": 1244812
+      "size": 1182068
     },
     {
       "name": "ga_metro_ba_son_va_nha_hat.glb",
       "url": "./assets/landmarks/ga_metro_ba_son_va_nha_hat.glb",
-      "size": 435552
+      "size": 426172
     },
     {
       "name": "ga_sai_gon.glb",
@@ -2501,22 +2501,22 @@
     {
       "name": "gateway_thao_dien.glb",
       "url": "./assets/landmarks/gateway_thao_dien.glb",
-      "size": 1713796
+      "size": 1601872
     },
     {
       "name": "grand_hotel_saigon.glb",
       "url": "./assets/landmarks/grand_hotel_saigon.glb",
-      "size": 87772
+      "size": 460780
     },
     {
       "name": "hai_quan_tphcm_1887.glb",
       "url": "./assets/landmarks/hai_quan_tphcm_1887.glb",
-      "size": 2195956
+      "size": 2195940
     },
     {
       "name": "ham_thu_thiem_portal_q1_tt.glb",
       "url": "./assets/landmarks/ham_thu_thiem_portal_q1_tt.glb",
-      "size": 2217636
+      "size": 967152
     },
     {
       "name": "hiep_phuoc_port_iz.glb",
@@ -2526,12 +2526,12 @@
     {
       "name": "hilton_saigon_melinh.glb",
       "url": "./assets/landmarks/hilton_saigon_melinh.glb",
-      "size": 1683968
+      "size": 1683412
     },
     {
       "name": "ho_con_rua_q3.glb",
       "url": "./assets/landmarks/ho_con_rua_q3.glb",
-      "size": 83976
+      "size": 83796
     },
     {
       "name": "hocmon_binhdien_hub.glb",
@@ -2541,102 +2541,102 @@
     {
       "name": "hotel_continental_saigon.glb",
       "url": "./assets/landmarks/hotel_continental_saigon.glb",
-      "size": 56372
+      "size": 326432
     },
     {
       "name": "hotel_majestic_saigon.glb",
       "url": "./assets/landmarks/hotel_majestic_saigon.glb",
-      "size": 1287940
+      "size": 672860
     },
     {
       "name": "kcx_tan_thuan_hub.glb",
       "url": "./assets/landmarks/kcx_tan_thuan_hub.glb",
-      "size": 2221672
+      "size": 2037340
     },
     {
       "name": "landmark_81.glb",
       "url": "./assets/landmarks/landmark_81.glb",
-      "size": 2523520
+      "size": 1441384
     },
     {
       "name": "le_meridien_saigon.glb",
       "url": "./assets/landmarks/le_meridien_saigon.glb",
-      "size": 1618920
+      "size": 1617676
     },
     {
       "name": "lim_tower_1_ton_duc_thang.glb",
       "url": "./assets/landmarks/lim_tower_1_ton_duc_thang.glb",
-      "size": 1607456
+      "size": 1607480
     },
     {
       "name": "lotter_mart_q7_nam_sai_gon.glb",
       "url": "./assets/landmarks/lotter_mart_q7_nam_sai_gon.glb",
-      "size": 2267760
+      "size": 2082844
     },
     {
       "name": "m_plaza_saigon.glb",
       "url": "./assets/landmarks/m_plaza_saigon.glb",
-      "size": 1751080
+      "size": 1749856
     },
     {
       "name": "marriott_ba_son_grand_marina.glb",
       "url": "./assets/landmarks/marriott_ba_son_grand_marina.glb",
-      "size": 259824
+      "size": 262112
     },
     {
       "name": "masteri_an_phu.glb",
       "url": "./assets/landmarks/masteri_an_phu.glb",
-      "size": 144560
+      "size": 452824
     },
     {
       "name": "mb_sunny_tower_q1.glb",
       "url": "./assets/landmarks/mb_sunny_tower_q1.glb",
-      "size": 91792
+      "size": 299340
     },
     {
       "name": "me_linh_point_tower.glb",
       "url": "./assets/landmarks/me_linh_point_tower.glb",
-      "size": 1606876
+      "size": 1605640
     },
     {
       "name": "metro_line1_elevated_stations_viaduct.glb",
       "url": "./assets/landmarks/metro_line1_elevated_stations_viaduct.glb",
-      "size": 2214168
+      "size": 2034512
     },
     {
       "name": "new_world_saigon_hotel.glb",
       "url": "./assets/landmarks/new_world_saigon_hotel.glb",
-      "size": 282468
+      "size": 285636
     },
     {
       "name": "nexus_tower_ton_duc_thang.glb",
       "url": "./assets/landmarks/nexus_tower_ton_duc_thang.glb",
-      "size": 307788
+      "size": 310256
     },
     {
       "name": "ngan_hang_nha_nuoc_tphcm.glb",
       "url": "./assets/landmarks/ngan_hang_nha_nuoc_tphcm.glb",
-      "size": 714808
+      "size": 657976
     },
     {
       "name": "nha_hat_giao_huong_thuthiem.glb",
       "url": "./assets/landmarks/nha_hat_giao_huong_thuthiem.glb",
-      "size": 1611808
+      "size": 768888
     },
     {
       "name": "nha_hat_hoa_binh.glb",
       "url": "./assets/landmarks/nha_hat_hoa_binh.glb",
-      "size": 2231280
+      "size": 2047232
     },
     {
       "name": "nha_hat_thanh_pho.glb",
       "url": "./assets/landmarks/nha_hat_thanh_pho.glb",
-      "size": 3499060
+      "size": 1842020
     },
     {
       "name": "nha_tho_duc_ba.glb",
       "url": "./assets/landmarks/nha_tho_duc_ba.glb",
-      "size": 3626024
+      "size": 1673588
     },
     {
       "name": "nha_tho_huyen_sy.glb",
@@ -2646,27 +2646,27 @@
     {
       "name": "nha_tho_tan_dinh.glb",
       "url": "./assets/landmarks/nha_tho_tan_dinh.glb",
-      "size": 2297284
+      "size": 2113024
     },
     {
       "name": "nowzone_royal_tower_q5.glb",
       "url": "./assets/landmarks/nowzone_royal_tower_q5.glb",
-      "size": 1677736
+      "size": 1676332
     },
     {
       "name": "pearl_plaza_dien_bien_phu.glb",
       "url": "./assets/landmarks/pearl_plaza_dien_bien_phu.glb",
-      "size": 1718980
+      "size": 1718316
     },
     {
       "name": "president_place_q1.glb",
       "url": "./assets/landmarks/president_place_q1.glb",
-      "size": 1641488
+      "size": 1641512
     },
     {
       "name": "quang_truong_trung_tam_thuthiem.glb",
       "url": "./assets/landmarks/quang_truong_trung_tam_thuthiem.glb",
-      "size": 1069180
+      "size": 1042964
     },
     {
       "name": "rex_hotel_saigon.glb",
@@ -2686,7 +2686,7 @@
     {
       "name": "saigon_centre_takashimaya.glb",
       "url": "./assets/landmarks/saigon_centre_takashimaya.glb",
-      "size": 3444660
+      "size": 1875196
     },
     {
       "name": "saigon_marina_ifc.glb",
@@ -2696,7 +2696,7 @@
     {
       "name": "saigon_pearl_towers.glb",
       "url": "./assets/landmarks/saigon_pearl_towers.glb",
-      "size": 630008
+      "size": 629836
     },
     {
       "name": "saigon_prince_caravelle.glb",
@@ -2706,7 +2706,7 @@
     {
       "name": "saigon_trade_center.glb",
       "url": "./assets/landmarks/saigon_trade_center.glb",
-      "size": 1624952
+      "size": 1624400
     },
     {
       "name": "sala_sarimi_sarina_thuthiem.glb",
@@ -2716,17 +2716,17 @@
     {
       "name": "sc_vivocity_q7.glb",
       "url": "./assets/landmarks/sc_vivocity_q7.glb",
-      "size": 2281792
+      "size": 2097592
     },
     {
       "name": "shtp_vnu_thuduc.glb",
       "url": "./assets/landmarks/shtp_vnu_thuduc.glb",
-      "size": 2269504
+      "size": 2089952
     },
     {
       "name": "soho_riverview_binh_thanh.glb",
       "url": "./assets/landmarks/soho_riverview_binh_thanh.glb",
-      "size": 2209936
+      "size": 2028836
     },
     {
       "name": "sunrise_city_north_central_south.glb",
@@ -2736,7 +2736,7 @@
     {
       "name": "sunwah_pearl_binh_thanh.glb",
       "url": "./assets/landmarks/sunwah_pearl_binh_thanh.glb",
-      "size": 528588
+      "size": 528816
     },
     {
       "name": "sunwah_tower.glb",
@@ -2746,7 +2746,7 @@
     {
       "name": "suoitien_metro_depot.glb",
       "url": "./assets/landmarks/suoitien_metro_depot.glb",
-      "size": 2211056
+      "size": 2066792
     },
     {
       "name": "tansonnhhat_airfield_full.glb",
@@ -2756,17 +2756,17 @@
     {
       "name": "thao_dien_masteri_complex.glb",
       "url": "./assets/landmarks/thao_dien_masteri_complex.glb",
-      "size": 624828
+      "size": 626728
     },
     {
       "name": "the_lancaster_le_thanh_ton.glb",
       "url": "./assets/landmarks/the_lancaster_le_thanh_ton.glb",
-      "size": 1633996
+      "size": 1632604
     },
     {
       "name": "the_manor_officetel.glb",
       "url": "./assets/landmarks/the_manor_officetel.glb",
-      "size": 99384
+      "size": 327796
     },
     {
       "name": "the_metropole_thuthiem.glb",
@@ -2776,7 +2776,7 @@
     {
       "name": "the_nassim_thao_dien.glb",
       "url": "./assets/landmarks/the_nassim_thao_dien.glb",
-      "size": 469300
+      "size": 473024
     },
     {
       "name": "the_peak_midtown_pmh.glb",
@@ -2791,7 +2791,7 @@
     {
       "name": "the_vista_an_phu.glb",
       "url": "./assets/landmarks/the_vista_an_phu.glb",
-      "size": 584608
+      "size": 584436
     },
     {
       "name": "thuthiem_exhibition_and_tower.glb",
@@ -2801,32 +2801,32 @@
     {
       "name": "times_square_nguyen_hue.glb",
       "url": "./assets/landmarks/times_square_nguyen_hue.glb",
-      "size": 1803652
+      "size": 1803784
     },
     {
       "name": "ubnd_tphcm.glb",
       "url": "./assets/landmarks/ubnd_tphcm.glb",
-      "size": 2886524
+      "size": 1965336
     },
     {
       "name": "vanphuc_binhloi_cluster.glb",
       "url": "./assets/landmarks/vanphuc_binhloi_cluster.glb",
-      "size": 171252
+      "size": 435356
     },
     {
       "name": "vietcombank_tower.glb",
       "url": "./assets/landmarks/vietcombank_tower.glb",
-      "size": 1961256
+      "size": 1960372
     },
     {
       "name": "viettel_complex_cmt8_q10.glb",
       "url": "./assets/landmarks/viettel_complex_cmt8_q10.glb",
-      "size": 1698896
+      "size": 1698192
     },
     {
       "name": "vincom_center_dong_khoi.glb",
       "url": "./assets/landmarks/vincom_center_dong_khoi.glb",
-      "size": 1691944
+      "size": 1690716
     },
     {
       "name": "vinhomes_cangio_green_paradise.glb",
@@ -2836,7 +2836,7 @@
     {
       "name": "vinhomes_central_park_cluster.glb",
       "url": "./assets/landmarks/vinhomes_central_park_cluster.glb",
-      "size": 637380
+      "size": 637208
     },
     {
       "name": "vinhomes_grandpark.glb",
@@ -2846,7 +2846,7 @@
     {
       "name": "vpbank_saigon_tower.glb",
       "url": "./assets/landmarks/vpbank_saigon_tower.glb",
-      "size": 1695020
+      "size": 1693672
     }
   ],
   "microblocks": [
@@ -2893,7 +2893,7 @@
       "center_x": -750.0,
       "center_z": -1750.0,
       "glb_url": "./assets/microblocks/M_E00_N01_C0_R2.glb",
-      "glb_bytes": 2299952
+      "glb_bytes": 1520304
     },
     {
       "block_id": "M_E00_N01_C0_R3",
@@ -2923,7 +2923,7 @@
       "center_x": -250.0,
       "center_z": -2750.0,
       "glb_url": "./assets/microblocks/M_E00_N01_C1_R0.glb",
-      "glb_bytes": 2431980
+      "glb_bytes": 1697016
     },
     {
       "block_id": "M_E00_N01_C1_R1",
@@ -2938,7 +2938,7 @@
       "center_x": -250.0,
       "center_z": -2250.0,
       "glb_url": "./assets/microblocks/M_E00_N01_C1_R1.glb",
-      "glb_bytes": 2379724
+      "glb_bytes": 1612948
     },
     {
       "block_id": "M_E00_N01_C1_R2",
@@ -2953,7 +2953,7 @@
       "center_x": -250.0,
       "center_z": -1750.0,
       "glb_url": "./assets/microblocks/M_E00_N01_C1_R2.glb",
-      "glb_bytes": 2096324
+      "glb_bytes": 1371288
     },
     {
       "block_id": "M_E00_N01_C1_R3",
@@ -2968,7 +2968,7 @@
       "center_x": -250.0,
       "center_z": -1250.0,
       "glb_url": "./assets/microblocks/M_E00_N01_C1_R3.glb",
-      "glb_bytes": 2332388
+      "glb_bytes": 1581524
     },
     {
       "block_id": "M_E00_N01_C2_R0",
@@ -3013,7 +3013,7 @@
       "center_x": 250.0,
       "center_z": -1750.0,
       "glb_url": "./assets/microblocks/M_E00_N01_C2_R2.glb",
-      "glb_bytes": 2409568
+      "glb_bytes": 1653160
     },
     {
       "block_id": "M_E00_N01_C2_R3",
@@ -3103,7 +3103,7 @@
       "center_x": -750.0,
       "center_z": -750.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C0_R0.glb",
-      "glb_bytes": 3709376
+      "glb_bytes": 2001460
     },
     {
       "block_id": "M_E00_S00_C0_R1",
@@ -3118,7 +3118,7 @@
       "center_x": -750.0,
       "center_z": -250.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C0_R1.glb",
-      "glb_bytes": 2369896
+      "glb_bytes": 1697152
     },
     {
       "block_id": "M_E00_S00_C0_R2",
@@ -3133,7 +3133,7 @@
       "center_x": -750.0,
       "center_z": 250.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C0_R2.glb",
-      "glb_bytes": 2322220
+      "glb_bytes": 1550656
     },
     {
       "block_id": "M_E00_S00_C0_R3",
@@ -3148,7 +3148,7 @@
       "center_x": -750.0,
       "center_z": 750.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C0_R3.glb",
-      "glb_bytes": 1977632
+      "glb_bytes": 1220912
     },
     {
       "block_id": "M_E00_S00_C1_R0",
@@ -3163,7 +3163,7 @@
       "center_x": -250.0,
       "center_z": -750.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C1_R0.glb",
-      "glb_bytes": 2836408
+      "glb_bytes": 2084988
     },
     {
       "block_id": "M_E00_S00_C1_R1",
@@ -3178,7 +3178,7 @@
       "center_x": -250.0,
       "center_z": -250.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C1_R1.glb",
-      "glb_bytes": 2243324
+      "glb_bytes": 1585836
     },
     {
       "block_id": "M_E00_S00_C1_R2",
@@ -3193,7 +3193,7 @@
       "center_x": -250.0,
       "center_z": 250.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C1_R2.glb",
-      "glb_bytes": 4121140
+      "glb_bytes": 1557456
     },
     {
       "block_id": "M_E00_S00_C1_R3",
@@ -3208,7 +3208,7 @@
       "center_x": -250.0,
       "center_z": 750.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C1_R3.glb",
-      "glb_bytes": 2812352
+      "glb_bytes": 2065348
     },
     {
       "block_id": "M_E00_S00_C2_R0",
@@ -3223,7 +3223,7 @@
       "center_x": 250.0,
       "center_z": -750.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C2_R0.glb",
-      "glb_bytes": 2147096
+      "glb_bytes": 1970912
     },
     {
       "block_id": "M_E00_S00_C2_R1",
@@ -3238,7 +3238,7 @@
       "center_x": 250.0,
       "center_z": -250.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C2_R1.glb",
-      "glb_bytes": 3970496
+      "glb_bytes": 1754364
     },
     {
       "block_id": "M_E00_S00_C2_R2",
@@ -3253,7 +3253,7 @@
       "center_x": 250.0,
       "center_z": 250.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C2_R2.glb",
-      "glb_bytes": 3914832
+      "glb_bytes": 1684700
     },
     {
       "block_id": "M_E00_S00_C2_R3",
@@ -3268,7 +3268,7 @@
       "center_x": 250.0,
       "center_z": 750.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C2_R3.glb",
-      "glb_bytes": 3634804
+      "glb_bytes": 1450348
     },
     {
       "block_id": "M_E00_S00_C3_R0",
@@ -3283,7 +3283,7 @@
       "center_x": 750.0,
       "center_z": -750.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C3_R0.glb",
-      "glb_bytes": 3148076
+      "glb_bytes": 1668180
     },
     {
       "block_id": "M_E00_S00_C3_R1",
@@ -3298,7 +3298,7 @@
       "center_x": 750.0,
       "center_z": -250.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C3_R1.glb",
-      "glb_bytes": 3331872
+      "glb_bytes": 1924464
     },
     {
       "block_id": "M_E00_S00_C3_R2",
@@ -3313,7 +3313,7 @@
       "center_x": 750.0,
       "center_z": 250.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C3_R2.glb",
-      "glb_bytes": 2897340
+      "glb_bytes": 1479504
     },
     {
       "block_id": "M_E00_S00_C3_R3",
@@ -3328,7 +3328,7 @@
       "center_x": 750.0,
       "center_z": 750.0,
       "glb_url": "./assets/microblocks/M_E00_S00_C3_R3.glb",
-      "glb_bytes": 2837768
+      "glb_bytes": 1442480
     },
     {
       "block_id": "M_E00_S01_C0_R0",
@@ -3343,7 +3343,7 @@
       "center_x": -750.0,
       "center_z": 1250.0,
       "glb_url": "./assets/microblocks/M_E00_S01_C0_R0.glb",
-      "glb_bytes": 2227908
+      "glb_bytes": 1436576
     },
     {
       "block_id": "M_E00_S01_C0_R1",
@@ -3358,7 +3358,7 @@
       "center_x": -750.0,
       "center_z": 1750.0,
       "glb_url": "./assets/microblocks/M_E00_S01_C0_R1.glb",
-      "glb_bytes": 2022060
+      "glb_bytes": 1224504
     },
     {
       "block_id": "M_E00_S01_C0_R2",
@@ -3373,7 +3373,7 @@
       "center_x": -750.0,
       "center_z": 2250.0,
       "glb_url": "./assets/microblocks/M_E00_S01_C0_R2.glb",
-      "glb_bytes": 1943716
+      "glb_bytes": 1153108
     },
     {
       "block_id": "M_E00_S01_C0_R3",
@@ -3388,7 +3388,7 @@
       "center_x": -750.0,
       "center_z": 2750.0,
       "glb_url": "./assets/microblocks/M_E00_S01_C0_R3.glb",
-      "glb_bytes": 2179452
+      "glb_bytes": 1405776
     },
     {
       "block_id": "M_E00_S01_C1_R0",
@@ -3403,7 +3403,7 @@
       "center_x": -250.0,
       "center_z": 1250.0,
       "glb_url": "./assets/microblocks/M_E00_S01_C1_R0.glb",
-      "glb_bytes": 2037216
+      "glb_bytes": 1251244
     },
     {
       "block_id": "M_E00_S01_C1_R1",
@@ -3418,7 +3418,7 @@
       "center_x": -250.0,
       "center_z": 1750.0,
       "glb_url": "./assets/microblocks/M_E00_S01_C1_R1.glb",
-      "glb_bytes": 2411152
+      "glb_bytes": 1226256
     },
     {
       "block_id": "M_E00_S01_C1_R2",
@@ -3433,7 +3433,7 @@
       "center_x": -250.0,
       "center_z": 2250.0,
       "glb_url": "./assets/microblocks/M_E00_S01_C1_R2.glb",
-      "glb_bytes": 1973352
+      "glb_bytes": 1186068
     },
     {
       "block_id": "M_E00_S01_C1_R3",
@@ -3463,7 +3463,7 @@
       "center_x": 250.0,
       "center_z": 1250.0,
       "glb_url": "./assets/microblocks/M_E00_S01_C2_R0.glb",
-      "glb_bytes": 2337416
+      "glb_bytes": 1549212
     },
     {
       "block_id": "M_E00_S01_C2_R1",
@@ -3478,7 +3478,7 @@
       "center_x": 250.0,
       "center_z": 1750.0,
       "glb_url": "./assets/microblocks/M_E00_S01_C2_R1.glb",
-      "glb_bytes": 2298780
+      "glb_bytes": 1509492
     },
     {
       "block_id": "M_E00_S01_C2_R2",
@@ -3523,7 +3523,7 @@
       "center_x": 750.0,
       "center_z": 1250.0,
       "glb_url": "./assets/microblocks/M_E00_S01_C3_R0.glb",
-      "glb_bytes": 2157068
+      "glb_bytes": 1142236
     },
     {
       "block_id": "M_E00_S01_C3_R1",
@@ -3538,7 +3538,7 @@
       "center_x": 750.0,
       "center_z": 1750.0,
       "glb_url": "./assets/microblocks/M_E00_S01_C3_R1.glb",
-      "glb_bytes": 2467628
+      "glb_bytes": 1673296
     },
     {
       "block_id": "M_E00_S01_C3_R2",
@@ -3553,7 +3553,7 @@
       "center_x": 750.0,
       "center_z": 2250.0,
       "glb_url": "./assets/microblocks/M_E00_S01_C3_R2.glb",
-      "glb_bytes": 2487236
+      "glb_bytes": 1717140
     },
     {
       "block_id": "M_E00_S01_C3_R3",
@@ -4108,7 +4108,7 @@
       "center_x": 1750.0,
       "center_z": -2250.0,
       "glb_url": "./assets/microblocks/M_E01_N01_C1_R1.glb",
-      "glb_bytes": 1724268
+      "glb_bytes": 1389076
     },
     {
       "block_id": "M_E01_N01_C1_R2",
@@ -4138,7 +4138,7 @@
       "center_x": 1750.0,
       "center_z": -1250.0,
       "glb_url": "./assets/microblocks/M_E01_N01_C1_R3.glb",
-      "glb_bytes": 2036156
+      "glb_bytes": 1691116
     },
     {
       "block_id": "M_E01_N01_C2_R0",
@@ -4198,7 +4198,7 @@
       "center_x": 2250.0,
       "center_z": -1250.0,
       "glb_url": "./assets/microblocks/M_E01_N01_C2_R3.glb",
-      "glb_bytes": 1853936
+      "glb_bytes": 1518876
     },
     {
       "block_id": "M_E01_N01_C3_R0",
@@ -4213,7 +4213,7 @@
       "center_x": 2750.0,
       "center_z": -2750.0,
       "glb_url": "./assets/microblocks/M_E01_N01_C3_R0.glb",
-      "glb_bytes": 1423036
+      "glb_bytes": 1153388
     },
     {
       "block_id": "M_E01_N01_C3_R1",
@@ -4228,7 +4228,7 @@
       "center_x": 2750.0,
       "center_z": -2250.0,
       "glb_url": "./assets/microblocks/M_E01_N01_C3_R1.glb",
-      "glb_bytes": 1518464
+      "glb_bytes": 1218428
     },
     {
       "block_id": "M_E01_N01_C3_R2",
@@ -4243,7 +4243,7 @@
       "center_x": 2750.0,
       "center_z": -1750.0,
       "glb_url": "./assets/microblocks/M_E01_N01_C3_R2.glb",
-      "glb_bytes": 1374300
+      "glb_bytes": 1060564
     },
     {
       "block_id": "M_E01_N01_C3_R3",
@@ -4258,7 +4258,7 @@
       "center_x": 2750.0,
       "center_z": -1250.0,
       "glb_url": "./assets/microblocks/M_E01_N01_C3_R3.glb",
-      "glb_bytes": 1307120
+      "glb_bytes": 974332
     },
     {
       "block_id": "M_E01_S00_C0_R0",
@@ -4273,7 +4273,7 @@
       "center_x": 1250.0,
       "center_z": -750.0,
       "glb_url": "./assets/microblocks/M_E01_S00_C0_R0.glb",
-      "glb_bytes": 1802208
+      "glb_bytes": 1088132
     },
     {
       "block_id": "M_E01_S00_C0_R1",
@@ -4288,7 +4288,7 @@
       "center_x": 1250.0,
       "center_z": -250.0,
       "glb_url": "./assets/microblocks/M_E01_S00_C0_R1.glb",
-      "glb_bytes": 1769320
+      "glb_bytes": 946312
     },
     {
       "block_id": "M_E01_S00_C0_R2",
@@ -4303,7 +4303,7 @@
       "center_x": 1250.0,
       "center_z": 250.0,
       "glb_url": "./assets/microblocks/M_E01_S00_C0_R2.glb",
-      "glb_bytes": 1826040
+      "glb_bytes": 954840
     },
     {
       "block_id": "M_E01_S00_C0_R3",
@@ -4318,7 +4318,7 @@
       "center_x": 1250.0,
       "center_z": 750.0,
       "glb_url": "./assets/microblocks/M_E01_S00_C0_R3.glb",
-      "glb_bytes": 1886456
+      "glb_bytes": 1058172
     },
     {
       "block_id": "M_E01_S00_C1_R0",
@@ -4333,7 +4333,7 @@
       "center_x": 1750.0,
       "center_z": -750.0,
       "glb_url": "./assets/microblocks/M_E01_S00_C1_R0.glb",
-      "glb_bytes": 1925872
+      "glb_bytes": 1269088
     },
     {
       "block_id": "M_E01_S00_C1_R2",
@@ -4348,7 +4348,7 @@
       "center_x": 1750.0,
       "center_z": 250.0,
       "glb_url": "./assets/microblocks/M_E01_S00_C1_R2.glb",
-      "glb_bytes": 1982028
+      "glb_bytes": 985168
     },
     {
       "block_id": "M_E01_S00_C2_R1",
@@ -4363,7 +4363,7 @@
       "center_x": 2250.0,
       "center_z": -250.0,
       "glb_url": "./assets/microblocks/M_E01_S00_C2_R1.glb",
-      "glb_bytes": 2001128
+      "glb_bytes": 993016
     },
     {
       "block_id": "M_E01_S00_C3_R0",
@@ -4378,7 +4378,7 @@
       "center_x": 2750.0,
       "center_z": -750.0,
       "glb_url": "./assets/microblocks/M_E01_S00_C3_R0.glb",
-      "glb_bytes": 1816204
+      "glb_bytes": 1082564
     },
     {
       "block_id": "M_E01_S00_C3_R1",
@@ -4393,7 +4393,7 @@
       "center_x": 2750.0,
       "center_z": -250.0,
       "glb_url": "./assets/microblocks/M_E01_S00_C3_R1.glb",
-      "glb_bytes": 1959248
+      "glb_bytes": 1042468
     },
     {
       "block_id": "M_E01_S00_C3_R3",
@@ -4408,7 +4408,7 @@
       "center_x": 2750.0,
       "center_z": 750.0,
       "glb_url": "./assets/microblocks/M_E01_S00_C3_R3.glb",
-      "glb_bytes": 1902108
+      "glb_bytes": 962128
     },
     {
       "block_id": "M_E01_S01_C0_R1",
@@ -4423,7 +4423,7 @@
       "center_x": 1250.0,
       "center_z": 1750.0,
       "glb_url": "./assets/microblocks/M_E01_S01_C0_R1.glb",
-      "glb_bytes": 1419248
+      "glb_bytes": 1183544
     },
     {
       "block_id": "M_E01_S01_C0_R2",
@@ -4453,7 +4453,7 @@
       "center_x": 1250.0,
       "center_z": 2750.0,
       "glb_url": "./assets/microblocks/M_E01_S01_C0_R3.glb",
-      "glb_bytes": 2143556
+      "glb_bytes": 1923764
     },
     {
       "block_id": "M_E01_S01_C1_R0",
@@ -4468,7 +4468,7 @@
       "center_x": 1750.0,
       "center_z": 1250.0,
       "glb_url": "./assets/microblocks/M_E01_S01_C1_R0.glb",
-      "glb_bytes": 1278948
+      "glb_bytes": 1042664
     },
     {
       "block_id": "M_E01_S01_C1_R2",
@@ -4483,7 +4483,7 @@
       "center_x": 1750.0,
       "center_z": 2250.0,
       "glb_url": "./assets/microblocks/M_E01_S01_C1_R2.glb",
-      "glb_bytes": 1523612
+      "glb_bytes": 1319404
     },
     {
       "block_id": "M_E01_S01_C1_R3",
@@ -4513,7 +4513,7 @@
       "center_x": 2250.0,
       "center_z": 1250.0,
       "glb_url": "./assets/microblocks/M_E01_S01_C2_R0.glb",
-      "glb_bytes": 1405748
+      "glb_bytes": 1169136
     },
     {
       "block_id": "M_E01_S01_C2_R2",
@@ -4528,7 +4528,7 @@
       "center_x": 2250.0,
       "center_z": 2250.0,
       "glb_url": "./assets/microblocks/M_E01_S01_C2_R2.glb",
-      "glb_bytes": 1266128
+      "glb_bytes": 1039080
     },
     {
       "block_id": "M_E01_S01_C2_R3",
@@ -4543,7 +4543,7 @@
       "center_x": 2250.0,
       "center_z": 2750.0,
       "glb_url": "./assets/microblocks/M_E01_S01_C2_R3.glb",
-      "glb_bytes": 1718060
+      "glb_bytes": 1499012
     },
     {
       "block_id": "M_E01_S01_C3_R0",
@@ -4558,7 +4558,7 @@
       "center_x": 2750.0,
       "center_z": 1250.0,
       "glb_url": "./assets/microblocks/M_E01_S01_C3_R0.glb",
-      "glb_bytes": 1700352
+      "glb_bytes": 1488668
     },
     {
       "block_id": "M_E01_S01_C3_R2",
@@ -4573,7 +4573,7 @@
       "center_x": 2750.0,
       "center_z": 2250.0,
       "glb_url": "./assets/microblocks/M_E01_S01_C3_R2.glb",
-      "glb_bytes": 1207488
+      "glb_bytes": 987492
     },
     {
       "block_id": "M_E01_S01_C3_R3",
@@ -4633,7 +4633,7 @@
       "center_x": 1250.0,
       "center_z": 4250.0,
       "glb_url": "./assets/microblocks/M_E01_S02_C0_R2.glb",
-      "glb_bytes": 2044064
+      "glb_bytes": 1825400
     },
     {
       "block_id": "M_E01_S02_C0_R3",
@@ -4648,7 +4648,7 @@
       "center_x": 1250.0,
       "center_z": 4750.0,
       "glb_url": "./assets/microblocks/M_E01_S02_C0_R3.glb",
-      "glb_bytes": 1595116
+      "glb_bytes": 1380808
     },
     {
       "block_id": "M_E01_S02_C1_R0",
@@ -4678,7 +4678,7 @@
       "center_x": 1750.0,
       "center_z": 3750.0,
       "glb_url": "./assets/microblocks/M_E01_S02_C1_R1.glb",
-      "glb_bytes": 2140024
+      "glb_bytes": 1912576
     },
     {
       "block_id": "M_E01_S02_C1_R2",
@@ -4708,7 +4708,7 @@
       "center_x": 1750.0,
       "center_z": 4750.0,
       "glb_url": "./assets/microblocks/M_E01_S02_C1_R3.glb",
-      "glb_bytes": 1767680
+      "glb_bytes": 1547736
     },
     {
       "block_id": "M_E01_S02_C2_R0",
@@ -4723,7 +4723,7 @@
       "center_x": 2250.0,
       "center_z": 3250.0,
       "glb_url": "./assets/microblocks/M_E01_S02_C2_R0.glb",
-      "glb_bytes": 2088328
+      "glb_bytes": 1875556
     },
     {
       "block_id": "M_E01_S02_C2_R1",
@@ -4753,7 +4753,7 @@
       "center_x": 2250.0,
       "center_z": 4250.0,
       "glb_url": "./assets/microblocks/M_E01_S02_C2_R2.glb",
-      "glb_bytes": 2193960
+      "glb_bytes": 1977728
     },
     {
       "block_id": "M_E01_S02_C2_R3",
@@ -4768,7 +4768,7 @@
       "center_x": 2250.0,
       "center_z": 4750.0,
       "glb_url": "./assets/microblocks/M_E01_S02_C2_R3.glb",
-      "glb_bytes": 1988364
+      "glb_bytes": 1776408
     },
     {
       "block_id": "M_E01_S02_C3_R0",
@@ -4783,7 +4783,7 @@
       "center_x": 2750.0,
       "center_z": 3250.0,
       "glb_url": "./assets/microblocks/M_E01_S02_C3_R0.glb",
-      "glb_bytes": 1848384
+      "glb_bytes": 1641348
     },
     {
       "block_id": "M_E01_S02_C3_R1",
@@ -4798,7 +4798,7 @@
       "center_x": 2750.0,
       "center_z": 3750.0,
       "glb_url": "./assets/microblocks/M_E01_S02_C3_R1.glb",
-      "glb_bytes": 1293564
+      "glb_bytes": 1095588
     },
     {
       "block_id": "M_E01_S02_C3_R2",
@@ -4813,7 +4813,7 @@
       "center_x": 2750.0,
       "center_z": 4250.0,
       "glb_url": "./assets/microblocks/M_E01_S02_C3_R2.glb",
-      "glb_bytes": 1851276
+      "glb_bytes": 1650432
     },
     {
       "block_id": "M_E01_S02_C3_R3",
@@ -4828,7 +4828,7 @@
       "center_x": 2750.0,
       "center_z": 4750.0,
       "glb_url": "./assets/microblocks/M_E01_S02_C3_R3.glb",
-      "glb_bytes": 2086120
+      "glb_bytes": 1880384
     },
     {
       "block_id": "M_E01_S03_C0_R0",
@@ -5443,7 +5443,7 @@
       "center_x": 3250.0,
       "center_z": 2250.0,
       "glb_url": "./assets/microblocks/M_E02_S01_C0_R2.glb",
-      "glb_bytes": 1210628
+      "glb_bytes": 975508
     },
     {
       "block_id": "M_E02_S01_C0_R3",
@@ -5473,7 +5473,7 @@
       "center_x": 3750.0,
       "center_z": 2250.0,
       "glb_url": "./assets/microblocks/M_E02_S01_C1_R2.glb",
-      "glb_bytes": 1418208
+      "glb_bytes": 1178104
     },
     {
       "block_id": "M_E02_S01_C1_R3",
@@ -5488,7 +5488,7 @@
       "center_x": 3750.0,
       "center_z": 2750.0,
       "glb_url": "./assets/microblocks/M_E02_S01_C1_R3.glb",
-      "glb_bytes": 1388980
+      "glb_bytes": 1150888
     },
     {
       "block_id": "M_E02_S01_C2_R0",
@@ -5503,7 +5503,7 @@
       "center_x": 4250.0,
       "center_z": 1250.0,
       "glb_url": "./assets/microblocks/M_E02_S01_C2_R0.glb",
-      "glb_bytes": 1246640
+      "glb_bytes": 1005412
     },
     {
       "block_id": "M_E02_S01_C2_R1",
@@ -5518,7 +5518,7 @@
       "center_x": 4250.0,
       "center_z": 1750.0,
       "glb_url": "./assets/microblocks/M_E02_S01_C2_R1.glb",
-      "glb_bytes": 1261004
+      "glb_bytes": 1014020
     },
     {
       "block_id": "M_E02_S01_C2_R2",
@@ -5533,7 +5533,7 @@
       "center_x": 4250.0,
       "center_z": 2250.0,
       "glb_url": "./assets/microblocks/M_E02_S01_C2_R2.glb",
-      "glb_bytes": 1430544
+      "glb_bytes": 1236048
     },
     {
       "block_id": "M_E02_S01_C2_R3",
@@ -5548,7 +5548,7 @@
       "center_x": 4250.0,
       "center_z": 2750.0,
       "glb_url": "./assets/microblocks/M_E02_S01_C2_R3.glb",
-      "glb_bytes": 1376164
+      "glb_bytes": 1179912
     },
     {
       "block_id": "M_E02_S01_C3_R0",
@@ -5563,7 +5563,7 @@
       "center_x": 4750.0,
       "center_z": 1250.0,
       "glb_url": "./assets/microblocks/M_E02_S01_C3_R0.glb",
-      "glb_bytes": 1461548
+      "glb_bytes": 1210964
     },
     {
       "block_id": "M_E02_S01_C3_R1",
@@ -5578,7 +5578,7 @@
       "center_x": 4750.0,
       "center_z": 1750.0,
       "glb_url": "./assets/microblocks/M_E02_S01_C3_R1.glb",
-      "glb_bytes": 1367560
+      "glb_bytes": 1125560
     },
     {
       "block_id": "M_E02_S01_C3_R2",
@@ -5593,7 +5593,7 @@
       "center_x": 4750.0,
       "center_z": 2250.0,
       "glb_url": "./assets/microblocks/M_E02_S01_C3_R2.glb",
-      "glb_bytes": 1391244
+      "glb_bytes": 1147504
     },
     {
       "block_id": "M_E02_S01_C3_R3",
@@ -5608,7 +5608,7 @@
       "center_x": 4750.0,
       "center_z": 2750.0,
       "glb_url": "./assets/microblocks/M_E02_S01_C3_R3.glb",
-      "glb_bytes": 1434796
+      "glb_bytes": 1191192
     },
     {
       "block_id": "M_E02_S02_C0_R0",
@@ -5653,7 +5653,7 @@
       "center_x": 3250.0,
       "center_z": 4250.0,
       "glb_url": "./assets/microblocks/M_E02_S02_C0_R2.glb",
-      "glb_bytes": 2086596
+      "glb_bytes": 1862032
     },
     {
       "block_id": "M_E02_S02_C0_R3",
@@ -5698,7 +5698,7 @@
       "center_x": 3750.0,
       "center_z": 3750.0,
       "glb_url": "./assets/microblocks/M_E02_S02_C1_R1.glb",
-      "glb_bytes": 2162188
+      "glb_bytes": 1949876
     },
     {
       "block_id": "M_E02_S02_C1_R2",
@@ -5728,7 +5728,7 @@
       "center_x": 3750.0,
       "center_z": 4750.0,
       "glb_url": "./assets/microblocks/M_E02_S02_C1_R3.glb",
-      "glb_bytes": 2041756
+      "glb_bytes": 1824824
     },
     {
       "block_id": "M_E02_S02_C2_R0",
@@ -5743,7 +5743,7 @@
       "center_x": 4250.0,
       "center_z": 3250.0,
       "glb_url": "./assets/microblocks/M_E02_S02_C2_R0.glb",
-      "glb_bytes": 1374532
+      "glb_bytes": 1181716
     },
     {
       "block_id": "M_E02_S02_C2_R1",
@@ -6793,7 +6793,7 @@
       "center_x": -2750.0,
       "center_z": -2750.0,
       "glb_url": "./assets/microblocks/M_W01_N01_C0_R0.glb",
-      "glb_bytes": 1396036
+      "glb_bytes": 1224504
     },
     {
       "block_id": "M_W01_N01_C0_R1",
@@ -6808,7 +6808,7 @@
       "center_x": -2750.0,
       "center_z": -2250.0,
       "glb_url": "./assets/microblocks/M_W01_N01_C0_R1.glb",
-      "glb_bytes": 1514152
+      "glb_bytes": 1335724
     },
     {
       "block_id": "M_W01_N01_C0_R2",
@@ -6823,7 +6823,7 @@
       "center_x": -2750.0,
       "center_z": -1750.0,
       "glb_url": "./assets/microblocks/M_W01_N01_C0_R2.glb",
-      "glb_bytes": 1690764
+      "glb_bytes": 1508308
     },
     {
       "block_id": "M_W01_N01_C0_R3",
@@ -6838,7 +6838,7 @@
       "center_x": -2750.0,
       "center_z": -1250.0,
       "glb_url": "./assets/microblocks/M_W01_N01_C0_R3.glb",
-      "glb_bytes": 1684500
+      "glb_bytes": 1503388
     },
     {
       "block_id": "M_W01_N01_C1_R0",
@@ -6883,7 +6883,7 @@
       "center_x": -2250.0,
       "center_z": -1750.0,
       "glb_url": "./assets/microblocks/M_W01_N01_C1_R2.glb",
-      "glb_bytes": 2055948
+      "glb_bytes": 1873452
     },
     {
       "block_id": "M_W01_N01_C1_R3",
@@ -6898,7 +6898,7 @@
       "center_x": -2250.0,
       "center_z": -1250.0,
       "glb_url": "./assets/microblocks/M_W01_N01_C1_R3.glb",
-      "glb_bytes": 1822532
+      "glb_bytes": 1640508
     },
     {
       "block_id": "M_W01_N01_C2_R0",
@@ -6913,7 +6913,7 @@
       "center_x": -1750.0,
       "center_z": -2750.0,
       "glb_url": "./assets/microblocks/M_W01_N01_C2_R0.glb",
-      "glb_bytes": 2144880
+      "glb_bytes": 1960816
     },
     {
       "block_id": "M_W01_N01_C2_R1",
@@ -6943,7 +6943,7 @@
       "center_x": -1750.0,
       "center_z": -1750.0,
       "glb_url": "./assets/microblocks/M_W01_N01_C2_R2.glb",
-      "glb_bytes": 1849732
+      "glb_bytes": 1671384
     },
     {
       "block_id": "M_W01_N01_C2_R3",
@@ -6958,7 +6958,7 @@
       "center_x": -1750.0,
       "center_z": -1250.0,
       "glb_url": "./assets/microblocks/M_W01_N01_C2_R3.glb",
-      "glb_bytes": 1719196
+      "glb_bytes": 1542824
     },
     {
       "block_id": "M_W01_N01_C3_R0",
@@ -7003,7 +7003,7 @@
       "center_x": -1250.0,
       "center_z": -1750.0,
       "glb_url": "./assets/microblocks/M_W01_N01_C3_R2.glb",
-      "glb_bytes": 1620088
+      "glb_bytes": 1445288
     },
     {
       "block_id": "M_W01_N01_C3_R3",
@@ -7018,7 +7018,7 @@
       "center_x": -1250.0,
       "center_z": -1250.0,
       "glb_url": "./assets/microblocks/M_W01_N01_C3_R3.glb",
-      "glb_bytes": 1746560
+      "glb_bytes": 1563940
     },
     {
       "block_id": "M_W01_S00_C0_R0",
@@ -7063,7 +7063,7 @@
       "center_x": -2750.0,
       "center_z": 250.0,
       "glb_url": "./assets/microblocks/M_W01_S00_C0_R2.glb",
-      "glb_bytes": 2277740
+      "glb_bytes": 1501924
     },
     {
       "block_id": "M_W01_S00_C0_R3",
@@ -7078,7 +7078,7 @@
       "center_x": -2750.0,
       "center_z": 750.0,
       "glb_url": "./assets/microblocks/M_W01_S00_C0_R3.glb",
-      "glb_bytes": 1938232
+      "glb_bytes": 1167648
     },
     {
       "block_id": "M_W01_S00_C1_R0",
@@ -7093,7 +7093,7 @@
       "center_x": -2250.0,
       "center_z": -750.0,
       "glb_url": "./assets/microblocks/M_W01_S00_C1_R0.glb",
-      "glb_bytes": 2257916
+      "glb_bytes": 1466092
     },
     {
       "block_id": "M_W01_S00_C1_R1",
@@ -7123,7 +7123,7 @@
       "center_x": -2250.0,
       "center_z": 250.0,
       "glb_url": "./assets/microblocks/M_W01_S00_C1_R2.glb",
-      "glb_bytes": 1985676
+      "glb_bytes": 1204308
     },
     {
       "block_id": "M_W01_S00_C1_R3",
@@ -7138,7 +7138,7 @@
       "center_x": -2250.0,
       "center_z": 750.0,
       "glb_url": "./assets/microblocks/M_W01_S00_C1_R3.glb",
-      "glb_bytes": 2069044
+      "glb_bytes": 1309160
     },
     {
       "block_id": "M_W01_S00_C2_R0",
@@ -7153,7 +7153,7 @@
       "center_x": -1750.0,
       "center_z": -750.0,
       "glb_url": "./assets/microblocks/M_W01_S00_C2_R0.glb",
-      "glb_bytes": 2306648
+      "glb_bytes": 1520156
     },
     {
       "block_id": "M_W01_S00_C2_R1",
@@ -7168,7 +7168,7 @@
       "center_x": -1750.0,
       "center_z": -250.0,
       "glb_url": "./assets/microblocks/M_W01_S00_C2_R1.glb",
-      "glb_bytes": 2402920
+      "glb_bytes": 1622984
     },
     {
       "block_id": "M_W01_S00_C2_R2",
@@ -7183,7 +7183,7 @@
       "center_x": -1750.0,
       "center_z": 250.0,
       "glb_url": "./assets/microblocks/M_W01_S00_C2_R2.glb",
-      "glb_bytes": 2172000
+      "glb_bytes": 1385496
     },
     {
       "block_id": "M_W01_S00_C2_R3",
@@ -7198,7 +7198,7 @@
       "center_x": -1750.0,
       "center_z": 750.0,
       "glb_url": "./assets/microblocks/M_W01_S00_C2_R3.glb",
-      "glb_bytes": 1891680
+      "glb_bytes": 1196772
     },
     {
       "block_id": "M_W01_S00_C3_R0",
@@ -7258,7 +7258,7 @@
       "center_x": -1250.0,
       "center_z": 750.0,
       "glb_url": "./assets/microblocks/M_W01_S00_C3_R3.glb",
-      "glb_bytes": 2138504
+      "glb_bytes": 1424532
     },
     {
       "block_id": "M_W01_S01_C0_R0",
@@ -7273,7 +7273,7 @@
       "center_x": -2750.0,
       "center_z": 1250.0,
       "glb_url": "./assets/microblocks/M_W01_S01_C0_R0.glb",
-      "glb_bytes": 1670148
+      "glb_bytes": 1320928
     },
     {
       "block_id": "M_W01_S01_C0_R1",
@@ -7288,7 +7288,7 @@
       "center_x": -2750.0,
       "center_z": 1750.0,
       "glb_url": "./assets/microblocks/M_W01_S01_C0_R1.glb",
-      "glb_bytes": 1784968
+      "glb_bytes": 1439852
     },
     {
       "block_id": "M_W01_S01_C0_R2",
@@ -7303,7 +7303,7 @@
       "center_x": -2750.0,
       "center_z": 2250.0,
       "glb_url": "./assets/microblocks/M_W01_S01_C0_R2.glb",
-      "glb_bytes": 1531244
+      "glb_bytes": 1199412
     },
     {
       "block_id": "M_W01_S01_C0_R3",
@@ -7318,7 +7318,7 @@
       "center_x": -2750.0,
       "center_z": 2750.0,
       "glb_url": "./assets/microblocks/M_W01_S01_C0_R3.glb",
-      "glb_bytes": 2047996
+      "glb_bytes": 1716576
     },
     {
       "block_id": "M_W01_S01_C1_R0",
@@ -7333,7 +7333,7 @@
       "center_x": -2250.0,
       "center_z": 1250.0,
       "glb_url": "./assets/microblocks/M_W01_S01_C1_R0.glb",
-      "glb_bytes": 1999588
+      "glb_bytes": 1651456
     },
     {
       "block_id": "M_W01_S01_C1_R1",
@@ -7348,7 +7348,7 @@
       "center_x": -2250.0,
       "center_z": 1750.0,
       "glb_url": "./assets/microblocks/M_W01_S01_C1_R1.glb",
-      "glb_bytes": 1601772
+      "glb_bytes": 1268828
     },
     {
       "block_id": "M_W01_S01_C1_R2",
@@ -7363,7 +7363,7 @@
       "center_x": -2250.0,
       "center_z": 2250.0,
       "glb_url": "./assets/microblocks/M_W01_S01_C1_R2.glb",
-      "glb_bytes": 2078384
+      "glb_bytes": 1285584
     },
     {
       "block_id": "M_W01_S01_C1_R3",
@@ -7408,7 +7408,7 @@
       "center_x": -1750.0,
       "center_z": 1750.0,
       "glb_url": "./assets/microblocks/M_W01_S01_C2_R1.glb",
-      "glb_bytes": 1946936
+      "glb_bytes": 1165068
     },
     {
       "block_id": "M_W01_S01_C2_R2",
@@ -7423,7 +7423,7 @@
       "center_x": -1750.0,
       "center_z": 2250.0,
       "glb_url": "./assets/microblocks/M_W01_S01_C2_R2.glb",
-      "glb_bytes": 2048716
+      "glb_bytes": 1266452
     },
     {
       "block_id": "M_W01_S01_C2_R3",
@@ -7453,7 +7453,7 @@
       "center_x": -1250.0,
       "center_z": 1250.0,
       "glb_url": "./assets/microblocks/M_W01_S01_C3_R0.glb",
-      "glb_bytes": 2340644
+      "glb_bytes": 1550840
     },
     {
       "block_id": "M_W01_S01_C3_R1",
@@ -7468,7 +7468,7 @@
       "center_x": -1250.0,
       "center_z": 1750.0,
       "glb_url": "./assets/microblocks/M_W01_S01_C3_R1.glb",
-      "glb_bytes": 2387788
+      "glb_bytes": 1265080
     },
     {
       "block_id": "M_W01_S01_C3_R2",
@@ -7483,7 +7483,7 @@
       "center_x": -1250.0,
       "center_z": 2250.0,
       "glb_url": "./assets/microblocks/M_W01_S01_C3_R2.glb",
-      "glb_bytes": 1956440
+      "glb_bytes": 1156416
     },
     {
       "block_id": "M_W01_S01_C3_R3",
@@ -7498,7 +7498,7 @@
       "center_x": -1250.0,
       "center_z": 2750.0,
       "glb_url": "./assets/microblocks/M_W01_S01_C3_R3.glb",
-      "glb_bytes": 1968116
+      "glb_bytes": 1235924
     },
     {
       "block_id": "M_W01_S02_C0_R0",
@@ -8019,7 +8019,7 @@
       },
       "satellite_url": "./assets/gis/T_E00_N01_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E00_N01.glb",
-      "traffic_bytes": 100432,
+      "traffic_bytes": 70264,
       "status": "ready",
       "worker_id": null
     },
@@ -8091,7 +8091,7 @@
       },
       "satellite_url": "./assets/gis/T_E00_N02_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E00_N02.glb",
-      "traffic_bytes": 87732,
+      "traffic_bytes": 61136,
       "status": "ready",
       "worker_id": null
     },
@@ -8163,7 +8163,7 @@
       },
       "satellite_url": "./assets/gis/T_E00_N03_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E00_N03.glb",
-      "traffic_bytes": 52508,
+      "traffic_bytes": 35716,
       "status": "ready",
       "worker_id": null
     },
@@ -8235,7 +8235,7 @@
       },
       "satellite_url": "./assets/gis/T_E00_N04_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E00_N04.glb",
-      "traffic_bytes": 42796,
+      "traffic_bytes": 27900,
       "status": "ready",
       "worker_id": null
     },
@@ -8307,7 +8307,7 @@
       },
       "satellite_url": "./assets/gis/T_E00_N05_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E00_N05.glb",
-      "traffic_bytes": 30064,
+      "traffic_bytes": 17784,
       "status": "ready",
       "worker_id": null
     },
@@ -8582,7 +8582,7 @@
       },
       "satellite_url": "./assets/gis/T_E00_S01_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E00_S01.glb",
-      "traffic_bytes": 128260,
+      "traffic_bytes": 77612,
       "status": "ready",
       "worker_id": null
     },
@@ -8638,7 +8638,7 @@
       },
       "satellite_url": "./assets/gis/T_E00_S02_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E00_S02.glb",
-      "traffic_bytes": 94324,
+      "traffic_bytes": 63988,
       "status": "ready",
       "worker_id": null
     },
@@ -8741,7 +8741,7 @@
       },
       "satellite_url": "./assets/gis/T_E00_S03_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E00_S03.glb",
-      "traffic_bytes": 115012,
+      "traffic_bytes": 89084,
       "status": "ready",
       "worker_id": null
     },
@@ -8815,7 +8815,7 @@
       },
       "satellite_url": "./assets/gis/T_E00_S04_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E00_S04.glb",
-      "traffic_bytes": 58332,
+      "traffic_bytes": 38264,
       "status": "ready",
       "worker_id": null
     },
@@ -9017,7 +9017,7 @@
       },
       "satellite_url": "./assets/gis/T_E01_N01_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E01_N01.glb",
-      "traffic_bytes": 130152,
+      "traffic_bytes": 95324,
       "status": "ready",
       "worker_id": null
     },
@@ -9089,7 +9089,7 @@
       },
       "satellite_url": "./assets/gis/T_E01_N02_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E01_N02.glb",
-      "traffic_bytes": 95920,
+      "traffic_bytes": 79008,
       "status": "ready",
       "worker_id": null
     },
@@ -9645,7 +9645,7 @@
       },
       "satellite_url": "./assets/gis/T_E01_S02_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E01_S02.glb",
-      "traffic_bytes": 82444,
+      "traffic_bytes": 51564,
       "status": "ready",
       "worker_id": null
     },
@@ -9740,7 +9740,7 @@
       },
       "satellite_url": "./assets/gis/T_E01_S03_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E01_S03.glb",
-      "traffic_bytes": 99296,
+      "traffic_bytes": 69864,
       "status": "ready",
       "worker_id": null
     },
@@ -10093,7 +10093,7 @@
       },
       "satellite_url": "./assets/gis/T_E02_N02_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E02_N02.glb",
-      "traffic_bytes": 30280,
+      "traffic_bytes": 18772,
       "status": "ready",
       "worker_id": null
     },
@@ -10439,7 +10439,7 @@
       },
       "satellite_url": "./assets/gis/T_E02_S00_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E02_S00.glb",
-      "traffic_bytes": 100892,
+      "traffic_bytes": 74504,
       "status": "ready",
       "worker_id": null
     },
@@ -10633,7 +10633,7 @@
       },
       "satellite_url": "./assets/gis/T_E02_S02_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E02_S02.glb",
-      "traffic_bytes": 45172,
+      "traffic_bytes": 30948,
       "status": "ready",
       "worker_id": null
     },
@@ -10805,7 +10805,7 @@
       },
       "satellite_url": "./assets/gis/T_E02_S04_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E02_S04.glb",
-      "traffic_bytes": 74520,
+      "traffic_bytes": 46500,
       "status": "ready",
       "worker_id": null
     },
@@ -10877,7 +10877,7 @@
       },
       "satellite_url": "./assets/gis/T_E02_S05_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E02_S05.glb",
-      "traffic_bytes": 20024,
+      "traffic_bytes": 14700,
       "status": "ready",
       "worker_id": null
     },
@@ -11015,7 +11015,7 @@
       },
       "satellite_url": "./assets/gis/T_E03_N01_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E03_N01.glb",
-      "traffic_bytes": 116116,
+      "traffic_bytes": 92064,
       "status": "ready",
       "worker_id": null
     },
@@ -11087,7 +11087,7 @@
       },
       "satellite_url": "./assets/gis/T_E03_N02_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E03_N02.glb",
-      "traffic_bytes": 108096,
+      "traffic_bytes": 84612,
       "status": "ready",
       "worker_id": null
     },
@@ -11161,7 +11161,7 @@
       },
       "satellite_url": "./assets/gis/T_E03_N03_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E03_N03.glb",
-      "traffic_bytes": 61492,
+      "traffic_bytes": 39836,
       "status": "ready",
       "worker_id": null
     },
@@ -11443,7 +11443,7 @@
       },
       "satellite_url": "./assets/gis/T_E03_S00_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E03_S00.glb",
-      "traffic_bytes": 90856,
+      "traffic_bytes": 76960,
       "status": "ready",
       "worker_id": null
     },
@@ -11822,7 +11822,7 @@
       },
       "satellite_url": "./assets/gis/T_E03_S03_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E03_S03.glb",
-      "traffic_bytes": 4720,
+      "traffic_bytes": 684,
       "status": "ready",
       "worker_id": null
     },
@@ -12044,7 +12044,7 @@
       },
       "satellite_url": "./assets/gis/T_E04_N01_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E04_N01.glb",
-      "traffic_bytes": 81196,
+      "traffic_bytes": 61716,
       "status": "ready",
       "worker_id": null
     },
@@ -12116,7 +12116,7 @@
       },
       "satellite_url": "./assets/gis/T_E04_N02_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E04_N02.glb",
-      "traffic_bytes": 54192,
+      "traffic_bytes": 37020,
       "status": "ready",
       "worker_id": null
     },
@@ -12190,7 +12190,7 @@
       },
       "satellite_url": "./assets/gis/T_E04_N03_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E04_N03.glb",
-      "traffic_bytes": 83764,
+      "traffic_bytes": 50020,
       "status": "ready",
       "worker_id": null
     },
@@ -12550,7 +12550,7 @@
       },
       "satellite_url": "./assets/gis/T_E04_S02_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E04_S02.glb",
-      "traffic_bytes": 14136,
+      "traffic_bytes": 11224,
       "status": "ready",
       "worker_id": null
     },
@@ -12622,7 +12622,7 @@
       },
       "satellite_url": "./assets/gis/T_E04_S03_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E04_S03.glb",
-      "traffic_bytes": 14812,
+      "traffic_bytes": 9656,
       "status": "ready",
       "worker_id": null
     },
@@ -12838,7 +12838,7 @@
       },
       "satellite_url": "./assets/gis/T_E05_N01_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E05_N01.glb",
-      "traffic_bytes": 131404,
+      "traffic_bytes": 102100,
       "status": "ready",
       "worker_id": null
     },
@@ -13092,7 +13092,7 @@
       },
       "satellite_url": "./assets/gis/T_E05_N04_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E05_N04.glb",
-      "traffic_bytes": 104608,
+      "traffic_bytes": 61412,
       "status": "ready",
       "worker_id": null
     },
@@ -13274,7 +13274,7 @@
       },
       "satellite_url": "./assets/gis/T_E05_S00_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E05_S00.glb",
-      "traffic_bytes": 32772,
+      "traffic_bytes": 27956,
       "status": "ready",
       "worker_id": null
     },
@@ -13346,7 +13346,7 @@
       },
       "satellite_url": "./assets/gis/T_E05_S01_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E05_S01.glb",
-      "traffic_bytes": 22916,
+      "traffic_bytes": 20780,
       "status": "ready",
       "worker_id": null
     },
@@ -13418,7 +13418,7 @@
       },
       "satellite_url": "./assets/gis/T_E05_S02_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E05_S02.glb",
-      "traffic_bytes": 32260,
+      "traffic_bytes": 21436,
       "status": "ready",
       "worker_id": null
     },
@@ -13748,7 +13748,7 @@
       },
       "satellite_url": "./assets/gis/T_E05_S05_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E05_S05.glb",
-      "traffic_bytes": 20748,
+      "traffic_bytes": 16396,
       "status": "ready",
       "worker_id": null
     },
@@ -14002,7 +14002,7 @@
       },
       "satellite_url": "./assets/gis/T_E06_N03_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E06_N03.glb",
-      "traffic_bytes": 97368,
+      "traffic_bytes": 67820,
       "status": "ready",
       "worker_id": null
     },
@@ -14076,7 +14076,7 @@
       },
       "satellite_url": "./assets/gis/T_E06_N04_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E06_N04.glb",
-      "traffic_bytes": 68648,
+      "traffic_bytes": 44260,
       "status": "ready",
       "worker_id": null
     },
@@ -14294,7 +14294,7 @@
       },
       "satellite_url": "./assets/gis/T_E06_S01_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E06_S01.glb",
-      "traffic_bytes": 4736,
+      "traffic_bytes": 3792,
       "status": "ready",
       "worker_id": null
     },
@@ -14366,7 +14366,7 @@
       },
       "satellite_url": "./assets/gis/T_E06_S02_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E06_S02.glb",
-      "traffic_bytes": 38004,
+      "traffic_bytes": 23312,
       "status": "ready",
       "worker_id": null
     },
@@ -14584,7 +14584,7 @@
       },
       "satellite_url": "./assets/gis/T_E06_S05_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E06_S05.glb",
-      "traffic_bytes": 22288,
+      "traffic_bytes": 18700,
       "status": "ready",
       "worker_id": null
     },
@@ -14802,7 +14802,7 @@
       },
       "satellite_url": "./assets/gis/T_E07_N03_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_E07_N03.glb",
-      "traffic_bytes": 75068,
+      "traffic_bytes": 58960,
       "status": "ready",
       "worker_id": null
     },
@@ -15666,7 +15666,7 @@
       },
       "satellite_url": "./assets/gis/T_W01_N03_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W01_N03.glb",
-      "traffic_bytes": 100868,
+      "traffic_bytes": 65692,
       "status": "ready",
       "worker_id": null
     },
@@ -15738,7 +15738,7 @@
       },
       "satellite_url": "./assets/gis/T_W01_N04_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W01_N04.glb",
-      "traffic_bytes": 51628,
+      "traffic_bytes": 30912,
       "status": "ready",
       "worker_id": null
     },
@@ -15810,7 +15810,7 @@
       },
       "satellite_url": "./assets/gis/T_W01_N05_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W01_N05.glb",
-      "traffic_bytes": 78872,
+      "traffic_bytes": 44672,
       "status": "ready",
       "worker_id": null
     },
@@ -16048,7 +16048,7 @@
       },
       "satellite_url": "./assets/gis/T_W01_S01_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W01_S01.glb",
-      "traffic_bytes": 127260,
+      "traffic_bytes": 70568,
       "status": "ready",
       "worker_id": null
     },
@@ -16186,7 +16186,7 @@
       },
       "satellite_url": "./assets/gis/T_W01_S02_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W01_S02.glb",
-      "traffic_bytes": 119324,
+      "traffic_bytes": 69368,
       "status": "ready",
       "worker_id": null
     },
@@ -16323,7 +16323,7 @@
       },
       "satellite_url": "./assets/gis/T_W01_S03_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W01_S03.glb",
-      "traffic_bytes": 104948,
+      "traffic_bytes": 65716,
       "status": "ready",
       "worker_id": null
     },
@@ -16395,7 +16395,7 @@
       },
       "satellite_url": "./assets/gis/T_W01_S04_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W01_S04.glb",
-      "traffic_bytes": 41472,
+      "traffic_bytes": 30496,
       "status": "ready",
       "worker_id": null
     },
@@ -16469,7 +16469,7 @@
       },
       "satellite_url": "./assets/gis/T_W01_S05_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W01_S05.glb",
-      "traffic_bytes": 41708,
+      "traffic_bytes": 31268,
       "status": "ready",
       "worker_id": null
     },
@@ -16541,7 +16541,7 @@
       },
       "satellite_url": "./assets/gis/T_W02_N01_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W02_N01.glb",
-      "traffic_bytes": 119412,
+      "traffic_bytes": 73080,
       "status": "ready",
       "worker_id": null
     },
@@ -16759,7 +16759,7 @@
       },
       "satellite_url": "./assets/gis/T_W02_N04_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W02_N04.glb",
-      "traffic_bytes": 60296,
+      "traffic_bytes": 36480,
       "status": "ready",
       "worker_id": null
     },
@@ -16831,7 +16831,7 @@
       },
       "satellite_url": "./assets/gis/T_W02_N05_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W02_N05.glb",
-      "traffic_bytes": 52820,
+      "traffic_bytes": 34224,
       "status": "ready",
       "worker_id": null
     },
@@ -16903,7 +16903,7 @@
       },
       "satellite_url": "./assets/gis/T_W02_S00_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W02_S00.glb",
-      "traffic_bytes": 98420,
+      "traffic_bytes": 57232,
       "status": "ready",
       "worker_id": null
     },
@@ -17047,7 +17047,7 @@
       },
       "satellite_url": "./assets/gis/T_W02_S02_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W02_S02.glb",
-      "traffic_bytes": 112500,
+      "traffic_bytes": 95212,
       "status": "ready",
       "worker_id": null
     },
@@ -17263,7 +17263,7 @@
       },
       "satellite_url": "./assets/gis/T_W02_S05_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W02_S05.glb",
-      "traffic_bytes": 27112,
+      "traffic_bytes": 18312,
       "status": "ready",
       "worker_id": null
     },
@@ -17845,7 +17845,7 @@
       },
       "satellite_url": "./assets/gis/T_W03_S02_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W03_S02.glb",
-      "traffic_bytes": 103820,
+      "traffic_bytes": 67116,
       "status": "ready",
       "worker_id": null
     },
@@ -17989,7 +17989,7 @@
       },
       "satellite_url": "./assets/gis/T_W03_S04_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W03_S04.glb",
-      "traffic_bytes": 110736,
+      "traffic_bytes": 70604,
       "status": "ready",
       "worker_id": null
     },
@@ -18205,7 +18205,7 @@
       },
       "satellite_url": "./assets/gis/T_W04_N02_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W04_N02.glb",
-      "traffic_bytes": 72284,
+      "traffic_bytes": 47216,
       "status": "ready",
       "worker_id": null
     },
@@ -18641,7 +18641,7 @@
       },
       "satellite_url": "./assets/gis/T_W04_S01_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W04_S01.glb",
-      "traffic_bytes": 96344,
+      "traffic_bytes": 59804,
       "status": "ready",
       "worker_id": null
     },
@@ -18785,7 +18785,7 @@
       },
       "satellite_url": "./assets/gis/T_W04_S03_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W04_S03.glb",
-      "traffic_bytes": 94736,
+      "traffic_bytes": 62488,
       "status": "ready",
       "worker_id": null
     },
@@ -18857,7 +18857,7 @@
       },
       "satellite_url": "./assets/gis/T_W04_S04_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W04_S04.glb",
-      "traffic_bytes": 74428,
+      "traffic_bytes": 45148,
       "status": "ready",
       "worker_id": null
     },
@@ -19005,7 +19005,7 @@
       },
       "satellite_url": "./assets/gis/T_W05_N01_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W05_N01.glb",
-      "traffic_bytes": 36208,
+      "traffic_bytes": 26456,
       "status": "ready",
       "worker_id": null
     },
@@ -19367,7 +19367,7 @@
       },
       "satellite_url": "./assets/gis/T_W05_S00_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W05_S00.glb",
-      "traffic_bytes": 33324,
+      "traffic_bytes": 21768,
       "status": "ready",
       "worker_id": null
     },
@@ -19585,7 +19585,7 @@
       },
       "satellite_url": "./assets/gis/T_W05_S03_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W05_S03.glb",
-      "traffic_bytes": 99128,
+      "traffic_bytes": 69572,
       "status": "ready",
       "worker_id": null
     },
@@ -19657,7 +19657,7 @@
       },
       "satellite_url": "./assets/gis/T_W05_S04_satellite.jpg",
       "traffic_url": "./assets/traffic/TF_T_W05_S04.glb",
-      "traffic_bytes": 71060,
+      "traffic_bytes": 45048,
       "status": "ready",
       "worker_id": null
     },

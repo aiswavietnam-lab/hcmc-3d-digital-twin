@@ -593,11 +593,13 @@
   const measureClearBtn = document.getElementById('measure-clear-btn');
   const measureCloseBtn = document.getElementById('measure-close-btn');
   const inspectCard = document.getElementById('inspect-card');
+  const inspectKindBadgeEl = document.getElementById('inspect-kind-badge');
   const inspectTitleEl = document.getElementById('inspect-title');
   const inspectSubEl = document.getElementById('inspect-sub');
   const inspectCoordsEl = document.getElementById('inspect-coords');
   const inspectFlyBtn = document.getElementById('inspect-fly-btn');
   const inspectMeasureBtn = document.getElementById('inspect-measure-btn');
+  const inspectCopyGpsBtn = document.getElementById('inspect-copy-gps-btn');
   const inspectCloseBtn = document.getElementById('inspect-close-btn');
 
   const measureState = {
@@ -612,6 +614,19 @@
   };
 
   let lastInspectedPoint = null;
+  let lastInspectedGps = '';
+  let copyGpsTimer = null;
+
+  function resetCopyGpsButton() {
+    if (copyGpsTimer) {
+      clearTimeout(copyGpsTimer);
+      copyGpsTimer = null;
+    }
+    if (inspectCopyGpsBtn) {
+      inspectCopyGpsBtn.textContent = 'Sao chép GPS';
+      inspectCopyGpsBtn.classList.remove('copied');
+    }
+  }
 
   function clearMeasurePoints() {
     measureState.pts.length = 0;
@@ -676,7 +691,41 @@
     }
   }
 
-  function findContextNameForWorldPoint(px, pz) {
+  function classifyBuildingKind(picked, bestLm, mbLabel) {
+    if (bestLm) {
+      return {
+        kind: bestLm.height_m ? `Công trình biểu tượng · ~${Math.round(bestLm.height_m)} m` : 'Công trình biểu tượng',
+        badgeCls: 'landmark',
+      };
+    }
+    if (picked && picked.isMeshHit && picked.mesh) {
+      const mesh = picked.mesh;
+      const matName = (mesh.material && mesh.material.name) ? mesh.material.name : '';
+      const rawName = `${mesh.name || ''} ${matName}`.toUpperCase();
+      if (mesh.userData && mesh.userData.layer === 'water') {
+        return { kind: 'Sông Sài Gòn & Kênh rạch', badgeCls: 'terrain' };
+      }
+      if ((mesh.userData && mesh.userData.layer === 'terrain') || rawName.includes('TERRAIN') || rawName.includes('GROUND') || rawName.includes('SAT_')) {
+        return { kind: 'Địa hình DEM & Nền vệ tinh', badgeCls: 'terrain' };
+      }
+      if (rawName.includes('BRIDGE') || rawName.includes('CAU_')) {
+        return { kind: 'Cầu & Hạ tầng giao thông', badgeCls: '' };
+      }
+      if (rawName.includes('TOWER') || rawName.includes('GLASS') || rawName.includes('HIGHRISE') || rawName.includes('COMMERCIAL')) {
+        return { kind: 'Cao ốc & Tháp hiện đại', badgeCls: '' };
+      }
+      if (rawName.includes('APARTMENT') || rawName.includes('CONDO')) {
+        return { kind: 'Chung cư & Khu phức hợp', badgeCls: '' };
+      }
+      if (rawName.includes('TUBE') || rawName.includes('RESIDENTIAL') || rawName.includes('HOUSE') || rawName.includes('ROOF')) {
+        return { kind: mbLabel ? 'Nhà phố LOD3 PBR' : 'Công trình dân dụng 3D', badgeCls: '' };
+      }
+      return { kind: mbLabel ? 'Công trình đô thị LOD3 PBR' : 'Công trình đô thị 3D', badgeCls: '' };
+    }
+    return { kind: 'Mặt bằng quy hoạch DEM', badgeCls: 'terrain' };
+  }
+
+  function findContextNameForWorldPoint(px, pz, picked) {
     let bestLm = null;
     let bestD2 = 145 * 145;
     if (worldData && worldData.landmarks) {
@@ -713,9 +762,12 @@
         }
       }
     }
+    const buildingClass = classifyBuildingKind(picked, bestLm, mbLabel);
     return {
       title: bestLm ? (bestLm.name || bestLm.id) : (mbLabel || 'Vị trí 3D TP.HCM'),
-      sub: bestLm ? `Công trình biểu tượng · ${tileLabel}` : tileLabel,
+      sub: bestLm ? `${buildingClass.kind} · ${tileLabel}` : `${buildingClass.kind} · ${tileLabel}`,
+      kind: buildingClass.kind,
+      badgeCls: buildingClass.badgeCls,
     };
   }
 
@@ -724,12 +776,18 @@
     if (!picked || !inspectCard) return;
     const p = picked.point;
     lastInspectedPoint = p;
-    const info = findContextNameForWorldPoint(p.x, p.z);
+    const info = findContextNameForWorldPoint(p.x, p.z, picked);
     const wgs = (pbrStudio && pbrStudio.utm48ToWgs84)
       ? pbrStudio.utm48ToWgs84(p.x, p.z)
       : { lat: 10.7798 - (p.z / 110612.0), lon: 106.6990 + (p.x / 109375.0) };
     const lat = wgs.lat;
     const lon = wgs.lon;
+    lastInspectedGps = `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+    resetCopyGpsButton();
+    if (inspectKindBadgeEl) {
+      inspectKindBadgeEl.textContent = info.kind;
+      inspectKindBadgeEl.className = 'inspect-kind-badge' + (info.badgeCls ? ` ${info.badgeCls}` : '');
+    }
     if (inspectTitleEl) inspectTitleEl.textContent = info.title;
     if (inspectSubEl) inspectSubEl.textContent = info.sub;
     if (inspectCoordsEl) inspectCoordsEl.textContent = `${lat.toFixed(4)}°N, ${lon.toFixed(4)}°E · Cao độ ${Math.max(0, p.y).toFixed(1)} m`;
@@ -754,6 +812,48 @@
       setMeasureActive(true);
       clearMeasurePoints();
       addMeasurePoint3D(p);
+    });
+  }
+  if (inspectCopyGpsBtn) {
+    inspectCopyGpsBtn.addEventListener('click', () => {
+      if (!lastInspectedGps) return;
+      const done = () => {
+        inspectCopyGpsBtn.textContent = 'Đã chép';
+        inspectCopyGpsBtn.classList.add('copied');
+        if (copyGpsTimer) clearTimeout(copyGpsTimer);
+        copyGpsTimer = setTimeout(() => {
+          inspectCopyGpsBtn.textContent = 'Sao chép GPS';
+          inspectCopyGpsBtn.classList.remove('copied');
+          copyGpsTimer = null;
+        }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastInspectedGps).then(done).catch(() => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = lastInspectedGps;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          } catch (_) { /* noop */ }
+          done();
+        });
+      } else {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = lastInspectedGps;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) { /* noop */ }
+        done();
+      }
     });
   }
 
@@ -1227,7 +1327,7 @@
   let totalTreesCount = 0;
   let labelItems = [];
 
-  const ASSET_CACHE_VER = '20261212a';
+  const ASSET_CACHE_VER = '20261215a';
   function withAssetVer(url) {
     if (!url) return url;
     return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + ASSET_CACHE_VER;
@@ -2732,7 +2832,7 @@
     const mbCount = (data.microblocks || []).length;
     const areaKm2 = s.total_area_km2 || Math.round(totalTiles * 4);
 
-    subtitleEl.textContent = `${readyTiles} ô (${areaKm2} km²) · ${mbCount} LOD3 · ${lmCount} biểu tượng`;
+    subtitleEl.textContent = `${readyTiles} ô quy hoạch · ${mbCount} tiểu ô LOD3 · ${lmCount} công trình nổi bật`;
     document.getElementById('minimap-progress').textContent = `${readyTiles}/${totalTiles}`;
     if (minimapFabCount) minimapFabCount.textContent = `${readyTiles}/${totalTiles}`;
 
@@ -2741,6 +2841,8 @@
     const rows = gb.iz_max - gb.iz_min + 1;
     const miniTitle = document.getElementById('minimap-title');
     if (miniTitle) miniTitle.textContent = `Lưới ${cols}×${rows} (${areaKm2} km²)`;
+    const lmHeading = document.getElementById('landmarks-list-heading');
+    if (lmHeading) lmHeading.textContent = `Công trình nổi bật TP.HCM (${lmCount})`;
     const listHeading = document.getElementById('tiles-list-heading');
     if (listHeading) listHeading.textContent = `Danh sách ${totalTiles} ô quy hoạch TP.HCM`;
 
@@ -2916,8 +3018,22 @@
     }
     const lmStatEl = document.getElementById('stat-landmarks');
     if (lmStatEl) {
-      const totalLm = (worldData && worldData.landmarks_assets) ? worldData.landmarks_assets.length : 123;
+      const totalLm = (worldData && worldData.landmarks_assets) ? worldData.landmarks_assets.length : 122;
       lmStatEl.textContent = `${loadedLandmarks.size} / ${totalLm}`;
+    }
+    const satStatusEl = document.getElementById('sat-live-status');
+    const satLiveTextEl = document.getElementById('sat-live-text');
+    if (satStatusEl && satLiveTextEl) {
+      const satSt = (pbrStudio && pbrStudio.getUltraHdSatStats)
+        ? pbrStudio.getUltraHdSatStats()
+        : { satUltraEnabled: true, satProvider: 'esri', satUltra4kCount: 0, satUltra2kCount: 0, satMb2kCount: 0, satPendingJobs: 0 };
+      const provName = satSt.satProvider === 'google' ? 'Google 4K' : 'Esri 4K';
+      const count4k = satSt.satUltra4kCount || 0;
+      const count2k = (satSt.satUltra2kCount || 0) + (satSt.satMb2kCount || 0);
+      satStatusEl.classList.toggle('off', !satSt.satUltraEnabled);
+      satLiveTextEl.textContent = satSt.satUltraEnabled
+        ? `4K: ${count4k} ô · 2K: ${count2k} ô · Nguồn: ${provName}`
+        : `Tắt siêu nét · Nguồn: ${provName}`;
     }
     const callsEl = document.getElementById('stat-calls');
     if (callsEl) callsEl.textContent = renderer.info.render.calls.toLocaleString('vi-VN');
@@ -3113,6 +3229,7 @@
     togglePanelBtn.classList.toggle('active', open);
     document.body.classList.toggle('panel-open', open);
     lastLabelCamKey = '';
+    if (open) updateStatsUI();
   }
   togglePanelBtn.addEventListener('click', () => setPanelOpen(controlPanel.classList.contains('collapsed')));
 
@@ -3451,9 +3568,23 @@
     const enabled = ultraSatToggle ? ultraSatToggle.checked : true;
     const prov = satProviderSelect ? satProviderSelect.value : 'esri';
     pbrStudio.setUltraHdSatellite(enabled, prov, camState.goalTarget, loadedTiles, loadedMicroblocks);
+    updateStatsUI();
   }
   if (ultraSatToggle) ultraSatToggle.addEventListener('change', syncUltraSatSettings);
   if (satProviderSelect) satProviderSelect.addEventListener('change', syncUltraSatSettings);
+
+  // Scrollbar Autohide (Luật I18): hiện rõ thanh cuộn khi đang cuộn
+  document.querySelectorAll('.panel-scroll, .search-results, .place-list').forEach(el => {
+    let scrollHideTimer = null;
+    el.addEventListener('scroll', () => {
+      el.classList.add('is-scrolling');
+      if (scrollHideTimer) clearTimeout(scrollHideTimer);
+      scrollHideTimer = setTimeout(() => {
+        el.classList.remove('is-scrolling');
+        scrollHideTimer = null;
+      }, 700);
+    }, { passive: true });
+  });
 
   function resetAllInputs() {
     keysDown.clear();

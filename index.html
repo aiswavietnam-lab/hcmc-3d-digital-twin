@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#080f1a">
-  <meta name="description" content="Bản Sao Số 3D TP. Hồ Chí Minh tương tác thời gian thực với 143 ô quy hoạch (572 km²), 341 tiểu ô LOD3 PBR và 123 công trình biểu tượng.">
+  <meta name="description" content="Bản Sao Số 3D TP. Hồ Chí Minh tương tác thời gian thực với 143 ô quy hoạch (572 km²), 341 tiểu ô LOD3 PBR và 122 công trình nổi bật.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <title>TP.HCM 3D · Bản Sao Số Kiến Trúc Đô Thị</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230a1626'/><rect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2338bdf8' stroke-opacity='0.45' stroke-width='2'/><text x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='21' fill='%23e2f1ff'>HCM</text></svg>">
-  <link rel="stylesheet" href="./css/style.css?v=20261212a">
+  <link rel="stylesheet" href="./css/style.css?v=20261215a">
 </head>
 <body>
   <main id="viewport-container" aria-label="Khung cảnh 3D TP.HCM"></main>
@@ -304,9 +304,13 @@
             <label for="sat-provider-select">Nguồn ảnh vệ tinh siêu nét 4K</label>
           </div>
           <select id="sat-provider-select" class="studio-select">
-            <option value="esri" selected>Esri World Imagery 4K (Chính thức · Ổn định)</option>
-            <option value="google">Google Satellite 4K (Siêu nét · Dự phòng)</option>
+            <option value="esri" selected>Esri World Imagery 4K (Ổn định)</option>
+            <option value="google">Google Satellite 4K (Dự phòng)</option>
           </select>
+          <div id="sat-live-status" class="sat-status-chip" aria-live="polite">
+            <span class="sat-status-dot" aria-hidden="true"></span>
+            <span id="sat-live-text">4K: 0 ô · 2K: 0 ô · Nguồn: Esri 4K</span>
+          </div>
         </div>
 
         <h3>Lớp dữ liệu không gian 3D</h3>
@@ -345,16 +349,16 @@
         </div>
 
         <h3>Trục giao thông trọng điểm 3D (143/143 ô)</h3>
-        <div id="traffic-zones-list" class="item-list"></div>
+        <div id="traffic-zones-list" class="item-list place-list"></div>
 
         <h3>Khu đô thị LOD3 PBR (341 ô · 85 km²)</h3>
-        <div id="lod3-zones-list" class="item-list"></div>
+        <div id="lod3-zones-list" class="item-list place-list"></div>
 
-        <h3>Công trình biểu tượng TP.HCM</h3>
-        <div id="landmarks-list" class="item-list"></div>
+        <h3 id="landmarks-list-heading">Công trình nổi bật TP.HCM (122)</h3>
+        <div id="landmarks-list" class="item-list place-list"></div>
 
         <h3 id="tiles-list-heading">Danh sách ô quy hoạch TP.HCM</h3>
-        <div id="tiles-list" class="item-list"></div>
+        <div id="tiles-list" class="item-list place-list"></div>
       </section>
     </div>
   </aside>
@@ -383,6 +387,9 @@
   <div id="inspect-card" class="inspect-card glass-panel" hidden>
     <div class="inspect-head">
       <div class="inspect-title-wrap">
+        <div class="inspect-meta-row">
+          <span id="inspect-kind-badge" class="inspect-kind-badge">Vị trí 3D</span>
+        </div>
         <strong id="inspect-title">Vị trí 3D TP.HCM</strong>
         <span id="inspect-sub" class="muted">Ô quy hoạch</span>
       </div>
@@ -394,13 +401,14 @@
     <div class="inspect-actions">
       <button id="inspect-fly-btn" class="mini-hud-btn accent" type="button">Bay tới</button>
       <button id="inspect-measure-btn" class="mini-hud-btn" type="button">Đo từ đây</button>
+      <button id="inspect-copy-gps-btn" class="mini-hud-btn copy-gps-btn" type="button" title="Sao chép tọa độ GPS">Sao chép GPS</button>
     </div>
   </div>
 
-  <script src="./js/vendor/three.min.js?v=20261212a"></script>
-  <script src="./js/vendor/GLTFLoader.js?v=20261212a"></script>
-  <script src="./js/vendor/DRACOLoader.js?v=20261212a"></script>
-  <script src="./js/pbr_studio_engine.js?v=20261212a"></script>
-  <script src="./js/hcmc_viewer.js?v=20261212a"></script>
+  <script src="./js/vendor/three.min.js?v=20261215a"></script>
+  <script src="./js/vendor/GLTFLoader.js?v=20261215a"></script>
+  <script src="./js/vendor/DRACOLoader.js?v=20261215a"></script>
+  <script src="./js/pbr_studio_engine.js?v=20261215a"></script>
+  <script src="./js/hcmc_viewer.js?v=20261215a"></script>
 </body>
 </html>
