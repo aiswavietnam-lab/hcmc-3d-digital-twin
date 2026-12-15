@@ -1201,12 +1201,12 @@
   treeCanopyGeo.translate(0, 9.5, 0);
   const treeTrunkGeo = new THREE.CylinderGeometry(0.45, 0.7, 5, 5);
   treeTrunkGeo.translate(0, 2.5, 0);
-  const speciesColors = [0x1b4d2b, 0x2f6e38, 0x3f8442, 0x26634f];
+  const speciesColors = [0x1c4a28, 0x2c6131, 0x225134, 0x356936];
   const sharedCanopyMats = speciesColors.map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 }));
   const sharedTrunkMat = new THREE.MeshStandardMaterial({ color: 0x4b382a, roughness: 0.95 });
 
   const nightGlowMats = new Set();
-  let currentNightFactor = 0.34;
+  let currentNightFactor = 0.12;
 
   function registerNightMaterial(mat, isLandmark) {
     if (!mat || nightGlowMats.has(mat)) return;
@@ -1327,7 +1327,7 @@
   let totalTreesCount = 0;
   let labelItems = [];
 
-  const ASSET_CACHE_VER = '20261215a';
+  const ASSET_CACHE_VER = '20261215b';
   function withAssetVer(url) {
     if (!url) return url;
     return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + ASSET_CACHE_VER;
@@ -3081,12 +3081,12 @@
         if (firstLoad) {
           const ready = data.tiles.filter(t => t.glb_url);
           if (ready.length > 0) {
-            const first = ready.find(t => t.tile_id === 'T_E00_S00') || ready[0];
-            // Position cleanly on District 1 CBD immediately without causing 60Hz startup shadow churn
-            camState.target.set(first.center_x + 180, 18, first.center_z + 160);
+            // Góc nhìn mở đầu điện ảnh: ôm trọn Bến Bạch Đằng — Bitexco — Cầu Ba Son — Thủ Thiêm — Landmark 81 và vòm trời mây
+            camState.target.set(820, 42, 460);
             camState.goalTarget.copy(camState.target);
-            camState.dist = camState.goalDist = deviceProfile.isMobile ? 1850 : 1580;
-            camState.pitch = camState.goalPitch = 0.46;
+            camState.dist = camState.goalDist = deviceProfile.isMobile ? 1480 : 1220;
+            camState.yaw = camState.goalYaw = 0.56;
+            camState.pitch = camState.goalPitch = 0.24;
             applyCameraTransform(false);
             updateSmartSunShadow(true, false);
           }
@@ -3129,16 +3129,16 @@
     scene.background.copy(_nightSky).lerp(_tmpSky, Math.pow(dayFactor, 0.8));
     scene.fog.color.copy(scene.background);
 
-    sunLight.intensity = 0.16 + dayFactor * 1.72;
+    sunLight.intensity = 0.16 + dayFactor * 1.62;
     const prevCastShadow = sunLight.castShadow;
     sunLight.castShadow = dayFactor >= 0.05;
     if (sunLight.castShadow !== prevCastShadow) markShadowDirty(true);
-    hemiLight.intensity = 0.28 + dayFactor * 0.56;
-    _tmpSky.setHex(0xe0f2fe);
-    hemiLight.color.setHex(goldenBlend > 0.25 ? 0xfde68a : 0xe0f2fe).lerp(_tmpSky, 1.0 - goldenBlend * 0.45);
-    hemiLight.groundColor.setHex(dayFactor > 0.3 ? 0x4b5563 : 0x0f172a);
-    sunLight.color.setHSL(0.08 + dayFactor * 0.04, 0.54 - dayFactor * 0.42, 0.72 + dayFactor * 0.23);
-    renderer.toneMappingExposure = 0.94 + (1.0 - dayFactor) * 0.12 + goldenBlend * 0.05;
+    hemiLight.intensity = 0.24 + dayFactor * 0.48;
+    _tmpSky.setHex(0xd4ecff);
+    hemiLight.color.setHex(goldenBlend > 0.25 ? 0xfde68a : 0xd4ecff).lerp(_tmpSky, 1.0 - goldenBlend * 0.45);
+    hemiLight.groundColor.setHex(dayFactor > 0.3 ? 0x3b4858 : 0x0f172a);
+    sunLight.color.setHSL(0.08 + dayFactor * 0.035, 0.54 - dayFactor * 0.40, 0.72 + dayFactor * 0.22);
+    renderer.toneMappingExposure = 0.93 + (1.0 - dayFactor) * 0.14 + goldenBlend * 0.05;
 
     sunDirOffset.set(
       sunAzim * 2250,
@@ -3484,7 +3484,7 @@
   if (exitCinemaBtn) exitCinemaBtn.addEventListener('click', () => toggleCinemaMode(false));
 
   const resetCamBtn = document.getElementById('reset-cam-btn');
-  if (resetCamBtn) resetCamBtn.addEventListener('click', () => flyTo(280, 320, 1650, 20, 0.46, -0.68));
+  if (resetCamBtn) resetCamBtn.addEventListener('click', () => flyTo(820, 460, 1220, 42, 0.24, 0.56));
 
   // Studio Tabs
   document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -3938,7 +3938,8 @@
   };
 
   if (pbrStudio && pbrStudio.isSoftwareGpu) applyQualityTier(qualityState.tier);
-  applyTimeOfDay(1000, false);
+  if (scene.fog) scene.fog.density = 8 * 0.000012;
+  applyTimeOfDay(570, false);
   syncWorldIndex(true);
   setInterval(() => syncWorldIndex(true), 60000);
   requestAnimationFrame(animate);

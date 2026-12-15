@@ -1,26 +1,26 @@
 :root {
-  --bg: #080f1a;
-  --surface: rgba(11, 18, 29, 0.82);
-  --surface-strong: rgba(10, 16, 26, 0.94);
-  --surface-subtle: rgba(255, 255, 255, 0.045);
-  --surface-hover: rgba(255, 255, 255, 0.09);
-  --border: rgba(255, 255, 255, 0.11);
-  --border-strong: rgba(255, 255, 255, 0.20);
-  --text: #f1f5f9;
+  --bg: #070e1c;
+  --surface: rgba(10, 20, 36, 0.78);
+  --surface-strong: rgba(9, 17, 30, 0.94);
+  --surface-subtle: rgba(148, 197, 255, 0.06);
+  --surface-hover: rgba(148, 197, 255, 0.13);
+  --border: rgba(148, 210, 255, 0.18);
+  --border-strong: rgba(125, 211, 252, 0.34);
+  --text: #f3f7fc;
   --foreground: var(--text);
-  --text-soft: #d5e0ec;
-  --muted: #a6bbd0;
+  --text-soft: #d7e5f5;
+  --muted: #9eb7d0;
   --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.16);
-  --accent-border: rgba(56, 189, 248, 0.42);
-  --amber: #f59e0b;
+  --accent-soft: rgba(56, 189, 248, 0.20);
+  --accent-border: rgba(56, 189, 248, 0.52);
+  --amber: #fbbf24;
   --emerald: #10b981;
   --rose: #f43f5e;
   --pending: rgba(148, 163, 184, 0.22);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow-float: 0 10px 30px rgba(2, 6, 14, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --radius-sm: 10px;
+  --radius-md: 15px;
+  --radius-lg: 20px;
+  --shadow-float: 0 12px 34px rgba(2, 8, 20, 0.48), inset 0 1px 0 rgba(210, 236, 255, 0.14);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -134,8 +134,8 @@ html[data-input="mouse"] .touch-prefer { display: none; }
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 10px;
-  border-radius: 14px;
+  padding: 0 12px;
+  border-radius: 18px;
 }
 
 .brand-search-island {
@@ -167,15 +167,26 @@ html[data-input="mouse"] .touch-prefer { display: none; }
   width: 32px;
   height: 32px;
   flex-shrink: 0;
-  border-radius: 9px;
-  background: linear-gradient(145deg, #0ea5e9 0%, #0d9488 100%);
-  color: #f8fafc;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 52%, #14b8a6 100%);
+  color: #ffffff;
   display: grid;
   place-items: center;
   font-weight: 800;
   font-size: 10.5px;
   letter-spacing: 0.7px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 3px 10px rgba(14, 165, 233, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 4px 12px rgba(14, 165, 233, 0.34);
+}
+.ver-pill {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(16, 185, 129, 0.22));
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  color: #bae6fd;
+  white-space: nowrap;
 }
 .identity-text {
   min-width: 0;
@@ -464,9 +475,14 @@ html[data-input="mouse"] .touch-prefer { display: none; }
   transform: scale(0.96);
 }
 .studio-btn {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.10);
-  color: var(--text);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.28) 0%, rgba(20, 184, 166, 0.20) 100%);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #e0f2fe;
+}
+.studio-btn:hover {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.42) 0%, rgba(20, 184, 166, 0.30) 100%);
+  border-color: rgba(125, 211, 252, 0.7);
+  color: #ffffff;
 }
 .icon-only-btn {
   width: 28px;
@@ -525,18 +541,18 @@ html[data-input="mouse"] .touch-prefer { display: none; }
   transition: width 0.25s ease;
 }
 
-/* ==================== BOTTOM-CENTER QUICK STUDIO DOCK ==================== */
+/* ==================== BOTTOM-CENTER FLOATING PILL DOCK ==================== */
 .quick-dock {
   position: fixed;
   left: 50%;
   bottom: calc(12px + var(--safe-bottom));
   transform: translateX(-50%);
-  height: 40px;
-  padding: 0 6px;
-  border-radius: 13px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 999px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   z-index: 22;
   max-width: calc(100vw - 24px);
   transition: transform 0.28s var(--ease-out), opacity 0.22s ease;
@@ -545,13 +561,13 @@ html[data-input="mouse"] .touch-prefer { display: none; }
 .dock-group {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
 }
 .dock-mood-btn,
 .dock-jump-btn {
-  height: 28px;
-  padding: 0 8px;
-  border-radius: 8px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-soft);
@@ -560,26 +576,32 @@ html[data-input="mouse"] .touch-prefer { display: none; }
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 4.5px;
+  gap: 5px;
   white-space: nowrap;
-  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
+.dock-mood-btn.mood-dawn svg { color: #fbbf24; }
+.dock-mood-btn.mood-day svg { color: #38bdf8; }
+.dock-mood-btn.mood-sunset svg { color: #fb923c; }
+.dock-mood-btn.mood-night svg { color: #a78bfa; }
 .dock-mood-btn:hover,
 .dock-jump-btn:hover {
   background: var(--surface-hover);
   color: var(--text);
 }
 .dock-mood-btn.active {
-  background: var(--accent-soft);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.18));
   border-color: var(--accent-border);
-  color: #e0f2fe;
+  color: #f0f9ff;
+  box-shadow: 0 2px 10px rgba(56, 189, 248, 0.22);
 }
 .dock-jump-btn {
   color: var(--muted);
   font-weight: 500;
 }
 .dock-jump-btn:hover {
-  color: var(--text);
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.12);
 }
 
 /* ==================== TACTILE CAMERA NAVIGATION RAIL ==================== */
@@ -1493,7 +1515,7 @@ input[type="range"]::-moz-range-thumb {
   .brand-badge { width: 28px; height: 28px; font-size: 9.5px; border-radius: 7px; }
   .identity { gap: 7px; flex: 1 1 auto; min-width: 0; }
   .identity h1 { font-size: 13px; }
-  .device-pill { display: none; }
+  .device-pill, .ver-pill { display: none; }
   .identity p { font-size: 10px; max-width: 100%; }
 
   .perf-pill {

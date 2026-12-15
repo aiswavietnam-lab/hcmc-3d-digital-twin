@@ -10,7 +10,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <title>TP.HCM 3D · Bản Sao Số Kiến Trúc Đô Thị</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230a1626'/><rect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2338bdf8' stroke-opacity='0.45' stroke-width='2'/><text x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='21' fill='%23e2f1ff'>HCM</text></svg>">
-  <link rel="stylesheet" href="./css/style.css?v=20261215a">
+  <link rel="stylesheet" href="./css/style.css?v=20261215b">
 </head>
 <body>
   <main id="viewport-container" aria-label="Khung cảnh 3D TP.HCM"></main>
@@ -23,6 +23,7 @@
         <div class="identity-text">
           <div class="title-row">
             <h1>TP.HCM <span>3D</span></h1>
+            <span class="ver-pill" title="Phiên bản đồ họa v3.19">v3.19</span>
             <span id="device-badge" class="device-pill" title="Chế độ thiết bị tự động nhận diện">PC</span>
           </div>
           <p id="subtitle-status">Đang khởi tạo không gian 3D…</p>
@@ -122,19 +123,19 @@
   <!-- Thanh truy cập nhanh Ánh sáng & Điểm đến nổi bật (Bottom-Center Quick Dock) -->
   <nav id="quick-dock" class="quick-dock glass-panel" aria-label="Truy cập nhanh khung cảnh và điểm đến">
     <div class="dock-group mood-group" role="group" aria-label="Khung cảnh thời gian">
-      <button class="dock-mood-btn" data-minutes="370" data-fog="14" data-night="12" type="button" title="Bình minh 06:10 (Phím 1)">
+      <button class="dock-mood-btn mood-dawn" data-minutes="370" data-fog="14" data-night="12" type="button" title="Bình minh 06:10 (Phím 1)">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 2v3M4.93 10.93l2.12 2.12M2 18h20M19.07 10.93l-2.12 2.12M8 18a4 4 0 0 1 8 0"/></svg>
         <span>Bình minh</span>
       </button>
-      <button class="dock-mood-btn" data-minutes="630" data-fog="7" data-night="0" type="button" title="Nắng Sài Gòn 10:30 (Phím 2)">
+      <button class="dock-mood-btn mood-day active" data-minutes="570" data-fog="8" data-night="12" type="button" title="Nắng Sài Gòn 09:30 (Phím 2)">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
-        <span>Nắng trưa</span>
+        <span>Nắng trong</span>
       </button>
-      <button class="dock-mood-btn active" data-minutes="1000" data-fog="11" data-night="34" type="button" title="Hoàng hôn Sông SG 16:40 (Phím 3)">
+      <button class="dock-mood-btn mood-sunset" data-minutes="1000" data-fog="11" data-night="34" type="button" title="Hoàng hôn Sông SG 16:40 (Phím 3)">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 10V2m-7.07 8.93 1.41 1.41M19.07 10.93l-1.41 1.41M2 18h20M8 18a4 4 0 0 1 8 0M6 22h12"/></svg>
         <span>Hoàng hôn</span>
       </button>
-      <button class="dock-mood-btn" data-minutes="1230" data-fog="18" data-night="95" type="button" title="Đêm CBD Lên Đèn 20:30 (Phím 4)">
+      <button class="dock-mood-btn mood-night" data-minutes="1230" data-fog="18" data-night="95" type="button" title="Đêm CBD Lên Đèn 20:30 (Phím 4)">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <span>Đêm CBD</span>
       </button>
@@ -143,6 +144,7 @@
     <div class="island-divider desktop-tablet-only" aria-hidden="true"></div>
 
     <div class="dock-group jump-group desktop-tablet-only" role="group" aria-label="Điểm đến nổi bật">
+      <button class="dock-jump-btn" data-x="820" data-z="460" data-dist="1220" data-y="26" type="button">Bạch Đằng</button>
       <button class="dock-jump-btn" data-x="250" data-z="420" data-dist="1050" data-y="22" type="button">Quận 1</button>
       <button class="dock-jump-btn" data-x="2395" data-z="-1620" data-dist="980" data-y="110" type="button">Landmark 81</button>
       <button class="dock-jump-btn" data-x="1480" data-z="120" data-dist="1180" data-y="20" type="button">Thủ Thiêm</button>
@@ -251,9 +253,9 @@
         <div class="time-card">
           <div class="time-heading">
             <label for="time-slider">Giờ Mặt trời TP.HCM (UTC+7)</label>
-            <output id="time-value">16:40</output>
+            <output id="time-value">09:30</output>
           </div>
-          <input id="time-slider" type="range" min="0" max="1439" value="1000" step="1">
+          <input id="time-slider" type="range" min="0" max="1439" value="570" step="1">
           <div class="row-between">
             <button id="timelapse-btn" class="small-btn" type="button">▶ Tua ngày đêm</button>
             <span id="shadow-res-label" class="muted">Bóng đổ thực 2048px</span>
@@ -263,19 +265,19 @@
         <h3>Khung cảnh thời tiết Sài Gòn</h3>
         <div class="preset-grid">
           <button class="preset-btn" data-minutes="370" data-fog="14" data-night="12" type="button"><strong>Bình minh</strong><small>06:10 · Sương sớm</small></button>
-          <button class="preset-btn" data-minutes="630" data-fog="7" data-night="0" type="button"><strong>Nắng Sài Gòn</strong><small>10:30 · Trong trẻo</small></button>
-          <button class="preset-btn active" data-minutes="1000" data-fog="11" data-night="34" type="button"><strong>Hoàng hôn Sông SG</strong><small>16:40 · Phản chiếu</small></button>
+          <button class="preset-btn active" data-minutes="570" data-fog="8" data-night="12" type="button"><strong>Nắng Sài Gòn</strong><small>09:30 · Trong trẻo</small></button>
+          <button class="preset-btn" data-minutes="1000" data-fog="11" data-night="34" type="button"><strong>Hoàng hôn Sông SG</strong><small>16:40 · Phản chiếu</small></button>
           <button class="preset-btn" data-minutes="1230" data-fog="18" data-night="95" type="button"><strong>Đêm CBD Lên Đèn</strong><small>20:30 · Rực sáng</small></button>
         </div>
 
         <h3>Khí quyển, Đèn đêm &amp; Camera</h3>
         <div class="range-row">
-          <div class="row-between-tight"><label for="fog-slider">Độ mù khí quyển xa</label><span id="fog-val" class="val-chip">11%</span></div>
-          <input id="fog-slider" type="range" min="0" max="100" value="11">
+          <div class="row-between-tight"><label for="fog-slider">Độ mù khí quyển xa</label><span id="fog-val" class="val-chip">8%</span></div>
+          <input id="fog-slider" type="range" min="0" max="100" value="8">
         </div>
         <div class="range-row">
-          <div class="row-between-tight"><label for="night-slider">Cường độ đèn cao ốc &amp; cầu đêm</label><span id="night-val" class="val-chip">34%</span></div>
-          <input id="night-slider" type="range" min="0" max="100" value="34">
+          <div class="row-between-tight"><label for="night-slider">Cường độ đèn cao ốc &amp; cầu đêm</label><span id="night-val" class="val-chip">12%</span></div>
+          <input id="night-slider" type="range" min="0" max="100" value="12">
         </div>
         <div class="range-row">
           <div class="row-between-tight"><label for="damping-slider">Độ mượt quán tính Camera</label><span id="damping-val" class="val-chip">Chuẩn</span></div>
@@ -405,10 +407,10 @@
     </div>
   </div>
 
-  <script src="./js/vendor/three.min.js?v=20261215a"></script>
-  <script src="./js/vendor/GLTFLoader.js?v=20261215a"></script>
-  <script src="./js/vendor/DRACOLoader.js?v=20261215a"></script>
-  <script src="./js/pbr_studio_engine.js?v=20261215a"></script>
-  <script src="./js/hcmc_viewer.js?v=20261215a"></script>
+  <script src="./js/vendor/three.min.js?v=20261215b"></script>
+  <script src="./js/vendor/GLTFLoader.js?v=20261215b"></script>
+  <script src="./js/vendor/DRACOLoader.js?v=20261215b"></script>
+  <script src="./js/pbr_studio_engine.js?v=20261215b"></script>
+  <script src="./js/hcmc_viewer.js?v=20261215b"></script>
 </body>
 </html>

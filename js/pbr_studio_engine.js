@@ -192,10 +192,10 @@
     const col = [];
 
     const foliagePalette = [
-      [0.14, 0.35, 0.19], // Sao Den
-      [0.21, 0.45, 0.22], // Me Tay
-      [0.25, 0.48, 0.24], // Co Dau
-      [0.16, 0.39, 0.27], // Ban Duoc
+      [0.13, 0.31, 0.17], // Sao Den
+      [0.19, 0.39, 0.20], // Me Tay
+      [0.15, 0.35, 0.22], // Co Dau
+      [0.23, 0.43, 0.22], // Ban Duoc
     ];
     const fc = foliagePalette[spIndex % 4];
     const tc = [0.27, 0.20, 0.14];
@@ -255,7 +255,7 @@
       return tex;
     }
 
-    // 1. Dynamic Procedural Rayleigh/Mie Sky Dome (10.77°N) + Volumetric-feel Cloud Layer + Native PMREM IBL
+    // 1. Dynamic Procedural Rayleigh/Mie Optical Sky + Multi-Layer 3D Perspective Clouds + Stars + PMREM IBL
     const skyCanvas = document.createElement('canvas');
     skyCanvas.width = 512;
     skyCanvas.height = 256;
@@ -264,59 +264,137 @@
     skyTex.mapping = THREE.EquirectangularReflectionMapping;
     skyTex.encoding = THREE.sRGBEncoding;
 
-    const visibleSkyMat = new THREE.MeshBasicMaterial({
-      map: skyTex,
+    const skyShaderUniforms = {
+      uSunDir: { value: new THREE.Vector3(0.42, 0.72, 0.35).normalize() },
+      uSkyTop: { value: new THREE.Color(0x1f62b8) },
+      uSkyHor: { value: new THREE.Color(0xd2ecfc) },
+      uSkyGnd: { value: new THREE.Color(0x6b8aa6) },
+      uDayFactor: { value: 0.88 },
+      uGoldenBlend: { value: 0.0 },
+      uNightFactor: { value: 0.15 },
+      uSkyTime: { value: 0.0 },
+      uAtmosSky: { value: 1.0 },
+    };
+
+    const visibleSkyMat = new THREE.ShaderMaterial({
+      uniforms: skyShaderUniforms,
       side: THREE.BackSide,
       depthWrite: false,
       fog: false,
+      vertexShader: [
+        'varying vec3 vSkyLocalDir;',
+        'void main() {',
+        '  vSkyLocalDir = normalize(position);',
+        '  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);',
+        '}',
+      ].join('\n'),
+      fragmentShader: [
+        'varying vec3 vSkyLocalDir;',
+        'uniform vec3 uSunDir;',
+        'uniform vec3 uSkyTop;',
+        'uniform vec3 uSkyHor;',
+        'uniform vec3 uSkyGnd;',
+        'uniform float uDayFactor;',
+        'uniform float uGoldenBlend;',
+        'uniform float uNightFactor;',
+        'uniform float uSkyTime;',
+        'uniform float uAtmosSky;',
+        '',
+        'float sHash(vec2 p) {',
+        '  p = fract(p * vec2(123.34, 456.21));',
+        '  p += dot(p, p + 45.32);',
+        '  return fract(p.x * p.y);',
+        '}',
+        'float sNoise(vec2 p) {',
+        '  vec2 i = floor(p);',
+        '  vec2 f = fract(p);',
+        '  vec2 u = f * f * (3.0 - 2.0 * f);',
+        '  return mix(',
+        '    mix(sHash(i), sHash(i + vec2(1.0, 0.0)), u.x),',
+        '    mix(sHash(i + vec2(0.0, 1.0)), sHash(i + vec2(1.0, 1.0)), u.x),',
+        '    u.y',
+        '  );',
+        '}',
+        'float sFbm(vec2 p) {',
+        '  float v = 0.0;',
+        '  float a = 0.5;',
+        '  mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);',
+        '  for (int i = 0; i < 4; i++) {',
+        '    v += a * sNoise(p);',
+        '    p = rot * p * 2.04 + vec2(17.1, 31.7);',
+        '    a *= 0.5;',
+        '  }',
+        '  return v;',
+        '}',
+        '',
+        'void main() {',
+        '  vec3 dir = normalize(vSkyLocalDir);',
+        '  float elev = dir.y;',
+        '  float up = clamp(elev, 0.0, 1.0);',
+        '  float down = clamp(-elev, 0.0, 1.0);',
+        '',
+        '  vec3 zenCol = mix(vec3(0.025, 0.055, 0.125), mix(vec3(0.09, 0.34, 0.76), vec3(0.16, 0.34, 0.62), uGoldenBlend), pow(uDayFactor, 0.82));',
+        '  vec3 midCol = mix(vec3(0.045, 0.095, 0.19), mix(vec3(0.28, 0.60, 0.90), vec3(0.68, 0.55, 0.64), uGoldenBlend), pow(uDayFactor, 0.85));',
+        '  vec3 horCol = mix(vec3(0.075, 0.135, 0.24), mix(vec3(0.76, 0.89, 0.98), vec3(0.98, 0.68, 0.44), uGoldenBlend), pow(uDayFactor, 0.75));',
+        '',
+        '  vec3 skyCol = mix(horCol, midCol, smoothstep(0.0, 0.22, up));',
+        '  skyCol = mix(skyCol, zenCol, smoothstep(0.16, 0.78, up));',
+        '  if (elev < 0.0) {',
+        '    skyCol = mix(horCol, uSkyGnd * 0.78, smoothstep(0.0, 0.25, down));',
+        '  }',
+        '',
+        '  vec3 sunN = normalize(uSunDir);',
+        '  float sunCos = max(dot(dir, sunN), 0.0);',
+        '  float sunVis = smoothstep(0.05, 0.45, uDayFactor);',
+        '  vec3 sunWarm = mix(vec3(1.0, 0.95, 0.85), vec3(1.0, 0.58, 0.24), uGoldenBlend);',
+        '  skyCol += sunWarm * (pow(sunCos, 9.0) * 0.24 + pow(sunCos, 64.0) * 0.45 + pow(sunCos, 380.0) * 0.95) * sunVis;',
+        '',
+        '  if (uNightFactor > 0.12 && elev > 0.01) {',
+        '    float nStr = smoothstep(0.12, 0.65, uNightFactor) * (1.0 - smoothstep(0.15, 0.65, uDayFactor));',
+        '    vec2 starGrid = floor((dir.xz / (elev + 0.35)) * 220.0);',
+        '    float starSeed = sHash(starGrid);',
+        '    float starDot = step(0.9945, starSeed) * smoothstep(0.05, 0.35, elev);',
+        '    skyCol += vec3(0.82, 0.90, 1.0) * starDot * nStr * 0.78;',
+        '    float cityGlow = exp(-abs(elev) * 14.0) * (0.55 + 0.45 * sNoise(dir.xz * 3.0));',
+        '    skyCol += vec3(0.24, 0.16, 0.10) * cityGlow * nStr;',
+        '  }',
+        '',
+        '  if (uAtmosSky > 0.5 && elev > 0.003) {',
+        '    vec2 cUv = (dir.xz / (elev + 0.24)) * 0.85 + vec2(uSkyTime * 0.012, uSkyTime * 0.005);',
+        '    vec2 warp = vec2(sFbm(cUv * 0.55 + vec2(3.1, 7.4)), sFbm(cUv * 0.55 + vec2(8.6, 2.3)));',
+        '    float cDens = sFbm(cUv + warp * 0.52);',
+        '    float cFine = sFbm(cUv * 2.15 - vec2(uSkyTime * 0.008, 0.0));',
+        '    float cov = smoothstep(0.37, 0.69, cDens * 0.75 + cFine * 0.25);',
+        '    float litSample = sFbm(cUv + warp * 0.52 + sunN.xz * 0.14);',
+        '    float selfShadow = clamp(0.62 + (cDens - litSample) * 2.2, 0.32, 1.15);',
+        '    vec3 cloudLit = mix(vec3(0.14, 0.20, 0.30), mix(vec3(1.0, 1.0, 1.0), vec3(1.0, 0.78, 0.56), uGoldenBlend), pow(uDayFactor, 0.75));',
+        '    vec3 cloudShade = mix(vec3(0.06, 0.10, 0.18), mix(vec3(0.62, 0.73, 0.86), vec3(0.56, 0.44, 0.54), uGoldenBlend), pow(uDayFactor, 0.75));',
+        '    vec3 cloudCol = mix(cloudShade, cloudLit, selfShadow);',
+        '    cloudCol += sunWarm * pow(sunCos, 14.0) * 0.35 * sunVis * (1.0 - cov * 0.45);',
+        '    float horizonFade = smoothstep(0.003, 0.042, elev) * (1.0 - smoothstep(0.75, 0.99, elev) * 0.35);',
+        '    float cloudVis = cov * horizonFade * mix(0.30, 0.94, clamp(uDayFactor + uGoldenBlend * 0.35, 0.0, 1.0));',
+        '    skyCol = mix(skyCol, cloudCol, cloudVis);',
+        '  }',
+        '',
+        '  gl_FragColor = vec4(skyCol, 1.0);',
+        '}',
+      ].join('\n'),
     });
-    const visibleSkyDome = new THREE.Mesh(new THREE.SphereGeometry(38000, 32, 20), visibleSkyMat);
+    const visibleSkyDome = new THREE.Mesh(new THREE.SphereGeometry(38000, 40, 24), visibleSkyMat);
     visibleSkyDome.frustumCulled = false;
     visibleSkyDome.renderOrder = -10;
     scene.add(visibleSkyDome);
 
-    // Lightweight Drifting Tropical Cloud Stratum Dome (0 network fetch, 1 draw call)
-    const cloudCanvas = document.createElement('canvas');
-    cloudCanvas.width = 512;
-    cloudCanvas.height = 256;
-    const cloudCtx = cloudCanvas.getContext('2d');
-    const cloudImg = cloudCtx.createImageData(512, 256);
-    for (let py = 0; py < 256; py++) {
-      const vNorm = py / 255;
-      const bandWeight = Math.max(0, 1 - Math.abs(vNorm - 0.34) / 0.16);
-      const bandSmooth = bandWeight * bandWeight * (3 - 2 * bandWeight);
-      for (let px = 0; px < 512; px++) {
-        const uNorm = px / 512;
-        const ax = Math.cos(uNorm * Math.PI * 2);
-        const az = Math.sin(uNorm * Math.PI * 2);
-        let n = 0;
-        n += 0.55 * (0.5 + 0.5 * Math.sin(ax * 3.1 + az * 2.4 + vNorm * 9.0) * Math.cos(az * 3.7 - ax * 1.9));
-        n += 0.30 * (0.5 + 0.5 * Math.sin(ax * 7.3 - az * 6.1 + vNorm * 18.0));
-        n += 0.15 * (0.5 + 0.5 * Math.cos(ax * 13.7 + az * 11.3 - vNorm * 28.0));
-        const alpha = Math.max(0, Math.min(255, Math.round(Math.max(0, (n - 0.50) * 2.15) * bandSmooth * 175)));
-        const idx = (py * 512 + px) * 4;
-        cloudImg.data[idx] = 255;
-        cloudImg.data[idx + 1] = 252;
-        cloudImg.data[idx + 2] = 248;
-        cloudImg.data[idx + 3] = alpha;
-      }
-    }
-    cloudCtx.putImageData(cloudImg, 0, 0);
-    const cloudTex = new THREE.CanvasTexture(cloudCanvas);
-    cloudTex.wrapS = THREE.RepeatWrapping;
-    cloudTex.encoding = THREE.sRGBEncoding;
+    // Lightweight dummy cloudDome reference kept synced for backward compatibility
     const cloudMat = new THREE.MeshBasicMaterial({
-      map: cloudTex,
-      side: THREE.BackSide,
-      transparent: true,
-      opacity: 0.42,
-      depthWrite: false,
-      fog: true,
       color: new THREE.Color(0xffffff),
+      transparent: true,
+      opacity: 0.0,
+      depthWrite: false,
     });
-    const cloudDome = new THREE.Mesh(new THREE.SphereGeometry(36500, 28, 16), cloudMat);
+    const cloudDome = new THREE.Mesh(new THREE.SphereGeometry(36500, 12, 8), cloudMat);
+    cloudDome.visible = false;
     cloudDome.frustumCulled = false;
-    cloudDome.renderOrder = -9;
     scene.add(cloudDome);
 
     // Selective Iconic Night Beacons (0% impact in daytime; soft additive glow on Ba Son Bridge & supertall spires at night)
@@ -524,8 +602,8 @@
           '#include <map_fragment>',
           `#include <map_fragment>
           if (uContactAoEnabled > 0.5) {
-            float contactAo = mix(0.64, 1.0, smoothstep(0.0, 6.5, vWallHeightM));
-            float topAccent = mix(0.95, 1.04, smoothstep(8.0, 48.0, vWallHeightM));
+            float contactAo = mix(0.56, 1.0, smoothstep(0.0, 8.5, vWallHeightM));
+            float topAccent = mix(0.92, 1.12, smoothstep(10.0, 56.0, vWallHeightM));
             diffuseColor.rgb *= contactAo * topAccent;
           }`
         );
@@ -535,7 +613,7 @@
       sharedWallMats[arch] = wallMat;
     });
 
-    // Shared Animated Saigon River PBR Water Material (Linear HDR Shader + Fresnel + Deep Night + Anti-Z-Fighting)
+    // Shared Animated Saigon River PBR Water Material (Non-periodic FBM Domain-Warped Ripples, Zero Diagonal Stripes!)
     const waterNormalTex = loadRepeatTex('./assets/pbr/water_normal.png', false);
     const waterUniforms = {
       uWaterTime: { value: 0.0 },
@@ -548,11 +626,9 @@
     const sharedWaterMat = new THREE.MeshStandardMaterial({
       name: 'STUDIO_SAIGON_RIVER_WATER',
       color: new THREE.Color(0x164652),
-      normalMap: waterNormalTex,
-      normalScale: new THREE.Vector2(0.75, 0.75),
-      roughness: 0.14,
-      metalness: 0.38,
-      envMapIntensity: 1.25,
+      roughness: 0.11,
+      metalness: 0.42,
+      envMapIntensity: 1.45,
       polygonOffset: true,
       polygonOffsetFactor: -2,
       polygonOffsetUnits: -2,
@@ -570,7 +646,7 @@
         '#include <worldpos_vertex>\n  vWaterWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;'
       );
 
-      shader.fragmentShader = [
+      const waterNoiseHeader = [
         'varying vec3 vWaterWorldPos;',
         'uniform float uWaterTime;',
         'uniform float uWaterNightFactor;',
@@ -578,111 +654,137 @@
         'uniform vec3 uWaterSunDir;',
         'uniform vec3 uWaterSkyColor;',
         'uniform float uWaterEnabled;',
-      ].join('\n') + '\n' + shader.fragmentShader.replace(
+        'float wHash2(vec2 p) {',
+        '  p = fract(p * vec2(127.1, 311.7));',
+        '  p += dot(p, p + 34.23);',
+        '  return fract(p.x * p.y);',
+        '}',
+        'float wNoise2(vec2 p) {',
+        '  vec2 i = floor(p);',
+        '  vec2 f = fract(p);',
+        '  vec2 u = f * f * (3.0 - 2.0 * f);',
+        '  return mix(',
+        '    mix(wHash2(i), wHash2(i + vec2(1.0, 0.0)), u.x),',
+        '    mix(wHash2(i + vec2(0.0, 1.0)), wHash2(i + vec2(1.0, 1.0)), u.x),',
+        '    u.y',
+        '  );',
+        '}',
+        'float wFbm3(vec2 p) {',
+        '  float s = 0.0;',
+        '  float a = 0.5;',
+        '  mat2 rotW = mat2(0.80, -0.60, 0.60, 0.80);',
+        '  for (int i = 0; i < 3; i++) {',
+        '    s += a * wNoise2(p);',
+        '    p = rotW * p * 2.07 + vec2(11.3, 27.9);',
+        '    a *= 0.5;',
+        '  }',
+        '  return s;',
+        '}',
+      ].join('\n');
+
+      shader.fragmentShader = waterNoiseHeader + '\n' + shader.fragmentShader.replace(
         '#include <normal_fragment_maps>',
         `#include <normal_fragment_maps>
         if (uWaterEnabled > 0.5) {
           vec2 wp = vWaterWorldPos.xz;
           float camDistW = length(cameraPosition - vWaterWorldPos);
-          float macroFade = 1.0 - smoothstep(520.0, 2200.0, camDistW);
-          float microFade = 1.0 - smoothstep(140.0, 620.0, camDistW);
+          float macroFade = 1.0 - smoothstep(480.0, 2600.0, camDistW);
+          float microFade = 1.0 - smoothstep(120.0, 720.0, camDistW);
           float tW = uWaterTime;
-          float wM1 = dot(wp, vec2(0.115, 0.155)) + tW * 1.15;
-          float wM2 = dot(wp, vec2(-0.185, 0.125)) - tW * 0.95;
-          float wM3 = dot(wp, vec2(0.085, -0.215)) + tW * 1.35;
-          vec2 macroGrad = vec2(
-            sin(wM1) * 0.55 + cos(wM2) * 0.45 + sin(wM3) * 0.30,
-            cos(wM1 * 1.09 + 0.6) * 0.55 - sin(wM2 * 0.93) * 0.45 + cos(wM3 * 1.14) * 0.30
-          ) * (0.048 * macroFade);
-          float wS1 = dot(wp, vec2(0.58, 0.74)) + tW * 2.15;
-          float wS2 = dot(wp, vec2(-0.82, 0.51)) - tW * 1.85;
-          vec2 microGrad = vec2(
-            sin(wS1) + 0.65 * cos(wS2),
-            cos(wS1 * 1.12) - 0.65 * sin(wS2 * 0.89)
-          ) * (0.042 * microFade);
-          normal = normalize(normal + vec3(macroGrad.x + microGrad.x, 0.0, macroGrad.y + microGrad.y));
+          vec2 warpW = vec2(
+            wFbm3(wp * 0.024 + vec2(tW * 0.07, -tW * 0.05)),
+            wFbm3(wp * 0.024 + vec2(-tW * 0.06, tW * 0.08) + vec2(4.7, 9.2))
+          );
+          vec2 pBase = wp * 0.068 + warpW * 1.45 + vec2(tW * 0.11, tW * 0.06);
+          float h0 = wFbm3(pBase);
+          float hX = wFbm3(pBase + vec2(0.085, 0.0));
+          float hZ = wFbm3(pBase + vec2(0.0, 0.085));
+          vec2 gradM = vec2(h0 - hX, h0 - hZ) * (1.85 * macroFade);
+          vec2 pMicro = wp * 0.29 - warpW * 0.85 + vec2(-tW * 0.19, tW * 0.15);
+          float wMicro0 = wNoise2(pMicro);
+          float wMicroX = wNoise2(pMicro + vec2(0.18, 0.0));
+          float wMicroZ = wNoise2(pMicro + vec2(0.0, 0.18));
+          vec2 gradS = vec2(wMicro0 - wMicroX, wMicro0 - wMicroZ) * (0.95 * microFade);
+          normal = normalize(normal + vec3(gradM.x + gradS.x, 0.0, gradM.y + gradS.y));
         }`
       ).replace(
         '#include <tonemapping_fragment>',
         `if (uWaterEnabled > 0.5) {
           vec3 viewDirW = normalize(cameraPosition - vWaterWorldPos);
           float camDistF = length(cameraPosition - vWaterWorldPos);
-          float macroFadeF = 1.0 - smoothstep(520.0, 2200.0, camDistF);
-          float microFadeF = 1.0 - smoothstep(140.0, 620.0, camDistF);
+          float macroFadeF = 1.0 - smoothstep(480.0, 2600.0, camDistF);
           vec2 wpF = vWaterWorldPos.xz;
           float tF = uWaterTime;
-          float wfM1 = dot(wpF, vec2(0.118, 0.152)) + tF * 1.15;
-          float wfM2 = dot(wpF, vec2(-0.182, 0.128)) - tF * 0.95;
-          float wfS1 = dot(wpF, vec2(0.61, 0.72)) + tF * 2.10;
-          float wfS2 = dot(wpF, vec2(-0.79, 0.54)) - tF * 1.75;
           float dayW = clamp(uWaterDayFactor, 0.0, 1.0);
-          float macroAmp = mix(0.032, 0.052, dayW) * macroFadeF;
-          float microAmp = mix(0.022, 0.044, dayW) * microFadeF;
-          vec2 slopeW = vec2(
-            (sin(wfM1) + 0.65 * cos(wfM2)) * macroAmp + (sin(wfS1) + 0.55 * cos(wfS2)) * microAmp,
-            (cos(wfM1 * 1.08) - 0.65 * sin(wfM2 * 0.92)) * macroAmp + (cos(wfS1 * 1.13) - 0.55 * sin(wfS2 * 0.91)) * microAmp
-          );
-          vec3 waveN = normalize(vec3(slopeW.x, 1.0, slopeW.y));
-          float ndv = clamp(dot(waveN, viewDirW), 0.0, 1.0);
-          float fresnel = pow(1.0 - ndv, 3.4);
 
-          float channelMask = smoothstep(160.0, 950.0, abs(wpF.x - 1060.0));
-          float waveCrest = clamp(0.5 + (slopeW.x + slopeW.y) * 5.2, 0.0, 1.0);
-          vec3 deepRiverDay = vec3(0.016, 0.050, 0.066);
-          vec3 siltDay = vec3(0.044, 0.076, 0.068);
-          vec3 riverDayCol = mix(deepRiverDay, siltDay, channelMask * 0.45) * mix(0.88, 1.14, waveCrest);
+          vec2 warpF = vec2(
+            wFbm3(wpF * 0.024 + vec2(tF * 0.07, -tF * 0.05)),
+            wFbm3(wpF * 0.024 + vec2(-tF * 0.06, tF * 0.08) + vec2(4.7, 9.2))
+          );
+          float swell = wFbm3(wpF * 0.048 + warpF * 1.35 + vec2(tF * 0.08, 0.0));
+          float fineR = wFbm3(wpF * 0.21 - warpF * 0.75 + vec2(-tF * 0.15, tF * 0.11));
+          float dxW = (swell - wFbm3(wpF * 0.048 + warpF * 1.35 + vec2(0.10, 0.0))) * 2.2;
+          float dzW = (swell - wFbm3(wpF * 0.048 + warpF * 1.35 + vec2(0.0, 0.10))) * 2.2;
+          float ampW = mix(0.32, 0.52, dayW) * max(macroFadeF, 0.25);
+          vec3 waveN = normalize(vec3(dxW * ampW, 1.0, dzW * ampW));
+
+          float ndv = clamp(dot(waveN, viewDirW), 0.0, 1.0);
+          float fresnel = pow(1.0 - ndv, 3.0);
+
+          float channelMask = smoothstep(140.0, 920.0, abs(wpF.x - 1060.0));
+          vec3 deepRiverDay = vec3(0.014, 0.054, 0.078);
+          vec3 siltDay = vec3(0.044, 0.082, 0.074);
+          vec3 riverDayCol = mix(deepRiverDay, siltDay, channelMask * 0.42) * mix(0.84, 1.18, swell);
 
           vec3 deepRiverNight = vec3(0.003, 0.010, 0.024);
-          vec3 nightMidWater = vec3(0.006, 0.018, 0.036);
-          vec3 riverNightCol = mix(deepRiverNight, nightMidWater, waveCrest * 0.65);
+          vec3 nightMidWater = vec3(0.007, 0.020, 0.042);
+          vec3 riverNightCol = mix(deepRiverNight, nightMidWater, swell * 0.75);
           vec3 baseRiver = mix(riverNightCol, riverDayCol, dayW);
 
-          vec3 nightSkyRefl = mix(vec3(0.008, 0.022, 0.048), uWaterSkyColor * 0.30, 0.35);
-          vec3 daySkyRefl = mix(uWaterSkyColor * 0.48, uWaterSkyColor * 0.72, fresnel);
+          vec3 nightSkyRefl = mix(vec3(0.010, 0.026, 0.058), uWaterSkyColor * 0.34, 0.42);
+          vec3 daySkyRefl = mix(uWaterSkyColor * 0.54, uWaterSkyColor * 0.84, fresnel);
           vec3 skyRefl = mix(nightSkyRefl, daySkyRefl, dayW);
-          vec3 targetWater = mix(baseRiver, skyRefl, fresnel * mix(0.58, 0.78, dayW));
-          gl_FragColor.rgb = mix(gl_FragColor.rgb, targetWater, mix(0.76, 0.56, dayW));
+          vec3 targetWater = mix(baseRiver, skyRefl, fresnel * mix(0.64, 0.84, dayW));
+          gl_FragColor.rgb = mix(gl_FragColor.rgb, targetWater, mix(0.84, 0.68, dayW));
 
           vec3 sunDirN = normalize(uWaterSunDir);
           vec3 halfV = normalize(sunDirN + viewDirW);
           float ndh = max(dot(waveN, halfV), 0.0);
-          float sunCore = pow(ndh, 210.0);
-          float sunHalo = pow(ndh, 32.0);
+          float sunCore = pow(ndh, 190.0);
+          float sunHalo = pow(ndh, 28.0);
           float sunVis = dayW * (1.0 - uWaterNightFactor * 0.85);
-          gl_FragColor.rgb += vec3(1.0, 0.93, 0.78) * (sunCore * 0.95 + sunHalo * 0.16) * sunVis;
+          gl_FragColor.rgb += vec3(1.0, 0.94, 0.80) * (sunCore * 0.90 + sunHalo * 0.14) * sunVis;
 
           if (uWaterNightFactor > 0.08) {
             float nightStr = smoothstep(0.08, 0.45, uWaterNightFactor);
-            float nGlint1 = 0.5 + 0.5 * sin(wpF.x * 0.19 + wpF.y * 0.27 + tF * 1.15);
-            float nGlint2 = 0.5 + 0.5 * cos(wpF.x * -0.29 + wpF.y * 0.21 - tF * 0.95);
-            float nGlint3 = 0.5 + 0.5 * sin((wpF.x - wpF.y) * 0.43 + slopeW.x * 18.0 + tF * 1.55);
-            float microSparkle = pow(nGlint1 * nGlint2, 1.6) * 0.55 + pow(nGlint3, 4.0) * 0.45;
-            float softShimmer = mix(0.28, 0.25 + microSparkle * 0.75, max(macroFadeF, 0.2));
+            float sparkleOrg = pow(clamp(fineR * 0.68 + swell * 0.38, 0.0, 1.0), 2.8);
+            float softOrganic = mix(0.24, 0.26 + sparkleOrg * 0.95, max(macroFadeF, 0.22));
 
-            float q1Shore = exp(-abs(wpF.x - 920.0) * 0.0022) * smoothstep(2200.0, 900.0, abs(wpF.y - 450.0));
-            float ttShore = exp(-abs(wpF.x - 1380.0) * 0.0020) * smoothstep(2200.0, 900.0, abs(wpF.y - 350.0));
-            float bridgeGlow = exp(-abs(wpF.y) * 0.0085) * 0.85
-              + exp(-abs(wpF.y + 700.0) * 0.0075) * 0.70
-              + exp(-abs(wpF.y + 2132.0) * 0.0065) * 0.65
-              + exp(-abs(wpF.y - 3845.0) * 0.0055) * 0.75;
-            float shoreMask = clamp(q1Shore * 0.95 + ttShore * 0.65 + bridgeGlow * 0.85, 0.0, 1.35);
+            float q1Shore = exp(-abs(wpF.x - 920.0) * 0.0020) * smoothstep(2300.0, 850.0, abs(wpF.y - 450.0));
+            float ttShore = exp(-abs(wpF.x - 1380.0) * 0.0018) * smoothstep(2300.0, 850.0, abs(wpF.y - 350.0));
+            float bridgeGlow = exp(-abs(wpF.y) * 0.0075) * 0.85
+              + exp(-abs(wpF.y + 700.0) * 0.0068) * 0.72
+              + exp(-abs(wpF.y + 2132.0) * 0.0058) * 0.65
+              + exp(-abs(wpF.y - 3845.0) * 0.0052) * 0.75;
+            float shoreMask = clamp(q1Shore * 0.98 + ttShore * 0.68 + bridgeGlow * 0.88, 0.0, 1.45);
 
-            vec3 warmCity = vec3(1.0, 0.74, 0.38);
-            vec3 coolCity = vec3(0.38, 0.72, 1.0);
-            vec3 cityTint = mix(coolCity, warmCity, clamp(0.35 + nGlint1 * 0.55, 0.0, 1.0));
-            gl_FragColor.rgb += cityTint * (nightStr * shoreMask * softShimmer * (0.042 + 0.075 * fresnel));
+            float hueMix = clamp(wFbm3(wpF * 0.015 + vec2(1.9, 6.4)), 0.0, 1.0);
+            vec3 warmCity = mix(vec3(1.0, 0.70, 0.32), vec3(0.95, 0.36, 0.45), smoothstep(0.65, 0.92, hueMix));
+            vec3 coolCity = vec3(0.32, 0.72, 1.0);
+            vec3 cityTint = mix(coolCity, warmCity, smoothstep(0.25, 0.75, swell));
+            gl_FragColor.rgb += cityTint * (nightStr * shoreMask * softOrganic * (0.048 + 0.088 * fresnel));
 
             vec3 moonDir = normalize(vec3(-0.35, 0.42, -0.55));
             vec3 moonHalf = normalize(moonDir + viewDirW);
-            float moonSpec = pow(max(dot(waveN, moonHalf), 0.0), 96.0) * 0.14
-              + pow(max(dot(waveN, moonHalf), 0.0), 18.0) * 0.022;
-            gl_FragColor.rgb += vec3(0.42, 0.62, 0.95) * (nightStr * moonSpec * (0.55 + 0.45 * softShimmer));
+            float moonSpec = pow(max(dot(waveN, moonHalf), 0.0), 84.0) * 0.16
+              + pow(max(dot(waveN, moonHalf), 0.0), 18.0) * 0.025;
+            gl_FragColor.rgb += vec3(0.45, 0.66, 0.98) * (nightStr * moonSpec * (0.55 + 0.45 * softOrganic));
           }
         }
         #include <tonemapping_fragment>`
       );
     };
-    sharedWaterMat.customProgramCacheKey = () => 'hcmc-saigon-water-v5';
+    sharedWaterMat.customProgramCacheKey = () => 'hcmc-saigon-water-v6';
     sharedWaterMat.userData = { isStudioShared: true };
 
     // Shared Materials for 3D Traffic Detail Tiles (TF_<TILE_ID>.glb)
@@ -804,6 +906,45 @@
       uWindEnabled: { value: 1.0 },
     };
 
+    function sanitizeTreeAtlasTexture(tex) {
+      if (!tex || !tex.image || (tex.userData && tex.userData._greenSanitized)) return;
+      const img = tex.image;
+      const w = img.width || img.naturalWidth || 0;
+      const h = img.height || img.naturalHeight || 0;
+      if (w <= 0 || h <= 0) return;
+      try {
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const cctx = c.getContext('2d');
+        cctx.drawImage(img, 0, 0, w, h);
+        const idata = cctx.getImageData(0, 0, w, h);
+        const d = idata.data;
+        let replaced = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          // Chuyển toàn bộ pixel hoa cam/đỏ/vàng rực trên atlas sang xanh lá nhiệt đới hài hòa
+          if (r > g * 1.12 && r > b * 1.25 && r > 90) {
+            d[i] = Math.max(22, Math.min(130, Math.round(g * 0.62 + 12)));
+            d[i + 1] = Math.max(46, Math.min(170, Math.round(g * 0.92 + r * 0.24)));
+            d[i + 2] = Math.max(20, Math.min(115, Math.round(b * 0.72 + 22)));
+            replaced++;
+          } else if (g > 155 && r > 130 && b < 95) {
+            d[i] = Math.round(r * 0.76);
+            d[i + 1] = Math.round(g * 0.88);
+            d[i + 2] = Math.round(b * 0.85 + 10);
+          }
+        }
+        if (replaced > 0) {
+          cctx.putImageData(idata, 0, 0);
+          tex.image = c;
+          tex.needsUpdate = true;
+        }
+        tex.userData = tex.userData || {};
+        tex.userData._greenSanitized = true;
+      } catch (_) {}
+    }
+
     if (gltfLoader) {
       gltfLoader.load(
         './assets/archetypes/saigon_trees_lod_prototypes.glb',
@@ -829,6 +970,7 @@
               else if (isLod1) found1[sp] = geo;
               if (!sharedMat && obj.material) {
                 sharedMat = Array.isArray(obj.material) ? obj.material[0].clone() : obj.material.clone();
+                if (sharedMat.map) sanitizeTreeAtlasTexture(sharedMat.map);
                 sharedMat.metalness = 0.04;
                 sharedMat.roughness = 0.86;
                 sharedMat.envMapIntensity = 0.55;
@@ -1422,12 +1564,12 @@
         const wz = _tmpV.z;
         if (wx < mask.xMin || wx > mask.xMax || wz < mask.zMin || wz > mask.zMax) continue;
 
-        // Smooth Thu Thiem shoreline bridge across z=1000 seam (prevents 90-deg cut at T_E01_S01 vs M_E01_S00_C0_R3)
-        if (wx >= 1145.0 && wx <= 1365.0 && wz >= 995.0 && wz <= 1085.0) {
-          const shoreX = 1178.0 - (wz - 1000.0) * 0.35;
+        // Vá liền mạch bờ sông Thủ Thiêm qua biên z=1000 (bao gồm cả cạnh vát đất liền bờ Đông z=955..1095)
+        if (wx >= 1095.0 && wx <= 1385.0 && wz >= 955.0 && wz <= 1098.0) {
+          const shoreX = 1136.0 - (wz - 1000.0) * 0.46;
           if (wx >= shoreX) {
-            if (wy < 1.25) {
-              pos.setY(i, pos.getY(i) + (1.25 - wy));
+            if (wy < 1.46) {
+              pos.setY(i, pos.getY(i) + (1.46 - wy));
               modified++;
             }
             continue;
@@ -1987,6 +2129,15 @@
           const wx = _tmpV.x;
           const wz = _tmpV.z;
 
+          // Dìm đỉnh nước kẹt trong vùng đất bờ Thủ Thiêm quanh biên z=1000
+          if (wx >= 1100.0 && wx <= 1385.0 && wz >= 955.0 && wz <= 1098.0) {
+            const shoreX = 1136.0 - (wz - 1000.0) * 0.46;
+            if (wx >= shoreX + 6.0) {
+              pos.setY(i, ly - 1.35);
+              seamSkirtApplied = true;
+            }
+          }
+
           // Seal 5.1cm inter-tile water gaps at 2000m tile borders (e.g. x=1000 between T_E00_S00 & T_E01_S00)
           const nearestSeamX = Math.round((wx - 1000.0) / 2000.0) * 2000.0 + 1000.0;
           const nearestSeamZ = Math.round((wz - 1000.0) / 2000.0) * 2000.0 + 1000.0;
@@ -2200,7 +2351,7 @@
       if (m.aoMap) downscaleTextureIfNeeded(m.aoMap, auxMax);
     }
 
-    const HERO_PBR_VER = '?v=20261215a';
+    const HERO_PBR_VER = '?v=20261215b';
     const heroPbrPacks = {};
     function loadHeroPbrPack(key) {
       if (heroPbrPacks[key]) return heroPbrPacks[key];
@@ -2492,20 +2643,32 @@
               m.normalMap = pk.normalMap;
               m.normalScale = new THREE.Vector2(0.65, 0.65);
               m.roughnessMap = pk.roughnessMap;
-              m.roughness = 0.84;
+              m.roughness = 0.86;
               m.metalness = 0.04;
-              m.envMapIntensity = 0.42;
-              if (m.color) m.color.setHex(0xb2b6ba);
-            } else if (objName.includes('AERO_ROOFS') || objName.includes('HANGARS')) {
+              m.envMapIntensity = 0.34;
+              if (m.color) m.color.setHex(0x828890);
+            } else if (objName.includes('HANGARS')) {
               const pk = loadHeroPbrPack('metal_cladding');
               ensureBoxUVsOnGeometry(obj.geometry, 18.0, 18.0, true);
               m.map = pk.map;
               m.normalMap = pk.normalMap;
-              m.normalScale = new THREE.Vector2(0.55, 0.55);
+              m.normalScale = new THREE.Vector2(0.65, 0.65);
               m.roughnessMap = pk.roughnessMap;
-              m.metalness = 0.72;
-              m.roughness = 0.30;
-              m.envMapIntensity = 1.35;
+              m.metalness = 0.64;
+              m.roughness = 0.36;
+              m.envMapIntensity = 1.25;
+              if (m.color) m.color.setHex(0x3a526e);
+            } else if (objName.includes('AERO_ROOFS')) {
+              const pk = loadHeroPbrPack('metal_cladding');
+              ensureBoxUVsOnGeometry(obj.geometry, 18.0, 18.0, true);
+              m.map = pk.map;
+              m.normalMap = pk.normalMap;
+              m.normalScale = new THREE.Vector2(0.65, 0.65);
+              m.roughnessMap = pk.roughnessMap;
+              m.metalness = 0.56;
+              m.roughness = 0.34;
+              m.envMapIntensity = 1.45;
+              if (m.color) m.color.setHex(0x8294a8);
             } else if (objName.includes('CURTAINWALL')) {
               const pk = loadHeroPbrPack('glass_curtain');
               ensureBoxUVsOnGeometry(obj.geometry, 16.0, 14.0, true);
@@ -2517,9 +2680,10 @@
                 m.emissiveMap = pk.emissiveMap;
                 m.emissive = new THREE.Color(0xffe0a8);
               }
-              m.metalness = 0.78;
+              m.metalness = 0.38;
               m.roughness = 0.16;
               m.envMapIntensity = 1.75;
+              if (m.color) m.color.setHex(0x6da6d4);
             }
             m.needsUpdate = true;
             if (registerNightFn) registerNightFn(m, true);
@@ -2607,6 +2771,11 @@
               m.envMapIntensity = 0.36;
             } else if (packKey === 'glass_curtain') {
               upgradeMaterialToGlassCurtain(m, obj.geometry, null, true);
+              if (m.color) {
+                if (nm.includes('SAPPHIRE') || nm.includes('OPERA')) m.color.setHex(0x6ca4d6);
+                else if (nm.includes('CRYSTAL') || nm.includes('CYAN') || nm.includes('HALLMARK')) m.color.setHex(0x7cc8db);
+                else m.color.setHex(0x9bc4e6);
+              }
               m.envMapIntensity = 1.80;
             } else {
               const pk = loadHeroPbrPack(packKey);
@@ -2616,21 +2785,46 @@
               m.normalMap = pk.normalMap;
               m.normalScale = new THREE.Vector2(packKey === 'terracotta_roof' ? 0.90 : 0.72, packKey === 'terracotta_roof' ? 0.90 : 0.72);
               m.roughnessMap = pk.roughnessMap;
-              if (packKey === 'metal_cladding') {
+              if (nm.includes('PALM') || nm.includes('FOLIAGE') || nm.includes('PARK') || nm.includes('TURF') || nm.includes('GREEN')) {
+                if (m.color) m.color.setHex(0x3a6a38);
+                m.roughness = 0.90;
+                m.metalness = 0.02;
+                m.envMapIntensity = 0.45;
+              } else if (packKey === 'metal_cladding') {
                 m.roughness = Math.min(m.roughness ?? 0.34, 0.28);
-                m.metalness = Math.max(m.metalness ?? 0.65, 0.78);
+                m.metalness = Math.max(m.metalness ?? 0.65, 0.74);
                 m.envMapIntensity = 1.45;
+                if (m.color) {
+                  if (nm.includes('COPPER') || nm.includes('BRONZE') || nm.includes('CHAMPAGNE') || nm.includes('GILDED')) m.color.setHex(0xc89e6c);
+                  else if (nm.includes('CHARCOAL') || nm.includes('DARK')) m.color.setHex(0x4c5866);
+                  else m.color.setHex(0xa8b6c4);
+                }
               } else if (packKey === 'granite_plaza' || packKey === 'limestone_marble') {
-                m.roughness = 0.58;
-                m.metalness = 0.08;
-                m.envMapIntensity = 0.78;
+                m.roughness = 0.62;
+                m.metalness = 0.06;
+                m.envMapIntensity = 0.72;
+                if (m.color) {
+                  if (nm.includes('LIMESTONE') || nm.includes('CREAM') || nm.includes('MARBLE')) m.color.setHex(0xd8c9ae);
+                  else m.color.setHex(0xa6a29a);
+                }
+              } else if (packKey === 'terracotta_roof') {
+                m.roughness = 0.84;
+                m.metalness = 0.04;
+                m.envMapIntensity = 0.58;
+                if (m.color) {
+                  if (nm.includes('SLATE') || nm.includes('MANSARD')) m.color.setHex(0x485d74);
+                  else if (nm.includes('JADE') || nm.includes('GLAZED')) m.color.setHex(0x367562);
+                  else m.color.setHex(0xb8593c);
+                }
               } else {
                 m.roughness = Math.max(m.roughness ?? 0.76, 0.78);
                 m.metalness = Math.min(m.metalness ?? 0.10, 0.08);
                 m.envMapIntensity = 0.60;
-              }
-              if (m.color && m.color.r > 0.96 && m.color.g > 0.96 && m.color.b > 0.96) {
-                m.color.multiplyScalar(0.90);
+                if (m.color) {
+                  if (nm.includes('CRIMSON') || nm.includes('IRONWOOD')) m.color.setHex(0x8e3226);
+                  else if (nm.includes('OCHRE') || nm.includes('YELLOW') || nm.includes('CREAM') || nm.includes('PAGODA') || nm.includes('COLONIAL')) m.color.setHex(0xd8bd86);
+                  else if (m.color.r > 0.92 && m.color.g > 0.92 && m.color.b > 0.92) m.color.setHex(0xc4bfb6);
+                }
               }
             }
           }
@@ -2666,6 +2860,31 @@
         if (m.map) m.map.anisotropy = maxAniso;
         if (m.normalMap) m.normalMap.anisotropy = maxAniso;
         if (layer === 'terrain') {
+          // Vá sụt lún bờ sông Thủ Thiêm tại biên z=1000 trên địa hình tiểu khu
+          const tGeo = mesh.geometry;
+          if (tGeo && tGeo.attributes && tGeo.attributes.position && !(tGeo.userData && tGeo.userData._ttShorePatched)) {
+            mesh.updateWorldMatrix(true, false);
+            const tPos = tGeo.attributes.position;
+            const mat4 = mesh.matrixWorld;
+            let changed = false;
+            for (let vi = 0; vi < tPos.count; vi++) {
+              _tmpV.fromBufferAttribute(tPos, vi).applyMatrix4(mat4);
+              if (_tmpV.x >= 1100.0 && _tmpV.x <= 1385.0 && _tmpV.z >= 955.0 && _tmpV.z <= 1030.0) {
+                const shoreX = 1136.0 - (_tmpV.z - 1000.0) * 0.46;
+                if (_tmpV.x >= shoreX && _tmpV.y < 1.46) {
+                  tPos.setY(vi, tPos.getY(vi) + (1.46 - _tmpV.y));
+                  changed = true;
+                }
+              }
+            }
+            if (changed) {
+              tPos.needsUpdate = true;
+              tGeo.computeVertexNormals();
+              tGeo.computeBoundingBox();
+            }
+            tGeo.userData = tGeo.userData || {};
+            tGeo.userData._ttShorePatched = true;
+          }
           m.roughness = 0.94;
           m.metalness = 0.0;
           m.envMapIntensity = 0.42;
@@ -2683,7 +2902,49 @@
           if (!isRoof && m.vertexColors) liftDarkVertexColorsIfAny(mesh.geometry);
           const lumInfo = computeMaterialLuminance(m, mesh.geometry);
           const isModern = isTowerOrGlassName(objName, matName);
-          if (!isRoof && !m.map && (lumInfo.lum < 0.14 || isModern)) {
+          const isLod3Wall = !isRoof && (objName.includes('BLDG_') || matName.includes('MAT_WALL_'));
+          const isLod3Roof = isRoof && (objName.includes('ROOF_') || matName.includes('MAT_ROOF_'));
+          if (isLod3Roof) {
+            const roofKey = matName.includes('TERRACOTTA') ? 'terracotta' : (matName.includes('METAL') ? 'metal' : 'concrete');
+            const rp = sharedRoofPool[roofKey] || sharedRoofPool.concrete;
+            ensureBoxUVsOnGeometry(mesh.geometry, roofKey === 'terracotta' ? 8.5 : 16.0, roofKey === 'terracotta' ? 8.5 : 16.0, false);
+            m.map = rp.map;
+            m.normalMap = rp.normalMap;
+            m.roughnessMap = rp.roughnessMap;
+            m.roughness = rp.roughness;
+            m.metalness = rp.metalness;
+            m.envMapIntensity = 0.65;
+            if (m.color && roofKey === 'concrete') m.color.setHex(0x9ca6b2);
+            m.needsUpdate = true;
+          } else if (isLod3Wall && isModern) {
+            upgradeMaterialToGlassCurtain(m, mesh.geometry, registerNightFn, true);
+          } else if (isLod3Wall) {
+            const arch = classifyBuildingArchetype(objName, matName);
+            const wm = sharedWallMats[arch] || sharedWallMats.apartment;
+            const cfgA = ARCH_METRICS[arch] || ARCH_METRICS.apartment;
+            ensureBoxUVsOnGeometry(mesh.geometry, cfgA.w, cfgA.h, false);
+            if (wm) {
+              m.map = wm.map;
+              m.normalMap = wm.normalMap;
+              m.normalScale = new THREE.Vector2(0.88, 0.88);
+              m.roughnessMap = wm.roughnessMap;
+              if (wm.emissiveMap) {
+                m.emissiveMap = wm.emissiveMap;
+                m.emissive = new THREE.Color(0xffe0a8);
+              }
+            }
+            if (m.color) {
+              if (arch === 'apartment') m.color.setHex(0xaec0d1);
+              else if (arch === 'shophouse') m.color.setHex(0xcbd5df);
+              else if (arch === 'villa_colonial') m.color.setHex(0xe3d2b4);
+              else m.color.setHex(0xc6d0db);
+            }
+            m.roughness = cfgA.rough;
+            m.metalness = cfgA.metal;
+            m.envMapIntensity = cfgA.env;
+            m.needsUpdate = true;
+            if (registerNightFn) registerNightFn(m, false);
+          } else if (!isRoof && !m.map && (lumInfo.lum < 0.14 || isModern)) {
             upgradeMaterialToGlassCurtain(m, mesh.geometry, registerNightFn, true);
           } else if (isRoof && !m.map && lumInfo.lum < 0.14) {
             ensureBoxUVsOnGeometry(mesh.geometry, 16.0, 16.0, false);
@@ -2773,9 +3034,17 @@
         scene.background.copy(_cHor);
       }
 
-      cloudDome.visible = !!graphicsOptions.atmosphereSky;
+      skyShaderUniforms.uSkyTop.value.copy(_cTop);
+      skyShaderUniforms.uSkyHor.value.copy(_cHor);
+      skyShaderUniforms.uSkyGnd.value.copy(_cGnd);
+      skyShaderUniforms.uSunDir.value.set(sunAzim, Math.max(-0.2, sunElev), 0.52).normalize();
+      skyShaderUniforms.uDayFactor.value = dayFactor;
+      skyShaderUniforms.uGoldenBlend.value = goldenBlend;
+      skyShaderUniforms.uAtmosSky.value = graphicsOptions.atmosphereSky ? 1.0 : 0.0;
+
+      cloudDome.visible = false;
       cloudMat.color.copy(_cHor).lerp(_cTop, (1.0 - dayFactor) * 0.65).lerp(_white, 0.48 * dayFactor);
-      cloudMat.opacity = graphicsOptions.atmosphereSky ? (0.04 + dayFactor * 0.34) : 0.0;
+      cloudMat.opacity = 0.0;
 
       // Tint Saigon River dynamically with sun phase
       _cDayTop.copy(_waterDay).lerp(_waterGolden, goldenBlend);
@@ -2788,6 +3057,7 @@
       lastDayFactor = dayFactor;
       const effNight = updateNightFactor(nightFactor);
       waterUniforms.uWaterNightFactor.value = effNight;
+      skyShaderUniforms.uNightFactor.value = effNight;
 
       // Giữ thân nhà bê tông không xám bệt vào ban đêm, vẫn giữ kính cao ốc phản chiếu bầu trời đêm
       Object.keys(sharedWallMats).forEach(arch => {
@@ -2821,6 +3091,7 @@
       sharedTrafficMarkingMat.emissiveIntensity = 0.03 + eff * 0.12;
       trafficNightUniform.value = eff;
       waterUniforms.uWaterNightFactor.value = eff;
+      skyShaderUniforms.uNightFactor.value = eff;
       const beaconShow = !!graphicsOptions.atmosphereSky && eff > 0.12;
       nightBeaconGroup.visible = beaconShow;
       if (beaconShow) {
@@ -2831,7 +3102,7 @@
     }
 
     // 8B. Real-Time Multimodal Traffic & Saigon Streetlight/Signal Network (GPU InstancedMesh + Distance-Adaptive Zero-GC Tick)
-    const ASSET_VER = '20261215a';
+    const ASSET_VER = '20261215b';
     const cityLifeGroup = new THREE.Group();
     cityLifeGroup.name = 'SAIGON_CITY_LIFE_INSTANCED';
     scene.add(cityLifeGroup);
@@ -3562,8 +3833,9 @@
 
       const origMap = findOrigSatMap(meshes);
       const origImg = origMap && origMap.image ? origMap.image : null;
+      const isTsnCloudZone = (bounds.x_max >= -6500 && bounds.x_min <= -1000 && bounds.z_max >= -6500 && bounds.z_min <= -1500);
       const canPatchFromOrig = Boolean(
-        origImg && (
+        !isTsnCloudZone && origImg && (
           origImg instanceof HTMLImageElement ||
           origImg instanceof HTMLCanvasElement ||
           (typeof ImageBitmap !== 'undefined' && origImg instanceof ImageBitmap) ||
@@ -3702,14 +3974,18 @@
           const d64 = img64.data;
           const strict64 = new Uint8Array(4096);
           const haze64 = new Uint8Array(4096);
+          const sumThresh = isTsnCloudZone ? 405 : 585;
+          const minThresh = isTsnCloudZone ? 115 : 180;
+          const spreadMax = isTsnCloudZone ? 58 : 24;
+          const minNbs = isTsnCloudZone ? 2 : 5;
           for (let i = 0; i < 4096; i++) {
             const p4 = i * 4;
             const r = d64[p4], g = d64[p4 + 1], bl = d64[p4 + 2];
             const maxC = r > g ? (r > bl ? r : bl) : (g > bl ? g : bl);
             const minC = r < g ? (r < bl ? r : bl) : (g < bl ? g : bl);
             const sumC = r + g + bl;
-            if (sumC > 585 && minC > 180 && (maxC - minC) < 24) strict64[i] = 1;
-            if (sumC > 510 && (maxC - minC) < 34) haze64[i] = 1;
+            if (sumC > sumThresh && minC > minThresh && (maxC - minC) < spreadMax) strict64[i] = 1;
+            if (sumC > (isTsnCloudZone ? 375 : 510) && (maxC - minC) < (isTsnCloudZone ? 66 : 34)) haze64[i] = 1;
           }
           const core64 = new Uint8Array(4096);
           let stillCloudCore = 0;
@@ -3727,10 +4003,10 @@
                   if (nx >= 0 && nx < 64 && strict64[ny * 64 + nx]) nbs++;
                 }
               }
-              if (nbs >= 5) { core64[idx] = 1; stillCloudCore++; }
+              if (nbs >= minNbs) { core64[idx] = 1; stillCloudCore++; }
             }
           }
-          if (stillCloudCore >= 4) {
+          if (stillCloudCore >= (isTsnCloudZone ? 2 : 4)) {
             const fill64 = new Uint8Array(4096);
             const valid64 = new Uint8Array(4096);
             const rBuf = new Float32Array(4096);
@@ -3747,10 +4023,11 @@
                   fill64[idx] = 1; alpha64[idx] = 255;
                 } else {
                   let minDist = 99;
-                  for (let dy = -2; dy <= 2; dy++) {
+                  const radD = isTsnCloudZone ? 3 : 2;
+                  for (let dy = -radD; dy <= radD; dy++) {
                     const ny = gy + dy;
                     if (ny < 0 || ny >= 64) continue;
-                    for (let dx = -2; dx <= 2; dx++) {
+                    for (let dx = -radD; dx <= radD; dx++) {
                       const nx = gx + dx;
                       if (nx >= 0 && nx < 64 && core64[ny * 64 + nx]) {
                         const dist = Math.max(Math.abs(dx), Math.abs(dy));
@@ -3759,9 +4036,11 @@
                     }
                   }
                   if (minDist === 1) {
-                    fill64[idx] = 1; alpha64[idx] = 210;
-                  } else if (minDist === 2 && haze64[idx]) {
-                    fill64[idx] = 1; alpha64[idx] = 135;
+                    fill64[idx] = 1; alpha64[idx] = 235;
+                  } else if (minDist === 2 && (haze64[idx] || isTsnCloudZone)) {
+                    fill64[idx] = 1; alpha64[idx] = isTsnCloudZone ? 195 : 135;
+                  } else if (isTsnCloudZone && minDist === 3 && haze64[idx]) {
+                    fill64[idx] = 1; alpha64[idx] = 120;
                   } else {
                     valid64[idx] = 1; alpha64[idx] = 0;
                     sumR += d64[p4]; sumG += d64[p4 + 1]; sumB += d64[p4 + 2];
@@ -3777,7 +4056,8 @@
             const rNext = new Float32Array(rBuf);
             const gNext = new Float32Array(gBuf);
             const bNext = new Float32Array(bBuf);
-            for (let iter = 0; iter < 44; iter++) {
+            const maxIter64 = isTsnCloudZone ? 64 : 44;
+            for (let iter = 0; iter < maxIter64; iter++) {
               let updated = false;
               for (let gy = 0; gy < 64; gy++) {
                 for (let gx = 0; gx < 64; gx++) {
@@ -4017,7 +4297,8 @@
       if (key === 'waterShader') {
         waterUniforms.uWaterEnabled.value = val ? 1.0 : 0.0;
       } else if (key === 'atmosphereSky') {
-        cloudDome.visible = !!val;
+        skyShaderUniforms.uAtmosSky.value = val ? 1.0 : 0.0;
+        cloudDome.visible = false;
         contactAoUniform.value = val ? 1.0 : 0.0;
         updateNightFactor(lastNightSlider);
       } else if (key === 'cityLife') {
@@ -4051,6 +4332,7 @@
       }
       windUniforms.uWindTime.value += dt;
       trafficTimeUniform.value += dt;
+      skyShaderUniforms.uSkyTime.value += dt;
       const dCam = typeof camDist === 'number' ? camDist : 1400;
       refreshNearbyTrafficProps(camTarget || camPos, false, dCam, Boolean(isInteracting));
       updateCityLifeMatrices(dt, dCam, Boolean(isInteracting));
